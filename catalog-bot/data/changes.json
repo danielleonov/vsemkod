@@ -1,5 +1,21 @@
 [
   {
+    "date": "2026-11-28T14:07:34.377Z",
+    "modelId": "ling-3.2-flash",
+    "providerId": "kilo",
+    "providerModelId": "inclusionai/ling-3.2-flash:free",
+    "text": "Раздача inclusionAI: Ling 3.2 Flash (free) у Kilo Gateway закончилась",
+    "type": "offer_ended"
+  },
+  {
+    "date": "2026-11-28T14:07:34.377Z",
+    "modelId": "ling-3.2-flash",
+    "providerId": "openrouter",
+    "providerModelId": "inclusionai/ling-3.2-flash:free",
+    "text": "Раздача inclusionAI: Ling 3.2 Flash (free) у OpenRouter закончилась",
+    "type": "offer_ended"
+  },
+  {
     "date": "2026-11-27T13:42:15.137Z",
     "modelId": "command",
     "providerModelId": "command",
