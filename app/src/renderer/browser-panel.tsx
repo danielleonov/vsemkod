@@ -166,7 +166,7 @@ export function BrowserPanel({ api, directory, active, quickLinks, projectIndex,
       {errors.length > 0 && <button type="button" className="browser-errors browser-menu-button" aria-expanded={menu === "errors"}
         onClick={() => setMenu(value => value === "errors" ? "" : "errors")}>● {errors.length} {errorWord}</button>}
       <button type="button" className="browser-button" aria-label="Открыть во внешнем браузере" title="Открыть во внешнем браузере"
-        disabled={!state.url} onClick={() => void api.external(id)}><Glyph name="external" /></button>
+        disabled={!state.url} onClick={() => void api.external(id).catch(() => onNotice("Не удалось открыть во внешнем браузере."))}><Glyph name="external" /></button>
       <button type="button" className="browser-button browser-menu-button" aria-label="Ещё" aria-expanded={menu === "more"}
         onClick={() => setMenu(value => value === "more" ? "" : "more")}><Glyph name="more" /></button>
       {state.loading && <span className="browser-progress" aria-hidden="true" />}

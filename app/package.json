@@ -15,6 +15,7 @@
     "build:web": "vite build --config vite.web.config.ts",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
+    "test:e2e:browser": "npm run build && node scripts/e2e-browser.mjs",
     "test:live": "esbuild scripts/smoke.ts --bundle --platform=node --format=esm --packages=external --outfile=.vsemkod-dev/smoke.mjs && node .vsemkod-dev/smoke.mjs",
     "fetch:engine": "node scripts/fetch-engine.mjs",
     "dist:win": "npm run fetch:engine -- --platform win32 --arch x64 && npm run fetch:voice -- --platform win32 --arch x64 && npm run build && node scripts/package.mjs --win --x64 --publish never",

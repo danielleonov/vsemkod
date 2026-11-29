@@ -5,6 +5,20 @@ import { app, shell, WebContentsView, type BrowserWindow, type Session, type Web
 import { emptyBrowserState, isAllowedNavigation, normalizeAddress, type BrowserBounds, type BrowserEvent, type BrowserState } from "../shared/browser";
 
 const partition = "persist:vsemkod-browser";
+
+/**
+ * Открыть адрес в системном браузере. Файлы открываются по пути: в Windows закодированный
+ * file:-адрес с кириллицей или пробелами («Новая папка») не находится («Не удается найти указанный файл»).
+ */
+export async function openOutside(url: string) {
+  if (/^https?:/i.test(url)) return shell.openExternal(url);
+  if (url.startsWith("file:")) {
+    const error = await shell.openPath(fileURLToPath(url));
+    if (error) throw new Error(error);
+    return;
+  }
+  throw new Error("Этот адрес нельзя открыть во внешнем браузере.");
+}
 const maxErrors = 50;
 const maxTabs = 24;
 
@@ -182,7 +196,7 @@ export function createBrowserHost(options: { window: () => BrowserWindow | undef
     stop(id: string) { tabs.get(id)?.view?.webContents.stop(); },
     async external(id: string) {
       const url = tabs.get(id)?.view?.webContents.getURL();
-      if (url && (/^https?:/i.test(url) || url.startsWith("file:"))) await shell.openExternal(url);
+      if (url) await openOutside(url);
     },
     devtools(id: string) { tabs.get(id)?.view?.webContents.openDevTools({ mode: "detach" }); },
     async clearData(id: string) {

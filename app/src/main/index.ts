@@ -34,7 +34,7 @@ import { readJson, writeJson } from "./storage";
 import { createUpdates } from "./updates";
 import { projectTemplates, templateFolderName } from "../shared/templates";
 import { createTray } from "./tray";
-import { createBrowserHost } from "./browser-view";
+import { createBrowserHost, openOutside } from "./browser-view";
 import { registerRemoteAccess } from "./remote-access";
 import { registerWorktreeIpc, Worktrees } from "./worktrees";
 import { registerHooks } from "./hooks";
@@ -830,7 +830,7 @@ async function start() {
     if (action === "reveal") { shell.showItemInFolder(info.path); return; }
     if (action === "browser") {
       if (!info.html || !info.canOpen) throw new Error("В браузере можно открыть только HTML.");
-      await shell.openExternal(pathToFileURL(info.path).href);
+      await openOutside(pathToFileURL(info.path).href);
       return;
     }
     if (!info.canOpen) throw new Error("Открытие исполняемых файлов и сценариев запрещено.");
