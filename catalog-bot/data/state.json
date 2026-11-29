@@ -1,5 +1,5 @@
 {
-  "benchmarksAttemptedAt": "2026-11-28T14:07:34.377Z",
+  "benchmarksAttemptedAt": "2026-11-29T11:49:11.282Z",
   "discoveryFailures": {
     "assemblyai": 2,
     "blockrun": 1,
@@ -1150,6 +1150,10 @@
       "observations": [],
       "savedAt": "2026-11-26T12:19:22.119Z"
     },
+    "9f82271c81e4332830684b2459f3621149bfe61e38a01a5f377d5674ab79e8ad": {
+      "observations": [],
+      "savedAt": "2026-11-29T11:49:11.282Z"
+    },
     "9fd129ae623dc9ad66f1968393db0350deabc71e114011791dead5c71c413979": {
       "observations": [],
       "savedAt": "2026-11-25T14:01:23.871Z"
@@ -1165,6 +1169,10 @@
     "a3254541411882361c975195e36b5f7402c5b653e1132a971aaa9b32ee82a569": {
       "observations": [],
       "savedAt": "2026-11-25T12:06:35.747Z"
+    },
+    "a7b2a1b56f6b80701c2d182f62b17603e835d7d5d449c7333e61b5bb79b8781a": {
+      "observations": [],
+      "savedAt": "2026-11-29T11:49:11.282Z"
     },
     "a7f5245d14cc5043a364fac8ba2b1e19f70c242faaedcea49e2c72a3bc09f78a": {
       "observations": [],
@@ -3147,7 +3155,7 @@
     },
     "hn:50664461": {
       "observations": [],
-      "savedAt": "2026-11-28T04:42:18.415Z"
+      "savedAt": "2026-11-29T11:49:11.282Z"
     },
     "hn:50664795": {
       "observations": [],
@@ -3316,12 +3324,28 @@
     "hn:50684394": {
       "observations": [],
       "savedAt": "2026-11-29T03:00:34.305Z"
+    },
+    "hn:50685014": {
+      "observations": [],
+      "savedAt": "2026-11-29T11:49:11.282Z"
+    },
+    "hn:50685265": {
+      "observations": [],
+      "savedAt": "2026-11-29T11:49:11.282Z"
+    },
+    "hn:50686393": {
+      "observations": [],
+      "savedAt": "2026-11-29T11:49:11.282Z"
+    },
+    "hn:50686407": {
+      "observations": [],
+      "savedAt": "2026-11-29T11:49:11.282Z"
     }
   },
   "telegramLastPost": {
     "freemodelradar": 34,
-    "neuro_channel": 3258,
-    "rubiconzone": 139
+    "neuro_channel": 3259,
+    "rubiconzone": 140
   },
   "trackerCheckedAt": {
     "claw": "2026-11-28T14:07:34.377Z",
@@ -4685,7 +4709,7 @@
     "kilo:humansand/ampersand-v0.1": {
       "evidence": {
         "kilo": {
-          "missedRuns": 3,
+          "missedRuns": 4,
           "observation": {
             "confidence": "structured",
             "contextWindow": 1000000,
