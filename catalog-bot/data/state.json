@@ -108,7 +108,7 @@
       "url": "https://cloud.siliconflow.cn/account/ak"
     }
   ],
-  "freeLlmCheckedAt": "2026-11-28T04:42:18.415Z",
+  "freeLlmCheckedAt": "2026-11-29T03:00:34.305Z",
   "freeLlmFirstSeen": {
     "cloudflare-workers-ai": "2026-11-26T07:39:04.135Z",
     "freeinference": "2026-11-26T07:39:04.135Z",
@@ -509,6 +509,10 @@
       "observations": [],
       "savedAt": "2026-11-25T14:01:23.871Z"
     },
+    "12c3bbfdbcc66c8917f1d4be0a2c4c4bd6afe897fc18b0893d9574b30d3e9995": {
+      "observations": [],
+      "savedAt": "2026-11-29T03:00:34.305Z"
+    },
     "16ab02bb3d38b443f931e17790dcccbaff0828188e9c58c9a4692eb11d6c145e": {
       "observations": [],
       "savedAt": "2026-11-28T21:52:22.242Z"
@@ -516,6 +520,10 @@
     "190e17db1388d942ca2c03ac0abb1ff031871199693e82936db76003fb775812": {
       "observations": [],
       "savedAt": "2026-11-26T21:53:59.801Z"
+    },
+    "1ca622d382f7bd46e8661ecf61b266c4e5529d7bda7206ae535f7a370fff64c5": {
+      "observations": [],
+      "savedAt": "2026-11-29T03:00:34.305Z"
     },
     "1f35ff8b75eaba686ce04e1cbe2a338b917595c75e0581d0ec4c49e2b3761adb": {
       "observations": [],
@@ -1357,6 +1365,10 @@
       "observations": [],
       "savedAt": "2026-11-25T12:06:35.747Z"
     },
+    "b056da127f4ffe47a062e85eb7e35e7f5b19698bfd7b2e814c41ff000fd58a66": {
+      "observations": [],
+      "savedAt": "2026-11-29T03:00:34.305Z"
+    },
     "b569b54d865330e89f7bd65bd1940884eb5765f4fd3aaafbb99dbdcacfe05541": {
       "observations": [],
       "savedAt": "2026-11-26T21:53:59.801Z"
@@ -1468,6 +1480,10 @@
     "db9393e085e0957257ecddad81be94105a931c6722d97437d9216197d6c2efd2": {
       "observations": [],
       "savedAt": "2026-11-26T12:19:22.119Z"
+    },
+    "dcf73249d36f3fe7f86e6eda8b6e40f57462dccd18faec049269285ead476bd9": {
+      "observations": [],
+      "savedAt": "2026-11-29T03:00:34.305Z"
     },
     "df460e06df76b140d41cd58980a2d973b2d9ab4f52c5585ebde05bed206d2fdc": {
       "observations": [],
@@ -1760,27 +1776,27 @@
   "pageChecks": {
     "page:groq": {
       "changedAt": "2026-11-24T15:12:29.146Z",
-      "checkedAt": "2026-11-28T04:42:18.415Z",
+      "checkedAt": "2026-11-29T03:00:34.305Z",
       "hash": "34dcf2cfab29787fbf6996ff0beb94011ceb1dfe066670b92ed2458f37a2d4ad"
     },
     "page:modelscope": {
       "changedAt": "2026-11-27T13:42:15.137Z",
-      "checkedAt": "2026-11-28T04:42:18.415Z",
+      "checkedAt": "2026-11-29T03:00:34.305Z",
       "hash": "a8f76ba19635265425bc1a2cb8d19411b0f6d7e23205b247ef0d2198870653d6"
     },
     "page:numes": {
       "changedAt": "2026-11-27T11:16:31.091Z",
-      "checkedAt": "2026-11-28T04:42:18.415Z",
+      "checkedAt": "2026-11-29T03:00:34.305Z",
       "hash": "f6a85ef8c4bbf5a451a98a27dadbdecb2413a53179a1f4d958b0e2ff36699646"
     },
     "page:runcrate": {
       "changedAt": "2026-11-26T03:04:04.312Z",
-      "checkedAt": "2026-11-28T04:42:18.415Z",
+      "checkedAt": "2026-11-29T03:00:34.305Z",
       "hash": "654ae4ebc52522c40aa4d439edcea600f1335c0b37442b66dde591bee18a8aa1"
     },
     "page:zai": {
       "changedAt": "2026-11-24T15:12:29.146Z",
-      "checkedAt": "2026-11-28T04:42:18.415Z",
+      "checkedAt": "2026-11-29T03:00:34.305Z",
       "hash": "567997bd64b126bde95802f3b89ce19c02668f604244c22e04dbbda630a9bb72"
     }
   },
@@ -2278,7 +2294,7 @@
           "source": "https://github.com/mnfst/awesome-free-llm-apis"
         }
       ],
-      "savedAt": "2026-11-28T04:42:18.415Z"
+      "savedAt": "2026-11-29T03:00:34.305Z"
     },
     "github:692fbee205f7e74e87155aae308bf507ed150780fe7c76daf3c6720209d86aed": {
       "observations": [
@@ -3011,11 +3027,11 @@
     },
     "hn:50644420": {
       "observations": [],
-      "savedAt": "2026-11-28T14:07:34.377Z"
+      "savedAt": "2026-11-29T03:00:34.305Z"
     },
     "hn:50644731": {
       "observations": [],
-      "savedAt": "2026-11-28T21:52:22.242Z"
+      "savedAt": "2026-11-29T03:00:34.305Z"
     },
     "hn:50644833": {
       "observations": [],
@@ -3031,7 +3047,7 @@
     },
     "hn:50646533": {
       "observations": [],
-      "savedAt": "2026-11-28T14:07:34.377Z"
+      "savedAt": "2026-11-29T03:00:34.305Z"
     },
     "hn:50648854": {
       "observations": [],
@@ -3047,7 +3063,7 @@
     },
     "hn:50651099": {
       "observations": [],
-      "savedAt": "2026-11-28T14:07:34.377Z"
+      "savedAt": "2026-11-29T03:00:34.305Z"
     },
     "hn:50653751": {
       "observations": [],
@@ -3079,11 +3095,11 @@
     },
     "hn:50656925": {
       "observations": [],
-      "savedAt": "2026-11-28T04:42:18.415Z"
+      "savedAt": "2026-11-29T03:00:34.305Z"
     },
     "hn:50657070": {
       "observations": [],
-      "savedAt": "2026-11-28T04:42:18.415Z"
+      "savedAt": "2026-11-29T03:00:34.305Z"
     },
     "hn:50658338": {
       "observations": [],
@@ -3135,15 +3151,15 @@
     },
     "hn:50664795": {
       "observations": [],
-      "savedAt": "2026-11-28T04:42:18.415Z"
+      "savedAt": "2026-11-29T03:00:34.305Z"
     },
     "hn:50665796": {
       "observations": [],
-      "savedAt": "2026-11-28T04:42:18.415Z"
+      "savedAt": "2026-11-29T03:00:34.305Z"
     },
     "hn:50666037": {
       "observations": [],
-      "savedAt": "2026-11-28T04:42:18.415Z"
+      "savedAt": "2026-11-29T03:00:34.305Z"
     },
     "hn:50666409": {
       "observations": [],
@@ -3159,7 +3175,7 @@
     },
     "hn:50667549": {
       "observations": [],
-      "savedAt": "2026-11-28T04:42:18.415Z"
+      "savedAt": "2026-11-29T03:00:34.305Z"
     },
     "hn:50667780": {
       "observations": [],
@@ -3167,7 +3183,7 @@
     },
     "hn:50668024": {
       "observations": [],
-      "savedAt": "2026-11-28T04:42:18.415Z"
+      "savedAt": "2026-11-29T03:00:34.305Z"
     },
     "hn:50668077": {
       "observations": [],
@@ -3175,11 +3191,11 @@
     },
     "hn:50668691": {
       "observations": [],
-      "savedAt": "2026-11-28T04:42:18.415Z"
+      "savedAt": "2026-11-29T03:00:34.305Z"
     },
     "hn:50669647": {
       "observations": [],
-      "savedAt": "2026-11-28T04:42:18.415Z"
+      "savedAt": "2026-11-29T03:00:34.305Z"
     },
     "hn:50669662": {
       "observations": [],
@@ -3187,11 +3203,11 @@
     },
     "hn:50669993": {
       "observations": [],
-      "savedAt": "2026-11-28T04:42:18.415Z"
+      "savedAt": "2026-11-29T03:00:34.305Z"
     },
     "hn:50670468": {
       "observations": [],
-      "savedAt": "2026-11-28T04:42:18.415Z"
+      "savedAt": "2026-11-29T03:00:34.305Z"
     },
     "hn:50670584": {
       "observations": [],
@@ -3199,11 +3215,11 @@
     },
     "hn:50670977": {
       "observations": [],
-      "savedAt": "2026-11-28T04:42:18.415Z"
+      "savedAt": "2026-11-29T03:00:34.305Z"
     },
     "hn:50671275": {
       "observations": [],
-      "savedAt": "2026-11-28T04:42:18.415Z"
+      "savedAt": "2026-11-29T03:00:34.305Z"
     },
     "hn:50672567": {
       "observations": [],
@@ -3211,83 +3227,99 @@
     },
     "hn:50672741": {
       "observations": [],
-      "savedAt": "2026-11-28T04:42:18.415Z"
+      "savedAt": "2026-11-29T03:00:34.305Z"
     },
     "hn:50676339": {
       "observations": [],
-      "savedAt": "2026-11-28T14:07:34.377Z"
+      "savedAt": "2026-11-29T03:00:34.305Z"
     },
     "hn:50676362": {
       "observations": [],
-      "savedAt": "2026-11-28T21:52:22.242Z"
+      "savedAt": "2026-11-29T03:00:34.305Z"
     },
     "hn:50676369": {
       "observations": [],
-      "savedAt": "2026-11-28T21:52:22.242Z"
+      "savedAt": "2026-11-29T03:00:34.305Z"
     },
     "hn:50676588": {
       "observations": [],
-      "savedAt": "2026-11-28T14:07:34.377Z"
+      "savedAt": "2026-11-29T03:00:34.305Z"
     },
     "hn:50676699": {
       "observations": [],
-      "savedAt": "2026-11-28T14:07:34.377Z"
+      "savedAt": "2026-11-29T03:00:34.305Z"
     },
     "hn:50676952": {
       "observations": [],
-      "savedAt": "2026-11-28T14:07:34.377Z"
+      "savedAt": "2026-11-29T03:00:34.305Z"
     },
     "hn:50677445": {
       "observations": [],
-      "savedAt": "2026-11-28T14:07:34.377Z"
+      "savedAt": "2026-11-29T03:00:34.305Z"
     },
     "hn:50677882": {
       "observations": [],
-      "savedAt": "2026-11-28T21:52:22.242Z"
+      "savedAt": "2026-11-29T03:00:34.305Z"
     },
     "hn:50678036": {
       "observations": [],
-      "savedAt": "2026-11-28T21:52:22.242Z"
+      "savedAt": "2026-11-29T03:00:34.305Z"
     },
     "hn:50678270": {
       "observations": [],
-      "savedAt": "2026-11-28T21:52:22.242Z"
+      "savedAt": "2026-11-29T03:00:34.305Z"
     },
     "hn:50678281": {
       "observations": [],
-      "savedAt": "2026-11-28T21:52:22.242Z"
+      "savedAt": "2026-11-29T03:00:34.305Z"
     },
     "hn:50678645": {
       "observations": [],
-      "savedAt": "2026-11-28T21:52:22.242Z"
+      "savedAt": "2026-11-29T03:00:34.305Z"
     },
     "hn:50679813": {
       "observations": [],
-      "savedAt": "2026-11-28T21:52:22.242Z"
+      "savedAt": "2026-11-29T03:00:34.305Z"
     },
     "hn:50680096": {
       "observations": [],
-      "savedAt": "2026-11-28T21:52:22.242Z"
+      "savedAt": "2026-11-29T03:00:34.305Z"
     },
     "hn:50680220": {
       "observations": [],
-      "savedAt": "2026-11-28T21:52:22.242Z"
+      "savedAt": "2026-11-29T03:00:34.305Z"
     },
     "hn:50680403": {
       "observations": [],
-      "savedAt": "2026-11-28T21:52:22.242Z"
+      "savedAt": "2026-11-29T03:00:34.305Z"
+    },
+    "hn:50680411": {
+      "observations": [],
+      "savedAt": "2026-11-29T03:00:34.305Z"
     },
     "hn:50681630": {
       "observations": [],
-      "savedAt": "2026-11-28T21:52:22.242Z"
+      "savedAt": "2026-11-29T03:00:34.305Z"
     },
     "hn:50682032": {
       "observations": [],
-      "savedAt": "2026-11-28T21:52:22.242Z"
+      "savedAt": "2026-11-29T03:00:34.305Z"
+    },
+    "hn:50682866": {
+      "observations": [],
+      "savedAt": "2026-11-29T03:00:34.305Z"
+    },
+    "hn:50683085": {
+      "observations": [],
+      "savedAt": "2026-11-29T03:00:34.305Z"
+    },
+    "hn:50684394": {
+      "observations": [],
+      "savedAt": "2026-11-29T03:00:34.305Z"
     }
   },
   "telegramLastPost": {
-    "freemodelradar": 33,
+    "freemodelradar": 34,
     "neuro_channel": 3258,
     "rubiconzone": 139
   },
@@ -4653,7 +4685,7 @@
     "kilo:humansand/ampersand-v0.1": {
       "evidence": {
         "kilo": {
-          "missedRuns": 2,
+          "missedRuns": 3,
           "observation": {
             "confidence": "structured",
             "contextWindow": 1000000,
