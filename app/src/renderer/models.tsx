@@ -3,7 +3,7 @@ import { activeOffers, rankedModels, uncensoredModel, visibleFreeModel } from ".
 import { compareByBenchmark, type Benchmarks } from "../shared/benchmarks";
 import type { CatalogState, ModelLatency, ModelSpeed } from "../shared/api";
 import type { Model, Provider } from "../shared/catalog-schema";
-import { featuredModels, isUncensored, personalKind } from "../shared/model-tags";
+import { isUncensored, modelSlug, newestFirst, personalKind, topModels } from "../shared/model-tags";
 import type { PersonalKind, PersonalModel } from "../shared/providers";
 import { modelDisplayName } from "../shared/usage";
 import { catalogConnection, type Connection } from "./connections";
@@ -27,6 +27,8 @@ const kindLabels: Record<PersonalKind, string> = {
   subscription: "подписка", plan: "кодинг-план", api: "ключ API, платно", custom: "свой поставщик", zen: "бесплатно"
 };
 const kindOrder: PersonalKind[] = ["subscription", "plan", "api", "custom"];
+/** Сколько моделей группы «Мои» видно сразу. Остальные — по «Показать все», как в Codex. */
+const shortList = 7;
 
 export function modelOptions(state: CatalogState) {
   return rankedModels(state.catalog).filter(model => visibleFreeModel(state.catalog, model)).flatMap(model => {
@@ -56,7 +58,7 @@ type Entry = {
   id: string; name: string; vendor: string; rank: number; model?: Model;
   providers: { id: string; name: string }[]; connect?: Provider; upstreamId?: string;
   sources?: { connected: Provider[]; locked: Provider[] };
-  uncensored: boolean; kind: PersonalKind | "free"; context?: number;
+  uncensored: boolean; kind: PersonalKind | "free"; context?: number; released?: number;
 };
 
 function storedTab(): Tab {
@@ -140,7 +142,8 @@ export function ModelPicker({ selected, catalog, options, personal, zen, auto, l
   const personalEntry = (model: PersonalModel): Entry => ({
     id: model.id, name: modelDisplayName(model.name), vendor: model.upstreamId?.split("/")[0] ?? model.providerName,
     rank: Number.MAX_SAFE_INTEGER, providers: [{ id: model.providerId, name: model.providerName }], upstreamId: model.upstreamId,
-    uncensored: isUncensored(model.name, model.upstreamId, model.id), kind: personalKind(model, catalogProviders), context: model.context
+    uncensored: isUncensored(model.name, model.upstreamId, model.id), kind: personalKind(model, catalogProviders),
+    context: model.context, released: model.released
   });
   const personalEntries = personal.map(personalEntry);
   const listed = personalEntries.filter(entry => entry.kind === "free" && entry.uncensored);
@@ -170,7 +173,7 @@ export function ModelPicker({ selected, catalog, options, personal, zen, auto, l
     uncensored: uncensoredConnected.length + uncensoredLocked.length, own: own.length + zenEntries.length
   };
 
-  type Section = { key: string; title?: string; kind?: string; rows: Entry[]; note?: string; hidden?: number };
+  type Section = { key: string; title?: string; kind?: string; rows: Entry[]; note?: string; total?: number; open?: boolean };
   let sections: Section[];
   if (term) {
     sections = [
@@ -196,27 +199,51 @@ export function ModelPicker({ selected, catalog, options, personal, zen, auto, l
       { key: "locked", title: "Подключить бесплатно", rows: uncensoredLocked }
     ];
   } else {
-    const groups = new Map<string, Section>();
+    const groups = new Map<string, Section & { personal: PersonalKind }>();
     for (const kind of kindOrder) for (const entry of own.filter(item => item.kind === kind)) {
       const provider = entry.providers[0];
       const key = kind + "/" + provider.id;
-      if (!groups.has(key)) groups.set(key, { key, title: provider.name, kind: kindLabels[kind], rows: [] });
+      if (!groups.has(key)) groups.set(key, { key, title: provider.name, kind: kindLabels[kind], personal: kind, rows: [] });
       groups.get(key)!.rows.push(entry);
     }
-    // У агрегатора бывают сотни моделей: показываем сильные для кода, остальные — по кнопке или поиском.
-    sections = [...groups.values()].map(group => {
-      const rows = group.rows.sort((a, b) => byName.compare(a.name, b.name));
-      if (rows.length <= 12 || expanded.has(group.key)) return { ...group, rows };
-      const short = featuredModels(rows);
-      const current = rows.find(entry => entry.id === selected);
-      const visible = current && !short.includes(current) ? [current, ...short] : short.length ? short : rows.slice(0, 8);
-      return { ...group, rows: visible, hidden: rows.length - visible.length };
+    // Сильная модель ключа, которая есть в каталоге vsemkod, получает его оценку: такие показываются первыми.
+    const catalogIds = new Map<string, string>();
+    const strong = new Set(catalog?.models.filter(model => model.tier === "top" || model.tier === "good").map(model => model.id));
+    for (const model of catalog?.models ?? []) catalogIds.set(model.id.toLowerCase(), model.id);
+    for (const offer of [...catalog?.offers ?? [], ...catalog?.candidates ?? []]) catalogIds.set(modelSlug(offer.providerModelId), offer.modelId);
+    const score = (entry: Entry) => {
+      const id = catalogIds.get(modelSlug(entry.upstreamId ?? entry.id));
+      return id !== undefined && strong.has(id) ? benchmarks?.models[id]?.index : undefined;
+    };
+    // Сразу видны лучшие модели группы, остальные — по «Показать все». Модели своего поставщика пользователь выбрал сам: их не прячем.
+    sections = [...groups.values()].map(({ personal, ...group }) => {
+      const newest = personal === "subscription" || personal === "plan";
+      const all = newest ? newestFirst(group.rows) : group.rows.sort((a, b) => byName.compare(a.name, b.name));
+      if (personal === "custom" || all.length <= shortList + 2) return { ...group, rows: all };
+      const short = topModels(all, newest ? { newest, limit: shortList } : { score, limit: shortList });
+      const current = all.find(entry => entry.id === selected);
+      const open = expanded.has(group.key);
+      const rows = newest ? all.filter(entry => open || short.includes(entry) || entry === current)
+        : open ? [...short, ...all.filter(entry => !short.includes(entry))]
+        : current && !short.includes(current) ? [current, ...short] : short;
+      return { ...group, rows, total: all.length, open };
     });
     sections.push({ key: "zen", title: "OpenCode Zen", rows: zenEntries });
   }
   sections = sections.filter(section => section.rows.length);
   const first = sections[0]?.rows[0];
   const numes = catalog?.providers.find(provider => provider.id === "numes" && provider.auth.type === "manual_key");
+
+  function toggleGroup(key: string) {
+    const open = expanded.has(key);
+    setExpanded(keys => {
+      const next = new Set(keys);
+      if (open) next.delete(key); else next.add(key);
+      return next;
+    });
+    // Свернули длинный список — возвращаем заголовок группы в поле зрения, чтобы не потеряться.
+    if (open) requestAnimationFrame(() => body.current?.querySelector(`[data-group="${CSS.escape(key)}"]`)?.scrollIntoView({ block: "nearest" }));
+  }
 
   function select(entry: Entry) {
     close();
@@ -242,16 +269,17 @@ export function ModelPicker({ selected, catalog, options, personal, zen, auto, l
     const ttft = latency === undefined ? result?.ttft : latency / 1000;
     const sources = entry.sources;
     const ownRow = entry.kind !== "free" && entry.kind !== "zen";
+    // Одинаковый «контекст 400K» под каждой моделью подписки только удлиняет список: он во всплывающей подсказке.
+    const context = ownRow && entry.context ? "Контекст " + (entry.context >= 1000 ? Math.round(entry.context / 1000) + "K" : entry.context) + " токенов" : "";
     const detail = (ownRow ? [
-      entry.upstreamId && entry.upstreamId !== entry.name ? entry.upstreamId : "",
-      entry.context ? "контекст " + (entry.context >= 1000 ? Math.round(entry.context / 1000) + "K" : entry.context) : ""
+      entry.upstreamId && entry.upstreamId !== entry.name ? entry.upstreamId : ""
     ] : [
       result?.index === undefined ? "" : "Индекс " + number.format(result.index),
       speed ? (speed.estimated ? "~" : "") + Math.round(speed.value) + " ток/с" : "",
       entry.connect ? entry.connect.name
         : sources ? sources.connected.length + " " + sourceWord(sources.connected.length) : provider.name
     ]).filter(Boolean).join(" · ");
-    const tip = [entry.model?.description, ttft === undefined ? "" : "~" + number.format(ttft) + " с до первого ответа"].filter(Boolean).join("\n");
+    const tip = [entry.model?.description, context, ttft === undefined ? "" : "~" + number.format(ttft) + " с до первого ответа"].filter(Boolean).join("\n");
     const next = sources?.locked[0];
     const sourceList = sources && new Intl.ListFormat("ru").format([
       ...sources.connected.map(item => item.name + " (подключён)"), ...sources.locked.map(item => item.name)
@@ -331,14 +359,17 @@ export function ModelPicker({ selected, catalog, options, personal, zen, auto, l
           </div>
         </div>
         <div className="picker-body" ref={body} role={term ? undefined : "tabpanel"}>
-          {sections.map(section => <section className="model-section" key={section.key}>
-            {section.title && <h2>{section.title}{section.kind && <span className="picker-kind">{section.kind}</span>}
-              {(tab === "free" || term) && <span className="picker-section-count">{section.rows.length}</span>}</h2>}
+          {sections.map(section => <section className="model-section" key={section.key} data-group={section.key}>
+            {section.title && <h2 data-open={section.open || undefined}>
+              <span>{section.title}{section.kind && <span className="picker-kind">{section.kind}</span>}
+                {(tab === "free" || term) && <span className="picker-section-count">{section.rows.length}</span>}</span>
+              {section.open && <button type="button" className="picker-collapse" onClick={() => toggleGroup(section.key)}>Свернуть</button>}
+            </h2>}
             {section.note && <p className="picker-note">{section.note}</p>}
             <ul className="model-list">{section.rows.map(entry => row(entry, section.key))}</ul>
-            {!!section.hidden && <button type="button" className="subtle picker-more"
-              onClick={() => setExpanded(keys => new Set([...keys, section.key]))}>
-              Все модели {section.title} · ещё {section.hidden}
+            {section.total !== undefined && <button type="button" className="picker-more" aria-expanded={section.open}
+              onClick={() => toggleGroup(section.key)}>
+              {section.open ? "Свернуть" : "Показать все · " + section.total}<Icon name="chevron" className="chevron" />
             </button>}
           </section>)}
           {!first && empty()}

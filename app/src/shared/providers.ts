@@ -59,7 +59,9 @@ export const nativeNames: Record<NativeId, string> = {
 
 export const remoteModelsSchema = z.array(z.object({
   id: z.string().min(1).max(512), name: z.string().min(1).max(512),
-  context: z.int().positive().optional(), output: z.int().positive().optional(), vision: z.boolean().optional()
+  context: z.int().positive().optional(), output: z.int().positive().optional(), vision: z.boolean().optional(),
+  /** Дата выхода модели у поставщика: новые модели подписки показываются первыми. */
+  released: z.number().positive().optional()
 })).max(1000);
 export type RemoteModel = z.infer<typeof remoteModelsSchema>[number];
 /** api — платный ключ, plan — кодинг-план с ключом, subscription — вход в аккаунт (ChatGPT, Copilot, SuperGrok), custom — свой поставщик, zen — OpenCode Zen. */

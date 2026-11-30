@@ -146,7 +146,8 @@ export class EngineAdapter {
         model: {
           id: modelReference(providerId, entry.id), name: entry.name, providerId, providerName: nativeNames[providerId],
           kind: providerId === "opencode" ? "zen" : "subscription",
-          context: entry.limit?.context, output: entry.limit?.output, vision: entry.capabilities.input.includes("image")
+          context: entry.limit?.context, output: entry.limit?.output, vision: entry.capabilities.input.includes("image"),
+          released: entry.time?.released || undefined
         },
         upstream: { id: entry.id, providerID: providerId }
       }];

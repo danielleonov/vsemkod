@@ -156,4 +156,39 @@ describe("короткий список моделей большого пост
     expect(picked).not.toContain("google/gemini-3-flash-image");
     expect(picked).not.toContain("aion-labs/aion-3.0");
   });
+
+  it("подписка: семь самых новых моделей без быстрых двойников, как в Codex", async () => {
+    const { topModels, newestFirst, isFastTwin } = await import("../src/shared/model-tags");
+    const names = ["GPT-5.6 Luna", "GPT-5.6 Luna Fast", "GPT-5.6 Sol", "GPT-5.6 Sol Fast", "GPT-5.6 Terra", "GPT-5.6 Terra Fast",
+      "GPT-6 Astra", "GPT-6 Astra Fast", "GPT-6 Luna", "GPT-6 Sol", "GPT-6 Sol Fast", "GPT-6.1 Sol", "GPT-6.1 Sol Fast",
+      "GPT-6.1 Terra", "GPT-6.1 Terra Fast", "GPT-6.2 Astra", "GPT-6.2 Astra Fast", "GPT-6.2 Sol", "GPT-6.2 Sol Fast"];
+    const models = names.map(name => ({ id: name.toLowerCase().replaceAll(" ", "-"), name }));
+    const short = topModels(models, { newest: true, limit: 7 }).map(model => model.name);
+    expect(short).toEqual(["GPT-6.2 Sol", "GPT-6.2 Astra", "GPT-6.1 Terra", "GPT-6.1 Sol", "GPT-6 Sol", "GPT-6 Luna", "GPT-6 Astra"]);
+    // В полном списке быстрый двойник стоит сразу под своей моделью.
+    expect(newestFirst(models).slice(0, 4).map(model => model.name)).toEqual(["GPT-6.2 Sol", "GPT-6.2 Sol Fast", "GPT-6.2 Astra", "GPT-6.2 Astra Fast"]);
+    // Без основной модели «Fast» — обычная модель, не двойник.
+    expect(isFastTwin({ id: "x", name: "Grok Code Fast" }, [{ id: "x", name: "Grok Code Fast" }])).toBe(false);
+  });
+
+  it("подписка: дата выхода важнее номера в названии", async () => {
+    const { topModels } = await import("../src/shared/model-tags");
+    const models = [{ id: "a", name: "Claude Sonnet 4.6", released: 300 }, { id: "b", name: "GPT-5.2", released: 100 },
+      { id: "c", name: "Gemini 3.8 Flash", released: 200 }];
+    expect(topModels(models, { newest: true, limit: 2 }).map(model => model.id)).toEqual(["a", "c"]);
+  });
+
+  it("ключ агрегатора: сначала модели из каталога с лучшей оценкой, затем сильные семейства", async () => {
+    const { topModels, modelSlug } = await import("../src/shared/model-tags");
+    const ids = ["anthropic/claude-opus-5", "openai/gpt-6.2", "openai/gpt-6.2-fast", "deepseek/deepseek-v4.1-flash", "z-ai/glm-5.3",
+      "google/gemma-4-31b-it", "meta-llama/llama-3.1-8b-instruct", "aion-labs/aion-3.0"];
+    const index: Record<string, number> = { "deepseek-v4.1-flash": 52, "glm-5.3": 58, "gemma-4-31b-it": 30 };
+    const models = ids.map(id => ({ id, name: id, upstreamId: id }));
+    const short = topModels(models, { limit: 5, score: model => index[modelSlug(model.upstreamId)] }).map(model => model.id);
+    expect(short.slice(0, 3)).toEqual(["z-ai/glm-5.3", "deepseek/deepseek-v4.1-flash", "google/gemma-4-31b-it"]);
+    expect(short).toContain("anthropic/claude-opus-5");
+    expect(short).toContain("openai/gpt-6.2");
+    expect(short).not.toContain("openai/gpt-6.2-fast");
+    expect(modelSlug("deepseek/deepseek-v4.1-flash:free")).toBe("deepseek-v4.1-flash");
+  });
 });

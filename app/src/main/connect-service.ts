@@ -89,7 +89,8 @@ async function modelsFor(provider: Pick<Provider, "id"> & Partial<Pick<Provider,
       id: item.id, name: item.display_name || item.name || item.id,
       output: [item.max_output_tokens, item.max_completion_tokens].find(value => Number.isSafeInteger(value) && value > 0),
       context: [item.context_window, item.context_length, item.max_context_window].find(value => Number.isSafeInteger(value) && value > 0),
-      vision: typeof item.capabilities?.vision === "boolean" ? item.capabilities.vision : undefined
+      vision: typeof item.capabilities?.vision === "boolean" ? item.capabilities.vision : undefined,
+      released: Number.isSafeInteger(item.created) && item.created > 0 ? item.created : undefined
     });
     if (result.success) models.set(item.id, result.data);
     if (models.size >= 1000) break;
