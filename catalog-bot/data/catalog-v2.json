@@ -49,10 +49,10 @@
       "expiresAt": null,
       "firstSeen": "2026-11-25T12:06:35.747Z",
       "free": true,
-      "lastSeen": "2026-11-30T02:12:03.428Z",
+      "lastSeen": "2026-11-30T12:16:22.539Z",
       "lastVerified": null,
       "limits": {
-        "note": "200 requests/hour per IP, no API key required",
+        "note": "200 запросов в час на IP, API-ключ не требуется; маршрутизатор может направлять к провайдерам, логирующим запросы",
         "rph": 200
       },
       "modelId": "free",
@@ -135,7 +135,7 @@
       "expiresAt": null,
       "firstSeen": "2026-11-25T12:06:35.747Z",
       "free": true,
-      "lastSeen": "2026-11-30T02:12:03.428Z",
+      "lastSeen": "2026-11-30T12:16:22.539Z",
       "lastVerified": null,
       "limits": {
         "note": "GLM-4.7-Flash бесплатна. Ограничение параллельных запросов смотрите в кабинете API."
@@ -156,7 +156,7 @@
       "expiresAt": null,
       "firstSeen": "2026-11-25T12:06:35.747Z",
       "free": true,
-      "lastSeen": "2026-11-30T02:12:03.428Z",
+      "lastSeen": "2026-11-30T12:16:22.539Z",
       "lastVerified": null,
       "limits": {
         "note": "GLM-4.7-Flash бесплатна. Ограничение параллельных запросов смотрите в кабинете API."
@@ -172,12 +172,33 @@
       "supportsTools": false
     },
     {
+      "confidence": "news",
+      "contextWindow": 0,
+      "expiresAt": null,
+      "firstSeen": "2026-11-30T12:16:22.539Z",
+      "free": true,
+      "lastSeen": "2026-11-30T12:16:22.539Z",
+      "lastVerified": null,
+      "limits": {
+        "note": "Около 1 млн токенов в месяц суммарно, требуется верификация телефона; список моделей меняется"
+      },
+      "modelId": "gonkabroker",
+      "promo": false,
+      "providerId": "gonkabroker",
+      "providerModelId": "gonkabroker",
+      "sources": [
+        "https://github.com/mnfst/awesome-free-llm-apis"
+      ],
+      "status": "unverified",
+      "supportsTools": false
+    },
+    {
       "confidence": "structured",
       "contextWindow": 262144,
       "expiresAt": null,
       "firstSeen": "2026-11-24T14:58:16.109Z",
       "free": true,
-      "lastSeen": "2026-11-30T02:12:03.428Z",
+      "lastSeen": "2026-11-30T12:16:22.539Z",
       "lastVerified": null,
       "limits": {
         "note": "На IP-адрес",
@@ -199,7 +220,7 @@
       "expiresAt": null,
       "firstSeen": "2026-11-24T14:58:16.109Z",
       "free": true,
-      "lastSeen": "2026-11-30T02:12:03.428Z",
+      "lastSeen": "2026-11-30T12:16:22.539Z",
       "lastVerified": null,
       "limits": {
         "note": "1000 запросов в сутки после покупки не менее $10 кредитов. Из России может понадобиться VPN",
@@ -222,7 +243,7 @@
       "expiresAt": null,
       "firstSeen": "2026-11-24T14:58:16.109Z",
       "free": true,
-      "lastSeen": "2026-11-30T02:12:03.428Z",
+      "lastSeen": "2026-11-30T12:16:22.539Z",
       "lastVerified": null,
       "limits": {
         "note": "На IP-адрес",
@@ -244,7 +265,7 @@
       "expiresAt": null,
       "firstSeen": "2026-11-24T14:58:16.109Z",
       "free": true,
-      "lastSeen": "2026-11-30T02:12:03.428Z",
+      "lastSeen": "2026-11-30T12:16:22.539Z",
       "lastVerified": null,
       "limits": {
         "note": "1000 запросов в сутки после покупки не менее $10 кредитов. Из России может понадобиться VPN",
@@ -267,7 +288,7 @@
       "expiresAt": null,
       "firstSeen": "2026-11-24T14:58:16.109Z",
       "free": true,
-      "lastSeen": "2026-11-30T02:12:03.428Z",
+      "lastSeen": "2026-11-30T12:16:22.539Z",
       "lastVerified": null,
       "limits": {
         "note": "На IP-адрес",
@@ -289,7 +310,7 @@
       "expiresAt": null,
       "firstSeen": "2026-11-24T14:58:16.109Z",
       "free": true,
-      "lastSeen": "2026-11-30T02:12:03.428Z",
+      "lastSeen": "2026-11-30T12:16:22.539Z",
       "lastVerified": null,
       "limits": {
         "note": "1000 запросов в сутки после покупки не менее $10 кредитов. Из России может понадобиться VPN",
@@ -312,10 +333,10 @@
       "expiresAt": null,
       "firstSeen": "2026-11-27T13:42:15.137Z",
       "free": true,
-      "lastSeen": "2026-11-30T02:12:03.428Z",
+      "lastSeen": "2026-11-30T12:16:22.539Z",
       "lastVerified": null,
       "limits": {
-        "note": "Requires Alibaba Cloud binding and real-name verification; per-model daily quota capped at 500",
+        "note": "2000 запросов в день суммарно, до 500 в день на модель; требуется привязка Alibaba Cloud и верификация личности",
         "rpd": 2000
       },
       "modelId": "modelscope",
@@ -334,10 +355,10 @@
       "expiresAt": null,
       "firstSeen": "2026-11-27T13:42:15.137Z",
       "free": true,
-      "lastSeen": "2026-11-30T02:12:03.428Z",
+      "lastSeen": "2026-11-30T12:16:22.539Z",
       "lastVerified": null,
       "limits": {
-        "note": "Free usage on five open models with GitHub sign-in (account at least 30 days old); weekly allowance resetting every Monday"
+        "note": "Бесплатное использование пяти открытых моделей при входе через GitHub (аккаунт старше 30 дней), недельная квота со сбросом в понедельник"
       },
       "modelId": "runcrate",
       "promo": false,
@@ -348,9 +369,30 @@
       ],
       "status": "unverified",
       "supportsTools": false
+    },
+    {
+      "confidence": "news",
+      "contextWindow": 0,
+      "expiresAt": null,
+      "firstSeen": "2026-11-30T12:16:22.539Z",
+      "free": true,
+      "lastSeen": "2026-11-30T12:16:22.539Z",
+      "lastVerified": null,
+      "limits": {
+        "note": "Постоянно бесплатные модели, карта не требуется"
+      },
+      "modelId": "zai",
+      "promo": false,
+      "providerId": "zai",
+      "providerModelId": "zai",
+      "sources": [
+        "https://github.com/mnfst/awesome-free-llm-apis"
+      ],
+      "status": "unverified",
+      "supportsTools": false
     }
   ],
-  "generatedAt": "2026-11-30T02:12:03.428Z",
+  "generatedAt": "2026-11-30T12:16:22.539Z",
   "models": [
     {
       "capabilities": [
@@ -1188,7 +1230,7 @@
       "expiresAt": null,
       "firstSeen": "2026-11-24T14:58:16.109Z",
       "free": true,
-      "lastSeen": "2026-11-30T02:12:03.428Z",
+      "lastSeen": "2026-11-30T12:16:22.539Z",
       "lastVerified": null,
       "limits": {
         "note": "На IP-адрес",
@@ -1464,7 +1506,7 @@
       "expiresAt": null,
       "firstSeen": "2026-11-27T11:06:03.117Z",
       "free": true,
-      "lastSeen": "2026-11-30T02:12:03.428Z",
+      "lastSeen": "2026-11-30T12:16:22.539Z",
       "lastVerified": null,
       "limits": {
         "note": "100 млн токенов при регистрации. Бесплатные токены сгорают после 7 дней без запросов."
@@ -1508,7 +1550,7 @@
       "expiresAt": null,
       "firstSeen": "2026-11-27T11:06:03.117Z",
       "free": true,
-      "lastSeen": "2026-11-30T02:12:03.428Z",
+      "lastSeen": "2026-11-30T12:16:22.539Z",
       "lastVerified": null,
       "limits": {
         "note": "Стартовая квота 1 млн токенов, без карты. Актуальный баланс доступен в кабинете."
@@ -1531,7 +1573,7 @@
       "expiresAt": null,
       "firstSeen": "2026-11-27T13:42:15.137Z",
       "free": true,
-      "lastSeen": "2026-11-30T02:12:03.428Z",
+      "lastSeen": "2026-11-30T12:16:22.539Z",
       "lastVerified": null,
       "limits": {
         "note": "Бесплатно через API-Inference с ограниченной квотой: требуется привязка и верификация аккаунта Alibaba Cloud; ежедневно начисляется 200 коротких «магических гранул» (действуют 24 ч) + 50 при привязке Alibaba Cloud; вызовы списывают гранулы (0.5/1/2 за лёгкую/основную/флагманскую модель), при исчерпании квоты вызовы недоступны, автоматических денежных списаний нет."
@@ -1552,7 +1594,7 @@
       "expiresAt": null,
       "firstSeen": "2026-11-27T13:42:15.137Z",
       "free": true,
-      "lastSeen": "2026-11-30T02:12:03.428Z",
+      "lastSeen": "2026-11-30T12:16:22.539Z",
       "lastVerified": null,
       "limits": {
         "note": "Бесплатно через API-Inference с ограниченной квотой: требуется привязка и верификация аккаунта Alibaba Cloud; ежедневно начисляется 200 коротких «магических гранул» (действуют 24 ч) + 50 при привязке Alibaba Cloud; вызовы списывают гранулы (0.5/1/2 за лёгкую/основную/флагманскую модель), при исчерпании квоты вызовы недоступны, автоматических денежных списаний нет."
@@ -1573,7 +1615,7 @@
       "expiresAt": null,
       "firstSeen": "2026-11-27T13:42:15.137Z",
       "free": true,
-      "lastSeen": "2026-11-30T02:12:03.428Z",
+      "lastSeen": "2026-11-30T12:16:22.539Z",
       "lastVerified": null,
       "limits": {
         "note": "Бесплатно через API-Inference с ограниченной квотой: требуется привязка и верификация аккаунта Alibaba Cloud; ежедневно начисляется 200 коротких «магических гранул» (действуют 24 ч) + 50 при привязке Alibaba Cloud; вызовы списывают гранулы (0.5/1/2 за лёгкую/основную/флагманскую модель), при исчерпании квоты вызовы недоступны, автоматических денежных списаний нет."
@@ -1637,7 +1679,7 @@
       "expiresAt": null,
       "firstSeen": "2026-11-24T15:12:29.146Z",
       "free": true,
-      "lastSeen": "2026-11-30T02:12:03.428Z",
+      "lastSeen": "2026-11-30T12:16:22.539Z",
       "lastVerified": null,
       "limits": {
         "note": "Бесплатно через API-Inference с ограниченной квотой: требуется привязка и верификация аккаунта Alibaba Cloud; ежедневно начисляется 200 коротких «магических гранул» (действуют 24 ч) + 50 при привязке Alibaba Cloud; вызовы списывают гранулы (0.5/1/2 за лёгкую/основную/флагманскую модель), при исчерпании квоты вызовы недоступны, автоматических денежных списаний нет."
@@ -1661,7 +1703,7 @@
       "expiresAt": null,
       "firstSeen": "2026-11-25T12:06:35.747Z",
       "free": true,
-      "lastSeen": "2026-11-30T02:12:03.428Z",
+      "lastSeen": "2026-11-30T12:16:22.539Z",
       "lastVerified": null,
       "limits": {
         "note": "Бесплатно через API-Inference с ограниченной квотой: требуется привязка и верификация аккаунта Alibaba Cloud; ежедневно начисляется 200 коротких «магических гранул» (действуют 24 ч) + 50 при привязке Alibaba Cloud; вызовы списывают гранулы (0.5/1/2 за лёгкую/основную/флагманскую модель), при исчерпании квоты вызовы недоступны, автоматических денежных списаний нет."
@@ -1682,7 +1724,7 @@
       "expiresAt": null,
       "firstSeen": "2026-11-24T14:58:16.109Z",
       "free": true,
-      "lastSeen": "2026-11-30T02:12:03.428Z",
+      "lastSeen": "2026-11-30T12:16:22.539Z",
       "lastVerified": null,
       "limits": {
         "note": "Отдельная квота для бесплатных запросов. Требуется подтверждённый email."
@@ -1703,7 +1745,7 @@
       "expiresAt": null,
       "firstSeen": "2026-11-27T11:06:03.117Z",
       "free": true,
-      "lastSeen": "2026-11-30T02:12:03.428Z",
+      "lastSeen": "2026-11-30T12:16:22.539Z",
       "lastVerified": null,
       "limits": {
         "note": "У бесплатных моделей ID заканчивается на -free. Список и квоты могут меняться."
@@ -1726,7 +1768,7 @@
       "expiresAt": null,
       "firstSeen": "2026-11-24T15:12:29.146Z",
       "free": true,
-      "lastSeen": "2026-11-30T02:12:03.428Z",
+      "lastSeen": "2026-11-30T12:16:22.539Z",
       "lastVerified": null,
       "limits": {
         "note": "Бесплатная недельная квота на workspace, сбрасывается каждый понедельник; при исчерпании запросы останавливаются до сброса. Для входа через Google требуется подтверждённая карта. При включении Extra usage запросы сверх квоты тарифицируются (половина прайса на shared capacity, полный прайс при занятости)."
@@ -1771,7 +1813,7 @@
       "expiresAt": null,
       "firstSeen": "2026-11-24T14:58:16.109Z",
       "free": true,
-      "lastSeen": "2026-11-30T02:12:03.428Z",
+      "lastSeen": "2026-11-30T12:16:22.539Z",
       "lastVerified": null,
       "limits": {
         "note": "Отдельная квота для бесплатных запросов. Требуется подтверждённый email."
@@ -1879,7 +1921,7 @@
       "expiresAt": null,
       "firstSeen": "2026-11-24T14:58:16.109Z",
       "free": true,
-      "lastSeen": "2026-11-30T02:12:03.428Z",
+      "lastSeen": "2026-11-30T12:16:22.539Z",
       "lastVerified": null,
       "limits": {
         "note": "На IP-адрес",
@@ -1901,7 +1943,7 @@
       "expiresAt": null,
       "firstSeen": "2026-11-24T14:58:16.109Z",
       "free": true,
-      "lastSeen": "2026-11-30T02:12:03.428Z",
+      "lastSeen": "2026-11-30T12:16:22.539Z",
       "lastVerified": null,
       "limits": {
         "note": "1000 запросов в сутки после покупки не менее $10 кредитов. Из России может понадобиться VPN",
@@ -1924,7 +1966,7 @@
       "expiresAt": null,
       "firstSeen": "2026-11-24T14:58:16.109Z",
       "free": true,
-      "lastSeen": "2026-11-30T02:12:03.428Z",
+      "lastSeen": "2026-11-30T12:16:22.539Z",
       "lastVerified": null,
       "limits": {
         "note": "На IP-адрес",
@@ -1946,7 +1988,7 @@
       "expiresAt": null,
       "firstSeen": "2026-11-24T14:58:16.109Z",
       "free": true,
-      "lastSeen": "2026-11-30T02:12:03.428Z",
+      "lastSeen": "2026-11-30T12:16:22.539Z",
       "lastVerified": null,
       "limits": {
         "note": "На IP-адрес",
@@ -1968,7 +2010,7 @@
       "expiresAt": null,
       "firstSeen": "2026-11-24T14:58:16.109Z",
       "free": true,
-      "lastSeen": "2026-11-30T02:12:03.428Z",
+      "lastSeen": "2026-11-30T12:16:22.539Z",
       "lastVerified": null,
       "limits": {
         "note": "1000 запросов в сутки после покупки не менее $10 кредитов. Из России может понадобиться VPN",
@@ -2013,7 +2055,7 @@
       "expiresAt": null,
       "firstSeen": "2026-11-24T14:58:16.109Z",
       "free": true,
-      "lastSeen": "2026-11-30T02:12:03.428Z",
+      "lastSeen": "2026-11-30T12:16:22.539Z",
       "lastVerified": null,
       "limits": {
         "note": "1000 запросов в сутки после покупки не менее $10 кредитов. Из России может понадобиться VPN",
@@ -2058,7 +2100,7 @@
       "expiresAt": null,
       "firstSeen": "2026-11-24T14:58:16.109Z",
       "free": true,
-      "lastSeen": "2026-11-30T02:12:03.428Z",
+      "lastSeen": "2026-11-30T12:16:22.539Z",
       "lastVerified": null,
       "limits": {
         "note": "1000 запросов в сутки после покупки не менее $10 кредитов. Из России может понадобиться VPN",
@@ -2082,7 +2124,7 @@
       "expiresAt": null,
       "firstSeen": "2026-11-27T11:06:03.117Z",
       "free": true,
-      "lastSeen": "2026-11-30T02:12:03.428Z",
+      "lastSeen": "2026-11-30T12:16:22.539Z",
       "lastVerified": null,
       "limits": {
         "note": "200 запросов в день на бесплатных моделях, карта не нужна.",
@@ -2127,7 +2169,7 @@
       "expiresAt": null,
       "firstSeen": "2026-11-25T12:06:35.747Z",
       "free": true,
-      "lastSeen": "2026-11-30T02:12:03.428Z",
+      "lastSeen": "2026-11-30T12:16:22.539Z",
       "lastVerified": null,
       "limits": {
         "note": "Бесплатно через API-Inference с ограниченной квотой: требуется привязка и верификация аккаунта Alibaba Cloud; ежедневно начисляется 200 коротких «магических гранул» (действуют 24 ч) + 50 при привязке Alibaba Cloud; вызовы списывают гранулы (0.5/1/2 за лёгкую/основную/флагманскую модель), при исчерпании квоты вызовы недоступны, автоматических денежных списаний нет."
@@ -2148,7 +2190,7 @@
       "expiresAt": null,
       "firstSeen": "2026-11-24T15:12:29.146Z",
       "free": true,
-      "lastSeen": "2026-11-30T02:12:03.428Z",
+      "lastSeen": "2026-11-30T12:16:22.539Z",
       "lastVerified": null,
       "limits": {
         "note": "GLM-4.7-Flash бесплатна. Ограничение параллельных запросов смотрите в кабинете API."
@@ -2193,7 +2235,7 @@
       "expiresAt": null,
       "firstSeen": "2026-11-24T15:12:29.146Z",
       "free": true,
-      "lastSeen": "2026-11-30T02:12:03.428Z",
+      "lastSeen": "2026-11-30T12:16:22.539Z",
       "lastVerified": null,
       "limits": {
         "note": "Бесплатно через API-Inference с ограниченной квотой: требуется привязка и верификация аккаунта Alibaba Cloud; ежедневно начисляется 200 коротких «магических гранул» (действуют 24 ч) + 50 при привязке Alibaba Cloud; вызовы списывают гранулы (0.5/1/2 за лёгкую/основную/флагманскую модель), при исчерпании квоты вызовы недоступны, автоматических денежных списаний нет."
@@ -2238,7 +2280,7 @@
       "expiresAt": null,
       "firstSeen": "2026-11-24T14:58:16.109Z",
       "free": true,
-      "lastSeen": "2026-11-30T02:12:03.428Z",
+      "lastSeen": "2026-11-30T12:16:22.539Z",
       "lastVerified": null,
       "limits": {
         "note": "Отдельная квота для бесплатных запросов. Требуется подтверждённый email."
@@ -2259,7 +2301,7 @@
       "expiresAt": null,
       "firstSeen": "2026-11-24T15:12:29.146Z",
       "free": true,
-      "lastSeen": "2026-11-30T02:12:03.428Z",
+      "lastSeen": "2026-11-30T12:16:22.539Z",
       "lastVerified": null,
       "limits": {
         "note": "Бесплатная недельная квота на workspace, сбрасывается каждый понедельник; при исчерпании запросы останавливаются до сброса. Для входа через Google требуется подтверждённая карта. При включении Extra usage запросы сверх квоты тарифицируются."
@@ -2326,7 +2368,7 @@
       "expiresAt": null,
       "firstSeen": "2026-11-27T11:06:03.117Z",
       "free": true,
-      "lastSeen": "2026-11-30T02:12:03.428Z",
+      "lastSeen": "2026-11-30T12:16:22.539Z",
       "lastVerified": null,
       "limits": {
         "note": "€5 стартового баланса на пробном плане, лимиты общие для аккаунта."
@@ -2391,7 +2433,7 @@
       "expiresAt": null,
       "firstSeen": "2026-11-27T11:06:03.117Z",
       "free": true,
-      "lastSeen": "2026-11-30T02:12:03.428Z",
+      "lastSeen": "2026-11-30T12:16:22.539Z",
       "lastVerified": null,
       "limits": {
         "note": "Стартовая квота 1 млн токенов, без карты. Актуальный баланс доступен в кабинете."
@@ -2414,7 +2456,7 @@
       "expiresAt": null,
       "firstSeen": "2026-11-24T14:58:16.109Z",
       "free": true,
-      "lastSeen": "2026-11-30T02:12:03.428Z",
+      "lastSeen": "2026-11-30T12:16:22.539Z",
       "lastVerified": null,
       "limits": {
         "note": "Отдельная квота для бесплатных запросов. Требуется подтверждённый email."
@@ -2435,7 +2477,7 @@
       "expiresAt": null,
       "firstSeen": "2026-11-27T11:06:03.117Z",
       "free": true,
-      "lastSeen": "2026-11-30T02:12:03.428Z",
+      "lastSeen": "2026-11-30T12:16:22.539Z",
       "lastVerified": null,
       "limits": {
         "note": "У бесплатных моделей ID заканчивается на -free. Список и квоты могут меняться."
@@ -2458,7 +2500,7 @@
       "expiresAt": null,
       "firstSeen": "2026-11-24T15:12:29.146Z",
       "free": true,
-      "lastSeen": "2026-11-30T02:12:03.428Z",
+      "lastSeen": "2026-11-30T12:16:22.539Z",
       "lastVerified": null,
       "limits": {
         "note": "Бесплатная недельная квота на workspace, сбрасывается каждый понедельник; при исчерпании запросы останавливаются до сброса. Для входа через Google требуется подтверждённая карта. При включении Extra usage запросы сверх квоты тарифицируются."
@@ -2482,7 +2524,7 @@
       "expiresAt": null,
       "firstSeen": "2026-11-24T14:58:16.109Z",
       "free": true,
-      "lastSeen": "2026-11-30T02:12:03.428Z",
+      "lastSeen": "2026-11-30T12:16:22.539Z",
       "lastVerified": null,
       "limits": {
         "note": "Отдельная квота для бесплатных запросов. Требуется подтверждённый email."
@@ -2503,7 +2545,7 @@
       "expiresAt": null,
       "firstSeen": "2026-11-24T14:58:16.109Z",
       "free": true,
-      "lastSeen": "2026-11-30T02:12:03.428Z",
+      "lastSeen": "2026-11-30T12:16:22.539Z",
       "lastVerified": null,
       "limits": {
         "note": "Отдельная квота для бесплатных запросов. Требуется подтверждённый email."
@@ -2524,7 +2566,7 @@
       "expiresAt": null,
       "firstSeen": "2026-11-24T14:58:16.109Z",
       "free": true,
-      "lastSeen": "2026-11-30T02:12:03.428Z",
+      "lastSeen": "2026-11-30T12:16:22.539Z",
       "lastVerified": null,
       "limits": {
         "note": "На IP-адрес",
@@ -2547,7 +2589,7 @@
       "expiresAt": null,
       "firstSeen": "2026-11-24T15:12:29.146Z",
       "free": true,
-      "lastSeen": "2026-11-30T02:12:03.428Z",
+      "lastSeen": "2026-11-30T12:16:22.539Z",
       "lastVerified": null,
       "limits": {
         "note": "Бесплатный план для gpt-oss-120b, gpt-oss-20b и Qwen3.8-27B. Из России может понадобиться VPN",
@@ -2574,7 +2616,7 @@
       "expiresAt": null,
       "firstSeen": "2026-11-24T15:12:29.146Z",
       "free": true,
-      "lastSeen": "2026-11-30T02:12:03.428Z",
+      "lastSeen": "2026-11-30T12:16:22.539Z",
       "lastVerified": null,
       "limits": {
         "note": "Бесплатная недельная квота на workspace, сбрасывается каждый понедельник; при исчерпании запросы останавливаются до сброса. Для входа через Google требуется подтверждённая карта. При включении Extra usage запросы сверх квоты тарифицируются."
@@ -2598,7 +2640,7 @@
       "expiresAt": null,
       "firstSeen": "2026-11-24T15:12:29.146Z",
       "free": true,
-      "lastSeen": "2026-11-30T02:12:03.428Z",
+      "lastSeen": "2026-11-30T12:16:22.539Z",
       "lastVerified": null,
       "limits": {
         "note": "Бесплатный план для gpt-oss-120b, gpt-oss-20b и Qwen3.8-27B. Из России может понадобиться VPN",
@@ -2647,7 +2689,7 @@
       "expiresAt": "2026-11-30T23:59:59Z",
       "firstSeen": "2026-11-27T11:06:03.117Z",
       "free": true,
-      "lastSeen": "2026-11-30T02:12:03.428Z",
+      "lastSeen": "2026-11-30T12:16:22.539Z",
       "lastVerified": null,
       "limits": {
         "note": "Акция HY4 Flash до 30 ноября 2026 года."
@@ -2670,7 +2712,7 @@
       "expiresAt": null,
       "firstSeen": "2026-11-27T11:06:03.117Z",
       "free": true,
-      "lastSeen": "2026-11-30T02:12:03.428Z",
+      "lastSeen": "2026-11-30T12:16:22.539Z",
       "lastVerified": null,
       "limits": {
         "note": "У бесплатных моделей ID заканчивается на -free. Список и квоты могут меняться."
@@ -2693,7 +2735,7 @@
       "expiresAt": null,
       "firstSeen": "2026-11-27T11:06:03.117Z",
       "free": true,
-      "lastSeen": "2026-11-30T02:12:03.428Z",
+      "lastSeen": "2026-11-30T12:16:22.539Z",
       "lastVerified": null,
       "limits": {
         "allModelsFree": true,
@@ -2739,7 +2781,7 @@
       "expiresAt": null,
       "firstSeen": "2026-11-27T11:06:03.117Z",
       "free": true,
-      "lastSeen": "2026-11-30T02:12:03.428Z",
+      "lastSeen": "2026-11-30T12:16:22.539Z",
       "lastVerified": null,
       "limits": {
         "allModelsFree": true,
@@ -2806,7 +2848,7 @@
       "expiresAt": null,
       "firstSeen": "2026-11-24T14:58:16.109Z",
       "free": true,
-      "lastSeen": "2026-11-30T02:12:03.428Z",
+      "lastSeen": "2026-11-30T12:16:22.539Z",
       "lastVerified": null,
       "limits": {
         "note": "Отдельная квота для бесплатных запросов. Требуется подтверждённый email."
@@ -2827,7 +2869,7 @@
       "expiresAt": null,
       "firstSeen": "2026-11-27T11:06:03.117Z",
       "free": true,
-      "lastSeen": "2026-11-30T02:12:03.428Z",
+      "lastSeen": "2026-11-30T12:16:22.539Z",
       "lastVerified": null,
       "limits": {
         "note": "€5 стартового баланса на пробном плане, лимиты общие для аккаунта."
@@ -2850,7 +2892,7 @@
       "expiresAt": null,
       "firstSeen": "2026-11-24T15:12:29.146Z",
       "free": true,
-      "lastSeen": "2026-11-30T02:12:03.428Z",
+      "lastSeen": "2026-11-30T12:16:22.539Z",
       "lastVerified": null,
       "limits": {
         "note": "Бесплатно через API-Inference с ограниченной квотой: требуется привязка и верификация аккаунта Alibaba Cloud; ежедневно начисляется 200 коротких «магических гранул» (действуют 24 ч) + 50 при привязке Alibaba Cloud; вызовы списывают гранулы (0.5/1/2 за лёгкую/основную/флагманскую модель), при исчерпании квоты вызовы недоступны, автоматических денежных списаний нет."
@@ -2874,7 +2916,7 @@
       "expiresAt": null,
       "firstSeen": "2026-11-24T14:58:16.109Z",
       "free": true,
-      "lastSeen": "2026-11-30T02:12:03.428Z",
+      "lastSeen": "2026-11-30T12:16:22.539Z",
       "lastVerified": null,
       "limits": {
         "note": "Отдельная квота для бесплатных запросов. Требуется подтверждённый email."
@@ -2961,7 +3003,7 @@
       "expiresAt": null,
       "firstSeen": "2026-11-27T11:06:03.117Z",
       "free": true,
-      "lastSeen": "2026-11-30T02:12:03.428Z",
+      "lastSeen": "2026-11-30T12:16:22.539Z",
       "lastVerified": null,
       "limits": {
         "note": "Бесплатный маршрут из публичного списка. Доступность и квоту проверяйте в кабинете."
@@ -3005,7 +3047,7 @@
       "expiresAt": null,
       "firstSeen": "2026-11-27T11:06:03.117Z",
       "free": true,
-      "lastSeen": "2026-11-30T02:12:03.428Z",
+      "lastSeen": "2026-11-30T12:16:22.539Z",
       "lastVerified": null,
       "limits": {
         "note": "100 млн токенов при регистрации. Бесплатные токены сгорают после 7 дней без запросов."
@@ -3049,7 +3091,7 @@
       "expiresAt": null,
       "firstSeen": "2026-11-27T11:06:03.117Z",
       "free": true,
-      "lastSeen": "2026-11-30T02:12:03.428Z",
+      "lastSeen": "2026-11-30T12:16:22.539Z",
       "lastVerified": null,
       "limits": {
         "note": "Стартовая квота 1 млн токенов, без карты. Актуальный баланс доступен в кабинете."
@@ -3093,7 +3135,7 @@
       "expiresAt": null,
       "firstSeen": "2026-11-24T15:12:29.146Z",
       "free": true,
-      "lastSeen": "2026-11-30T02:12:03.428Z",
+      "lastSeen": "2026-11-30T12:16:22.539Z",
       "lastVerified": null,
       "limits": {
         "note": "Бесплатно через API-Inference с ограниченной квотой: требуется привязка и верификация аккаунта Alibaba Cloud; ежедневно начисляется 200 коротких «магических гранул» (действуют 24 ч) + 50 при привязке Alibaba Cloud; вызовы списывают гранулы (0.5/1/2 за лёгкую/основную/флагманскую модель), при исчерпании квоты вызовы недоступны, автоматических денежных списаний нет."
@@ -3117,7 +3159,7 @@
       "expiresAt": null,
       "firstSeen": "2026-11-27T11:06:03.117Z",
       "free": true,
-      "lastSeen": "2026-11-30T02:12:03.428Z",
+      "lastSeen": "2026-11-30T12:16:22.539Z",
       "lastVerified": null,
       "limits": {
         "note": "200 запросов в день на бесплатных моделях, карта не нужна.",
@@ -3162,7 +3204,7 @@
       "expiresAt": null,
       "firstSeen": "2026-11-24T14:58:16.109Z",
       "free": true,
-      "lastSeen": "2026-11-30T02:12:03.428Z",
+      "lastSeen": "2026-11-30T12:16:22.539Z",
       "lastVerified": null,
       "limits": {
         "note": "На IP-адрес",
@@ -3185,7 +3227,7 @@
       "expiresAt": null,
       "firstSeen": "2026-11-24T14:58:16.109Z",
       "free": true,
-      "lastSeen": "2026-11-30T02:12:03.428Z",
+      "lastSeen": "2026-11-30T12:16:22.539Z",
       "lastVerified": null,
       "limits": {
         "note": "1000 запросов в сутки после покупки не менее $10 кредитов. Из России может понадобиться VPN",
@@ -3209,7 +3251,7 @@
       "expiresAt": null,
       "firstSeen": "2026-11-27T11:06:03.117Z",
       "free": true,
-      "lastSeen": "2026-11-30T02:12:03.428Z",
+      "lastSeen": "2026-11-30T12:16:22.539Z",
       "lastVerified": null,
       "limits": {
         "note": "200 запросов в день на бесплатных моделях, карта не нужна.",
@@ -3296,7 +3338,7 @@
       "expiresAt": null,
       "firstSeen": "2026-11-24T14:58:16.109Z",
       "free": true,
-      "lastSeen": "2026-11-30T02:12:03.428Z",
+      "lastSeen": "2026-11-30T12:16:22.539Z",
       "lastVerified": null,
       "limits": {
         "note": "На IP-адрес",
@@ -3319,7 +3361,7 @@
       "expiresAt": null,
       "firstSeen": "2026-11-24T14:58:16.109Z",
       "free": true,
-      "lastSeen": "2026-11-30T02:12:03.428Z",
+      "lastSeen": "2026-11-30T12:16:22.539Z",
       "lastVerified": null,
       "limits": {
         "note": "Отдельная квота для бесплатных запросов. Требуется подтверждённый email."
@@ -3340,7 +3382,7 @@
       "expiresAt": null,
       "firstSeen": "2026-11-24T14:58:16.109Z",
       "free": true,
-      "lastSeen": "2026-11-30T02:12:03.428Z",
+      "lastSeen": "2026-11-30T12:16:22.539Z",
       "lastVerified": null,
       "limits": {
         "note": "1000 запросов в сутки после покупки не менее $10 кредитов. Из России может понадобиться VPN",
@@ -3364,7 +3406,7 @@
       "expiresAt": null,
       "firstSeen": "2026-11-27T11:06:03.117Z",
       "free": true,
-      "lastSeen": "2026-11-30T02:12:03.428Z",
+      "lastSeen": "2026-11-30T12:16:22.539Z",
       "lastVerified": null,
       "limits": {
         "note": "200 запросов в день на бесплатных моделях, карта не нужна.",
@@ -3455,7 +3497,7 @@
       "expiresAt": null,
       "firstSeen": "2026-11-24T14:58:16.109Z",
       "free": true,
-      "lastSeen": "2026-11-30T02:12:03.428Z",
+      "lastSeen": "2026-11-30T12:16:22.539Z",
       "lastVerified": null,
       "limits": {
         "note": "На IP-адрес",
@@ -3478,7 +3520,7 @@
       "expiresAt": null,
       "firstSeen": "2026-11-24T14:58:16.109Z",
       "free": true,
-      "lastSeen": "2026-11-30T02:12:03.428Z",
+      "lastSeen": "2026-11-30T12:16:22.539Z",
       "lastVerified": null,
       "limits": {
         "note": "1000 запросов в сутки после покупки не менее $10 кредитов. Из России может понадобиться VPN",
@@ -3502,7 +3544,7 @@
       "expiresAt": null,
       "firstSeen": "2026-11-27T11:06:03.117Z",
       "free": true,
-      "lastSeen": "2026-11-30T02:12:03.428Z",
+      "lastSeen": "2026-11-30T12:16:22.539Z",
       "lastVerified": null,
       "limits": {
         "note": "200 запросов в день на бесплатных моделях, карта не нужна.",
@@ -3547,7 +3589,7 @@
       "expiresAt": null,
       "firstSeen": "2026-11-24T14:58:16.109Z",
       "free": true,
-      "lastSeen": "2026-11-30T02:12:03.428Z",
+      "lastSeen": "2026-11-30T12:16:22.539Z",
       "lastVerified": null,
       "limits": {
         "note": "На IP-адрес",
@@ -3570,7 +3612,7 @@
       "expiresAt": null,
       "firstSeen": "2026-11-24T14:58:16.109Z",
       "free": true,
-      "lastSeen": "2026-11-30T02:12:03.428Z",
+      "lastSeen": "2026-11-30T12:16:22.539Z",
       "lastVerified": null,
       "limits": {
         "note": "1000 запросов в сутки после покупки не менее $10 кредитов. Из России может понадобиться VPN",
@@ -3636,7 +3678,7 @@
       "expiresAt": null,
       "firstSeen": "2026-11-24T14:58:16.109Z",
       "free": true,
-      "lastSeen": "2026-11-30T02:12:03.428Z",
+      "lastSeen": "2026-11-30T12:16:22.539Z",
       "lastVerified": null,
       "limits": {
         "note": "На IP-адрес",
@@ -3658,7 +3700,7 @@
       "expiresAt": null,
       "firstSeen": "2026-11-24T14:58:16.109Z",
       "free": true,
-      "lastSeen": "2026-11-30T02:12:03.428Z",
+      "lastSeen": "2026-11-30T12:16:22.539Z",
       "lastVerified": null,
       "limits": {
         "note": "1000 запросов в сутки после покупки не менее $10 кредитов. Из России может понадобиться VPN",
@@ -3681,7 +3723,7 @@
       "expiresAt": null,
       "firstSeen": "2026-11-24T15:12:29.146Z",
       "free": true,
-      "lastSeen": "2026-11-30T02:12:03.428Z",
+      "lastSeen": "2026-11-30T12:16:22.539Z",
       "lastVerified": null,
       "limits": {
         "note": "Бесплатный план для gpt-oss-120b, gpt-oss-20b и Qwen3.8-27B. Из России может понадобиться VPN",
@@ -3709,7 +3751,7 @@
       "expiresAt": null,
       "firstSeen": "2026-11-25T12:06:35.747Z",
       "free": true,
-      "lastSeen": "2026-11-30T02:12:03.428Z",
+      "lastSeen": "2026-11-30T12:16:22.539Z",
       "lastVerified": null,
       "limits": {
         "note": "Бесплатно через API-Inference с ограниченной квотой: требуется привязка и верификация аккаунта Alibaba Cloud; ежедневно начисляется 200 коротких «магических гранул» (действуют 24 ч) + 50 при привязке Alibaba Cloud; вызовы списывают гранулы (0.5/1/2 за лёгкую/основную/флагманскую модель), при исчерпании квоты вызовы недоступны, автоматических денежных списаний нет."
@@ -3730,7 +3772,7 @@
       "expiresAt": null,
       "firstSeen": "2026-11-24T15:12:29.146Z",
       "free": true,
-      "lastSeen": "2026-11-30T02:12:03.428Z",
+      "lastSeen": "2026-11-30T12:16:22.539Z",
       "lastVerified": null,
       "limits": {
         "note": "Бесплатная недельная квота на workspace, сбрасывается каждый понедельник; при исчерпании запросы останавливаются до сброса. Для входа через Google требуется подтверждённая карта. При включении Extra usage запросы сверх квоты тарифицируются."
