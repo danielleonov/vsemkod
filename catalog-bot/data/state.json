@@ -680,6 +680,10 @@
       "observations": [],
       "savedAt": "2026-11-27T22:54:40.133Z"
     },
+    "5efb22ae8183126a77fc0b40992e428e38da3633ff6df63f93e95d014efad9f6": {
+      "observations": [],
+      "savedAt": "2026-11-30T13:19:47.338Z"
+    },
     "60d756a8a13c5b78484c0b537de86c14130d92e8f7a13130c9aa71a152e2f411": {
       "observations": [],
       "savedAt": "2026-11-28T04:42:18.415Z"
@@ -1044,6 +1048,314 @@
       "observations": [],
       "savedAt": "2026-11-29T20:25:54.912Z"
     },
+    "815c7c1e6fd93e14f5a6fd664d6b5fd4d5189f563be184c8ab1bd9ec3f74518e": {
+      "observations": [
+        {
+          "confidence": "news",
+          "expiresAt": null,
+          "limits": {
+            "note": "Trial API key: 1,000 API calls/month, non-commercial use only"
+          },
+          "promo": false,
+          "providerId": "cohere",
+          "providerModelId": "command",
+          "source": "https://github.com/mnfst/awesome-free-llm-apis"
+        },
+        {
+          "confidence": "news",
+          "expiresAt": null,
+          "limits": {
+            "note": "Free tier; prompts may be used to improve products; per-model limits not published"
+          },
+          "promo": false,
+          "providerId": "gemini",
+          "providerModelId": "gemini-3.1-flash-lite",
+          "source": "https://github.com/mnfst/awesome-free-llm-apis"
+        },
+        {
+          "confidence": "news",
+          "expiresAt": null,
+          "limits": {
+            "note": "Free tier; prompts may be used to improve products; per-model limits not published"
+          },
+          "promo": false,
+          "providerId": "gemini",
+          "providerModelId": "gemini-3.5-flash-lite",
+          "source": "https://github.com/mnfst/awesome-free-llm-apis"
+        },
+        {
+          "confidence": "news",
+          "expiresAt": null,
+          "limits": {
+            "note": "3M tokens per 30 days shared across models; card check required, nothing charged"
+          },
+          "promo": false,
+          "providerId": "axforge",
+          "providerModelId": "axforge",
+          "source": "https://github.com/mnfst/awesome-free-llm-apis"
+        },
+        {
+          "confidence": "news",
+          "expiresAt": null,
+          "limits": {
+            "note": "10,000 Neurons/day shared across all Workers AI usage; overage fails, no billing"
+          },
+          "promo": false,
+          "providerId": "cloudflare",
+          "providerModelId": "@cf/meta/llama-3.1-8b-instruct",
+          "source": "https://github.com/mnfst/awesome-free-llm-apis"
+        },
+        {
+          "confidence": "news",
+          "expiresAt": null,
+          "limits": {
+            "note": "~1M tokens/month shared, resets monthly; phone verification required"
+          },
+          "promo": false,
+          "providerId": "gonkabroker",
+          "providerModelId": "gonkabroker",
+          "source": "https://github.com/mnfst/awesome-free-llm-apis"
+        },
+        {
+          "confidence": "news",
+          "expiresAt": null,
+          "limits": {
+            "note": "Free plan limits vary by model",
+            "rpd": 1000,
+            "rpm": 30,
+            "tpd": 200000,
+            "tpm": 8000
+          },
+          "promo": false,
+          "providerId": "groq",
+          "providerModelId": "qwen/qwen3.8-27b",
+          "source": "https://github.com/mnfst/awesome-free-llm-apis"
+        },
+        {
+          "confidence": "news",
+          "contextWindow": 256000,
+          "expiresAt": null,
+          "limits": {
+            "note": "200 req/hr per IP; no API key required; may route to providers that log prompts",
+            "rph": 200
+          },
+          "promo": false,
+          "providerId": "kilo",
+          "providerModelId": "kilo-auto/free",
+          "source": "https://github.com/mnfst/awesome-free-llm-apis",
+          "supportsTools": false
+        },
+        {
+          "confidence": "news",
+          "contextWindow": 1000000,
+          "expiresAt": null,
+          "limits": {
+            "note": "200 req/hr per IP; NVIDIA trial use only, logged",
+            "rph": 200
+          },
+          "promo": false,
+          "providerId": "kilo",
+          "providerModelId": "nvidia/nemotron-3-ultra-550b-a55b:free",
+          "source": "https://github.com/mnfst/awesome-free-llm-apis"
+        },
+        {
+          "confidence": "news",
+          "contextWindow": 256000,
+          "expiresAt": null,
+          "limits": {
+            "note": "200 req/hr per IP; NVIDIA trial use only, logged",
+            "rph": 200
+          },
+          "promo": false,
+          "providerId": "kilo",
+          "providerModelId": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+          "source": "https://github.com/mnfst/awesome-free-llm-apis"
+        },
+        {
+          "confidence": "news",
+          "contextWindow": 1000000,
+          "expiresAt": null,
+          "limits": {
+            "note": "200 req/hr per IP; NVIDIA trial use only, logged",
+            "rph": 200
+          },
+          "promo": false,
+          "providerId": "kilo",
+          "providerModelId": "nvidia/nemotron-3.5-lightning:free",
+          "source": "https://github.com/mnfst/awesome-free-llm-apis"
+        },
+        {
+          "confidence": "news",
+          "contextWindow": 1000000,
+          "expiresAt": null,
+          "limits": {
+            "note": "200 req/hr per IP; NVIDIA trial use only, logged",
+            "rph": 200
+          },
+          "promo": false,
+          "providerId": "kilo",
+          "providerModelId": "nvidia/nemotron-3.5-super-vl:free",
+          "source": "https://github.com/mnfst/awesome-free-llm-apis"
+        },
+        {
+          "confidence": "news",
+          "contextWindow": 256000,
+          "expiresAt": null,
+          "limits": {
+            "note": "200 req/hr per IP; code-oriented",
+            "rph": 200
+          },
+          "promo": false,
+          "providerId": "kilo",
+          "providerModelId": "stealth/glyph-cluster",
+          "source": "https://github.com/mnfst/awesome-free-llm-apis"
+        },
+        {
+          "confidence": "news",
+          "expiresAt": null,
+          "limits": {
+            "note": "No key/account required; undocumented limits, may end without notice"
+          },
+          "promo": false,
+          "providerId": "llm7",
+          "providerModelId": "turbo",
+          "source": "https://github.com/mnfst/awesome-free-llm-apis"
+        },
+        {
+          "confidence": "news",
+          "expiresAt": null,
+          "limits": {
+            "note": "2,000 req/day total; per-model daily quota capped at 500; Alibaba Cloud binding + real-name verification",
+            "rpd": 2000
+          },
+          "promo": false,
+          "providerId": "modelscope",
+          "providerModelId": "modelscope",
+          "source": "https://github.com/mnfst/awesome-free-llm-apis"
+        },
+        {
+          "confidence": "news",
+          "expiresAt": null,
+          "limits": {
+            "note": "Free with NVIDIA Developer Program membership; rate-limited per model"
+          },
+          "promo": false,
+          "providerId": "nvidia-nim",
+          "providerModelId": "nvidia-nim",
+          "source": "https://github.com/mnfst/awesome-free-llm-apis"
+        },
+        {
+          "confidence": "news",
+          "contextWindow": 262000,
+          "expiresAt": null,
+          "limits": {
+            "note": "50 RPD across all free models; 1,000 RPD if ≥10 credits purchased; prompts may be logged",
+            "rpd": 50,
+            "rpm": 20
+          },
+          "promo": false,
+          "providerId": "openrouter",
+          "providerModelId": "google/gemma-4-26b-a4b-it:free",
+          "source": "https://github.com/mnfst/awesome-free-llm-apis"
+        },
+        {
+          "confidence": "news",
+          "contextWindow": 262000,
+          "expiresAt": null,
+          "limits": {
+            "note": "50 RPD across all free models; prompts may be logged",
+            "rpd": 50,
+            "rpm": 20
+          },
+          "promo": false,
+          "providerId": "openrouter",
+          "providerModelId": "google/gemma-4-31b-it:free",
+          "source": "https://github.com/mnfst/awesome-free-llm-apis"
+        },
+        {
+          "confidence": "news",
+          "contextWindow": 1000000,
+          "expiresAt": null,
+          "limits": {
+            "note": "50 RPD across all free models; prompts may be logged",
+            "rpd": 50,
+            "rpm": 20
+          },
+          "promo": false,
+          "providerId": "openrouter",
+          "providerModelId": "nvidia/nemotron-3.5-lightning:free",
+          "source": "https://github.com/mnfst/awesome-free-llm-apis"
+        },
+        {
+          "confidence": "news",
+          "contextWindow": 1000000,
+          "expiresAt": null,
+          "limits": {
+            "note": "50 RPD across all free models; prompts may be logged",
+            "rpd": 50,
+            "rpm": 20
+          },
+          "promo": false,
+          "providerId": "openrouter",
+          "providerModelId": "nvidia/nemotron-3-ultra-550b-a55b:free",
+          "source": "https://github.com/mnfst/awesome-free-llm-apis"
+        },
+        {
+          "confidence": "news",
+          "contextWindow": 262000,
+          "expiresAt": null,
+          "limits": {
+            "note": "50 RPD across all free models; prompts may be logged",
+            "rpd": 50,
+            "rpm": 20
+          },
+          "promo": false,
+          "providerId": "openrouter",
+          "providerModelId": "recursive/flint-v1.0:free",
+          "source": "https://github.com/mnfst/awesome-free-llm-apis"
+        },
+        {
+          "confidence": "news",
+          "contextWindow": 1000000,
+          "expiresAt": null,
+          "limits": {
+            "note": "50 RPD across all free models; prompts may be logged",
+            "rpd": 50,
+            "rpm": 20
+          },
+          "promo": false,
+          "providerId": "openrouter",
+          "providerModelId": "nvidia/nemotron-3.5-super-vl:free",
+          "source": "https://github.com/mnfst/awesome-free-llm-apis"
+        },
+        {
+          "confidence": "news",
+          "contextWindow": 256000,
+          "expiresAt": null,
+          "limits": {
+            "note": "50 RPD across all free models; prompts may be logged",
+            "rpd": 50,
+            "rpm": 20
+          },
+          "promo": false,
+          "providerId": "openrouter",
+          "providerModelId": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+          "source": "https://github.com/mnfst/awesome-free-llm-apis"
+        },
+        {
+          "confidence": "news",
+          "expiresAt": null,
+          "limits": {
+            "note": "Free usage on five open models; GitHub sign-in ≥30 days old, no card; weekly allowance resetting Monday"
+          },
+          "promo": false,
+          "providerId": "runcrate",
+          "providerModelId": "runcrate",
+          "source": "https://github.com/mnfst/awesome-free-llm-apis"
+        }
+      ],
+      "savedAt": "2026-11-30T13:19:47.338Z"
+    },
     "81ce98a70497d59986baebf52b0a6868d703a409ac7f99a2de0c8a1e7b7ffc19": {
       "observations": [],
       "savedAt": "2026-11-25T12:06:35.747Z"
@@ -1183,6 +1495,10 @@
     "a3254541411882361c975195e36b5f7402c5b653e1132a971aaa9b32ee82a569": {
       "observations": [],
       "savedAt": "2026-11-25T12:06:35.747Z"
+    },
+    "a60579cd42f8dfd1547d5dc551028db5e8ce20f4a50ec0aa18efe08a7c753ed9": {
+      "observations": [],
+      "savedAt": "2026-11-30T13:19:47.338Z"
     },
     "a7b2a1b56f6b80701c2d182f62b17603e835d7d5d449c7333e61b5bb79b8781a": {
       "observations": [],
@@ -2685,6 +3001,314 @@
       ],
       "savedAt": "2026-11-30T02:12:03.428Z"
     },
+    "github:68d99fdcc7c87830eea801bb1d2c74835b2557fc93ac835fa71faffbfb2ea401": {
+      "observations": [
+        {
+          "confidence": "news",
+          "expiresAt": null,
+          "limits": {
+            "note": "Trial API key: 1,000 API calls/month, non-commercial use only"
+          },
+          "promo": false,
+          "providerId": "cohere",
+          "providerModelId": "command",
+          "source": "https://github.com/mnfst/awesome-free-llm-apis"
+        },
+        {
+          "confidence": "news",
+          "expiresAt": null,
+          "limits": {
+            "note": "Free tier; prompts may be used to improve products; per-model limits not published"
+          },
+          "promo": false,
+          "providerId": "gemini",
+          "providerModelId": "gemini-3.1-flash-lite",
+          "source": "https://github.com/mnfst/awesome-free-llm-apis"
+        },
+        {
+          "confidence": "news",
+          "expiresAt": null,
+          "limits": {
+            "note": "Free tier; prompts may be used to improve products; per-model limits not published"
+          },
+          "promo": false,
+          "providerId": "gemini",
+          "providerModelId": "gemini-3.5-flash-lite",
+          "source": "https://github.com/mnfst/awesome-free-llm-apis"
+        },
+        {
+          "confidence": "news",
+          "expiresAt": null,
+          "limits": {
+            "note": "3M tokens per 30 days shared across models; card check required, nothing charged"
+          },
+          "promo": false,
+          "providerId": "axforge",
+          "providerModelId": "axforge",
+          "source": "https://github.com/mnfst/awesome-free-llm-apis"
+        },
+        {
+          "confidence": "news",
+          "expiresAt": null,
+          "limits": {
+            "note": "10,000 Neurons/day shared across all Workers AI usage; overage fails, no billing"
+          },
+          "promo": false,
+          "providerId": "cloudflare",
+          "providerModelId": "@cf/meta/llama-3.1-8b-instruct",
+          "source": "https://github.com/mnfst/awesome-free-llm-apis"
+        },
+        {
+          "confidence": "news",
+          "expiresAt": null,
+          "limits": {
+            "note": "~1M tokens/month shared, resets monthly; phone verification required"
+          },
+          "promo": false,
+          "providerId": "gonkabroker",
+          "providerModelId": "gonkabroker",
+          "source": "https://github.com/mnfst/awesome-free-llm-apis"
+        },
+        {
+          "confidence": "news",
+          "expiresAt": null,
+          "limits": {
+            "note": "Free plan limits vary by model",
+            "rpd": 1000,
+            "rpm": 30,
+            "tpd": 200000,
+            "tpm": 8000
+          },
+          "promo": false,
+          "providerId": "groq",
+          "providerModelId": "qwen/qwen3.8-27b",
+          "source": "https://github.com/mnfst/awesome-free-llm-apis"
+        },
+        {
+          "confidence": "news",
+          "contextWindow": 256000,
+          "expiresAt": null,
+          "limits": {
+            "note": "200 req/hr per IP; no API key required; may route to providers that log prompts",
+            "rph": 200
+          },
+          "promo": false,
+          "providerId": "kilo",
+          "providerModelId": "kilo-auto/free",
+          "source": "https://github.com/mnfst/awesome-free-llm-apis",
+          "supportsTools": false
+        },
+        {
+          "confidence": "news",
+          "contextWindow": 1000000,
+          "expiresAt": null,
+          "limits": {
+            "note": "200 req/hr per IP; NVIDIA trial use only, logged",
+            "rph": 200
+          },
+          "promo": false,
+          "providerId": "kilo",
+          "providerModelId": "nvidia/nemotron-3-ultra-550b-a55b:free",
+          "source": "https://github.com/mnfst/awesome-free-llm-apis"
+        },
+        {
+          "confidence": "news",
+          "contextWindow": 256000,
+          "expiresAt": null,
+          "limits": {
+            "note": "200 req/hr per IP; NVIDIA trial use only, logged",
+            "rph": 200
+          },
+          "promo": false,
+          "providerId": "kilo",
+          "providerModelId": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+          "source": "https://github.com/mnfst/awesome-free-llm-apis"
+        },
+        {
+          "confidence": "news",
+          "contextWindow": 1000000,
+          "expiresAt": null,
+          "limits": {
+            "note": "200 req/hr per IP; NVIDIA trial use only, logged",
+            "rph": 200
+          },
+          "promo": false,
+          "providerId": "kilo",
+          "providerModelId": "nvidia/nemotron-3.5-lightning:free",
+          "source": "https://github.com/mnfst/awesome-free-llm-apis"
+        },
+        {
+          "confidence": "news",
+          "contextWindow": 1000000,
+          "expiresAt": null,
+          "limits": {
+            "note": "200 req/hr per IP; NVIDIA trial use only, logged",
+            "rph": 200
+          },
+          "promo": false,
+          "providerId": "kilo",
+          "providerModelId": "nvidia/nemotron-3.5-super-vl:free",
+          "source": "https://github.com/mnfst/awesome-free-llm-apis"
+        },
+        {
+          "confidence": "news",
+          "contextWindow": 256000,
+          "expiresAt": null,
+          "limits": {
+            "note": "200 req/hr per IP; code-oriented",
+            "rph": 200
+          },
+          "promo": false,
+          "providerId": "kilo",
+          "providerModelId": "stealth/glyph-cluster",
+          "source": "https://github.com/mnfst/awesome-free-llm-apis"
+        },
+        {
+          "confidence": "news",
+          "expiresAt": null,
+          "limits": {
+            "note": "No key/account required; undocumented limits, may end without notice"
+          },
+          "promo": false,
+          "providerId": "llm7",
+          "providerModelId": "turbo",
+          "source": "https://github.com/mnfst/awesome-free-llm-apis"
+        },
+        {
+          "confidence": "news",
+          "expiresAt": null,
+          "limits": {
+            "note": "2,000 req/day total; per-model daily quota capped at 500; Alibaba Cloud binding + real-name verification",
+            "rpd": 2000
+          },
+          "promo": false,
+          "providerId": "modelscope",
+          "providerModelId": "modelscope",
+          "source": "https://github.com/mnfst/awesome-free-llm-apis"
+        },
+        {
+          "confidence": "news",
+          "expiresAt": null,
+          "limits": {
+            "note": "Free with NVIDIA Developer Program membership; rate-limited per model"
+          },
+          "promo": false,
+          "providerId": "nvidia-nim",
+          "providerModelId": "nvidia-nim",
+          "source": "https://github.com/mnfst/awesome-free-llm-apis"
+        },
+        {
+          "confidence": "news",
+          "contextWindow": 262000,
+          "expiresAt": null,
+          "limits": {
+            "note": "50 RPD across all free models; 1,000 RPD if ≥10 credits purchased; prompts may be logged",
+            "rpd": 50,
+            "rpm": 20
+          },
+          "promo": false,
+          "providerId": "openrouter",
+          "providerModelId": "google/gemma-4-26b-a4b-it:free",
+          "source": "https://github.com/mnfst/awesome-free-llm-apis"
+        },
+        {
+          "confidence": "news",
+          "contextWindow": 262000,
+          "expiresAt": null,
+          "limits": {
+            "note": "50 RPD across all free models; prompts may be logged",
+            "rpd": 50,
+            "rpm": 20
+          },
+          "promo": false,
+          "providerId": "openrouter",
+          "providerModelId": "google/gemma-4-31b-it:free",
+          "source": "https://github.com/mnfst/awesome-free-llm-apis"
+        },
+        {
+          "confidence": "news",
+          "contextWindow": 1000000,
+          "expiresAt": null,
+          "limits": {
+            "note": "50 RPD across all free models; prompts may be logged",
+            "rpd": 50,
+            "rpm": 20
+          },
+          "promo": false,
+          "providerId": "openrouter",
+          "providerModelId": "nvidia/nemotron-3.5-lightning:free",
+          "source": "https://github.com/mnfst/awesome-free-llm-apis"
+        },
+        {
+          "confidence": "news",
+          "contextWindow": 1000000,
+          "expiresAt": null,
+          "limits": {
+            "note": "50 RPD across all free models; prompts may be logged",
+            "rpd": 50,
+            "rpm": 20
+          },
+          "promo": false,
+          "providerId": "openrouter",
+          "providerModelId": "nvidia/nemotron-3-ultra-550b-a55b:free",
+          "source": "https://github.com/mnfst/awesome-free-llm-apis"
+        },
+        {
+          "confidence": "news",
+          "contextWindow": 262000,
+          "expiresAt": null,
+          "limits": {
+            "note": "50 RPD across all free models; prompts may be logged",
+            "rpd": 50,
+            "rpm": 20
+          },
+          "promo": false,
+          "providerId": "openrouter",
+          "providerModelId": "recursive/flint-v1.0:free",
+          "source": "https://github.com/mnfst/awesome-free-llm-apis"
+        },
+        {
+          "confidence": "news",
+          "contextWindow": 1000000,
+          "expiresAt": null,
+          "limits": {
+            "note": "50 RPD across all free models; prompts may be logged",
+            "rpd": 50,
+            "rpm": 20
+          },
+          "promo": false,
+          "providerId": "openrouter",
+          "providerModelId": "nvidia/nemotron-3.5-super-vl:free",
+          "source": "https://github.com/mnfst/awesome-free-llm-apis"
+        },
+        {
+          "confidence": "news",
+          "contextWindow": 256000,
+          "expiresAt": null,
+          "limits": {
+            "note": "50 RPD across all free models; prompts may be logged",
+            "rpd": 50,
+            "rpm": 20
+          },
+          "promo": false,
+          "providerId": "openrouter",
+          "providerModelId": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+          "source": "https://github.com/mnfst/awesome-free-llm-apis"
+        },
+        {
+          "confidence": "news",
+          "expiresAt": null,
+          "limits": {
+            "note": "Free usage on five open models; GitHub sign-in ≥30 days old, no card; weekly allowance resetting Monday"
+          },
+          "promo": false,
+          "providerId": "runcrate",
+          "providerModelId": "runcrate",
+          "source": "https://github.com/mnfst/awesome-free-llm-apis"
+        }
+      ],
+      "savedAt": "2026-11-30T13:19:47.338Z"
+    },
     "github:692fbee205f7e74e87155aae308bf507ed150780fe7c76daf3c6720209d86aed": {
       "observations": [
         {
@@ -3475,7 +4099,7 @@
     },
     "hn:50602561": {
       "observations": [],
-      "savedAt": "2026-11-28T14:07:34.377Z"
+      "savedAt": "2026-11-30T13:19:47.338Z"
     },
     "hn:50603421": {
       "observations": [],
@@ -3603,7 +4227,7 @@
     },
     "hn:50631103": {
       "observations": [],
-      "savedAt": "2026-11-27T11:16:31.091Z"
+      "savedAt": "2026-11-30T13:19:47.338Z"
     },
     "hn:50631626": {
       "observations": [],
@@ -4052,6 +4676,14 @@
     "hn:50694582": {
       "observations": [],
       "savedAt": "2026-11-30T02:12:03.428Z"
+    },
+    "hn:50699079": {
+      "observations": [],
+      "savedAt": "2026-11-30T13:19:47.338Z"
+    },
+    "hn:50699146": {
+      "observations": [],
+      "savedAt": "2026-11-30T13:19:47.338Z"
     }
   },
   "telegramLastPost": {
@@ -4501,7 +5133,7 @@
             "confidence": "news",
             "expiresAt": null,
             "limits": {
-              "note": "3 млн токенов каждые 30 дней на все модели, требуется проверка карты без списаний"
+              "note": "3M tokens per 30 days shared across models; card check required, nothing charged"
             },
             "promo": false,
             "providerId": "axforge",
@@ -4740,7 +5372,7 @@
             "confidence": "news",
             "expiresAt": null,
             "limits": {
-              "note": "10000 Neurons в день на все Workers AI, сброс в 00:00 UTC; при превышении запрос отклоняется без списаний"
+              "note": "10,000 Neurons/day shared across all Workers AI usage; overage fails, no billing"
             },
             "promo": false,
             "providerId": "cloudflare",
@@ -4848,7 +5480,7 @@
             "confidence": "news",
             "expiresAt": null,
             "limits": {
-              "note": "Бесплатный Trial-ключ, 1000 вызовов API в месяц, только некоммерческое использование"
+              "note": "Trial API key: 1,000 API calls/month, non-commercial use only"
             },
             "promo": false,
             "providerId": "cohere",
@@ -5050,6 +5682,111 @@
         }
       }
     },
+    "gemini:gemini-3.1-flash-lite": {
+      "evidence": {
+        "github": {
+          "missedRuns": 0,
+          "observation": {
+            "confidence": "news",
+            "expiresAt": null,
+            "limits": {
+              "note": "Free tier; prompts may be used to improve products; per-model limits not published"
+            },
+            "promo": false,
+            "providerId": "gemini",
+            "providerModelId": "gemini-3.1-flash-lite",
+            "source": "https://github.com/mnfst/awesome-free-llm-apis"
+          }
+        }
+      }
+    },
+    "gemini:gemini-3.5-flash-lite": {
+      "evidence": {
+        "github": {
+          "missedRuns": 0,
+          "observation": {
+            "confidence": "news",
+            "expiresAt": null,
+            "limits": {
+              "note": "Free tier; prompts may be used to improve products; per-model limits not published"
+            },
+            "promo": false,
+            "providerId": "gemini",
+            "providerModelId": "gemini-3.5-flash-lite",
+            "source": "https://github.com/mnfst/awesome-free-llm-apis"
+          }
+        },
+        "registry:gemini": {
+          "missedRuns": 0,
+          "observation": {
+            "confidence": "page",
+            "expiresAt": null,
+            "promo": false,
+            "providerId": "gemini",
+            "providerModelId": "gemini-3.5-flash-lite",
+            "reviewBy": "2026-12-14T00:00:00.000Z",
+            "source": "registry:gemini",
+            "supportsTools": true,
+            "verifiedAt": "2026-11-30T00:00:00Z"
+          }
+        }
+      }
+    },
+    "gemini:gemini-3.6-flash": {
+      "evidence": {
+        "registry:gemini": {
+          "missedRuns": 0,
+          "observation": {
+            "confidence": "page",
+            "expiresAt": null,
+            "promo": false,
+            "providerId": "gemini",
+            "providerModelId": "gemini-3.6-flash",
+            "reviewBy": "2026-12-14T00:00:00.000Z",
+            "source": "registry:gemini",
+            "supportsTools": true,
+            "verifiedAt": "2026-11-30T00:00:00Z"
+          }
+        }
+      }
+    },
+    "gemini:gemini-3.8-flash": {
+      "evidence": {
+        "registry:gemini": {
+          "missedRuns": 0,
+          "observation": {
+            "confidence": "page",
+            "expiresAt": null,
+            "promo": false,
+            "providerId": "gemini",
+            "providerModelId": "gemini-3.8-flash",
+            "reviewBy": "2026-12-14T00:00:00.000Z",
+            "source": "registry:gemini",
+            "supportsTools": true,
+            "verifiedAt": "2026-11-30T00:00:00Z"
+          }
+        }
+      }
+    },
+    "gemini:gemini-4-hydrogen": {
+      "evidence": {
+        "registry:gemini": {
+          "missedRuns": 0,
+          "observation": {
+            "confidence": "page",
+            "contextWindow": 1048576,
+            "expiresAt": null,
+            "promo": false,
+            "providerId": "gemini",
+            "providerModelId": "gemini-4-hydrogen",
+            "reviewBy": "2026-12-14T00:00:00.000Z",
+            "source": "registry:gemini",
+            "supportsTools": true,
+            "verifiedAt": "2026-11-30T00:00:00Z"
+          }
+        }
+      }
+    },
     "gonkabroker:MiniMaxAI/MiniMax-M2.7": {
       "evidence": {
         "gonkabroker": {
@@ -5092,7 +5829,7 @@
             "confidence": "news",
             "expiresAt": null,
             "limits": {
-              "note": "Около 1 млн токенов в месяц суммарно, требуется верификация телефона; список моделей меняется"
+              "note": "~1M tokens/month shared, resets monthly; phone verification required"
             },
             "promo": false,
             "providerId": "gonkabroker",
@@ -5222,7 +5959,7 @@
             "confidence": "news",
             "expiresAt": null,
             "limits": {
-              "note": "Лимиты бесплатного плана для чат-моделей",
+              "note": "Free plan limits vary by model",
               "rpd": 1000,
               "rpm": 30,
               "tpd": 200000,
@@ -5516,15 +6253,17 @@
           "missedRuns": 0,
           "observation": {
             "confidence": "news",
+            "contextWindow": 256000,
             "expiresAt": null,
             "limits": {
-              "note": "200 запросов в час на IP, API-ключ не требуется; маршрутизатор может направлять к провайдерам, логирующим запросы",
+              "note": "200 req/hr per IP; no API key required; may route to providers that log prompts",
               "rph": 200
             },
             "promo": false,
             "providerId": "kilo",
             "providerModelId": "kilo-auto/free",
-            "source": "https://github.com/mnfst/awesome-free-llm-apis"
+            "source": "https://github.com/mnfst/awesome-free-llm-apis",
+            "supportsTools": false
           }
         }
       }
@@ -5553,9 +6292,10 @@
           "missedRuns": 0,
           "observation": {
             "confidence": "news",
+            "contextWindow": 256000,
             "expiresAt": null,
             "limits": {
-              "note": "200 запросов в час на IP; условие NVIDIA: только пробное использование, данные логируются",
+              "note": "200 req/hr per IP; NVIDIA trial use only, logged",
               "rph": 200
             },
             "promo": false,
@@ -5586,9 +6326,10 @@
           "missedRuns": 0,
           "observation": {
             "confidence": "news",
+            "contextWindow": 1000000,
             "expiresAt": null,
             "limits": {
-              "note": "200 запросов в час на IP; условие NVIDIA: только пробное использование, данные логируются",
+              "note": "200 req/hr per IP; NVIDIA trial use only, logged",
               "rph": 200
             },
             "promo": false,
@@ -5619,9 +6360,10 @@
           "missedRuns": 0,
           "observation": {
             "confidence": "news",
+            "contextWindow": 1000000,
             "expiresAt": null,
             "limits": {
-              "note": "200 запросов в час на IP; условие NVIDIA: только пробное использование, данные логируются",
+              "note": "200 req/hr per IP; NVIDIA trial use only, logged",
               "rph": 200
             },
             "promo": false,
@@ -5652,9 +6394,10 @@
           "missedRuns": 0,
           "observation": {
             "confidence": "news",
+            "contextWindow": 1000000,
             "expiresAt": null,
             "limits": {
-              "note": "200 запросов в час на IP; условие NVIDIA: только пробное использование, данные логируются",
+              "note": "200 req/hr per IP; NVIDIA trial use only, logged",
               "rph": 200
             },
             "promo": false,
@@ -5682,7 +6425,7 @@
     "kilo:openrouter/free": {
       "evidence": {
         "github": {
-          "missedRuns": 1,
+          "missedRuns": 2,
           "observation": {
             "confidence": "news",
             "expiresAt": null,
@@ -5776,9 +6519,10 @@
           "missedRuns": 0,
           "observation": {
             "confidence": "news",
+            "contextWindow": 256000,
             "expiresAt": null,
             "limits": {
-              "note": "200 запросов в час на IP; модель для кода",
+              "note": "200 req/hr per IP; code-oriented",
               "rph": 200
             },
             "promo": false,
@@ -5811,7 +6555,7 @@
             "confidence": "news",
             "expiresAt": null,
             "limits": {
-              "note": "Без ключа и аккаунта; лимиты не документированы и могут быть прекращены без предупреждения"
+              "note": "No key/account required; undocumented limits, may end without notice"
             },
             "promo": false,
             "providerId": "llm7",
@@ -6068,7 +6812,7 @@
             "confidence": "news",
             "expiresAt": null,
             "limits": {
-              "note": "2000 запросов в день суммарно, до 500 в день на модель; требуется привязка Alibaba Cloud и верификация личности",
+              "note": "2,000 req/day total; per-model daily quota capped at 500; Alibaba Cloud binding + real-name verification",
               "rpd": 2000
             },
             "promo": false,
@@ -6331,7 +7075,7 @@
             "confidence": "news",
             "expiresAt": null,
             "limits": {
-              "note": "Бесплатно для участников NVIDIA Developer Program, лимиты по каждой модели"
+              "note": "Free with NVIDIA Developer Program membership; rate-limited per model"
             },
             "promo": false,
             "providerId": "nvidia-nim",
@@ -6419,9 +7163,10 @@
           "missedRuns": 0,
           "observation": {
             "confidence": "news",
+            "contextWindow": 262000,
             "expiresAt": null,
             "limits": {
-              "note": "50 запросов в день суммарно по всем бесплатным моделям; при покупке от 10 кредитов — 1000 в день",
+              "note": "50 RPD across all free models; 1,000 RPD if ≥10 credits purchased; prompts may be logged",
               "rpd": 50,
               "rpm": 20
             },
@@ -6453,9 +7198,10 @@
           "missedRuns": 0,
           "observation": {
             "confidence": "news",
+            "contextWindow": 262000,
             "expiresAt": null,
             "limits": {
-              "note": "50 запросов в день суммарно по всем бесплатным моделям; при покупке от 10 кредитов — 1000 в день",
+              "note": "50 RPD across all free models; prompts may be logged",
               "rpd": 50,
               "rpm": 20
             },
@@ -6560,9 +7306,10 @@
           "missedRuns": 0,
           "observation": {
             "confidence": "news",
+            "contextWindow": 256000,
             "expiresAt": null,
             "limits": {
-              "note": "50 запросов в день суммарно по всем бесплатным моделям; при покупке от 10 кредитов — 1000 в день",
+              "note": "50 RPD across all free models; prompts may be logged",
               "rpd": 50,
               "rpm": 20
             },
@@ -6594,9 +7341,10 @@
           "missedRuns": 0,
           "observation": {
             "confidence": "news",
+            "contextWindow": 1000000,
             "expiresAt": null,
             "limits": {
-              "note": "50 запросов в день суммарно по всем бесплатным моделям; при покупке от 10 кредитов — 1000 в день",
+              "note": "50 RPD across all free models; prompts may be logged",
               "rpd": 50,
               "rpm": 20
             },
@@ -6628,9 +7376,10 @@
           "missedRuns": 0,
           "observation": {
             "confidence": "news",
+            "contextWindow": 1000000,
             "expiresAt": null,
             "limits": {
-              "note": "50 запросов в день суммарно по всем бесплатным моделям; при покупке от 10 кредитов — 1000 в день",
+              "note": "50 RPD across all free models; prompts may be logged",
               "rpd": 50,
               "rpm": 20
             },
@@ -6662,9 +7411,10 @@
           "missedRuns": 0,
           "observation": {
             "confidence": "news",
+            "contextWindow": 1000000,
             "expiresAt": null,
             "limits": {
-              "note": "50 запросов в день суммарно по всем бесплатным моделям; при покупке от 10 кредитов — 1000 в день",
+              "note": "50 RPD across all free models; prompts may be logged",
               "rpd": 50,
               "rpm": 20
             },
@@ -6714,9 +7464,10 @@
           "missedRuns": 0,
           "observation": {
             "confidence": "news",
+            "contextWindow": 262000,
             "expiresAt": null,
             "limits": {
-              "note": "50 запросов в день суммарно по всем бесплатным моделям; при покупке от 10 кредитов — 1000 в день",
+              "note": "50 RPD across all free models; prompts may be logged",
               "rpd": 50,
               "rpm": 20
             },
@@ -7035,7 +7786,7 @@
             "confidence": "news",
             "expiresAt": null,
             "limits": {
-              "note": "Бесплатное использование пяти открытых моделей при входе через GitHub (аккаунт старше 30 дней), недельная квота со сбросом в понедельник"
+              "note": "Free usage on five open models; GitHub sign-in ≥30 days old, no card; weekly allowance resetting Monday"
             },
             "promo": false,
             "providerId": "runcrate",
@@ -7565,7 +8316,7 @@
     "zai:glm": {
       "evidence": {
         "github": {
-          "missedRuns": 1,
+          "missedRuns": 2,
           "observation": {
             "confidence": "news",
             "expiresAt": null,
@@ -7613,7 +8364,7 @@
     "zai:zai": {
       "evidence": {
         "github": {
-          "missedRuns": 0,
+          "missedRuns": 1,
           "observation": {
             "confidence": "news",
             "expiresAt": null,

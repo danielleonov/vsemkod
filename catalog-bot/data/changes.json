@@ -1,5 +1,40 @@
 [
   {
+    "date": "2026-11-30T13:19:47.338Z",
+    "modelId": "gemini-3.1-flash-lite",
+    "providerModelId": "gemini-3.1-flash-lite",
+    "text": "Проверяем сведения о бесплатной модели gemini-3.1-flash-lite у Google Gemini",
+    "type": "candidate_added"
+  },
+  {
+    "date": "2026-11-30T13:19:47.338Z",
+    "modelId": "gemini-3.5-flash-lite",
+    "providerModelId": "gemini-3.5-flash-lite",
+    "text": "Gemini 3.5 Flash-Lite теперь бесплатно у Google Gemini",
+    "type": "offer_added"
+  },
+  {
+    "date": "2026-11-30T13:19:47.338Z",
+    "modelId": "gemini-3.6-flash",
+    "providerModelId": "gemini-3.6-flash",
+    "text": "Gemini 3.6 Flash теперь бесплатно у Google Gemini",
+    "type": "offer_added"
+  },
+  {
+    "date": "2026-11-30T13:19:47.338Z",
+    "modelId": "gemini-3.8-flash",
+    "providerModelId": "gemini-3.8-flash",
+    "text": "Gemini 3.8 Flash теперь бесплатно у Google Gemini",
+    "type": "offer_added"
+  },
+  {
+    "date": "2026-11-30T13:19:47.338Z",
+    "modelId": "gemini-4-hydrogen",
+    "providerModelId": "gemini-4-hydrogen",
+    "text": "Gemini 4 Hydrogen теперь бесплатно у Google Gemini",
+    "type": "offer_added"
+  },
+  {
     "date": "2026-11-30T12:16:22.539Z",
     "modelId": "gonkabroker",
     "providerModelId": "gonkabroker",
