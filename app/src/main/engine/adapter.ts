@@ -7,9 +7,10 @@ import type { ChatAction, ChatEvent, ChatHistory, ChatPart, Conversation, FileCh
 import { cachePercent, estimateTokens, replySpeed, tokenCharacters } from "../../shared/usage";
 import { nativeNames, type PersonalModel } from "../../shared/providers";
 import { modelReference } from "../connect-service";
-import { accessModes, imageFile, pathMentions } from "../../shared/workspace";
+import { accessModes, imageFile, pathMentions, type AccessMode } from "../../shared/workspace";
 import { ModelWatchdog } from "./model-watchdog";
 import { sessionAccess } from "./access";
+import { announcesAction, continueNudge, repeatNudge } from "./lazy-stop";
 import { DiffTracker, fileTools, inside } from "./diff-tracker";
 
 const request = () => ({ signal: AbortSignal.timeout(20_000) });
@@ -552,6 +553,11 @@ export class EngineAdapter {
     let queued = false;
     let error: string | undefined;
     let stopped = false;
+    let stepTools = 0;
+    let lastText = "";
+    let nudges = 0;
+    const repeats = new Map<string, number>();
+    let steers = 0;
     const connectionTimeout = setTimeout(() => signal.abort(), 10_000);
     try {
       const connected = await events.next();
@@ -604,6 +610,8 @@ export class EngineAdapter {
           }
           case "session.step.started":
             step = { id: event.data.assistantMessageID, started: event.created, cyrillic: 0, other: 0 };
+            stepTools = 0;
+            lastText = "";
             clearInterval(speedTimer);
             if (options.nativeSpeed && !options.compact) speedTimer = setInterval(() => {
               if (!step) return;
@@ -648,11 +656,15 @@ export class EngineAdapter {
                 waitForModel();
               }
               emit({ type: "delta", sessionId, partId: id, delta: event.data.delta });
-            } else update({ id, kind: "text", text: event.data.text });
+            } else {
+              lastText = event.data.text;
+              update({ id, kind: "text", text: event.data.text });
+            }
             break;
           }
           case "session.tool.input.started": {
             const { id, name } = event.data;
+            stepTools++;
             const tool = { id, kind: "tool", tool: name, target: "", status: "running" } as const;
             tools.set(id, tool);
             waitForModel();
@@ -690,6 +702,17 @@ export class EngineAdapter {
                 tool.diff = tool.diffs[0];
               }
               update({ ...tool });
+              // Слабая модель бывает зацикливается на одной проверке (glob «*.html» двадцать раз) — подсказываем выйти из петли.
+              if (["glob", "grep", "list", "read"].includes(tool.tool)) {
+                const key = tool.tool + "\u0000" + tool.target;
+                const count = (repeats.get(key) ?? 0) + 1;
+                repeats.set(key, count);
+                if (count === 3 && steers < 3) {
+                  steers++;
+                  void this.client.session.synthetic({ sessionID: sessionId, text: repeatNudge(tool.tool, tool.target), delivery: "steer" }, request())
+                    .catch(() => undefined);
+                }
+              }
             }
             waitForModel();
             break;
@@ -716,6 +739,13 @@ export class EngineAdapter {
             stopped = true;
             return;
           case "session.execution.succeeded":
+            if (!options.compact && !options.command && !interrupted() && nudges < 2 && !stepTools && announcesAction(lastText)) {
+              nudges++;
+              lastText = "";
+              const resumed = await this.client.session.synthetic({ sessionID: sessionId, text: continueNudge, resume: true }, request())
+                .then(() => true, () => false);
+              if (resumed) { waitForModel(); break; }
+            }
             return;
         }
       }
@@ -792,6 +822,14 @@ export class EngineAdapter {
 
   answer(sessionId: string, id: string, decision: PermissionDecision) {
     return this.client.permission.reply({ sessionID: sessionId, requestID: id, decision }, request());
+  }
+
+  /** Новый режим доступа для идущего ответа: правила сессии меняются сразу, агент остаётся тем же. */
+  async setAccess(sessionId: string, access: AccessMode, webSearch: boolean) {
+    const info = await this.client.session.get({ sessionID: sessionId }, request());
+    const { permissions } = sessionAccess(access, webSearch && !info.metadata?.vsemkodSide);
+    if (info.metadata?.vsemkodSide) permissions.push({ action: "question", resource: "*", effect: "deny" });
+    await this.client.session.update({ sessionID: sessionId, permissions, metadata: { ...info.metadata, vsemkodAccess: access } }, request());
   }
 }
 

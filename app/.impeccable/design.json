@@ -1,0 +1,172 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-30T00:00:00Z",
+  "title": "Design System: vsemkod",
+  "extensions": {
+    "colorMeta": {
+      "mint-fill": { "role": "primary", "displayName": "Hippo Mint", "canonical": "#3ddc97", "tonalRamp": ["#08331f", "#0b5a37", "#0b7d4e", "#16a76a", "#3ddc97", "#65e5ac", "#a6f0cd", "#e3f6ec"] },
+      "on-mint-fill": { "role": "primary", "displayName": "Deep Mint Ink", "canonical": "#08331f" },
+      "mint-text-dark": { "role": "primary", "displayName": "Readable Mint (dark theme)", "canonical": "#3ddc97" },
+      "mint-text-light": { "role": "primary", "displayName": "Readable Mint (light theme)", "canonical": "#0b7d4e" },
+      "mint-hover-light": { "role": "primary", "displayName": "Mint Wash", "canonical": "#e3f6ec" },
+      "window-dark": { "role": "neutral", "displayName": "Night Window", "canonical": "#1c1c1e", "tonalRamp": ["#161917", "#1c1c1e", "#242426", "#2a2a2c", "#2c2c2e", "#3a3a3c", "#8e8e93", "#a1a1a6"] },
+      "window-light": { "role": "neutral", "displayName": "Paper Window", "canonical": "#ffffff", "tonalRamp": ["#6e6e73", "#737378", "#c7c7cc", "#e3e3e8", "#ececf0", "#f2f2f5", "#f5f5f7", "#ffffff"] },
+      "sidebar-dark": { "role": "neutral", "displayName": "Night Mint-Grey Sidebar", "canonical": "#161917" },
+      "sidebar-light": { "role": "neutral", "displayName": "Mint-Grey Sidebar", "canonical": "#f1f5f3" },
+      "composer-dark": { "role": "neutral", "displayName": "Night Composer", "canonical": "#242426" },
+      "menu-dark": { "role": "neutral", "displayName": "Night Menu", "canonical": "#2a2a2c" },
+      "bubble-dark": { "role": "neutral", "displayName": "Night Bubble", "canonical": "#2c2c2e" },
+      "bubble-light": { "role": "neutral", "displayName": "Paper Bubble", "canonical": "#f2f2f7" },
+      "ink-dark": { "role": "neutral", "displayName": "Night Ink", "canonical": "#f5f5f7" },
+      "ink-light": { "role": "neutral", "displayName": "Apple Ink", "canonical": "#1d1d1f" },
+      "secondary-dark": { "role": "neutral", "displayName": "Night Secondary", "canonical": "#a1a1a6" },
+      "secondary-light": { "role": "neutral", "displayName": "Secondary Grey", "canonical": "#6e6e73" },
+      "muted-dark": { "role": "neutral", "displayName": "Night Muted", "canonical": "#8e8e93" },
+      "muted-light": { "role": "neutral", "displayName": "Muted Grey", "canonical": "#737378" },
+      "line-light": { "role": "neutral", "displayName": "Hairline", "canonical": "#e3e3e8" },
+      "strong-line-light": { "role": "neutral", "displayName": "Focus Hairline", "canonical": "#c7c7cc" },
+      "capsule-dark": { "role": "neutral", "displayName": "Graphite Capsule (dark theme)", "canonical": "#3a3a3c" },
+      "capsule-light": { "role": "neutral", "displayName": "Graphite Capsule (light theme)", "canonical": "#1d1d1f" },
+      "error-dark": { "role": "tertiary", "displayName": "Soft Rose Error", "canonical": "#ef9c9b" },
+      "error-light": { "role": "tertiary", "displayName": "Brick Error", "canonical": "#a53441" },
+      "amber-dark": { "role": "tertiary", "displayName": "Waiting Amber (dark)", "canonical": "#d5a45a" },
+      "amber-light": { "role": "tertiary", "displayName": "Waiting Amber (light)", "canonical": "#935e14" },
+      "hippo-ink": { "role": "neutral", "displayName": "Hippo Eye Ink", "canonical": "#0f1112" }
+    },
+    "typographyMeta": {
+      "headline": { "displayName": "Headline", "purpose": "Home question only; the one negative-tracked line." },
+      "title": { "displayName": "Title", "purpose": "Dialog titles and wordmark." },
+      "reading": { "displayName": "Reading", "purpose": "Agent replies and composer input." },
+      "body": { "displayName": "Body", "purpose": "Base size; user bubble." },
+      "ui": { "displayName": "UI", "purpose": "Sidebar rows, controls, menus, buttons." },
+      "label": { "displayName": "Label", "purpose": "Status line, descriptions, notes." },
+      "section-label": { "displayName": "Section label", "purpose": "Sentence-case group headings like «Проекты»." },
+      "mono": { "displayName": "Mono", "purpose": "Code, diffs, commands." }
+    },
+    "shadows": [
+      { "name": "composer-lift", "value": "0 1px 2px var(--shadow-soft), 0 8px 24px var(--shadow-soft)", "purpose": "Pinned composer capsule." },
+      { "name": "popover", "value": "0 12px 32px var(--shadow)", "purpose": "Model picker and menus." },
+      { "name": "dialog", "value": "0 16px 48px var(--shadow-strong)", "purpose": "Modal dialogs." },
+      { "name": "toast", "value": "0 4px 16px var(--shadow-soft)", "purpose": "Toasts." },
+      { "name": "capsule", "value": "0 2px 6px var(--shadow-soft), 0 10px 28px var(--shadow)", "purpose": "Live agent capsule." },
+      { "name": "card-hover", "value": "0 6px 18px var(--shadow-soft)", "purpose": "Result-card page thumbnail on hover, with translateY(-1px)." }
+    ],
+    "motion": [
+      { "name": "capsule-in", "value": ".32s cubic-bezier(.2, .9, .3, 1.2)", "purpose": "Live capsule entrance: fade, drop 8px, scale from .94." },
+      { "name": "card-lift", "value": ".18s cubic-bezier(.2, .8, .3, 1)", "purpose": "Result thumbnail hover lift." },
+      { "name": "disclosure", "value": ".15s ease-out", "purpose": "Chevron rotation on folds." },
+      { "name": "hippo-idle", "value": "3.6s ease-in-out infinite", "purpose": "Breathing; blink every 5.2s." },
+      { "name": "hippo-working", "value": ".72s cubic-bezier(.33, .8, .45, 1) infinite", "purpose": "Hop with 1.44s sway." },
+      { "name": "hippo-waiting", "value": "2.6s ease-in-out infinite", "purpose": "Head tilt while waiting for the user." }
+    ],
+    "breakpoints": [
+      { "name": "panels-wide", "value": "1080px" },
+      { "name": "sidebar-narrow", "value": "1000px" },
+      { "name": "panels-narrow", "value": "860px" },
+      { "name": "sidebar-hidden", "value": "760px" },
+      { "name": "result-card-stack", "value": "720px" },
+      { "name": "compact", "value": "540px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The single filled action, e.g. «Открыть страницу».",
+      "html": "<button class=\"ds-btn-primary\">Открыть страницу</button>",
+      "css": ".ds-btn-primary { min-height: 30px; padding: 0 12px; border: 0; border-radius: 8px; background: var(--mint-fill, #3ddc97); color: var(--on-mint-fill, #08331f); font: 500 calc(13px * var(--font-scale, 1)) var(--font, system-ui); cursor: pointer; } .ds-btn-primary:hover { filter: brightness(1.06); } .ds-btn-primary:focus-visible { outline: 1px solid var(--mint, #0b7d4e); outline-offset: 2px; }"
+    },
+    {
+      "name": "Send Button",
+      "kind": "button",
+      "refersTo": "button-send",
+      "description": "32px mint circle at the composer's right edge.",
+      "html": "<button class=\"ds-send\" aria-label=\"Отправить\"><svg viewBox=\"0 0 16 16\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M8 13V3M4 7l4-4 4 4\"/></svg></button>",
+      "css": ".ds-send { display: grid; width: 32px; height: 32px; place-items: center; border: 0; border-radius: 50%; background: var(--mint-fill, #3ddc97); color: var(--on-mint-fill, #08331f); cursor: pointer; } .ds-send:hover { filter: brightness(1.06); } .ds-send:focus-visible { outline: 1px solid var(--mint, #0b7d4e); outline-offset: 2px; }"
+    },
+    {
+      "name": "Neutral Chip Control",
+      "kind": "chip",
+      "refersTo": "composer-control",
+      "description": "Secondary actions and composer chips; never green.",
+      "html": "<button class=\"ds-chip\">Показать в проводнике</button>",
+      "css": ".ds-chip { display: inline-flex; align-items: center; gap: 8px; min-height: 32px; padding: 0 8px; border: 0; border-radius: 8px; background: var(--chip, #f2f2f5); color: var(--secondary, #6e6e73); font: calc(13px * var(--font-scale, 1)) var(--font, system-ui); cursor: pointer; } .ds-chip:hover { background: var(--hover, rgb(0 0 0 / 5%)); color: var(--text, #1d1d1f); } .ds-chip:focus-visible { outline: 1px solid var(--mint, #0b7d4e); outline-offset: 2px; }"
+    },
+    {
+      "name": "Composer",
+      "kind": "input",
+      "refersTo": "composer",
+      "description": "22px-radius capsule input pinned at the bottom of the chat column.",
+      "html": "<div class=\"ds-composer\"><textarea class=\"ds-composer-input\" rows=\"1\" placeholder=\"Опиши задачу — агент сам напишет код\"></textarea><div class=\"ds-composer-bar\"><span class=\"ds-composer-model\">ERNIE-5.5-Flash-Preview</span><button class=\"ds-composer-send\" aria-label=\"Отправить\">↑</button></div></div>",
+      "css": ".ds-composer { width: min(760px, 100%); padding: 12px 12px 10px; border: 1px solid var(--line, #e3e3e8); border-radius: 22px; background: var(--composer, #fff); box-shadow: 0 1px 2px var(--shadow-soft, rgb(0 0 0 / 6%)), 0 8px 24px var(--shadow-soft, rgb(0 0 0 / 6%)); } .ds-composer:focus-within { border-color: var(--strong-line, #c7c7cc); } .ds-composer-input { display: block; width: 100%; min-height: 24px; padding: 0 3px; border: 0; outline: 0; resize: none; background: none; color: var(--text, #1d1d1f); caret-color: var(--mint-fill, #3ddc97); font: calc(15px * var(--font-scale, 1))/24px var(--font, system-ui); } .ds-composer-input::placeholder { color: var(--secondary, #6e6e73); } .ds-composer-bar { display: flex; justify-content: flex-end; align-items: center; gap: 8px; margin-top: 8px; } .ds-composer-model { color: var(--text, #1d1d1f); font: 500 calc(13px * var(--font-scale, 1)) var(--font, system-ui); } .ds-composer-send { width: 32px; height: 32px; border: 0; border-radius: 50%; background: var(--mint-fill, #3ddc97); color: var(--on-mint-fill, #08331f); cursor: pointer; }"
+    },
+    {
+      "name": "Sidebar Navigation",
+      "kind": "nav",
+      "refersTo": "sidebar-row",
+      "description": "Mint-grey sidebar rows; the current chat carries the mint selection tint.",
+      "html": "<nav class=\"ds-side\"><button class=\"ds-side-row ds-side-row--strong\">Новый чат</button><p class=\"ds-side-label\">Проекты</p><button class=\"ds-side-row\">Горная гонка</button><button class=\"ds-side-row\" aria-current=\"page\">Сделай, чтобы кнопка «Поехали»…</button></nav>",
+      "css": ".ds-side { display: grid; gap: 2px; width: 248px; padding: 20px 12px 16px; background: var(--sidebar, #f1f5f3); } .ds-side-label { margin: 16px 8px 4px; color: var(--secondary, #6e6e73); font: 600 calc(12px * var(--font-scale, 1)) var(--font, system-ui); } .ds-side-row { display: flex; align-items: center; min-height: 32px; padding: 0 10px; border: 0; border-radius: 7px; background: none; color: var(--secondary, #6e6e73); font: calc(13px * var(--font-scale, 1)) var(--font, system-ui); text-align: left; cursor: pointer; } .ds-side-row:hover { background: var(--hover, rgb(0 0 0 / 5%)); } .ds-side-row:focus-visible { outline: 1px solid var(--mint, #0b7d4e); outline-offset: 2px; } .ds-side-row--strong { color: var(--text, #1d1d1f); font-weight: 500; } .ds-side-row[aria-current=\"page\"] { background: var(--selected, rgb(61 220 151 / 24%)); color: var(--text, #1d1d1f); font-weight: 500; }"
+    },
+    {
+      "name": "Live Capsule",
+      "kind": "custom",
+      "refersTo": "live-capsule",
+      "description": "Graphite pill centred in the chat header while the agent works: hippo, action, timer, stop.",
+      "html": "<div class=\"ds-capsule\" role=\"status\"><svg viewBox=\"0 0 64 64\" width=\"20\" height=\"20\"><ellipse cx=\"32\" cy=\"36\" rx=\"22\" ry=\"18\" fill=\"#3DDC97\"/><circle cx=\"23\" cy=\"27\" r=\"2.1\" fill=\"#0F1112\"/><circle cx=\"41\" cy=\"27\" r=\"2.1\" fill=\"#0F1112\"/></svg><span class=\"ds-capsule-label\">Думает…</span><time class=\"ds-capsule-time\">12 с</time><button class=\"ds-capsule-stop\" aria-label=\"Остановить агента\"><svg viewBox=\"0 0 16 16\" width=\"12\" height=\"12\"><rect x=\"4\" y=\"4\" width=\"8\" height=\"8\" rx=\"1.5\" fill=\"currentColor\"/></svg></button></div>",
+      "css": ".ds-capsule { display: inline-flex; align-items: center; gap: 9px; height: 32px; max-width: min(460px, 46vw); padding: 5px 6px 5px 10px; border: 1px solid var(--capsule-line, transparent); border-radius: 999px; background: var(--capsule, #1d1d1f); color: var(--capsule-text, #f5f5f7); box-shadow: 0 2px 6px var(--shadow-soft, rgb(0 0 0 / 6%)), 0 10px 28px var(--shadow, rgb(0 0 0 / 10%)); font: calc(12.5px * var(--font-scale, 1))/20px var(--font, system-ui); white-space: nowrap; animation: ds-capsule-in .32s cubic-bezier(.2, .9, .3, 1.2) both; } .ds-capsule-label { min-width: 0; overflow: hidden; text-overflow: ellipsis; } .ds-capsule-time { opacity: .62; font-variant-numeric: tabular-nums; } .ds-capsule-stop { display: grid; width: 24px; height: 24px; place-items: center; border: 0; border-radius: 50%; background: rgb(255 255 255 / 12%); color: inherit; cursor: pointer; } .ds-capsule-stop:hover { background: rgb(255 255 255 / 22%); } .ds-capsule-stop:focus-visible { outline: 1px solid var(--mint, #3ddc97); outline-offset: 2px; } @keyframes ds-capsule-in { from { opacity: 0; transform: translateY(-8px) scale(.94); } to { opacity: 1; transform: none; } } @media (prefers-reduced-motion: reduce) { .ds-capsule { animation: none; } }"
+    },
+    {
+      "name": "Result Card",
+      "kind": "card",
+      "refersTo": "result-card",
+      "description": "Changed page with a 148px 16:10 thumbnail that opens it in the app's browser.",
+      "html": "<div class=\"ds-result\"><button class=\"ds-result-page\" aria-label=\"Открыть index.html в браузере приложения\"><span>Горная гонка</span></button><div class=\"ds-result-head\"><strong>index.html</strong><span class=\"ds-result-delta\"><span class=\"ds-add\">+4</span> <span class=\"ds-remove\">−0</span></span></div><div class=\"ds-result-actions\"><button class=\"ds-result-primary\">Открыть страницу</button><button class=\"ds-result-chip\">Показать в проводнике</button></div></div>",
+      "css": ".ds-result { display: grid; grid-template-columns: 148px minmax(0, 1fr); column-gap: 14px; align-items: start; max-width: 504px; padding: 8px; border: 1px solid var(--line, #e3e3e8); border-radius: 8px; background: var(--subtle-surface, #f5f5f7); color: var(--text, #1d1d1f); font: calc(14px * var(--font-scale, 1)) var(--font, system-ui); } .ds-result > :not(.ds-result-page) { grid-column: 2; } .ds-result-page { grid-row: 1 / span 2; display: grid; place-items: center; width: 148px; aspect-ratio: 16 / 10; padding: 0; border: 1px solid var(--line, #e3e3e8); border-radius: 10px; background: linear-gradient(#8ec5f0 55%, #3f8a3f 55%); font-size: 10px; cursor: pointer; transition: transform .18s cubic-bezier(.2, .8, .3, 1), box-shadow .18s; } .ds-result-page:hover { transform: translateY(-1px); box-shadow: 0 6px 18px var(--shadow-soft, rgb(0 0 0 / 6%)); } .ds-result-page:focus-visible { outline: 1px solid var(--mint, #0b7d4e); outline-offset: 2px; } .ds-result-head { display: flex; gap: 6px; align-items: center; } .ds-result-head strong { font-weight: 500; } .ds-result-delta { margin-left: auto; font-size: 12px; } .ds-add { color: var(--add, #276948); } .ds-remove { color: var(--remove, #9a4e56); } .ds-result-actions { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 5px; } .ds-result-primary { min-height: 28px; padding: 0 12px; border: 0; border-radius: 8px; background: var(--mint-fill, #3ddc97); color: var(--on-mint-fill, #08331f); font: 500 calc(13px * var(--font-scale, 1)) var(--font, system-ui); cursor: pointer; } .ds-result-primary:hover { filter: brightness(1.06); } .ds-result-chip { min-height: 28px; padding: 0 8px; border: 0; border-radius: 8px; background: var(--chip, #f2f2f5); color: var(--secondary, #6e6e73); font: calc(12.5px * var(--font-scale, 1)) var(--font, system-ui); cursor: pointer; } .ds-result-chip:hover { background: var(--hover, rgb(0 0 0 / 5%)); color: var(--text, #1d1d1f); }"
+    },
+    {
+      "name": "Menu",
+      "kind": "custom",
+      "refersTo": "menu",
+      "description": "Popover list (model picker, project menu) with mint-wash highlight and «Показать ещё» link.",
+      "html": "<div class=\"ds-menu\" role=\"menu\"><button class=\"ds-menu-option\" role=\"menuitem\">Переместить выше<kbd>Alt+↑</kbd></button><button class=\"ds-menu-option\" role=\"menuitem\">Переместить ниже<kbd>Alt+↓</kbd></button><button class=\"ds-menu-more\">Показать ещё</button></div>",
+      "css": ".ds-menu { display: grid; width: 260px; padding: 8px; border: 1px solid var(--line, #e3e3e8); border-radius: 12px; background: var(--menu, #fff); box-shadow: 0 12px 32px var(--shadow, rgb(0 0 0 / 10%)); } .ds-menu-option { display: flex; align-items: center; min-height: 32px; padding: 4px 8px; border: 0; border-radius: 8px; background: none; color: var(--text, #1d1d1f); font: calc(13px * var(--font-scale, 1)) var(--font, system-ui); text-align: left; cursor: pointer; } .ds-menu-option:hover, .ds-menu-option:focus-visible { outline: none; background: var(--mint-hover, #e3f6ec); } .ds-menu-option kbd { margin-left: auto; padding-left: 12px; color: var(--muted, #737378); font: inherit; font-size: calc(11.5px * var(--font-scale, 1)); } .ds-menu-more { padding: 6px 8px; border: 0; background: none; color: var(--mint, #0b7d4e); font: calc(12px * var(--font-scale, 1)) var(--font, system-ui); text-align: left; cursor: pointer; } .ds-menu-more:hover { text-decoration: underline; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Native Workbench",
+    "overview": "vsemkod should read as a native app of the OS it runs on: system type, calm near-white (or near-black) ground, a mint-grey sidebar, hairline separators, and nothing that looks like a web page or a terminal. The agent's activity is not a scrolling transcript. It is one living graphite capsule in the chat header (hippo, current action, timer, stop), and the finished work arrives as a result card with a page preview.\n\nDensity is desktop-normal: 13px controls, 15px reading text, a 760px chat column, 32px hit rows. Personality comes from the hippo mascot and the mint accent; the chrome stays quiet. Light and dark are both first-class: every color is a theme variable, and both themes are reviewed.\n\nNative window material (Mica / vibrancy) is deliberately deferred: it could not be verified on the owner's Windows 10 machine, so a solid mint-grey sidebar ships. Do not add it without testing on Windows 11 and macOS.",
+    "keyCharacteristics": [
+      "System font stacks only; no bundled or web fonts.",
+      "One mint fill for primary action, selection tint and live state.",
+      "Graphite capsule for live agent state; result card with page thumbnail for output.",
+      "Flat surfaces with hairlines; soft shadows only on floating layers.",
+      "All sizes multiplied by `--font-scale`; all motion stops under reduced motion.",
+      "CSS and inline SVG only; the client stays light."
+    ],
+    "rules": [
+      { "name": "The One Mint Fill Rule", "body": "`--mint-fill` with `--on-mint-fill` is the single filled accent: primary action, selection, live state. Secondary actions are neutral chips (`--chip`), never a second green button.", "section": "colors" },
+      { "name": "The Two Mints Rule", "body": "Fill with `--mint-fill`; write with `--mint`. In light theme they differ (bright fill, dark readable green); swapping them breaks contrast.", "section": "colors" },
+      { "name": "The Font Scale Rule", "body": "Every font size is written `calc(Npx * var(--font-scale, 1))`. A raw px size ignores the user's scale setting and is a bug.", "section": "typography" },
+      { "name": "The System Face Rule", "body": "No `@font-face`, no web fonts, no bundled Apple fonts. Numbers that tick (timer, tokens/s, counts) use `font-variant-numeric: tabular-nums`.", "section": "typography" },
+      { "name": "The Float-Only Shadow Rule", "body": "If it does not float above the page (composer, popover, dialog, toast, capsule) or respond to hover, it has no shadow.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do use theme variables for every color and check both light and dark.",
+      "Do write sizes as `calc(Npx * var(--font-scale, 1))`.",
+      "Do keep mint fills to primary action, selection and live state; use `--mint` for green text and strokes.",
+      "Do show live agent state in the graphite capsule and results as cards; keep the log collapsed and quiet.",
+      "Do add motion only in CSS/SVG and give every animation a `prefers-reduced-motion` off switch.",
+      "Do write UI copy in plain Russian, sentence case, with «ёлочки» quotes."
+    ],
+    "donts": [
+      "Don't bundle fonts or load web fonts; SF and SF Symbols cannot ship on Windows/Linux.",
+      "Don't add a second filled accent color or put white text on mint.",
+      "Don't add Mica/vibrancy/translucent window material until it is verified on real Windows 11 and macOS.",
+      "Don't add heavy UI frameworks, icon fonts, raster icon sets or large assets; icons are inline SVG.",
+      "Don't shadow flat in-page surfaces; shadows are for floating layers only.",
+      "Don't put speed, token counts or model names in the live capsule; they live in the status line."
+    ]
+  }
+}

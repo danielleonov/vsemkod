@@ -83,6 +83,7 @@ async function modelsFor(provider: Pick<Provider, "id"> & Partial<Pick<Provider,
   const custom = customProviderIdSchema.safeParse(provider.id).success;
   for (const item of data.data) {
     if (typeof item?.id !== "string" || !custom && !chatModel(provider.id, item.id, item.capabilities) ||
+      !custom && Array.isArray(item.supported_parameters) && !item.supported_parameters.includes("tools") ||
       freeOnly && !isFreeModel(provider, item)) continue;
     const result = remoteModelsSchema.element.safeParse({
       id: item.id, name: item.display_name || item.name || item.id,

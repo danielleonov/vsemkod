@@ -14,6 +14,8 @@ import { applyFileChanges } from "./revert-files";
 import { engineConfig } from "./config";
 import { EngineAdapter, type EngineModel } from "./adapter";
 import { TurnQueue } from "./turn-queue";
+import { accessAllows } from "./access";
+import type { AccessMode } from "../../shared/workspace";
 
 const changeSchema = z.object({
   file: z.string(), patch: z.string(), additions: z.number(), deletions: z.number(),
@@ -55,7 +57,7 @@ export class EngineService {
   private target?: { url: string; authorization: string };
   private starting?: Promise<EngineAdapter>;
   private queue = new TurnQueue();
-  private active = new Map<string, { stopRequested: boolean; pending: Map<string, Permission>; approvals: Approval[]; saves: Promise<unknown> }>();
+  private active = new Map<string, { stopRequested: boolean; access: AccessMode; unattended: boolean; pending: Map<string, Permission>; approvals: Approval[]; saves: Promise<unknown> }>();
   private catalogVersion?: string;
   private configuredModels = new Set<string>();
   private authorizing = 0;
@@ -99,7 +101,7 @@ export class EngineService {
       return { changes: (await this.history(sessionId, directory)).changes, turnChanges: [], stopped: true };
     }
     const startup = this.ready();
-    const turn = { stopRequested: false, pending: new Map<string, Permission>(), approvals: [] as Approval[], saves: Promise.resolve() as Promise<unknown> };
+    const turn = { stopRequested: false, access: options.access ?? "ask" as AccessMode, unattended: !!options.unattended, pending: new Map<string, Permission>(), approvals: [] as Approval[], saves: Promise.resolve() as Promise<unknown> };
     this.active.set(sessionId, turn);
     this.emit({ type: "turn-status", sessionId, status: "working" });
     const path = this.sessionFile(sessionId, "diffs");
@@ -119,7 +121,7 @@ export class EngineService {
         if (event.type === "permission") {
           const permission = event.permission;
           turn.pending.set(permission.id, permission);
-          const allowed = permission.resources.length > 0 && permission.resources.every(resource =>
+          const allowed = !turn.unattended && accessAllows(turn.access, permission) || permission.resources.length > 0 && permission.resources.every(resource =>
             turn.approvals.some(approval => approval.action === permission.action && approval.patterns.some(pattern => matches(pattern, resource))));
           if (allowed) {
             void client.answer(sessionId, permission.id, "once").catch(() => {
@@ -237,6 +239,17 @@ export class EngineService {
       await write;
     }
     await this.client.answer(sessionId, id, decision === "always" ? "once" : decision);
+  }
+
+  /** Режим доступа сменили посреди ответа: новые правила действуют сразу, а уже заданные вопросы, которые режим разрешает, закрываются сами. */
+  async setAccess(sessionId: string, mode: AccessMode) {
+    const turn = this.active.get(sessionId);
+    const client = this.client;
+    if (!turn || !client || turn.unattended) return;
+    turn.access = mode;
+    await client.setAccess(sessionId, mode, this.settings().webSearch).catch(() => {});
+    await Promise.all([...turn.pending.values()].filter(permission => accessAllows(mode, permission))
+      .map(permission => client.answer(sessionId, permission.id, "once").catch(() => {})));
   }
 
   async stop(sessionId: string) {

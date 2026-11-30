@@ -31,6 +31,27 @@ export function turnContent(parts: AgentPart[], live: boolean, end?: TurnEnd) {
     seconds: end?.seconds ?? work.reduce((total, part) => total + (part.kind === "reasoning" ? part.seconds ?? 0 : 0), 0) };
 }
 
+type ToolPart = Extract<AgentPart, { kind: "tool" }>;
+
+/**
+ * Подряд идущие одинаковые проверки («Проверил *.html» десять раз) — одна строка со счётчиком.
+ * Правки не склеиваются: у каждой свой дифф.
+ */
+export function mergeRepeats(parts: AgentPart[]): (AgentPart | (ToolPart & { repeats: number }))[] {
+  const merged: (AgentPart | (ToolPart & { repeats: number }))[] = [];
+  for (const part of parts) {
+    const previous = merged.at(-1);
+    if (part.kind === "tool" && !part.diff && part.status !== "running" && previous?.kind === "tool" && !previous.diff &&
+        previous.tool === part.tool && previous.target === part.target && previous.status === part.status) {
+      merged[merged.length - 1] = { ...previous, repeats: ("repeats" in previous ? previous.repeats : 1) + 1 };
+    } else merged.push(part);
+  }
+  return merged;
+}
+
+/** Пока агент работает, видны последние шаги; ранние свёрнуты в одну строку. */
+export const liveVisibleSteps = 4;
+
 export function duration(seconds: number) {
   const total = Math.floor(Math.max(0, seconds));
   const minutes = Math.floor(total / 60);

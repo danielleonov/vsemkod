@@ -2,7 +2,7 @@ import type { ReplySpeed } from "./api";
 
 export function replySpeed(output: number, reasoning: number, start: number, first: number | undefined, end: number): ReplySpeed | undefined {
   if (first === undefined || ![output, reasoning, start, first, end].every(Number.isFinite) ||
-    output < 0 || reasoning < 0 || first < start || end <= first || output + reasoning <= 0) return;
+    output < 0 || reasoning < 0 || first < start || end - first < 500 || output + reasoning <= 0) return;
   return { tokensPerSecond: (output + reasoning) * 1000 / (end - first), firstTokenMs: first - start };
 }
 

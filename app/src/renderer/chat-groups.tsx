@@ -6,12 +6,13 @@ import { chatStatusLabel, type ChatStatus } from "./turns";
 import { folderName } from "../shared/workspace";
 
 export function ChatGroups({ sessions, projects, selectedProject, query, active, running, expand, addProject, selectProject, start,
-  openProject, removeProject, open, perform, tasks }: {
+  openProject, removeProject, reorderProjects, open, perform, tasks }: {
   sessions: Conversation[]; projects: string[]; selectedProject: string; query: string; active?: string;
   tasks?: string[];
   running: Record<string, ChatStatus>; expand?: { directory: string };
   addProject: () => void; selectProject: (directory: string) => void; start: (directory: string) => void;
   openProject?: (directory: string) => void; removeProject?: (directory: string) => void;
+  reorderProjects?: (order: string[]) => void;
   open: (chat: Conversation) => void; perform: (chat: Conversation, action: ChatAction) => Promise<void>;
 }) {
   const [menu, setMenu] = useState("");
@@ -20,6 +21,22 @@ export function ChatGroups({ sessions, projects, selectedProject, query, active,
   const [renaming, setRenaming] = useState("");
   const [title, setTitle] = useState("");
   const [collapsed, setCollapsed] = useState<string[]>([]);
+  const [dragging, setDragging] = useState("");
+  const [drop, setDrop] = useState<{ directory: string; after: boolean }>();
+  const canReorder = !!reorderProjects && !query.trim() && projects.length > 1;
+  function move(directory: string, target: string, after: boolean) {
+    if (!reorderProjects || directory === target) return;
+    const rest = projects.filter(path => path !== directory);
+    const index = rest.indexOf(target);
+    if (index < 0) return;
+    rest.splice(after ? index + 1 : index, 0, directory);
+    reorderProjects(rest);
+  }
+  function shift(directory: string, step: -1 | 1) {
+    const index = projects.indexOf(directory);
+    const target = projects[index + step];
+    if (target) move(directory, target, step > 0);
+  }
   useEffect(() => { if (expand) setCollapsed(value => value.filter(path => path !== expand.directory)); }, [expand]);
   const filtered = sessions.filter(item => projects.includes(item.worktree?.origin ?? item.directory) && item.title.toLocaleLowerCase("ru").includes(query.trim().toLocaleLowerCase("ru")));
   const groups = new Map<string, Conversation[]>(query.trim() ? [] : projects.map(path => [path, []]));
@@ -98,10 +115,41 @@ export function ChatGroups({ sessions, projects, selectedProject, query, active,
         setCollapsed(value => value.filter(path => path !== directory));
         start(directory);
       };
-      return <section className="chat-group" key={directory}>
-        <header data-selected={selectedProject === directory || undefined}>
+      const index = projects.indexOf(directory);
+      return <section className="chat-group" key={directory}
+        data-dragging={dragging === directory || undefined}
+        data-drop={drop?.directory === directory ? (drop.after ? "after" : "before") : undefined}
+        onDragOver={canReorder && dragging ? event => {
+          event.preventDefault();
+          event.dataTransfer.dropEffect = "move";
+          const box = event.currentTarget.getBoundingClientRect();
+          const after = event.clientY > box.top + Math.min(box.height, 34) / 2;
+          if (drop?.directory !== directory || drop.after !== after) setDrop({ directory, after });
+        } : undefined}
+        onDragLeave={event => { if (!event.currentTarget.contains(event.relatedTarget as Node)) setDrop(value => value?.directory === directory ? undefined : value); }}
+        onDrop={canReorder ? event => {
+          event.preventDefault();
+          if (dragging && drop) move(dragging, drop.directory, drop.after);
+          setDragging(""); setDrop(undefined);
+        } : undefined}>
+        <header data-selected={selectedProject === directory || undefined} draggable={canReorder || undefined}
+          title={canReorder ? "Перетащите, чтобы поменять порядок" : undefined}
+          onDragStart={canReorder ? event => {
+            event.dataTransfer.effectAllowed = "move";
+            event.dataTransfer.setData("text/plain", name);
+            setDragging(directory);
+          } : undefined}
+          onDragEnd={() => { setDragging(""); setDrop(undefined); }}>
           <button type="button" className="sidebar-row group-name" aria-current={selectedProject === directory ? "true" : undefined}
-            aria-expanded={expanded} title={directory} onClick={() => {
+            aria-expanded={expanded} title={directory} aria-keyshortcuts={canReorder ? "Alt+ArrowUp Alt+ArrowDown" : undefined}
+            onKeyDown={canReorder ? event => {
+              if (!event.altKey || (event.key !== "ArrowUp" && event.key !== "ArrowDown")) return;
+              event.preventDefault();
+              shift(directory, event.key === "ArrowUp" ? -1 : 1);
+              const button = event.currentTarget;
+              requestAnimationFrame(() => button.focus());
+            } : undefined}
+            onClick={() => {
               selectProject(directory);
               setCollapsed(value => expanded ? [...value, directory] : value.filter(path => path !== directory));
             }}><Icon name="chevron" className="project-chevron" /><Icon name="folder" /><span>{name}</span></button>
@@ -114,6 +162,10 @@ export function ChatGroups({ sessions, projects, selectedProject, query, active,
           {menu === projectMenu && <div className="chat-menu model-panel">
             <button type="button" className="model-option" onClick={create}>Новый чат</button>
             {openProject && <button type="button" className="model-option" onClick={() => { setMenu(""); openProject(directory); }}>{openFolderLabel}</button>}
+            {canReorder && index > 0 && <button type="button" className="model-option" onClick={() => { setMenu(""); shift(directory, -1); }}>
+              Переместить выше<kbd>Alt+↑</kbd></button>}
+            {canReorder && index < projects.length - 1 && <button type="button" className="model-option" onClick={() => { setMenu(""); shift(directory, 1); }}>
+              Переместить ниже<kbd>Alt+↓</kbd></button>}
             {removeProject && <button type="button" className="model-option" disabled={blocked} title={blocked ? "Сначала остановите агента" : undefined}
               onClick={() => { setMenu(""); removeProject(directory); }}>Убрать из списка</button>}
           </div>}

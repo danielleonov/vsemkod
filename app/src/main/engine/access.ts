@@ -13,3 +13,10 @@ export function sessionAccess(mode: AccessMode, webSearch = false) {
   ];
   return { agent: readonly ? "plan" : "build", permissions: [...permissions, rule("websearch", webSearch ? "allow" : "deny")] };
 }
+
+/** Разрешает ли режим запрос, который движок уже задал: режим переключили посреди ответа, ждать конца хода не нужно. */
+export function accessAllows(mode: AccessMode, permission: { action: string; resources: string[] }) {
+  if (mode === "full") return true;
+  if (mode !== "edit" || permission.action !== "edit") return false;
+  return permission.resources.every(resource => !/^(?:\.\.(?:[\\/]|$)|[\\/]|[a-z]:)/i.test(resource));
+}

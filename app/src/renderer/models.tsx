@@ -3,7 +3,7 @@ import { activeOffers, rankedModels, uncensoredModel, visibleFreeModel } from ".
 import { compareByBenchmark, type Benchmarks } from "../shared/benchmarks";
 import type { CatalogState, ModelLatency, ModelSpeed } from "../shared/api";
 import type { Model, Provider } from "../shared/catalog-schema";
-import { isUncensored, personalKind } from "../shared/model-tags";
+import { featuredModels, isUncensored, personalKind } from "../shared/model-tags";
 import type { PersonalKind, PersonalModel } from "../shared/providers";
 import { modelDisplayName } from "../shared/usage";
 import { catalogConnection, type Connection } from "./connections";
@@ -86,6 +86,7 @@ export function ModelPicker({ selected, catalog, options, personal, zen, auto, l
   const [query, setQuery] = useState("");
   const [tab, setTab] = useState<Tab>(storedTab);
   const [reasoning, setReasoning] = useState(false);
+  const [expanded, setExpanded] = useState<ReadonlySet<string>>(new Set());
   const [height, setHeight] = useState(600);
 
   function close(focus = true) {
@@ -169,7 +170,7 @@ export function ModelPicker({ selected, catalog, options, personal, zen, auto, l
     uncensored: uncensoredConnected.length + uncensoredLocked.length, own: own.length + zenEntries.length
   };
 
-  type Section = { key: string; title?: string; kind?: string; rows: Entry[]; note?: string };
+  type Section = { key: string; title?: string; kind?: string; rows: Entry[]; note?: string; hidden?: number };
   let sections: Section[];
   if (term) {
     sections = [
@@ -202,7 +203,15 @@ export function ModelPicker({ selected, catalog, options, personal, zen, auto, l
       if (!groups.has(key)) groups.set(key, { key, title: provider.name, kind: kindLabels[kind], rows: [] });
       groups.get(key)!.rows.push(entry);
     }
-    sections = [...groups.values()].map(group => ({ ...group, rows: group.rows.sort((a, b) => byName.compare(a.name, b.name)) }));
+    // У агрегатора бывают сотни моделей: показываем сильные для кода, остальные — по кнопке или поиском.
+    sections = [...groups.values()].map(group => {
+      const rows = group.rows.sort((a, b) => byName.compare(a.name, b.name));
+      if (rows.length <= 12 || expanded.has(group.key)) return { ...group, rows };
+      const short = featuredModels(rows);
+      const current = rows.find(entry => entry.id === selected);
+      const visible = current && !short.includes(current) ? [current, ...short] : short.length ? short : rows.slice(0, 8);
+      return { ...group, rows: visible, hidden: rows.length - visible.length };
+    });
     sections.push({ key: "zen", title: "OpenCode Zen", rows: zenEntries });
   }
   sections = sections.filter(section => section.rows.length);
@@ -327,6 +336,10 @@ export function ModelPicker({ selected, catalog, options, personal, zen, auto, l
               {(tab === "free" || term) && <span className="picker-section-count">{section.rows.length}</span>}</h2>}
             {section.note && <p className="picker-note">{section.note}</p>}
             <ul className="model-list">{section.rows.map(entry => row(entry, section.key))}</ul>
+            {!!section.hidden && <button type="button" className="subtle picker-more"
+              onClick={() => setExpanded(keys => new Set([...keys, section.key]))}>
+              Все модели {section.title} · ещё {section.hidden}
+            </button>}
           </section>)}
           {!first && empty()}
           {tab === "free" && !term && <p className="picker-note">Показаны модели не слабее GPT-5 по рейтингу Artificial Analysis. Без цензуры — в своей вкладке.</p>}

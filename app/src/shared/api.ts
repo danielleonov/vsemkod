@@ -151,11 +151,15 @@ export interface DesktopApi {
   clipboardKey?(provider: KeyId): Promise<string | undefined>;
   fileStat?(directory: string, path: string): Promise<FileInfo | null>;
   filePreview?(directory: string, path: string): Promise<FilePreview>;
+  /** Снимок HTML-страницы проекта для карточки результата (JPEG data URL) или null. */
+  fileThumbnail?(directory: string, path: string): Promise<string | null>;
   fileAction?(directory: string, path: string, action: FileAction): Promise<void>;
   projectOpen?(directory: string): Promise<void>;
   /** Создать проект из шаблона в папке по умолчанию; возвращает путь новой папки. */
   createFromTemplate?(templateId: string, name: string): Promise<string>;
   projectRemove?(directory: string): Promise<void>;
+  /** Новый порядок проектов в боковой панели; возвращает сохранённый список. */
+  projectReorder?(order: string[]): Promise<string[]>;
   routerStats?(): Promise<RouterStats>;
   worktreeCreate?(origin: string, title: string): Promise<{ directory: string; worktree: Worktree }>;
   worktreeInfo?(directory: string): Promise<Worktree | null>;
@@ -196,6 +200,8 @@ export interface DesktopApi {
   history(sessionId: string): Promise<ChatHistory>;
   send(sessionId: string, text: string, modelId: string, files: string[], options?: TurnOptions): Promise<{ changes: FileChange[]; stopped?: boolean }>;
   stop(sessionId: string): Promise<void>;
+  /** Сменить режим доступа идущего ответа. */
+  setAccess(sessionId: string, mode: AccessMode): Promise<void>;
   answer(sessionId: string, id: string, decision: PermissionDecision): Promise<void>;
   chooseDirectory(): Promise<string | null>;
   chooseFiles(directory: string): Promise<Attachment[]>;

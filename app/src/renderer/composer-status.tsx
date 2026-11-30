@@ -285,11 +285,11 @@ export function ComposerStatus({ state, providerId, usage, capacity, speed, typi
       tip={cacheText + " запроса взято из кэша провайдера — так быстрее и экономнее для квоты. Кэш держится, пока вы работаете с той же моделью."}>
       <Icon name="cache" /><span>Кэш {cacheText}</span>
     </Metric>}
-    {usage && capacity && percent !== undefined && <>
+    {usage && capacity && percent !== undefined && percent >= 50 && <>
       <Metric kind="context" expanded={open === "context"} panel={contextId}
-        tip={percent + "% окна модели занято: " + compact.format(used) + " из " + compact.format(capacity) + " токенов. Нажмите для подробностей."}
+        tip={"Модель помнит этот чат на " + percent + "%. Когда память заполнится, старые сообщения сожмутся в краткое содержание — нажмите, чтобы сжать сейчас или узнать подробности."}
         toggle={button => toggle("context", button)}>
-        <Ring percent={percent} /><span><span className="sr-only">Контекст </span>{percent}%</span>
+        <Ring percent={percent} /><span>Память чата {percent}%</span>
       </Metric>
     </>}
     {open === "context" && <ContextPanel id={contextId} usage={usage ?? { input: 0, output: 0, reasoning: 0, cache: { read: 0, write: 0 } }}

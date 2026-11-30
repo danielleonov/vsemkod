@@ -89,11 +89,11 @@ function FileMenu({ state, files, close }: { state: MenuState; files: ChatFiles;
     };
   }, []);
   const items: { label: string; run: () => void; group?: boolean }[] = [
-    { label: "Открыть в панели", run: () => files.preview(reference) },
-    ...info.canOpen ? [{ label: "Открыть в приложении", run: () => perform(files, reference.path, "open") }] : [],
+    { label: info.html ? "Показать код" : "Открыть в панели", run: () => files.preview(reference) },
+    ...info.canOpen ? [{ label: "Открыть в редакторе", run: () => perform(files, reference.path, "open") }] : [],
     ...(info.html || info.svg) && files.openBrowser
       ? [{ label: "Открыть в браузере приложения", run: () => files.openBrowser?.(projectFileUrl(info.path)) }] : [],
-    ...info.html && info.canOpen ? [{ label: "Открыть во внешнем браузере", run: () => perform(files, reference.path, "browser") }] : [],
+    ...info.html && info.canOpen ? [{ label: "Открыть в обычном браузере", run: () => perform(files, reference.path, "browser") }] : [],
     { label: revealLabel, run: () => perform(files, reference.path, "reveal"), group: true },
     { label: "Копировать путь", run: () => void api.copyText(info.path).catch(files.onError) }
   ];
@@ -187,26 +187,44 @@ export function LocalImage({ files, reference, alt }: { files: ChatFiles; refere
   </>;
 }
 
+/** Превью страницы, которую собрал агент: новичок видит результат, не открывая файл. */
+function usePageThumbnail(files: ChatFiles, path: string, info: FileInfo | null | undefined, change?: FileChange) {
+  const [thumbnail, setThumbnail] = useState<string | null>();
+  const version = change ? change.additions + "/" + change.deletions : "";
+  useEffect(() => {
+    if (!info?.html || !api.fileThumbnail) return;
+    let current = true;
+    void api.fileThumbnail(files.directory, path).then(image => { if (current) setThumbnail(image); }, () => { if (current) setThumbnail(null); });
+    return () => { current = false; };
+  }, [files.directory, path, info?.html, version]);
+  return thumbnail;
+}
+
 function ChangedFile({ path, line, change, files }: { path: string; line?: number; change?: FileChange; files: ChatFiles }) {
   const info = useFileInfo(files, path);
   const image = useImage(files, path, info);
+  const thumbnail = usePageThumbnail(files, path, info, change);
   const menu = useFileMenu(files);
   if (!change && !info) return null;
   const name = info?.name ?? path.split(/[\\/]/).at(-1) ?? path;
   const open = () => files.preview({ path, line });
-  return <li className="turn-file" onContextMenu={event => menu.open(event, { path, line }, info)}>
+  return <li className="turn-file" data-page={info?.html || undefined} onContextMenu={event => menu.open(event, { path, line }, info)}>
+    {info?.html && <button type="button" className="turn-file-page" aria-label={"Открыть " + name + " в браузере приложения"}
+      title="Открыть в браузере приложения" disabled={!files.openBrowser}
+      onClick={() => files.openBrowser?.(projectFileUrl(info.path))}>
+      {thumbnail ? <img src={thumbnail} alt={"Превью " + name} /> : <span className="turn-file-page-empty" aria-hidden="true"><Icon name="globe" /></span>}
+    </button>}
     <div className="turn-file-heading" title={info?.path ?? path}>
       <Icon name={fileIcon(name, info?.image)} /><strong>{name}</strong>
       {change && <span className="delta"><span className="add">+{change.additions}</span><span className="remove">−{change.deletions}</span></span>}
     </div>
     {image && <button className="turn-file-image checkerboard" type="button" aria-label={"Просмотр " + name} onClick={open}><img src={image} alt={name} /></button>}
     {info && <div className="turn-file-actions">
-      {info.canOpen && <button type="button" className="composer-control" onClick={open}>Открыть</button>}
-      <button type="button" className="composer-control" onClick={() => perform(files, path, "reveal")}>Показать в папке</button>
-      {info.html && <>
-        {files.openBrowser && <button type="button" className="small-button" onClick={() => files.openBrowser?.(projectFileUrl(info.path))}>Открыть в браузере приложения</button>}
-        <button type="button" className="composer-control" onClick={() => perform(files, path, "browser")}>{files.openBrowser ? "Во внешнем" : "Открыть в браузере"}</button>
-      </>}
+      {info.html && files.openBrowser
+        ? <button type="button" className="small-button" onClick={() => files.openBrowser?.(projectFileUrl(info.path))}>Открыть страницу</button>
+        : info.html ? <button type="button" className="small-button" onClick={() => perform(files, path, "browser")}>Открыть страницу</button>
+        : <button type="button" className="composer-control" onClick={open}>Открыть</button>}
+      <button type="button" className="composer-control" onClick={() => perform(files, path, "reveal")}>{revealLabel}</button>
       <button type="button" className="composer-control turn-file-more" aria-label={"Действия файла " + name} aria-haspopup="menu" aria-expanded={menu.active}
         onClick={event => menu.open(event, { path, line }, info)}><Icon name="more" /></button>
     </div>}

@@ -3,7 +3,7 @@ import { mkdtemp, rm } from "node:fs/promises";
 import { createServer } from "node:http";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { expect, test, vi } from "vitest";
+import { describe, expect, it, test, vi } from "vitest";
 import bundled from "../resources/catalog.json";
 import { FileKeys } from "../src/cli/file-keys";
 import { ConnectService } from "../src/main/connect-service";
@@ -138,4 +138,22 @@ test.skip("Cloudflare сохраняет Account ID и роутит через O
     await new Promise<void>(resolve => server.close(() => resolve()));
     await rm(dir, { recursive: true, force: true });
   }
+});
+
+describe("короткий список моделей большого поставщика", () => {
+  it("берёт сильные модели для кода, по две на семейство, без мелких вариантов", async () => {
+    const { featuredModels } = await import("../src/shared/model-tags");
+    const ids = ["aion-labs/aion-3.0", "anthropic/claude-sonnet-4.5", "anthropic/claude-sonnet-4.6", "anthropic/claude-opus-4.6",
+      "anthropic/claude-3-haiku", "openai/gpt-5-nano", "openai/gpt-5.2", "openai/gpt-5.2-codex", "openai/gpt-5.1",
+      "google/gemini-3-pro-preview", "google/gemini-3-flash-image", "deepseek/deepseek-v4.1-flash", "qwen/qwen3-coder-480b-a35b",
+      "moonshotai/kimi-k3", "z-ai/glm-5.3", "meta-llama/llama-3.1-8b-instruct"];
+    const picked = featuredModels(ids.map(id => ({ id, name: id, upstreamId: id }))).map(model => model.id);
+    expect(picked).toHaveLength(8);
+    expect(picked.slice(0, 2)).toEqual(["anthropic/claude-sonnet-4.6", "anthropic/claude-sonnet-4.5"]);
+    expect(picked).toContain("openai/gpt-5.2-codex");
+    expect(picked).toContain("google/gemini-3-pro-preview");
+    expect(picked).not.toContain("openai/gpt-5-nano");
+    expect(picked).not.toContain("google/gemini-3-flash-image");
+    expect(picked).not.toContain("aion-labs/aion-3.0");
+  });
 });

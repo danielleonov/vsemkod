@@ -13,7 +13,7 @@ import type { ConnectService } from "../connect-service";
 import { ProviderHealth } from "./health";
 import { parseKeyCredits } from "./quotas";
 import { readReplyUsage } from "./reply-usage";
-import { CompletionStream, errorPrefix, responseChunks, sseFrames, writeChunk } from "./response-stream";
+import { CompletionStream, errorPrefix, providerNotice, replyText, responseChunks, sseFrames, writeChunk } from "./response-stream";
 import { ProviderSlots } from "./slots";
 
 type Route = Omit<Extract<ChatEvent, { type: "route" }>, "type">;
@@ -240,13 +240,24 @@ export class Router {
     return { groups, explicit, personal: false };
   }
 
+  /**
+   * Порядок источников одной модели: сначала тот, кто быстрее отдаст типичный ответ (~500 токенов).
+   * Без замеров источник считается средним (25 ток/с, 2,5 с до первого токена), поэтому медленный известный
+   * уступает непроверенному. Источник сессии держится ради кеша, пока он не медленнее лучшего в полтора раза.
+   */
   private preferred(candidates: Candidate[], sessionId?: string) {
     const health = this.options.health;
     const first = candidates[0];
-    const sticky = first && sessionId ? this.sticky.get(sessionId + "/" + first.modelId) : undefined;
+    const expected = new Map(candidates.map(candidate => [candidate,
+      (health.knownLatency(candidate.provider.id, candidate.upstreamId, candidate.modelId) ?? 2500) +
+      500_000 / (health.routeSpeed(candidate.provider.id, candidate.modelId) ?? 25)]));
+    const best = Math.min(...expected.values());
+    let sticky = first && sessionId ? this.sticky.get(sessionId + "/" + first.modelId) : undefined;
+    const held = candidates.find(candidate => candidate.provider.id === sticky);
+    if (held && expected.get(held)! > best * 1.5) sticky = undefined;
     return candidates.toSorted((a, b) => Number(b.provider.id === sticky) - Number(a.provider.id === sticky) ||
       health.routeFailures(a.provider.id, a.upstreamId) - health.routeFailures(b.provider.id, b.upstreamId) ||
-      health.routeLatency(a.provider.id, a.upstreamId, a.modelId) - health.routeLatency(b.provider.id, b.upstreamId, b.modelId));
+      expected.get(a)! - expected.get(b)!);
   }
 
   private async complete(res: ServerResponse, catalog: Catalog, body: Completion, signal: AbortSignal,
@@ -474,12 +485,23 @@ export class Router {
       const chunks = responseChunks(reader, first.value, deadline, stallMs);
       const contentType = response.headers.get("content-type");
       const isSse = body.stream === true && (!contentType || contentType.includes("text/event-stream"));
+      const notice = () => {
+        if (currentKey()) health.error(provider.id, upstreamId, "account", null);
+        return "quota" as const;
+      };
       if (isSse) {
         let opened = false;
         const restart = continuation && !stream.text;
+        const textStart = stream.text.length;
+        const held: string[] = [];
         for await (const frame of sseFrames(chunks)) {
           const output = stream.event(frame, continuation);
           if (!output) continue;
+          if (!opened && !stream.tools) {
+            const verdict = providerNotice(stream.text.slice(textStart));
+            if (verdict === "notice") return notice();
+            if (verdict === "maybe" && !stream.finished && !stream.done) { held.push(output); continue; }
+          }
           if (!opened) {
             markStarted(response, averageMs);
             if (continuation) nextStream();
@@ -489,8 +511,10 @@ export class Router {
             }
             opened = true;
           }
-          observe(true, Buffer.from(output));
-          await writeChunk(res, output, signal);
+          for (const piece of [...held.splice(0), output]) {
+            observe(true, Buffer.from(piece));
+            await writeChunk(res, piece, signal);
+          }
           if (stream.done) break;
         }
         if (!stream.finished && !stream.done) throw new Error("Поток ответа оборвался.");
@@ -499,6 +523,7 @@ export class Router {
         const buffers: Uint8Array[] = [];
         for await (const chunk of chunks) buffers.push(chunk);
         const result = Buffer.concat(buffers);
+        if (providerNotice(replyText(result)) === "notice") return notice();
         observe(false, result);
         markStarted(response, averageMs);
         if (!res.write(result)) await once(res, "drain", { signal });

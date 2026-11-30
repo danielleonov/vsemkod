@@ -99,7 +99,10 @@ function App() {
   const setDraft = (draft: string) => editView({ draft });
   const setFiles = (apply: Attachment[] | ((files: Attachment[]) => Attachment[])) =>
     updateView(viewId, state => ({ files: typeof apply === "function" ? apply(state.files) : apply }));
-  const setAccess = (access: AccessMode) => editView({ access });
+  const setAccess = (access: AccessMode) => {
+    editView({ access });
+    if (chat && isRunning(status)) void api.setAccess(chat.id, access).catch(() => {});
+  };
   const setVariant = (variant: string) => editView({ variant });
   const setModel = (model?: string) => editView({ model, provider: undefined });
   const setRouteProvider = (provider?: string) => editView({ provider });
@@ -388,7 +391,8 @@ function App() {
     chatViews.reset(homeId);
   }
 
-  const projectDirectories = [...new Set([chat?.worktree?.origin ?? directory, ...recentProjects,
+  // Порядок задаёт пользователь (перетаскиванием); выбранный проект не прыгает наверх.
+  const projectDirectories = [...new Set([...recentProjects, chat?.worktree?.origin ?? directory,
     ...sessions.map(item => item.worktree?.origin ?? item.directory), prefs?.directory]
     .filter((path): path is string => !!path && !hiddenProjects.includes(path)))];
 
@@ -1062,6 +1066,10 @@ function App() {
           }} start={path => void startChat(path)}
           openProject={api.projectOpen ? path => void api.projectOpen?.(path).catch(showError) : undefined}
           removeProject={api.projectRemove ? path => void removeProject(path) : undefined}
+          reorderProjects={api.projectReorder ? order => {
+            setRecentProjects(order);
+            void api.projectReorder!(order).then(setRecentProjects).catch(showError);
+          } : undefined}
           open={session => void openChat(session)} perform={changeChat} />
         <div className="sidebar-end">
           <UpdateRow ready={updateReady} downloading={updateProgress} busy={anyRunning}
@@ -1086,7 +1094,7 @@ function App() {
             openWizard={api.clipboardKey && (() => setWizard(true))}
             open={url => void api.openExternal(url).catch(showError)} onError={showError} onNotice={text => notify({ text })}
             onCatalog={setCatalog} exportAll={() => void exportChats()} />
-          : chat ? <Chat key={chat.id} hook={view.hook} title={chat.title} parts={parts} permissions={permissions} questions={questions} headerTools={headerTools} openBrowser={openBrowser} insertDraft={insertDraft}
+          : chat ? <Chat key={chat.id} hook={view.hook} stop={busy ? stop : undefined} title={chat.title} parts={parts} permissions={permissions} questions={questions} headerTools={headerTools} openBrowser={openBrowser} insertDraft={insertDraft}
             busy={busy || !!loadingChat || historyOnly} status={status} progress={progress} failure={failed && !(issueModel && firstSource) ? failed.message : undefined}
              directory={directory} preview={openPreview} onError={showError}
             retryFailed={() => retryFailed()} chooseModel={() => setModelMenu(value => value + 1)}
@@ -1104,7 +1112,7 @@ function App() {
           </Chat> : <main className="workspace workspace--home">
             <div className="home-panel-toggle">{headerTools}</div>
             <div className="home">
-              <HomeStart logo={logo} directory={directory} projects={projectDirectories} sessions={sessions}
+              <HomeStart directory={directory} projects={projectDirectories} sessions={sessions}
                 selectProject={path => {
                   setVisibleProject(path);
                   if (!activeChat.current && !cached.current[homeId]?.loading) { setDirectory(path); setFiles([]); }

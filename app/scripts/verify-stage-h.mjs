@@ -96,7 +96,7 @@ async function verify(theme) {
     const send = async text => { await composer.fill(text); await button("Отправить").click(); };
     await send(mainQuestion);
     await page.getByText(/Стартовая страница проекта готова/).waitFor();
-    await button("Открыть в браузере приложения").waitFor();
+    await button("Открыть страницу").waitFor();
     await button("Панели").click();
     await menu.getByText("Боковой чат", { exact: true }).waitFor();
     const menuBounds = await menu.boundingBox();
@@ -130,7 +130,7 @@ async function verify(theme) {
     await composer.fill("");
     await button("Открыть в приложении", answer).click();
     const address = page.getByRole("textbox", { name: "Адрес страницы" });
-    await button("Открыть в браузере приложения").click();
+    await button("Открыть страницу").click();
     await page.waitForFunction(() => document.querySelector(".browser-address input")?.value.endsWith("/index.html"));
     assert((await address.inputValue()).startsWith("file:"));
     await page.getByRole("button", { name: /● 2 ошибки/ }).waitFor();

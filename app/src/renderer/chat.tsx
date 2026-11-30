@@ -7,11 +7,12 @@ import remarkGfm from "remark-gfm";
 import type { ChatPart, FileChange, FileInfo, Permission, PermissionDecision, Question, QuestionAnswer } from "../shared/api";
 import { fileReference, linkedFiles, linkFileReference, textFileReferences, type FileReference } from "../shared/file-links";
 import { FileChip, FileLink, LocalImage, TurnFiles, type ChatFiles } from "./chat-files";
+import { Hippo } from "./hippo";
 import { Icon } from "./icons";
 import { HookOutput } from "./automations";
 import type { ChatView } from "./chat-state";
 import { modelWaitState } from "../shared/model-wait";
-import { chatStatusLabel, duration, groupTurns, turnContent, type ChatStatus } from "./turns";
+import { chatStatusLabel, duration, groupTurns, liveVisibleSteps, mergeRepeats, turnContent, type ChatStatus } from "./turns";
 
 function external(event: React.MouseEvent<HTMLAnchorElement>, href?: string) {
   event.preventDefault();
@@ -38,7 +39,22 @@ export function Delta({ change }: { change: FileChange }) {
   </span>;
 }
 
-function Action({ part }: { part: Extract<ChatPart, { kind: "tool" }> }) {
+/** Что агент делает прямо сейчас — для капсулы: «Пишет index.html», «Читает game.js», «Запускает npm test». */
+function liveLabel(parts: ChatPart[]) {
+  const running = parts.findLast((part): part is Extract<ChatPart, { kind: "tool" }> => part.kind === "tool" && part.status === "running");
+  if (!running) return undefined;
+  const target = running.target.split(/[\\/]/).at(-1)?.slice(0, 60) ?? "";
+  const verb = ["edit", "patch", "write", "apply_patch", "multiedit"].includes(running.tool) ? "Пишет"
+    : ["shell", "bash"].includes(running.tool) ? "Запускает" : ["read", "glob", "grep", "list"].includes(running.tool) ? "Читает" : "Выполняет";
+  return target ? verb + " " + target : verb + "…";
+}
+
+const stepPlural = new Intl.PluralRules("ru");
+function stepCount(count: number) {
+  return ({ one: "шаг", few: "шага" } as Record<string, string>)[stepPlural.select(count)] ?? "шагов";
+}
+
+function Action({ part, repeats = 1 }: { part: Extract<ChatPart, { kind: "tool" }>; repeats?: number }) {
   const write = ["edit", "patch", "write", "apply_patch", "multiedit"].includes(part.tool);
   const command = ["shell", "bash"].includes(part.tool);
   const reading = ["read", "glob", "grep", "list"].includes(part.tool);
@@ -54,6 +70,7 @@ function Action({ part }: { part: Extract<ChatPart, { kind: "tool" }> }) {
     <span className="action-label">{label}
       {(part.target || (!write && !command && !reading)) && <> <code>{part.target || part.tool}</code></>}
       {part.status === "running" && <span className="action-spinner" aria-label="Выполняется" />}
+      {repeats > 1 && <span className="action-repeats" title="Одно и то же действие подряд">×{repeats}</span>}
       {testSummary && <span>· {testSummary} пройдено</span>}
       {part.diff && <Delta change={part.diff} />}
     </span>
@@ -251,7 +268,7 @@ function Reasoning({ text }: { text: string }) {
 }
 
 export function Chat({ title, parts, permissions, questions, busy, answer, answerQuestion, children, headerTools, openBrowser, insertDraft,
-  copy, edit, revert, retry, reverted, executePlan, status, progress, failure, retryFailed, chooseModel, directory, preview, onError, hook }: {
+  copy, edit, revert, retry, reverted, executePlan, status, progress, failure, retryFailed, chooseModel, directory, preview, onError, hook, stop }: {
   title: string; parts: ChatPart[]; permissions: Permission[]; questions: Question[];
   busy: boolean; answer: (id: string, decision: PermissionDecision) => Promise<void>;
   answerQuestion: (id: string, answer?: QuestionAnswer) => Promise<void>; children: ReactNode;
@@ -261,6 +278,7 @@ export function Chat({ title, parts, permissions, questions, busy, answer, answe
   status?: ChatStatus; progress?: { started: number; since: number | null; routeWait?: number }; failure?: string;
   retryFailed: () => void; chooseModel: () => void;
   directory: string; preview: (ref: FileReference) => void; onError: (error: unknown) => void; hook?: ChatView["hook"];
+  stop?: () => void;
 }) {
   const lookup = useRef(new Map<string, Promise<FileInfo | null>>());
   const finishedWrites = parts.filter(part => part.kind === "tool" && (part.diffs?.length || part.diff)).length;
@@ -316,10 +334,17 @@ export function Chat({ title, parts, permissions, questions, busy, answer, answe
   return <main className="workspace">
     <header className="chat-header">
       <div className="chat-heading"><h1>{title}</h1>
-        {status && <span className="chat-status" data-status={status} role="status">
+        {status && !progress && <span className="chat-status" data-status={status} role="status">
           <span className="chat-status-dot" />{chatStatusLabel[status]}
         </span>}
       </div>
+      {progress && <div className="live-capsule" role="status" aria-live="polite">
+        <Hippo size={20} mood={status === "permission" || status === "question" ? "waiting" : "working"} />
+        <span className="live-capsule-label">{status === "permission" || status === "question" ? chatStatusLabel[status]
+          : liveLabel(messages.at(-1)?.agent ?? []) ?? (progress.since === null ? "Выполняет действия…" : "Думает…")}</span>
+        <time>{duration((clock - progress.started) / 1000)}</time>
+        {stop && <button type="button" className="live-capsule-stop" aria-label="Остановить агента" title="Стоп · Esc Esc" onClick={stop}><Icon name="stop" /></button>}
+      </div>}
       {headerTools}
     </header>
     {quote && <button type="button" className="model-panel selection-quote" data-overlay style={{ left: quote.x, top: quote.y }}
@@ -335,8 +360,8 @@ export function Chat({ title, parts, permissions, questions, busy, answer, answe
           const live = last ? progress : undefined;
           const content = turnContent(agent, !!live, end);
           const response = content.answer.map(part => part.text).join("\n\n");
-          const work = content.work.map(part => {
-            if (part.kind === "tool") return <Action key={part.id} part={part} />;
+          const work = mergeRepeats(content.work).map(part => {
+            if (part.kind === "tool") return <Action key={part.id} part={part} repeats={"repeats" in part ? part.repeats : 1} />;
             if (part.kind === "reasoning") return <Reasoning key={part.id} text={part.text} />;
             if (part.kind === "note") return <p className="subtle context-note" key={part.id}>{part.text}</p>;
             if (part.kind === "text") return <AgentText key={part.id} text={part.text} files={fileLinks} />;
@@ -355,11 +380,11 @@ export function Chat({ title, parts, permissions, questions, busy, answer, answe
             </div>}
             {(live || end || agent.length > 0) && <article className="agent-message" aria-label="Ответ агента">
               {live ? <section className="turn-work" aria-label="Ход агента">
-                <div className="turn-line"><span className="action-spinner" aria-hidden="true" />
-                  {status === "permission" || status === "question" ? chatStatusLabel[status] : live.since === null ? "Выполняет действия…" : "Думает…"}
-                  <time>{duration((clock - live.started) / 1000)}</time>
-                </div>
-                {work}
+                {work.length > liveVisibleSteps && <details className="turn-earlier">
+                  <summary><Icon name="chevron" />Ещё {work.length - liveVisibleSteps} {stepCount(work.length - liveVisibleSteps)}</summary>
+                  {work.slice(0, -liveVisibleSteps)}
+                </details>}
+                {work.slice(-liveVisibleSteps)}
               </section> : content.collapsed && (work.length > 0 || end) && <details className="turn-work turn-summary">
                 <summary className="turn-line"><Icon name="chevron" />
                   {end?.stopped ? "Остановлен" : "Работал"} {duration(content.seconds)} · {content.actions} {actionCount(content.actions)}

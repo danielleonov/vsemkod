@@ -35,6 +35,7 @@ import { createUpdates } from "./updates";
 import { projectTemplates, templateFolderName } from "../shared/templates";
 import { createTray } from "./tray";
 import { createBrowserHost, openOutside } from "./browser-view";
+import { pageThumbnail } from "./page-thumbnail";
 import { registerRemoteAccess } from "./remote-access";
 import { registerWorktreeIpc, Worktrees } from "./worktrees";
 import { registerHooks } from "./hooks";
@@ -66,7 +67,7 @@ const chatActionSchema = z.discriminatedUnion("type", [
 const turnSchema = z.object({ access: z.enum(accessModes).optional(), variant: id.optional(), compact: z.boolean().optional(), replayMessageId: id.optional(),
   command: z.object({ name: id, args: z.string().max(100_000) }).optional(), skill: id.optional() });
 const customInput = z.object({ key: z.string().trim().min(1).max(4096), baseUrl: z.string().trim().max(4096) });
-const nativeBackground = () => nativeTheme.shouldUseDarkColors ? "#0f1112" : "#F5F4F0";
+const nativeBackground = () => nativeTheme.shouldUseDarkColors ? "#1c1c1e" : "#ffffff";
 let window: BrowserWindow | undefined;
 let teardown: (() => Promise<void>) | undefined;
 let cancelConnections: (() => void) | undefined;
@@ -481,6 +482,17 @@ async function start() {
     const error = await shell.openPath(path);
     if (error) throw new Error(error);
   });
+  handle("projects:reorder", z.tuple([z.array(localPath).max(500)]), ([order]) => {
+    const write = projectWrites.then(async () => {
+      const known = order.filter(path => projects.has(path) && !hiddenProjects.has(path));
+      const next = [...new Set([...known, ...recentProjects])];
+      await writeJson(projectsPath, { recent: next, hidden: [...hiddenProjects] });
+      recentProjects = next;
+      return next;
+    });
+    projectWrites = write.then(() => {}, () => {});
+    return write;
+  });
   handle("projects:remove", z.tuple([localPath]), ([directory]) => {
     project(directory);
     const write = projectWrites.then(async () => {
@@ -825,6 +837,11 @@ async function start() {
     checkedFile(project(directory), path).then(({ info }) => info, () => null));
   handle("file:preview", z.tuple([localPath, projectFile]), ([directory, path]) =>
     previewFile(project(directory), path));
+  handle("file:thumbnail", z.tuple([localPath, projectFile]), async ([directory, path]) => {
+    const { info, metadata } = await checkedFile(project(directory), path).catch(() => ({ info: undefined, metadata: undefined }));
+    if (!info?.html || !metadata || metadata.size > 8 * 1024 * 1024) return null;
+    return pageThumbnail(info.path, metadata.mtimeMs);
+  });
   handle("file:action", z.tuple([localPath, projectFile, z.enum(["open", "reveal", "browser"])]), async ([directory, path, action]) => {
     const { info } = await checkedFile(project(directory), path);
     if (action === "reveal") { shell.showItemInFolder(info.path); return; }
@@ -1028,6 +1045,7 @@ async function start() {
     return engine.stop(session);
   }
   handle("chat:stop", z.tuple([id]), ([session]) => stopChat(session));
+  handle("chat:access", z.tuple([id, z.enum(accessModes)]), ([session, mode]) => engine.setAccess(session, mode));
   handle("chat:answer", z.tuple([id, id, z.enum(["once", "always", "reject"])]), ([session, permission, decision]) =>
     engine.answer(session, permission, decision));
   handle("app:external", z.tuple([z.string().url().max(4096)]), ([url]) => openExternal(url));

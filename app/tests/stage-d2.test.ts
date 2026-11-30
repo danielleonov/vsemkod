@@ -4,7 +4,7 @@ import { ModelWatchdog } from "../src/main/engine/model-watchdog";
 import { defaultModel } from "../src/shared/catalog";
 import { catalogSchema } from "../src/shared/catalog-schema";
 import { MODEL_TIMEOUT_MESSAGE, modelWaitState } from "../src/shared/model-wait";
-import { groupTurns, turnContent } from "../src/renderer/turns";
+import { groupTurns, mergeRepeats, turnContent } from "../src/renderer/turns";
 import type { ChatPart } from "../src/shared/api";
 
 describe("этап D2", () => {
@@ -61,5 +61,17 @@ describe("этап D2", () => {
     const kilo = catalog.providers.find(provider => provider.id === "kilo")!;
     kilo.auth = { type: "manual_key" };
     expect(defaultModel(catalog)?.id).not.toBe("beam-free");
+  });
+});
+
+describe("журнал хода без полотна", () => {
+  it("склеивает подряд идущие одинаковые проверки и не трогает правки", () => {
+    const glob = (id: string) => ({ id, kind: "tool" as const, tool: "glob", target: "*.html", status: "completed" as const });
+    const edit = (id: string) => ({ id, kind: "tool" as const, tool: "edit", target: "index.html", status: "completed" as const,
+      diff: { file: "index.html", status: "modified" as const, additions: 1, deletions: 0, patch: "" } });
+    const merged = mergeRepeats([glob("a"), glob("b"), glob("c"), edit("d"), edit("e"), glob("f")]);
+    expect(merged.map(part => part.id)).toEqual(["a", "d", "e", "f"]);
+    expect("repeats" in merged[0] && merged[0].repeats).toBe(3);
+    expect("repeats" in merged[3]).toBe(false);
   });
 });

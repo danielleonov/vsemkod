@@ -9,6 +9,7 @@ import bundled from "../resources/catalog.json";
 import { catalogSchema, type Catalog, type Offer, type Provider } from "../src/shared/catalog-schema";
 import { FREE_FIRST_BYTE_MS, Router } from "../src/main/router";
 import { ProviderHealth } from "../src/main/router/health";
+import { providerNotice } from "../src/main/router/response-stream";
 
 const sample = catalogSchema.parse(bundled);
 const template = sample.offers.find(offer => offer.providerId === "kilo")!;
@@ -419,6 +420,52 @@ describe("Router", () => {
     expect((await send("first")).status).toBe(200);
     expect(fast.calls).toHaveLength(2);
     expect(health.routeFailures("numes", "numes-first")).toBe(0);
+  });
+
+  it("prefers the faster source and leaves a slow session source", async () => {
+    const health = new ProviderHealth();
+    const slow = await upstream();
+    const fast = await upstream();
+    const fresh = await upstream();
+    for (let i = 0; i < 3; i++) {
+      health.recordSpeed("first", "kilo", 4);
+      health.recordSpeed("first", "numes", 60);
+    }
+    health.firstByte("kilo", "first", 200, "kilo-first");
+    health.firstByte("numes", "first", 900, "numes-first");
+    const { send } = await fixture([provider("kilo", slow.url), provider("numes", fast.url)],
+      [offer("first", "kilo"), offer("first", "numes")], { health });
+    expect((await send("first")).status).toBe(200);
+    expect([slow.calls.length, fast.calls.length]).toEqual([0, 1]);
+
+    const unknown = await fixture([provider("kilo", slow.url), provider("groq", fresh.url)],
+      [offer("first", "kilo"), offer("first", "groq")], { health });
+    expect((await unknown.send("first", {}, "other")).status).toBe(200);
+    expect([slow.calls.length, fresh.calls.length]).toEqual([0, 1]);
+  });
+
+  it("treats a top-up notice disguised as an answer as an exhausted source", async () => {
+    const notice = "Sorry, to prevent abuse of free resources, accounts that have not been recharged can only try 10 times. You can increase the free quota after recharging; https://console.aihubmix.com/topup";
+    const sse = (res: ServerResponse, parts: string[]) => {
+      res.writeHead(200, { "content-type": "text/event-stream" });
+      for (const part of parts) res.write("data: " + JSON.stringify({ choices: [{ index: 0, delta: { content: part }, finish_reason: null }] }) + "\n\n");
+      res.end('data: {"choices":[{"index":0,"delta":{},"finish_reason":"stop"}]}\n\ndata: [DONE]\n\n');
+    };
+    const bad = await upstream(res => sse(res, ["Sorry, to prevent abuse ", notice.slice(24)]));
+    const good = await upstream(res => sse(res, ["Готово"]));
+    const health = new ProviderHealth();
+    const { send } = await fixture([provider("kilo", bad.url), provider("numes", good.url)],
+      [offer("first", "kilo"), offer("first", "numes")], { health });
+    const response = await send("first", { stream: true });
+    const body = await response.text();
+    expect(body).toContain("Готово");
+    expect(body).not.toContain("recharg");
+    expect(health.ready("kilo")).toBe(false);
+    expect(providerNotice("Sorry, I can't find that file.")).toBe("maybe");
+    expect(providerNotice("Sorry, " + "the build failed again. ".repeat(12))).toBe("no");
+    expect(providerNotice("Sorry")).toBe("maybe");
+    expect(providerNotice("I'll add a top-up button to the shop.")).toBe("no");
+    expect(providerNotice("您的余额不足，请充值")).toBe("notice");
   });
 
   it("learns the parallel capacity and keeps the slot until the SSE body ends", async () => {

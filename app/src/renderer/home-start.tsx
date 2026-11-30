@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import type { Conversation } from "../shared/api";
 import { projectTemplates, type ProjectTemplate } from "../shared/templates";
 import { folderName } from "../shared/workspace";
+import { Hippo } from "./hippo";
 import { Icon } from "./icons";
 import { TemplateDialog } from "./templates";
 
@@ -25,8 +26,8 @@ const examples = [
  * Пустой экран нового чата: одна фраза с названием проекта, недавние чаты этого проекта
  * и «Начать с шаблона». Поле ввода стоит внизу — там же, где в чате.
  */
-export function HomeStart({ logo, directory, projects, sessions, selectProject, chooseProject, open, example, startTemplate, defaultFolder }: {
-  logo: string; directory: string; projects: string[]; sessions: Conversation[];
+export function HomeStart({ directory, projects, sessions, selectProject, chooseProject, open, example, startTemplate, defaultFolder }: {
+  directory: string; projects: string[]; sessions: Conversation[];
   selectProject: (path: string) => void; chooseProject: () => void; open: (chat: Conversation) => void;
   example: (text: string) => void; startTemplate: (template: ProjectTemplate, name: string) => Promise<void>; defaultFolder?: string;
 }) {
@@ -47,8 +48,8 @@ export function HomeStart({ logo, directory, projects, sessions, selectProject, 
   const name = folderName(directory);
 
   return <div className="home-start">
-    <img className="home-mark" src={logo} width="26" height="26" alt="" />
-    <h1>{name ? <>Над чем поработаем в <span className="home-project-anchor" ref={anchor}>
+    <Hippo className="home-mark" size={46} mood="idle" />
+    <h1>{name ? <>Над чем поработаем в проекте «<span className="home-project-anchor" ref={anchor}>
       <button type="button" className="home-project" aria-haspopup="menu" aria-expanded={menu} onClick={() => setMenu(value => !value)}>{name}</button>
       {menu && <div className="model-panel home-project-menu" role="menu" aria-label="Проект">
         {projects.map(path => <button key={path} type="button" role="menuitemradio" aria-checked={path === directory} className="model-option" title={path}
@@ -59,7 +60,7 @@ export function HomeStart({ logo, directory, projects, sessions, selectProject, 
           <Icon name="plus" />Выбрать папку…
         </button>
       </div>}
-    </span>?</> : "Выберите папку проекта"}</h1>
+    </span>»?</> : "Выберите папку проекта"}</h1>
     {!name && <button type="button" className="composer-control home-choose" onClick={chooseProject}><Icon name="folder" />Выбрать папку</button>}
 
     {name && <div className="home-list">

@@ -49,6 +49,18 @@ export class CompletionStream {
   }
 }
 
+const noticeText = /recharg|top[ -]?up|insufficient (?:balance|credit|quota)|prevent abuse|free (?:quota|trial|credits?) (?:has been |have been |is |are )?(?:exhausted|used up|depleted)|余额不足|请充值|充值/i;
+const noticeStart = /^\s*(?:sorry|抱歉|您的|对不起|your (?:account|balance|free|quota|credits?)|insufficient|to prevent|accounts? that|free (?:quota|trial))/i;
+
+/**
+ * Некоторые бесплатные источники вместо ошибки присылают обычный ответ «пополните счёт».
+ * notice — это точно такое сообщение, maybe — начало похоже, нужно дождаться продолжения.
+ */
+export function providerNotice(text: string): "notice" | "maybe" | "no" {
+  if (text.length > 400 || !noticeStart.test(text) && !/https?:\/\/\S*(?:topup|recharge|billing)/i.test(text)) return "no";
+  return noticeText.test(text) ? "notice" : noticeStart.test(text) && text.length < 200 ? "maybe" : "no";
+}
+
 export async function writeChunk(res: ServerResponse, chunk: string, signal: AbortSignal) {
   signal.throwIfAborted();
   if (!res.write(chunk)) await once(res, "drain", { signal });
@@ -101,4 +113,12 @@ export async function errorPrefix(response: Response) {
   } catch { /* A truncated error can still carry a quota message. */ }
   finally { await reader.cancel().catch(() => {}); }
   return new TextDecoder().decode(bytes.subarray(0, size));
+}
+
+/** Текст ответа из JSON без потока; не JSON — пустая строка. */
+export function replyText(body: Uint8Array) {
+  try {
+    const content = JSON.parse(new TextDecoder().decode(body))?.choices?.[0]?.message?.content;
+    return typeof content === "string" ? content : "";
+  } catch { return ""; }
 }

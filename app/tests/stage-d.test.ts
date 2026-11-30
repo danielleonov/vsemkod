@@ -4,7 +4,7 @@ import { describe, expect, it } from "vitest";
 import { createTwoFilesPatch } from "diff";
 import { Attachments } from "../src/main/attachments";
 import { chatMarkdown } from "../src/main/chat-export";
-import { sessionAccess } from "../src/main/engine/access";
+import { accessAllows, sessionAccess } from "../src/main/engine/access";
 import { applyFileChanges } from "../src/main/engine/revert-files";
 import { migratePreferences, preferencesSchema } from "../src/main/preferences";
 import { readJson, writeJson } from "../src/main/storage";
@@ -39,6 +39,16 @@ describe("этап D", () => {
     expect(effect("websearch")).toBe("deny");
     expect(effect("read")).toBe("allow");
     if (mode === "edit") expect(access.permissions).toContainEqual({ action: "edit", resource: "../*", effect: "deny" });
+  });
+
+  it("смена режима посреди ответа закрывает только разрешённые им вопросы", () => {
+    const shell = { action: "shell", resources: ["npm test"] };
+    const edit = { action: "edit", resources: ["src/game.js"] };
+    const outside = { action: "edit", resources: ["../secret.txt"] };
+    expect([accessAllows("full", shell), accessAllows("full", outside)]).toEqual([true, true]);
+    expect([accessAllows("edit", edit), accessAllows("edit", shell), accessAllows("edit", outside)]).toEqual([true, false, false]);
+    expect(accessAllows("edit", { action: "edit", resources: [String.raw`C:\Windows\a.txt`] })).toBe(false);
+    expect([accessAllows("ask", edit), accessAllows("read", shell)]).toEqual([false, false]);
   });
 
   it("сохраняет порядок очереди и ставит вмешательство первым", () => {

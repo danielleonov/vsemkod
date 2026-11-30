@@ -256,6 +256,7 @@ export function createDemo({ scenario, showDesktop, setAvailability }: {
     },
     onDemoQuota(listener) { listener(availability.remaining); return quota.listen(listener); },
     async stop(id) { requests.get(id)?.abort(); },
+    async setAccess() {},
     async answer(id, permissionId) { chat.emit({ type: "permission-resolved", sessionId: id, id: permissionId }); },
     async answerQuestion(id, formId) { chat.emit({ type: "question-resolved", sessionId: id, id: formId }); },
     async chooseDirectory() { await desktop(); return null; },

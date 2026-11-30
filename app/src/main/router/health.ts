@@ -135,8 +135,18 @@ export class ProviderHealth {
   }
 
   routeLatency(id: KeyId, upstreamId: string, modelId: string) {
-    return this.routes.get(id)?.get(upstreamId)?.averageMs ??
-      this.firstBytes.get(id + "/" + modelId)?.averageMs ?? Number.MAX_SAFE_INTEGER;
+    return this.knownLatency(id, upstreamId, modelId) ?? Number.MAX_SAFE_INTEGER;
+  }
+
+  knownLatency(id: KeyId, upstreamId: string, modelId: string): number | undefined {
+    return this.routes.get(id)?.get(upstreamId)?.averageMs ?? this.firstBytes.get(id + "/" + modelId)?.averageMs;
+  }
+
+  /** Средняя скорость ответа источника на этой модели, токенов в секунду; нет замеров — undefined. */
+  routeSpeed(id: KeyId, modelId: string): number | undefined {
+    // Замеры старых версий бывали ложными (ответ одним куском давал тысячи ток/с) — такие не учитываем.
+    const samples = this.replySpeeds.get(id + "/" + modelId)?.samples.filter(value => value <= 1500) ?? [];
+    return samples.length ? samples.reduce((sum, value) => sum + value, 0) / samples.length : undefined;
   }
 
   routePause(id: KeyId, upstreamId: string) {

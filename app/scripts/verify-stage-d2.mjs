@@ -175,7 +175,7 @@ try {
     await expect(sidebar.getByRole("img", { name: "Агент работает" })).toBeVisible();
     await expect(page.getByText("Думает…")).toBeVisible();
     await page.clock.fastForward(4000);
-    await expect(page.locator(".turn-line time")).toHaveText("4 с");
+    await expect(page.locator(".live-capsule time")).toHaveText("4 с");
     await page.evaluate(() => { window.d2.reason(); window.d2.work(); });
     const reason = page.getByRole("button", { name: "Рассуждения" });
     await expect(reason).toHaveAttribute("aria-expanded", "false");

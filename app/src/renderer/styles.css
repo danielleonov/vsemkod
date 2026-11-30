@@ -89,8 +89,8 @@ textarea.composer-input { field-sizing: content; height: auto; min-height: 24px;
 .approval h2 .icon { color: var(--mint); }
 .approval pre { margin: 8px 0; padding: 6px 8px; overflow: auto; border-radius: 6px; background: var(--window); font: 12px/18px var(--mono); }
 .approval-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
-.small-button { min-height: 30px; padding: 0 10px; border-radius: 6px; background: var(--mint); color: var(--on-mint); font-size: calc(13px * var(--font-scale, 1)); }
-.small-button:hover { background: var(--mint-pressed); }
+.small-button { min-height: 30px; padding: 0 12px; border-radius: 8px; background: var(--mint-fill, var(--mint)); color: var(--on-mint-fill, var(--on-mint)); font-size: calc(13px * var(--font-scale, 1)); font-weight: 500; }
+.small-button:hover { filter: brightness(1.06); }
 .changes-list .diff { max-width: 100%; }
 
 dialog.connect-dialog { width: min(420px, calc(100% - 32px)); margin: auto; color: var(--text); scrollbar-width: thin; }
@@ -234,6 +234,9 @@ dialog > .connect-status { margin-top: 16px; }
 .stage-g-models .picker-add { justify-content: flex-start; min-height: 36px; margin-top: 4px; color: var(--mint); font-size: calc(12.5px * var(--font-scale, 1)); font-weight: 500; }
 .stage-g-models .picker-add .icon { width: 14px; height: 14px; }
 .picker-tag--live { background: var(--mint-hover); color: var(--mint); }
+.picker-more { display: block; width: calc(100% - 16px); margin: 0 8px 6px; padding: 6px 0; border: 0; background: none; color: var(--mint); font: inherit; font-size: calc(12px * var(--font-scale, 1)); text-align: left; cursor: pointer; }
+.picker-more:hover { text-decoration: underline; }
+.picker-more:focus-visible { outline: 2px solid var(--focus, var(--mint)); outline-offset: 2px; border-radius: 4px; }
 .model-trigger-auto { flex: none; padding: 1px 5px; border-radius: 4px; background: var(--mint-hover); color: var(--mint); font-size: 10.5px; font-weight: 500; letter-spacing: .01em; }
 .picker-header .reasoning-option { flex: 0 0 auto; width: auto; font-size: calc(12px * var(--font-scale, 1)); }
 .picker-body { min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; padding: 6px 8px; }
@@ -536,7 +539,8 @@ select.field-control { cursor: pointer; }
 .turn-file-heading .delta .add { color: var(--add); }
 .turn-file-heading .delta .remove { color: var(--remove); }
 .turn-file-actions { display: flex; gap: 4px; flex-wrap: wrap; margin-top: 5px; }
-.turn-file-actions .composer-control { min-height: 25px; padding-inline: 6px; font-size: 12px; background: var(--chip); }
+.turn-file-actions .composer-control { min-height: 28px; padding-inline: 8px; font-size: calc(12.5px * var(--font-scale, 1)); background: var(--chip); }
+.turn-file-actions .small-button { min-height: 28px; }
 .turn-file-actions .composer-control:hover { background: var(--hover); }
 .checkerboard {
   background-color: var(--code-surface);
@@ -738,3 +742,94 @@ fieldset.auto-field { border: 0; margin: 0; padding: 0; }
 .provider-values-more[open] > summary .chevron { transform: rotate(180deg); }
 .connect-wizard { width: min(560px, calc(100% - 32px)); max-height: calc(100dvh - 48px); overflow: auto; }
 .connect-wizard .connect-intro { margin-bottom: 8px; }
+
+/* Бегемот: дышит на главном экране, прыгает, пока агент работает, наклоняет голову, когда ждёт ответа. */
+.hippo { flex: none; overflow: visible; }
+.hippo-skin { fill: #3DDC97; }
+.hippo-eye, .hippo-nostril { fill: #0F1112; }
+.hippo-shadow { fill: currentColor; opacity: .12; transform-box: fill-box; transform-origin: center; }
+.hippo-body, .hippo-sway { transform-box: fill-box; transform-origin: 50% 100%; }
+.hippo-eye { transform-box: fill-box; transform-origin: center; animation: hippo-blink 5.2s infinite; }
+.hippo--idle .hippo-body { animation: hippo-breathe 3.6s ease-in-out infinite; }
+.hippo--idle .hippo-shadow { animation: hippo-breathe-shadow 3.6s ease-in-out infinite; }
+.hippo--working .hippo-body { animation: hippo-hop .72s cubic-bezier(.33, .8, .45, 1) infinite; }
+.hippo--working .hippo-sway { animation: hippo-sway 1.44s ease-in-out infinite; }
+.hippo--working .hippo-shadow { animation: hippo-hop-shadow .72s cubic-bezier(.33, .8, .45, 1) infinite; }
+.hippo--waiting .hippo-sway { animation: hippo-tilt 2.6s ease-in-out infinite; }
+.hippo--working .hippo-eye { animation-duration: 2.9s; }
+.turn-line .hippo { align-self: center; margin: -3px 0 -1px; }
+.home-mark.hippo { margin-bottom: 2px; }
+@keyframes hippo-blink { 0%, 44%, 50%, 100% { transform: scaleY(1); } 47% { transform: scaleY(.12); } }
+@keyframes hippo-breathe { 0%, 100% { transform: translateY(0) scale(1, 1); } 50% { transform: translateY(-3%) scale(1.015, .985); } }
+@keyframes hippo-breathe-shadow { 0%, 100% { transform: scaleX(1); opacity: .12; } 50% { transform: scaleX(.92); opacity: .09; } }
+@keyframes hippo-hop {
+  0% { transform: translateY(0) scale(1.1, .88); }
+  28% { transform: translateY(-16%) scale(.94, 1.07); }
+  52% { transform: translateY(-20%) scale(1, 1); }
+  82% { transform: translateY(0) scale(1.04, .95); }
+  100% { transform: translateY(0) scale(1.1, .88); }
+}
+@keyframes hippo-hop-shadow { 0%, 100% { transform: scaleX(1.05); opacity: .14; } 52% { transform: scaleX(.7); opacity: .06; } }
+@keyframes hippo-sway { 0%, 100% { transform: rotate(-5deg); } 50% { transform: rotate(5deg); } }
+@keyframes hippo-tilt { 0%, 100% { transform: rotate(0); } 30% { transform: rotate(-9deg); } 70% { transform: rotate(7deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .hippo-body, .hippo-sway, .hippo-shadow, .hippo-eye { animation: none !important; }
+}
+
+/* Журнал хода: повторы склеены, ранние шаги свёрнуты, пока агент работает. */
+.action-repeats { margin-left: 4px; padding: 0 5px; border-radius: 4px; background: var(--hover); color: var(--secondary); font-size: calc(11px * var(--font-scale, 1)); font-variant-numeric: tabular-nums; }
+.turn-earlier > summary { display: flex; align-items: center; gap: 6px; min-height: 26px; color: var(--muted); font-size: calc(12.5px * var(--font-scale, 1)); cursor: pointer; list-style: none; }
+.turn-earlier > summary::-webkit-details-marker { display: none; }
+.turn-earlier > summary .icon { width: 12px; height: 12px; transform: rotate(-90deg); transition: transform .15s ease-out; }
+.turn-earlier[open] > summary .icon { transform: none; }
+.turn-earlier > summary:hover { color: var(--secondary); }
+
+/* Проекты: порядок задаёт пользователь перетаскиванием; линия показывает, куда встанет проект. */
+.chat-group { position: relative; }
+.chat-group > header[draggable="true"] { cursor: default; }
+.chat-group[data-dragging] { opacity: .45; }
+.chat-group[data-drop]::before { content: ""; position: absolute; z-index: 2; left: 8px; right: 8px; height: 2px; border-radius: 2px; background: var(--mint-fill, var(--mint)); pointer-events: none; }
+.chat-group[data-drop="before"]::before { top: -1px; }
+.chat-group[data-drop="after"]::before { bottom: -1px; }
+.chat-menu .model-option kbd { margin-left: auto; padding-left: 12px; color: var(--muted); font: inherit; font-size: calc(11.5px * var(--font-scale, 1)); }
+
+/* Капсула работы агента: плавает сверху по центру чата, как Live Activity — что делает, сколько идёт, стоп. */
+.chat-header:has(.live-capsule) { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(max-content, 1fr); }
+.chat-header:has(.live-capsule) > :last-child:not(.live-capsule) { justify-self: end; }
+.live-capsule {
+  display: flex; height: 32px; min-width: 0;
+  align-items: center; gap: 9px; max-width: min(460px, 46vw);
+  padding: 5px 6px 5px 10px; border: 1px solid var(--capsule-line); border-radius: 999px;
+  background: var(--capsule); color: var(--capsule-text);
+  box-shadow: 0 2px 6px var(--shadow-soft), 0 10px 28px var(--shadow);
+  font-size: calc(12.5px * var(--font-scale, 1)); line-height: 20px; white-space: nowrap;
+  animation: capsule-in .32s cubic-bezier(.2, .9, .3, 1.2) both;
+}
+.live-capsule .hippo-shadow { display: none; }
+.live-capsule-label { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.live-capsule time { color: color-mix(in srgb, var(--capsule-text) 62%, transparent); font-variant-numeric: tabular-nums; }
+.live-capsule-stop { display: grid; width: 24px; height: 24px; place-items: center; border-radius: 50%; background: rgb(255 255 255 / 12%); color: var(--capsule-text); }
+.live-capsule-stop:hover { background: rgb(255 255 255 / 22%); }
+.live-capsule-stop .icon { width: 12px; height: 12px; }
+@keyframes capsule-in { from { opacity: 0; transform: translateY(-8px) scale(.94); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .live-capsule { animation: none; } }
+/* Выделение текста, курсор и полосы прокрутки — в цветах приложения. */
+::selection { background: rgb(61 220 151 / 30%); }
+.composer-input, input, textarea { caret-color: var(--mint-fill, var(--mint)); }
+* { scrollbar-color: color-mix(in srgb, var(--text) 18%, transparent) transparent; }
+
+/* Карточка результата: превью страницы слева, имя и действия справа. */
+.turn-file[data-page] { display: grid; grid-template-columns: 148px minmax(0, 1fr); column-gap: 14px; align-items: start; }
+.turn-file[data-page] > :not(.turn-file-page) { grid-column: 2; }
+.turn-file-page { grid-row: 1 / span 3; display: block; width: 148px; aspect-ratio: 16 / 10; overflow: hidden; padding: 0;
+  border: 1px solid var(--line); border-radius: 10px; background: var(--subtle-surface); cursor: pointer;
+  transition: transform .18s cubic-bezier(.2, .8, .3, 1), box-shadow .18s; }
+.turn-file-page:not(:disabled):hover { transform: translateY(-1px); box-shadow: 0 6px 18px var(--shadow-soft); }
+.turn-file-page img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+.turn-file-page-empty { display: grid; width: 100%; height: 100%; place-items: center; color: var(--muted); }
+.turn-file-page-empty .icon { width: 20px; height: 20px; }
+@media (max-width: 720px) {
+  .turn-file[data-page] { grid-template-columns: 1fr; }
+  .turn-file[data-page] > :not(.turn-file-page) { grid-column: 1; }
+  .turn-file-page { grid-row: auto; width: 100%; margin-bottom: 8px; }
+}
