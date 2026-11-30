@@ -39,6 +39,17 @@ export const registryPages = {
       { providerModelId: "ZhipuAI/GLM-5.2" },
     ],
   },
+  // 2026-11-30: https://aistudio.google.com/docs/pricing — модели с пометкой «Free of charge»;
+  // инструменты и поток через https://aistudio.google.com/docs/openai. Контекст Hydrogen — со страницы моделей.
+  gemini: {
+    verifiedAt: "2026-11-30T00:00:00Z",
+    routes: [
+      { providerModelId: "gemini-3.8-flash", supportsTools: true },
+      { providerModelId: "gemini-4-hydrogen", contextWindow: 1048576, supportsTools: true },
+      { providerModelId: "gemini-3.6-flash", supportsTools: true },
+      { providerModelId: "gemini-3.5-flash-lite", supportsTools: true },
+    ],
+  },
   // https://console.groq.com/docs/rate-limits; https://console.groq.com/docs/models
   // https://console.groq.com/docs/tool-use/overview
   groq: {

@@ -46,6 +46,18 @@ const registeredProviders: Record<ProviderId, Provider> = {
     dataPolicy: "Numes хранит метаданные, обработка содержимого зависит от выбранного поставщика.",
     termsUrl: "https://numes.ai/legal/terms", notes: "Ключ привязан к USD или BTC. Публичный каталог показывает USD.",
   },
+  // 2026-11-30: https://aistudio.google.com/docs/pricing (Free of charge); https://aistudio.google.com/docs/rate-limits
+  // https://aistudio.google.com/docs/openai (tools, streaming); https://aistudio.google.com/docs/available-regions (без России)
+  gemini: {
+    id: "gemini", name: "Google Gemini", api: "openai", baseUrl: "https://generativelanguage.googleapis.com/v1beta/openai",
+    auth: { type: "manual_key" }, loginMethods: ["google"],
+    signupUrl: "https://aistudio.google.com/apikey", keyPageUrl: "https://aistudio.google.com/apikey",
+    keyPattern: "^AIza[A-Za-z0-9_-]{35}$", clicksToConnect: 3,
+    freeLimits: { note: "Бесплатный уровень Gemini API без карты. Лимиты по моделям — в AI Studio. Из России недоступно — нужен VPN." },
+    dataPolicy: "На бесплатном уровне Google использует запросы для улучшения своих продуктов.",
+    termsUrl: "https://ai.google.dev/gemini-api/terms",
+    notes: "Ключ из Google AI Studio. Модели Pro на бесплатном уровне недоступны.",
+  },
   // 2026-11-24: https://www.runcrate.ai/inference; https://www.runcrate.ai/inference/free
   // https://www.runcrate.ai/blog/free-inference; https://www.runcrate.ai/privacy
   runcrate: {

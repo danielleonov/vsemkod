@@ -37,6 +37,11 @@ export const modelRegistry: RegistryModel[] = [
   { id: "nemotron-3-nano-omni-30b-a3b-reasoning", name: "Nemotron 3 Nano Omni", vendor: "NVIDIA", tier: "new", description: "Для задач с инструментами", contextWindow: 131072, capabilities: ["code", "tools", "reasoning"], rank: 181, aliases: [] },
   { id: "nemotron-3.5-lightning", name: "Nemotron 3.5 Lightning", vendor: "NVIDIA", tier: "new", description: "Для быстрых запросов", contextWindow: 1048576, capabilities: ["code", "tools", "reasoning"], rank: 182, aliases: [/^nemotron-3[.-]5-lightning(?:-30b-a3b)?$/i] },
   { id: "gemma-4-31b-it", name: "Gemma 4 31B", vendor: "Google", tier: "new", description: "Для текста, изображений и работы с инструментами", contextWindow: 262144, capabilities: ["code", "tools", "reasoning", "vision"], rank: 183, aliases: [] },
+  // 2026-11-30: бесплатные модели Gemini API, https://aistudio.google.com/docs/pricing
+  { id: "gemini-3.8-flash", name: "Gemini 3.8 Flash", vendor: "Google", tier: "good", description: "Быстрая модель Google для кода и инструментов", contextWindow: 1048576, capabilities: ["code", "tools", "reasoning", "vision"], rank: 125, aliases: [/^(?:models\/)?gemini-3[.-]8-flash(?:-preview)?$/i] },
+  { id: "gemini-4-hydrogen", name: "Gemini 4 Hydrogen", vendor: "Google", tier: "good", description: "Новая модель Google с контекстом в миллион токенов", contextWindow: 1048576, capabilities: ["code", "tools", "reasoning", "vision"], rank: 126, aliases: [/^(?:models\/)?gemini-4-hydrogen(?:-preview)?$/i] },
+  { id: "gemini-3.6-flash", name: "Gemini 3.6 Flash", vendor: "Google", tier: "good", description: "Для быстрых правок и вопросов по коду", contextWindow: 1048576, capabilities: ["code", "tools", "reasoning", "vision"], rank: 127, aliases: [/^(?:models\/)?gemini-3[.-]6-flash(?:-preview)?$/i] },
+  { id: "gemini-3.5-flash-lite", name: "Gemini 3.5 Flash-Lite", vendor: "Google", tier: "basic", description: "Лёгкая модель для коротких запросов", contextWindow: 1048576, capabilities: ["code", "tools"], rank: 205, aliases: [/^(?:models\/)?gemini-3[.-]5-flash-lite(?:-preview)?$/i] },
   { id: "gpt-oss-20b", name: "gpt-oss-20b", vendor: "OpenAI", tier: "basic", description: "Для коротких запросов и простых фрагментов кода", contextWindow: 131072, capabilities: ["code", "tools", "reasoning"], rank: 210, aliases: [/^gpt-?oss-?20b$/i] },
 ];
 
