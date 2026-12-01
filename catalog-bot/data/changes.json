@@ -1,5 +1,41 @@
 [
   {
+    "date": "2026-12-01T21:55:46.275Z",
+    "modelId": "gemini-3.8-flash",
+    "text": "Уровень Gemini 3.8 Flash изменился на top",
+    "type": "model_tier_changed"
+  },
+  {
+    "date": "2026-12-01T21:55:46.275Z",
+    "modelId": "gemini-4-hydrogen",
+    "text": "Уровень Gemini 4 Hydrogen изменился на top",
+    "type": "model_tier_changed"
+  },
+  {
+    "date": "2026-12-01T21:55:46.275Z",
+    "modelId": "toolcall",
+    "providerId": "kilo",
+    "providerModelId": "scaledown/toolcall",
+    "text": "Новая модель: ScaleDown: Toolcall бесплатно у Kilo Gateway",
+    "type": "offer_added"
+  },
+  {
+    "date": "2026-12-01T21:55:46.275Z",
+    "modelId": "toolcall",
+    "providerId": "kilo",
+    "providerModelId": "scaledown/toolcall:free",
+    "text": "Новая модель: ScaleDown: Toolcall бесплатно у Kilo Gateway",
+    "type": "offer_added"
+  },
+  {
+    "date": "2026-12-01T21:55:46.275Z",
+    "modelId": "toolcall",
+    "providerId": "openrouter",
+    "providerModelId": "scaledown/toolcall:free",
+    "text": "Новая модель: ScaleDown: Toolcall бесплатно у OpenRouter",
+    "type": "offer_added"
+  },
+  {
     "date": "2026-12-01T03:07:52.439Z",
     "modelId": "deepseek-v4.1-flash",
     "providerModelId": "deepseek-v4.1-flash-1017",
