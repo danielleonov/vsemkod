@@ -1,5 +1,19 @@
 [
   {
+    "date": "2026-12-01T03:07:52.439Z",
+    "modelId": "deepseek-v4.1-flash",
+    "providerModelId": "deepseek-v4.1-flash-1017",
+    "text": "Условия раздачи DeepSeek V4.1 Flash у CheapLLM изменились",
+    "type": "offer_changed"
+  },
+  {
+    "date": "2026-12-01T03:07:52.439Z",
+    "modelId": "hy4-flash",
+    "providerModelId": "hy4-flash:free",
+    "text": "Раздача HY4 Flash у Cent AI закончилась",
+    "type": "offer_ended"
+  },
+  {
     "date": "2026-11-30T13:19:47.338Z",
     "modelId": "gemini-3.1-flash-lite",
     "providerModelId": "gemini-3.1-flash-lite",
