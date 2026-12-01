@@ -800,26 +800,26 @@ fieldset.auto-field { border: 0; margin: 0; padding: 0; }
 .chat-group[data-drop="after"]::before { bottom: -1px; }
 .chat-menu .model-option kbd { margin-left: auto; padding-left: 12px; color: var(--muted); font: inherit; font-size: calc(11.5px * var(--font-scale, 1)); }
 
-/* Капсула работы агента: плавает сверху по центру чата, как Live Activity — что делает, сколько идёт, стоп. */
-.chat-header:has(.live-capsule) { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(max-content, 1fr); }
-.chat-header:has(.live-capsule) > :last-child:not(.live-capsule) { justify-self: end; }
-.live-capsule {
-  display: flex; height: 32px; min-width: 0;
-  align-items: center; gap: 9px; max-width: min(460px, 46vw);
-  padding: 5px 6px 5px 10px; border: 1px solid var(--capsule-line); border-radius: 999px;
-  background: var(--capsule); color: var(--capsule-text);
-  box-shadow: 0 2px 6px var(--shadow-soft), 0 10px 28px var(--shadow);
-  font-size: calc(12.5px * var(--font-scale, 1)); line-height: 20px; white-space: nowrap;
-  animation: capsule-in .32s cubic-bezier(.2, .9, .3, 1.2) both;
+/*
+ * Бегемот за работой — внизу ленты, у поля ввода, как краб у Claude: что делает и сколько идёт.
+ * На своём месте это тихая строка под последним шагом. Пролистали вверх — она прилипает к низу и становится плашкой над текстом.
+ */
+.live-status { position: sticky; bottom: 10px; z-index: 2; width: fit-content; max-width: calc(100% - 13px); margin: 4px 0 0 13px; container-type: scroll-state; }
+.live-status-chip {
+  display: flex; min-width: 0; align-items: center; gap: 4px; padding: 3px 12px 3px 4px;
+  border-radius: 999px; color: var(--secondary);
+  font-size: calc(13px * var(--font-scale, 1)); line-height: 20px; white-space: nowrap;
+  animation: live-status-in .28s cubic-bezier(.2, .9, .3, 1.1) both;
+  transition: background .18s, box-shadow .18s;
 }
-.live-capsule .hippo-shadow { display: none; }
-.live-capsule-label { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
-.live-capsule time { color: color-mix(in srgb, var(--capsule-text) 62%, transparent); font-variant-numeric: tabular-nums; }
-.live-capsule-stop { display: grid; width: 24px; height: 24px; place-items: center; border-radius: 50%; background: rgb(255 255 255 / 12%); color: var(--capsule-text); }
-.live-capsule-stop:hover { background: rgb(255 255 255 / 22%); }
-.live-capsule-stop .icon { width: 12px; height: 12px; }
-@keyframes capsule-in { from { opacity: 0; transform: translateY(-8px) scale(.94); } to { opacity: 1; transform: none; } }
-@media (prefers-reduced-motion: reduce) { .live-capsule { animation: none; } }
+.live-status .hippo-shadow { opacity: .18; }
+.live-status-label { min-width: 0; overflow: hidden; text-overflow: ellipsis; color: var(--text); }
+.live-status time { margin-left: 4px; color: var(--muted); font-variant-numeric: tabular-nums; }
+@container scroll-state(stuck: bottom) {
+  .live-status-chip { background: var(--menu); box-shadow: 0 0 0 1px var(--line), 0 6px 18px var(--shadow); }
+}
+@keyframes live-status-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .live-status-chip { animation: none; } }
 /* Выделение текста, курсор и полосы прокрутки — в цветах приложения. */
 ::selection { background: rgb(61 220 151 / 30%); }
 .composer-input, input, textarea { caret-color: var(--mint-fill, var(--mint)); }
@@ -840,3 +840,24 @@ fieldset.auto-field { border: 0; margin: 0; padding: 0; }
   .turn-file[data-page] > :not(.turn-file-page) { grid-column: 1; }
   .turn-file-page { grid-row: auto; width: 100%; margin-bottom: 8px; }
 }
+
+/* Моды: на каждый — строка с названием и переключателем, что он меняет и ошибка простыми словами. */
+.mods-intro .settings-actions { margin-top: 10px; justify-content: flex-start; flex-wrap: wrap; gap: 8px; }
+.mods-intro .small-button { display: inline-flex; align-items: center; gap: 6px; }
+.mods-intro .small-button .icon { width: 14px; height: 14px; }
+.mods-list { margin: 0; padding: 0; list-style: none; }
+.mod-item { display: grid; gap: 6px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.mod-item:last-child { border-bottom: 0; }
+.mod-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.mod-title { display: flex; align-items: baseline; gap: 8px; min-width: 0; }
+.mod-title h3 { margin: 0; font-size: calc(14px * var(--font-scale, 1)); font-weight: 600; line-height: 20px; overflow-wrap: anywhere; }
+.mod-title .subtle { font-size: calc(12px * var(--font-scale, 1)); font-variant-numeric: tabular-nums; }
+.mod-item[data-off] .mod-title h3, .mod-item[data-off] .mod-description { color: var(--muted); }
+.mod-description { margin: 0; color: var(--secondary); font-size: calc(13px * var(--font-scale, 1)); line-height: 19px; }
+.mod-parts span { font-variant-numeric: tabular-nums; }
+.mod-error { display: flex; align-items: flex-start; gap: 6px; margin: 0; color: var(--error); font-size: calc(12.5px * var(--font-scale, 1)); line-height: 18px; }
+.mod-error .icon { flex: none; width: 12px; height: 12px; margin-top: 3px; }
+.mod-actions { display: flex; align-items: center; gap: 10px; min-height: 24px; color: var(--secondary); font-size: calc(12.5px * var(--font-scale, 1)); }
+.mod-actions .text-link { color: var(--secondary); font-size: inherit; }
+.mod-actions .composer-control { min-height: 24px; color: var(--error); }
+.mods-note { margin-top: 14px; }

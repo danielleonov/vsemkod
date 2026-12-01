@@ -11,7 +11,7 @@ import { nativeIdSchema, type PersonalModel } from "../../shared/providers";
 import type { Router } from "../router";
 import { readJson, writeJson } from "../storage";
 import { applyFileChanges } from "./revert-files";
-import { engineConfig } from "./config";
+import { engineConfig, type EngineSettings } from "./config";
 import { EngineAdapter, type EngineModel } from "./adapter";
 import { TurnQueue } from "./turn-queue";
 import { accessAllows } from "./access";
@@ -79,7 +79,7 @@ export class EngineService {
     private readonly router: Router,
     private readonly emit: (event: ChatEvent) => void,
     private readonly personalModels: () => PersonalModel[] = () => [],
-    private readonly settings: () => { agentSteps: number; webSearch: boolean; mcp: object; skills?: number } = () => ({ agentSteps: 0, webSearch: false, mcp: {} })
+    private readonly settings: () => EngineSettings = () => ({ agentSteps: 0, webSearch: false, mcp: {} })
   ) {}
 
   async ready(): Promise<EngineAdapter> {

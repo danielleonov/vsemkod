@@ -1,8 +1,8 @@
 import type { ReactNode } from "react";
 import { findLocalUrls } from "../shared/browser";
 import { quoteText } from "../shared/panels";
-import { createContext, memo, useCallback, useContext, useEffect, useRef, useState } from "react";
-import Markdown from "react-markdown";
+import { createContext, memo, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
+import Markdown, { type Components } from "react-markdown";
 import remarkGfm from "remark-gfm";
 import type { ChatPart, FileChange, FileInfo, Permission, PermissionDecision, Question, QuestionAnswer } from "../shared/api";
 import { fileReference, linkedFiles, linkFileReference, textFileReferences, type FileReference } from "../shared/file-links";
@@ -12,7 +12,7 @@ import { Icon } from "./icons";
 import { HookOutput } from "./automations";
 import type { ChatView } from "./chat-state";
 import { modelWaitState } from "../shared/model-wait";
-import { chatStatusLabel, duration, groupTurns, liveVisibleSteps, mergeRepeats, turnContent, type ChatStatus } from "./turns";
+import { chatStatusLabel, commandLabel, duration, groupTurns, liveVisibleSteps, mergeRepeats, turnContent, type ChatStatus } from "./turns";
 
 function external(event: React.MouseEvent<HTMLAnchorElement>, href?: string) {
   event.preventDefault();
@@ -39,13 +39,14 @@ export function Delta({ change }: { change: FileChange }) {
   </span>;
 }
 
-/** Что агент делает прямо сейчас — для капсулы: «Пишет index.html», «Читает game.js», «Запускает npm test». */
-function liveLabel(parts: ChatPart[]) {
+/** Что агент делает прямо сейчас — для строки с бегемотом: «Пишет index.html», «Читает game.js», «Запускает npm test». */
+export function liveLabel(parts: ChatPart[]) {
   const running = parts.findLast((part): part is Extract<ChatPart, { kind: "tool" }> => part.kind === "tool" && part.status === "running");
   if (!running) return undefined;
-  const target = running.target.split(/[\\/]/).at(-1)?.slice(0, 60) ?? "";
+  const command = ["shell", "bash"].includes(running.tool);
+  const target = command ? commandLabel(running.target) : running.target.split(/[\\/]/).at(-1)?.slice(0, 60) ?? "";
   const verb = ["edit", "patch", "write", "apply_patch", "multiedit"].includes(running.tool) ? "Пишет"
-    : ["shell", "bash"].includes(running.tool) ? "Запускает" : ["read", "glob", "grep", "list"].includes(running.tool) ? "Читает" : "Выполняет";
+    : command ? "Запускает" : ["read", "glob", "grep", "list"].includes(running.tool) ? "Читает" : "Выполняет";
   return target ? verb + " " + target : verb + "…";
 }
 
@@ -216,30 +217,48 @@ function keepFileUrls(url: string) {
   return colon === -1 || (boundary !== -1 && colon > boundary) || /^(?:https?|ircs?|mailto|xmpp)$/i.test(url.slice(0, colon)) ? url : "";
 }
 
+/*
+ * Компоненты Markdown — на уровне модуля, файлы проекта приходят через контекст.
+ * Объявленные внутри рендера, они получали новую ссылку при каждой перерисовке чата (часы хода тикают 4 раза в секунду),
+ * и React пересоздавал плашки файлов и картинки: название документа мигало и сдвигало текст.
+ */
+const MarkdownFiles = createContext<ChatFiles | null>(null);
+const markdownComponents: Components = {
+  img: function MarkdownImage({ src, alt }) {
+    const files = useContext(MarkdownFiles);
+    const reference = files && typeof src === "string" && window.vsemkod.fileStat ? linkFileReference(src) : undefined;
+    return files && reference ? <LocalImage files={files} reference={reference} alt={alt} /> : null;
+  },
+  a: function MarkdownLink({ href, children }) {
+    const files = useContext(MarkdownFiles);
+    const reference = files && href && window.vsemkod.fileStat ? linkFileReference(href) : undefined;
+    if (files && reference) return <FileLink files={files} reference={reference}>{children}</FileLink>;
+    const address = href && URL.parse(href);
+    const local = address && findLocalUrls(address.href).includes(address.href) ? address.href : undefined;
+    return <><a className="text-link" href={href} onClick={event => external(event, href)}>{children}</a>
+      {local && files?.openBrowser && <button type="button" className="local-open" onClick={() => files.openBrowser?.(local)}>Открыть в приложении</button>}</>;
+  },
+  pre: function MarkdownPre({ children }) { return <CodeBlock.Provider value={true}><pre>{children}</pre></CodeBlock.Provider>; },
+  code: function MarkdownCode({ children, className }) {
+    const files = useContext(MarkdownFiles);
+    return files ? <CodeText files={files} className={className}>{children}</CodeText> : <code className={className}>{children}</code>;
+  },
+  span: function MarkdownSpan({ children, node }) {
+    const files = useContext(MarkdownFiles);
+    const path = node?.properties.dataFilePath;
+    const line = node?.properties.dataFileLine;
+    return files && typeof path === "string" ? <FileChip files={files} reference={{ path, line: typeof line === "number" ? line : undefined }}>
+      {children}</FileChip> : <span>{children}</span>;
+  }
+};
+const filePlugins = [markFilePaths];
+const markdownPlugins = [remarkGfm];
+
 const AgentText = memo(function AgentText({ text, files }: { text: string; files: ChatFiles }) {
-  return <div className="agent-text"><Markdown remarkPlugins={[remarkGfm]} rehypePlugins={window.vsemkod.fileStat ? [markFilePaths] : []}
-    urlTransform={keepFileUrls} components={{
-      img: ({ src, alt }) => {
-        const reference = typeof src === "string" && window.vsemkod.fileStat ? linkFileReference(src) : undefined;
-        return reference ? <LocalImage files={files} reference={reference} alt={alt} /> : null;
-      },
-      a: ({ href, children }) => {
-        const reference = href && window.vsemkod.fileStat ? linkFileReference(href) : undefined;
-        if (reference) return <FileLink files={files} reference={reference}>{children}</FileLink>;
-        const address = href && URL.parse(href);
-        const local = address && findLocalUrls(address.href).includes(address.href) ? address.href : undefined;
-        return <><a className="text-link" href={href} onClick={event => external(event, href)}>{children}</a>
-          {local && files.openBrowser && <button type="button" className="local-open" onClick={() => files.openBrowser?.(local)}>Открыть в приложении</button>}</>;
-      },
-      pre: ({ children }) => <CodeBlock.Provider value={true}><pre>{children}</pre></CodeBlock.Provider>,
-      code: ({ children, className }) => <CodeText files={files} className={className}>{children}</CodeText>,
-      span: ({ children, node }) => {
-        const path = node?.properties.dataFilePath;
-        const line = node?.properties.dataFileLine;
-        return typeof path === "string" ? <FileChip files={files} reference={{ path, line: typeof line === "number" ? line : undefined }}>
-          {children}</FileChip> : <span>{children}</span>;
-      }
-    }}>{text}</Markdown></div>;
+  return <div className="agent-text"><MarkdownFiles.Provider value={files}>
+    <Markdown remarkPlugins={markdownPlugins} rehypePlugins={window.vsemkod.fileStat ? filePlugins : []}
+      urlTransform={keepFileUrls} components={markdownComponents}>{text}</Markdown>
+  </MarkdownFiles.Provider></div>;
 });
 
 function turnChanges(parts: ChatPart[], native: FileChange[] = []) {
@@ -268,7 +287,7 @@ function Reasoning({ text }: { text: string }) {
 }
 
 export function Chat({ title, parts, permissions, questions, busy, answer, answerQuestion, children, headerTools, openBrowser, insertDraft,
-  copy, edit, revert, retry, reverted, executePlan, status, progress, failure, retryFailed, chooseModel, directory, preview, onError, hook, stop }: {
+  copy, edit, revert, retry, reverted, executePlan, status, progress, failure, retryFailed, chooseModel, directory, preview, onError, hook }: {
   title: string; parts: ChatPart[]; permissions: Permission[]; questions: Question[];
   busy: boolean; answer: (id: string, decision: PermissionDecision) => Promise<void>;
   answerQuestion: (id: string, answer?: QuestionAnswer) => Promise<void>; children: ReactNode;
@@ -278,7 +297,6 @@ export function Chat({ title, parts, permissions, questions, busy, answer, answe
   status?: ChatStatus; progress?: { started: number; since: number | null; routeWait?: number }; failure?: string;
   retryFailed: () => void; chooseModel: () => void;
   directory: string; preview: (ref: FileReference) => void; onError: (error: unknown) => void; hook?: ChatView["hook"];
-  stop?: () => void;
 }) {
   const lookup = useRef(new Map<string, Promise<FileInfo | null>>());
   const finishedWrites = parts.filter(part => part.kind === "tool" && (part.diffs?.length || part.diff)).length;
@@ -293,7 +311,13 @@ export function Chat({ title, parts, permissions, questions, busy, answer, answe
     }
     return requested;
   }, [directory, busy, finishedWrites]);
-  const fileLinks = { directory, stat, preview, onError, openBrowser };
+  // Один объект на чат: функции читают свежие обработчики через ссылку, поэтому ответы не перерисовываются от каждого тика часов.
+  const handlers = useRef({ preview, onError, openBrowser });
+  handlers.current = { preview, onError, openBrowser };
+  const fileLinks = useMemo<ChatFiles>(() => ({
+    directory, stat, preview: reference => handlers.current.preview(reference), onError: error => handlers.current.onError(error),
+    openBrowser: url => handlers.current.openBrowser(url)
+  }), [directory, stat]);
   const scroll = useRef<HTMLDivElement>(null);
   const atBottom = useRef(true);
   const [quote, setQuote] = useState<{ text: string; x: number; y: number }>();
@@ -338,13 +362,6 @@ export function Chat({ title, parts, permissions, questions, busy, answer, answe
           <span className="chat-status-dot" />{chatStatusLabel[status]}
         </span>}
       </div>
-      {progress && <div className="live-capsule" role="status" aria-live="polite">
-        <Hippo size={20} mood={status === "permission" || status === "question" ? "waiting" : "working"} />
-        <span className="live-capsule-label">{status === "permission" || status === "question" ? chatStatusLabel[status]
-          : liveLabel(messages.at(-1)?.agent ?? []) ?? (progress.since === null ? "Выполняет действия…" : "Думает…")}</span>
-        <time>{duration((clock - progress.started) / 1000)}</time>
-        {stop && <button type="button" className="live-capsule-stop" aria-label="Остановить агента" title="Стоп · Esc Esc" onClick={stop}><Icon name="stop" /></button>}
-      </div>}
       {headerTools}
     </header>
     {quote && <button type="button" className="model-panel selection-quote" data-overlay style={{ left: quote.x, top: quote.y }}
@@ -429,6 +446,13 @@ export function Chat({ title, parts, permissions, questions, busy, answer, answe
             <button type="button" className="composer-control" onClick={chooseModel}>Сменить модель</button>
           </div>
         </section>}
+        {/* Бегемот работает внизу ленты, у поля ввода — как краб у Claude. Пролистали вверх — строка прилипает к низу. */}
+        {progress && <div className="live-status"><div className="live-status-chip">
+          <Hippo size={24} mood={status === "permission" || status === "question" ? "waiting" : "working"} />
+          <span className="live-status-label" role="status">{status === "permission" || status === "question" ? chatStatusLabel[status]
+            : liveLabel(messages.at(-1)?.agent ?? []) ?? (progress.since === null ? "Выполняет действия…" : "Думает…")}</span>
+          <time aria-hidden="true">{duration((clock - progress.started) / 1000)}</time>
+        </div></div>}
       </section>
     </div>
     <div className="compose-area">

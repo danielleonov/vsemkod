@@ -21,15 +21,22 @@ const examples = [
   "Найди и исправь ошибки в проекте",
   "Объясни, как устроен этот код"
 ];
+/** В папке модов агент меняет само приложение — и примеры про это. */
+const modExamples = [
+  "Сделай тёмно-синюю тему с голубым акцентом",
+  "Добавь команду /деплой: собрать проект и опубликовать",
+  "Пусть агент всегда отвечает коротко и пишет комментарии по-русски"
+];
 
 /**
  * Пустой экран нового чата: одна фраза с названием проекта, недавние чаты этого проекта
  * и «Начать с шаблона». Поле ввода стоит внизу — там же, где в чате.
  */
-export function HomeStart({ directory, projects, sessions, selectProject, chooseProject, open, example, startTemplate, defaultFolder }: {
+export function HomeStart({ directory, projects, sessions, selectProject, chooseProject, open, example, startTemplate, defaultFolder, modsFolder }: {
   directory: string; projects: string[]; sessions: Conversation[];
   selectProject: (path: string) => void; chooseProject: () => void; open: (chat: Conversation) => void;
   example: (text: string) => void; startTemplate: (template: ProjectTemplate, name: string) => Promise<void>; defaultFolder?: string;
+  modsFolder?: string;
 }) {
   const [menu, setMenu] = useState(false);
   const [templates, setTemplates] = useState(false);
@@ -46,10 +53,11 @@ export function HomeStart({ directory, projects, sessions, selectProject, choose
   const recent = sessions.filter(chat => chat.directory === directory && !chat.archived)
     .sort((a, b) => b.updatedAt - a.updatedAt).slice(0, 3);
   const name = folderName(directory);
+  const mods = !!modsFolder && directory === modsFolder;
 
   return <div className="home-start">
     <Hippo className="home-mark" size={46} mood="idle" />
-    <h1>{name ? <>Над чем поработаем в проекте «<span className="home-project-anchor" ref={anchor}>
+    <h1>{mods ? "Какой мод сделаем?" : name ? <>Над чем поработаем в проекте «<span className="home-project-anchor" ref={anchor}>
       <button type="button" className="home-project" aria-haspopup="menu" aria-expanded={menu} onClick={() => setMenu(value => !value)}>{name}</button>
       {menu && <div className="model-panel home-project-menu" role="menu" aria-label="Проект">
         {projects.map(path => <button key={path} type="button" role="menuitemradio" aria-checked={path === directory} className="model-option" title={path}
@@ -67,10 +75,10 @@ export function HomeStart({ directory, projects, sessions, selectProject, choose
       <p className="home-list-title">{recent.length ? "Недавние" : "Например"}</p>
       {recent.length ? recent.map(chat => <button key={chat.id} type="button" className="home-row" onClick={() => open(chat)}>
         <span className="home-row-title">{chat.title}</span><span className="home-row-meta">{ago(chat.updatedAt)}</span>
-      </button>) : examples.map(text => <button key={text} type="button" className="home-row" onClick={() => example(text)}>
+      </button>) : (mods ? modExamples : examples).map(text => <button key={text} type="button" className="home-row" onClick={() => example(text)}>
         <span className="home-row-title">{text}</span>
       </button>)}
-      {window.vsemkod.createFromTemplate && <>
+      {window.vsemkod.createFromTemplate && !mods && <>
         <button type="button" className="home-row home-row--more" aria-expanded={templates} onClick={() => setTemplates(value => !value)}>
           <span className="home-row-title">Начать новый проект с шаблона</span><Icon name="chevron" className="chevron" />
         </button>

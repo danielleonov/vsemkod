@@ -16,27 +16,29 @@ export type ChatFiles = {
 const api = window.vsemkod;
 const revealLabel = /Mac/i.test(navigator.platform) ? "Показать в Finder" : /Win/i.test(navigator.platform) ? "Показать в проводнике" : "Показать в папке";
 
+/** Сведения о файле. При повторной проверке того же файла прежние остаются на экране — плашка не мигает и не сдвигает текст. */
 function useFileInfo(files: ChatFiles, path: string) {
-  const [info, setInfo] = useState<FileInfo | null>();
+  const [state, setState] = useState<{ path: string; info: FileInfo | null }>();
   useEffect(() => {
     let current = true;
-    setInfo(undefined);
-    void files.stat(path)?.then(value => { if (current) setInfo(value); }).catch(() => {});
+    void files.stat(path)?.then(info => { if (current) setState({ path, info }); }).catch(() => {});
     return () => { current = false; };
   }, [path, files.stat]);
-  return info;
+  return state?.path === path ? state.info : undefined;
 }
 
 function useImage(files: ChatFiles, path: string, info: FileInfo | null | undefined) {
-  const [image, setImage] = useState<string>();
+  const [state, setState] = useState<{ key: string; image: string }>();
+  const key = files.directory + "\u0000" + path;
+  const isImage = !!info?.image;
+  // Новый объект сведений приходит после правки файла — картинку перечитываем, прежняя видна до ответа.
   useEffect(() => {
     let current = true;
-    setImage(undefined);
-    if (info?.image) void api.filePreview?.(files.directory, path)
-      .then(preview => { if (current) setImage(preview.image); }).catch(() => {});
+    if (isImage) void api.filePreview?.(files.directory, path)
+      .then(preview => { if (current && preview.image) setState({ key, image: preview.image }); }).catch(() => {});
     return () => { current = false; };
-  }, [info, files.directory, path]);
-  return image;
+  }, [info, isImage, files.directory, path, key]);
+  return isImage && state?.key === key ? state.image : undefined;
 }
 
 export function fileIcon(path: string, image = false) {

@@ -105,6 +105,13 @@ export type ConnectorState = Connector & {
   missing?: ("node" | "chrome")[];
 };
 /** Готовый навык из каталога (resources/skills-catalog). */
+/** Мод vsemkod: папка mods/<id>. error — почему текущие файлы не загрузились; stale — работает прежняя проверенная версия. */
+export type ModEntry = {
+  id: string; name: string; description?: string; version?: string; path: string; enabled: boolean;
+  theme: boolean; instructions: boolean; commands: string[]; skills: string[]; error?: string; stale?: boolean;
+};
+/** theme — оформление включённых модов одной таблицей стилей, подключается поверх стилей приложения. */
+export type ModsState = { folder: string; entries: ModEntry[]; theme: string };
 export type SkillEntry = { id: string; name: string; description: string; category: "design" | "code" | "docs" | "process";
   source: string; license: string; installed: boolean };
 export type BackgroundTask = {
@@ -188,6 +195,11 @@ export interface DesktopApi {
   skillCatalog?(): Promise<SkillEntry[]>;
   installSkill?(id: string): Promise<SkillEntry[]>;
   removeSkill?(id: string): Promise<SkillEntry[]>;
+  mods?(): Promise<ModsState>;
+  toggleMod?(id: string, enabled: boolean): Promise<ModsState>;
+  /** Удаляет мод в корзину. */
+  removeMod?(id: string): Promise<ModsState>;
+  onMods?(listener: (state: ModsState) => void): () => void;
   /** Список моделей своего поставщика: по адресу и ключу (новый) или по id (уже сохранённый, ключ берётся из хранилища). */
   customProviderModels?(input: { baseUrl: string; key: string } | { id: string }): Promise<RemoteModel[]>;
   /** Создать (без id, ключ обязателен) или изменить (с id, без ключа — оставить прежний) своего поставщика. */
@@ -230,7 +242,7 @@ export interface DesktopApi {
   saveInstructions(text: string): Promise<void>;
   mcpList(directory: string): Promise<McpEntry[]>;
   mcpChange(directory: string, name: string, action: "put" | "delete" | "enable" | "disable" | "check", config?: McpConfig): Promise<McpEntry[]>;
-  openFolder(folder: "data" | "logs" | "skills"): Promise<void>;
+  openFolder(folder: "data" | "logs" | "skills" | "mods"): Promise<void>;
   clearCatalog(): Promise<void>;
   refreshCatalog(): Promise<CatalogState>;
   copyText(text: string): Promise<void>;

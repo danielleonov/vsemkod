@@ -4,7 +4,7 @@ import { ModelWatchdog } from "../src/main/engine/model-watchdog";
 import { defaultModel } from "../src/shared/catalog";
 import { catalogSchema } from "../src/shared/catalog-schema";
 import { MODEL_TIMEOUT_MESSAGE, modelWaitState } from "../src/shared/model-wait";
-import { groupTurns, mergeRepeats, turnContent } from "../src/renderer/turns";
+import { commandLabel, groupTurns, mergeRepeats, turnContent } from "../src/renderer/turns";
 import type { ChatPart } from "../src/shared/api";
 
 describe("этап D2", () => {
@@ -73,5 +73,14 @@ describe("журнал хода без полотна", () => {
     expect(merged.map(part => part.id)).toEqual(["a", "d", "e", "f"]);
     expect("repeats" in merged[0] && merged[0].repeats).toBe(3);
     expect("repeats" in merged[3]).toBe(false);
+  });
+
+  it("строка с бегемотом показывает саму команду, без обёртки оболочки", () => {
+    expect(commandLabel('cmd /c "npm -v"; pip --version')).toBe("npm -v; pip --version");
+    expect(commandLabel("powershell -NoProfile -Command Get-ChildItem")).toBe("Get-ChildItem");
+    expect(commandLabel("bash -lc 'npm test'")).toBe("npm test");
+    expect(commandLabel("npm   run\n build")).toBe("npm run build");
+    expect(commandLabel("node scripts/build.mjs --target web")).toBe("node scripts/build.mjs --target web");
+    expect(commandLabel("x".repeat(80))).toHaveLength(48);
   });
 });

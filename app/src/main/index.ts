@@ -28,6 +28,7 @@ import { EngineService, enableOpenCodeZenFree, engineBinary } from "./engine/ser
 import { KeyStore } from "./key-store";
 import { Connectors, mcpConfig, mcpName } from "./connectors";
 import { SkillsCatalog, skillId } from "./skills-catalog";
+import { ModsService, modId, writeModSkill } from "./mods";
 import { Router } from "./router";
 import { ProviderHealth } from "./router/health";
 import { readJson, writeJson } from "./storage";
@@ -290,6 +291,9 @@ async function start() {
   console.info("[router] Запущен: " + router.baseUrl);
   // Навыки движок читает при запуске: смена номера перезапускает его, когда агент свободен.
   let skillsRevision = 0;
+  // Моды: правка в папке модов меняет номер, и движок перечитывает навыки, правила и команды, когда агент свободен.
+  let mods: ModsService | undefined;
+  let modsRevision = 0;
   let remote: ReturnType<typeof registerRemoteAccess> | undefined;
   const engine = new EngineService(engineBinary(resources), join(data, "opencode"), effective, router,
     event => {
@@ -300,8 +304,15 @@ async function start() {
       if (!(event.type === "turn-status" && activeSessions.get(event.sessionId)?.scheduled)) broadcast("chat:event", event);
       remote?.onChat(event);
       if (event.type === "permission" || event.type === "question") announce("Агент ждёт ответа", conversations.get(event.sessionId)?.title ?? "vsemkod", event.sessionId);
-    }, personalModels, () => ({ agentSteps: preferences.agentSteps, webSearch: preferences.webSearch, mcp: { servers: connectors.engineConfigs() }, skills: skillsRevision }));
+    }, personalModels, () => ({ agentSteps: preferences.agentSteps, webSearch: preferences.webSearch, mcp: { servers: connectors.engineConfigs() }, skills: skillsRevision,
+      mods: mods && { ...mods.engine(), revision: modsRevision } }));
   const skills = new SkillsCatalog(join(resources, "skills-catalog"), engine.configDirectory);
+  mods = new ModsService(join(data, "mods"), join(data, "mods-state.json"), join(engine.configDirectory, "mod-instructions"), (next, engineChanged) => {
+    if (engineChanged) modsRevision++;
+    broadcast("mods:update", next);
+  });
+  await mods.start().catch(error => console.error("[mods] Папка модов недоступна:", error));
+  await writeModSkill(engine.configDirectory, mods.folder).catch(error => console.error("[mods] Навык модов не записан:", error));
   engine.keepBackground = () => remote?.webEnabled() === true || tasks.running().length > 0 || sideSessions.size > 0 || terminals.size > 0;
   const taskTimer = setInterval(() => {
     if (engine.runningClient) void tasks.refresh(engine.runningClient, conversations).catch(() => {});
@@ -387,6 +398,7 @@ async function start() {
     activeSessions.clear();
     syncPower();
     await Promise.allSettled([...terminals.values()].map(terminal => terminal.close()));
+    mods?.close();
     await engine.close();
     await router.close();
   };
@@ -1015,8 +1027,19 @@ async function start() {
   handle("skills:catalog", z.tuple([]), () => skills.list());
   handle("skills:install", z.tuple([skillId]), async ([name]) => { const list = await skills.install(name); skillsRevision++; return list; });
   handle("skills:remove", z.tuple([skillId]), async ([name]) => { const list = await skills.remove(name); skillsRevision++; return list; });
-  handle("app:folder", z.tuple([z.enum(["data", "logs", "skills"])]), async ([folder]) => {
-    const path = folder === "data" ? data : folder === "logs" ? join(data, "opencode", "data", "opencode", "log") : join(engine.configDirectory, "skills");
+  handle("mods:list", z.tuple([]), () => mods!.state());
+  handle("mods:toggle", z.tuple([modId, z.boolean()]), ([id, enabled]) => mods!.toggle(id, enabled));
+  // Сломанный мод может лежать в папке с неподходящим именем — удалить его всё равно можно, но только папку прямо внутри модов.
+  handle("mods:remove", z.tuple([z.string().min(1).max(120).refine(name => basename(name) === name && !name.startsWith("."))]), async ([name]) => {
+    const target = join(mods!.folder, name);
+    if (!(await stat(target).catch(() => undefined))?.isDirectory()) throw new Error("Мод уже удалён.");
+    await shell.trashItem(target);
+    await mods!.reload();
+    return mods!.state();
+  });
+  handle("app:folder", z.tuple([z.enum(["data", "logs", "skills", "mods"])]), async ([folder]) => {
+    const path = folder === "data" ? data : folder === "logs" ? join(data, "opencode", "data", "opencode", "log")
+      : folder === "mods" ? mods!.folder : join(engine.configDirectory, "skills");
     await mkdir(path, { recursive: true });
     const failure = await shell.openPath(path);
     if (failure) throw new Error("Не удалось открыть папку.");

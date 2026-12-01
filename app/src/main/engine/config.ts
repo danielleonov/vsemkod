@@ -6,10 +6,17 @@ import { sessionAccess } from "./access";
 
 const filePermissions = sessionAccess("ask").permissions;
 
+/** mods — что отдают движку включённые моды: папки навыков, файлы правил и команды. revision меняется при каждой правке модов. */
+export type EngineSettings = {
+  agentSteps: number; webSearch: boolean; mcp: object; skills?: number;
+  mods?: { skills: string[]; instructions: string[]; commands: Record<string, { template: string; description?: string }>; revision: number };
+};
+
 export function engineConfig(
   catalog: Catalog, personal: PersonalModel[], router: { baseUrl: string; token: string }, configDirectory: string,
-  settings: () => { agentSteps: number; webSearch: boolean; mcp: object }, enableOpenCodeZenFree = false
+  settings: () => EngineSettings, enableOpenCodeZenFree = false
 ) {
+  const mods = settings().mods;
   const models = rankedModels(catalog);
   const entries = models.map(model => [model.id, {
     name: model.name,
@@ -28,8 +35,10 @@ export function engineConfig(
     formatter: false,
     lsp: false,
     snapshots: true,
-    instructions: ["AGENTS.md"],
-    skills: [join(configDirectory, "skills"), ".opencode/skills"],
+    instructions: ["AGENTS.md", ...mods?.instructions ?? []],
+    // builtin-skills — навыки самого vsemkod (например, как собрать мод); дальше навыки включённых модов.
+    skills: [join(configDirectory, "skills"), ".opencode/skills", join(configDirectory, "builtin-skills"), ...mods?.skills ?? []],
+    ...mods && Object.keys(mods.commands).length ? { commands: mods.commands } : {},
     todo: true,
     websearch: settings().webSearch ? { provider: "tinyfish" } : false,
     compaction: { auto: true },

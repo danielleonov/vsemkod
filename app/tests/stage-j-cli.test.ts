@@ -111,7 +111,7 @@ it("общий конфиг сохраняет настройки EngineService"
   expect(config).toEqual(engineConfig(catalog, personal, router, service.configDirectory, settings, process.env.ENABLE_OPENCODE_ZEN_FREE === "true"));
   expect(config).toEqual({
     model: "vsemkod/auto", update: "disable", share: "disabled", formatter: false, lsp: false, snapshots: true,
-    instructions: ["AGENTS.md"], skills: [join(data, "config", "opencode", "skills"), ".opencode/skills"],
+    instructions: ["AGENTS.md"], skills: [join(data, "config", "opencode", "skills"), ".opencode/skills", join(data, "config", "opencode", "builtin-skills")],
     todo: true, websearch: { provider: "tinyfish" }, compaction: { auto: true }, policies: [], mcp: settings().mcp,
     permissions: sessionAccess("ask").permissions,
     agents: { build: { steps: 16 }, plan: { steps: 16, permissions: sessionAccess("read").permissions }, general: { steps: 16 }, title: { disabled: true } },

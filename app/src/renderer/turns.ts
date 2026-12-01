@@ -57,3 +57,14 @@ export function duration(seconds: number) {
   const minutes = Math.floor(total / 60);
   return (minutes ? minutes + " мин " : "") + total % 60 + " с";
 }
+
+/**
+ * Команда для строки «Запускает …»: без обёрток оболочки и кавычек вокруг неё.
+ * «cmd /c "npm -v"; pip --version» → «npm -v; pip --version». Путь к файлу резать по «/» нельзя — это команда.
+ */
+export function commandLabel(command: string) {
+  const text = command.replace(/\s+/g, " ").trim()
+    .replace(/^(?:cmd(?:\.exe)?\s+\/[cs]|(?:pwsh|powershell)(?:\.exe)?(?:\s+-\w+)*\s+-c(?:ommand)?|(?:ba|z)?sh\s+-l?c)\s+/i, "")
+    .replace(/^(["'])(.*?)\1(?=;|&&|\s|$)/, "$2");
+  return text.length > 48 ? text.slice(0, 47).trimEnd() + "…" : text;
+}

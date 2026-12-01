@@ -29,6 +29,7 @@ import { PublishMenu } from "./publish";
 import type { ProjectTemplate } from "../shared/templates";
 import { findSecrets, maskSecrets } from "../shared/secrets";
 import { ModelPicker, modelOptions } from "./models";
+import { useMods } from "./mods";
 import logo from "./assets/logo.svg";
 
 export const COMMUNITY_URL = "https://t.me/leonovlabs";
@@ -109,6 +110,12 @@ function App() {
   const [accessMenu, setAccessMenu] = useState(0);
   const [variants, setVariants] = useState<string[]>([]);
   const [tools, setTools] = useState<ProjectTools>();
+  // Правка модов перезапускает движок (пара секунд): команды и навыки перечитываем сразу и ещё раз чуть позже.
+  const [toolsRevision, setToolsRevision] = useState(0);
+  const [mods, setMods] = useMods(() => {
+    setToolsRevision(value => value + 1);
+    setTimeout(() => setToolsRevision(value => value + 1), 6000);
+  });
   const [routerStats, setRouterStats] = useState<RouterStats>();
   const [demoRemaining, setDemoRemaining] = useState<number>();
   const [preview, setPreview] = useState<FileReference>();
@@ -330,7 +337,7 @@ function App() {
     let current = true;
     void api.tools(directory).then(value => { if (current) setTools(value); }).catch(() => {});
     return () => { current = false; };
-  }, [directory, historyOnly]);
+  }, [directory, historyOnly, toolsRevision]);
 
   useEffect(() => {
     if (!initial || !prefs || !api.clipboardKey || promptedWizard.current) return;
@@ -377,6 +384,13 @@ function App() {
     setSubscriptions(false);
     setPreview(undefined);
     if (statuses.current[session.id] === "ready") setStatus(session.id);
+  }
+
+  /** «Создать мод с агентом»: новый чат в папке модов — агент читает там AGENTS.md с форматом и пишет мод без лишних разрешений. */
+  function createMod(folder: string) {
+    showHome(folder);
+    setDraft("Сделай мод: ");
+    requestAnimationFrame(() => draftInput.current?.focus());
   }
 
   function showHome(folder = directory) {
@@ -1083,7 +1097,7 @@ function App() {
       </aside>
       <div className="workspace-layout">
         {subscriptions ? <ConnectionsPage state={catalog} close={() => setSubscriptions(false)} connect={setConnection} openWizard={api.clipboardKey && (() => setWizard(true))} onCatalog={setCatalog} onError={showError} />
-          : settings ? <Settings state={catalog} prefs={prefs} version={initial?.version} directory={directory} projects={projectDirectories} choose={() => void chooseDirectory(true)} initialSection={settingsSection}
+          : settings ? <Settings state={catalog} prefs={prefs} version={initial?.version} directory={directory} projects={projectDirectories} choose={() => void chooseDirectory(true)} initialSection={settingsSection} mods={mods} updateMods={setMods} createMod={createMod}
             update={updatePrefs} subscriptionsPage={() => setSubscriptions(true)} connect={setConnection} disconnect={disconnect}
             checkUpdates={() => void checkUpdates()} checkingUpdates={checkingUpdates}
             restartUpdate={updateReady?.action === "restart" ? () => void api.applyUpdate().catch(showError) : undefined}
@@ -1094,7 +1108,7 @@ function App() {
             openWizard={api.clipboardKey && (() => setWizard(true))}
             open={url => void api.openExternal(url).catch(showError)} onError={showError} onNotice={text => notify({ text })}
             onCatalog={setCatalog} exportAll={() => void exportChats()} />
-          : chat ? <Chat key={chat.id} hook={view.hook} stop={busy ? stop : undefined} title={chat.title} parts={parts} permissions={permissions} questions={questions} headerTools={headerTools} openBrowser={openBrowser} insertDraft={insertDraft}
+          : chat ? <Chat key={chat.id} hook={view.hook} title={chat.title} parts={parts} permissions={permissions} questions={questions} headerTools={headerTools} openBrowser={openBrowser} insertDraft={insertDraft}
             busy={busy || !!loadingChat || historyOnly} status={status} progress={progress} failure={failed && !(issueModel && firstSource) ? failed.message : undefined}
              directory={directory} preview={openPreview} onError={showError}
             retryFailed={() => retryFailed()} chooseModel={() => setModelMenu(value => value + 1)}
@@ -1112,7 +1126,7 @@ function App() {
           </Chat> : <main className="workspace workspace--home">
             <div className="home-panel-toggle">{headerTools}</div>
             <div className="home">
-              <HomeStart directory={directory} projects={projectDirectories} sessions={sessions}
+              <HomeStart directory={directory} projects={projectDirectories} sessions={sessions} modsFolder={mods?.folder}
                 selectProject={path => {
                   setVisibleProject(path);
                   if (!activeChat.current && !cached.current[homeId]?.loading) { setDirectory(path); setFiles([]); }

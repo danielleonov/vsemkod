@@ -137,12 +137,13 @@ try {
     const shot = name => page.screenshot({ path: join(output, "d2-" + theme + "-" + name + ".png"), animations: "disabled" });
     const composer = page.getByRole("textbox", { name: "Сообщение агенту" });
     const chat = page.locator(".chat-heading");
+    const live = page.locator(".live-status");
     const sidebar = page.getByRole("navigation", { name: "Чаты по проектам" });
     await expect(page.locator("html")).toHaveAttribute("data-theme", theme);
     await page.getByRole("button", { name: "Добавить проект" }).click();
     await expect(sidebar.getByRole("button", { name: "notes", exact: true })).toHaveAttribute("aria-current", "true");
     await shot("projects");
-    await sidebar.getByRole("button", { name: "Новый чат в проекте notes" }).click();
+    await sidebar.getByRole("button", { name: "Новый чат в notes" }).click();
     await page.getByRole("button", { name: "Проект · notes" }).click();
     const projectPicker = page.getByRole("region", { name: "Выбор проекта" });
     await projectPicker.getByRole("button", { name: "Выбрать папку…" }).click();
@@ -171,11 +172,11 @@ try {
 
     await composer.fill("Создай hello.txt, прочитай его и проверь тесты.");
     await composer.press("Enter");
-    await expect(chat.getByText("Агент работает")).toBeVisible();
+    await expect(live.getByText("Думает…")).toBeVisible();
     await expect(sidebar.getByRole("img", { name: "Агент работает" })).toBeVisible();
     await expect(page.getByText("Думает…")).toBeVisible();
     await page.clock.fastForward(4000);
-    await expect(page.locator(".live-capsule time")).toHaveText("4 с");
+    await expect(page.locator(".live-status time")).toHaveText("4 с");
     await page.evaluate(() => { window.d2.reason(); window.d2.work(); });
     const reason = page.getByRole("button", { name: "Рассуждения" });
     await expect(reason).toHaveAttribute("aria-expanded", "false");
@@ -186,8 +187,8 @@ try {
     await expect(page.locator(".action").filter({ hasText: "Запускает npm test" }).locator(".action-spinner")).toBeVisible();
     await shot("running");
     await page.evaluate(() => window.d2.approve());
-    await expect(chat.getByText("Ждёт разрешения")).toBeVisible();
-    await expect(sidebar.getByRole("img", { name: "Ждёт разрешения" })).toBeVisible();
+    await expect(live.getByText("Ждёт ответа")).toBeVisible();
+    await expect(sidebar.getByRole("img", { name: "Ждёт ответа" })).toBeVisible();
     await page.getByRole("button", { name: "Разрешить", exact: true }).click();
     await page.evaluate(() => window.d2.respond());
     await expect(page.getByText("Готово.", { exact: true })).toBeVisible();
