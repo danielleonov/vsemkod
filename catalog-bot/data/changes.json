@@ -1,5 +1,56 @@
 [
   {
+    "date": "2026-12-02T17:25:25.046Z",
+    "modelId": "beam-contributor",
+    "providerId": "kilo",
+    "providerModelId": "reflection/beam-contributor",
+    "text": "Новая модель: Reflection: Beam 1.0 Contributor бесплатно у Kilo Gateway",
+    "type": "offer_added"
+  },
+  {
+    "date": "2026-12-02T17:25:25.046Z",
+    "modelId": "coding-glm-5.4",
+    "providerModelId": "coding-glm-5.4-free",
+    "text": "Новая модель: Coding GLM 5.4 (free) бесплатно у AIHubMix",
+    "type": "offer_added"
+  },
+  {
+    "date": "2026-12-02T17:25:25.046Z",
+    "modelId": "ergo-1.0",
+    "providerId": "numes",
+    "providerModelId": "amazon/ergo-1.0:free",
+    "text": "Новая модель: Ergo (free) бесплатно у Numes",
+    "type": "offer_added"
+  },
+  {
+    "date": "2026-12-02T17:25:25.046Z",
+    "modelId": "lfm-2.5-2.6b",
+    "providerModelId": "lfm-2.5-2.6b-free",
+    "text": "Новая модель: Lfm 2.5 2.6b (free) бесплатно у AIHubMix",
+    "type": "offer_added"
+  },
+  {
+    "date": "2026-12-02T17:25:25.046Z",
+    "modelId": "mimo-v2.6-flash",
+    "providerModelId": "xiaomi-mimo-v2.6-flash-free",
+    "text": "MiMo V2.6 Flash теперь бесплатно у AIHubMix",
+    "type": "offer_added"
+  },
+  {
+    "date": "2026-12-02T17:25:25.046Z",
+    "modelId": "mimo-v2.6-pro",
+    "providerModelId": "xiaomi-mimo-v2.6-pro-free",
+    "text": "MiMo V2.6 Pro теперь бесплатно у AIHubMix",
+    "type": "offer_added"
+  },
+  {
+    "date": "2026-12-02T17:25:25.046Z",
+    "modelId": "qwen3.6-plus-preview",
+    "providerModelId": "qwen3.6-plus-preview-free",
+    "text": "Новая модель: Qwen3.6 Plus Preview (free) бесплатно у AIHubMix",
+    "type": "offer_added"
+  },
+  {
     "date": "2026-12-01T21:55:46.275Z",
     "modelId": "gemini-3.8-flash",
     "text": "Уровень Gemini 3.8 Flash изменился на top",
