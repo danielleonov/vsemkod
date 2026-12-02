@@ -23,6 +23,7 @@ const paths = {
   subscription: <><rect x="2" y="3.5" width="12" height="9" rx="1.5" /><path d="M2 6.5h12M5 9.5h2" /></>,
   folder: <path d="M1.75 5A1.25 1.25 0 0 1 3 3.75h3.1L7.4 5h5.6c.7 0 1.25.55 1.25 1.25V11.5c0 .7-.55 1.25-1.25 1.25H3c-.7 0-1.25-.55-1.25-1.25Z" />,
   chevron: <path d="m5 6.5 3 3 3-3" />,
+  grip: <path d="M6 3.5h.1M10 3.5h.1M6 8h.1M10 8h.1M6 12.5h.1M10 12.5h.1" strokeWidth="2.2" />,
   check: <path d="m3.5 8 3 3 6-6" />,
   mic: <><rect x="6" y="2" width="4" height="7.5" rx="2" /><path d="M4 7.5V8a4 4 0 0 0 8 0v-.5M8 12v2m-2 0h4" /></>,
   send: <path d="M8 12.75v-9.5m-4 4 4-4 4 4" />,

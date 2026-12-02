@@ -13,6 +13,7 @@ import { setTimeout as delay } from "node:timers/promises";
 import { z } from "zod";
 import { activeOffers, rankedModels } from "../shared/catalog";
 import { keyIdSchema, personalProviders, remoteModelsSchema } from "../shared/providers";
+import { oauthFor } from "../shared/provider-oauth";
 import type { ChatEvent, ConnectEvent, Conversation, McpEntry, Notice, Preferences, QuestionAnswer, SubscriptionId } from "../shared/api";
 import { accessModes } from "../shared/workspace";
 import { Attachments, attachmentLimit } from "./attachments";
@@ -21,7 +22,7 @@ import { migratePreferences, preferencesSchema } from "./preferences";
 import { checkedFile, previewFile } from "./file-preview";
 import { projectPath } from "./engine/revert-files";
 import { CatalogService } from "./catalog-service";
-import { ClipboardWatch, keyFromClipboard } from "./clipboard-watch";
+import { ClipboardWatch, genericKeyPattern, keyFromClipboard } from "./clipboard-watch";
 import { ConnectService, customProviderIdSchema, customSelectionSchema } from "./connect-service";
 import type { NativeModel } from "./engine/adapter";
 import { EngineService, enableOpenCodeZenFree, engineBinary } from "./engine/service";
@@ -279,6 +280,7 @@ async function start() {
     customIds: () => connections.customProviders().map(provider => provider.id),
     legacyModel,
     health,
+    priority: () => ({ order: preferences.sourceOrder ?? [], pins: preferences.modelSources ?? {} }),
     onActivity: sessionId => engine.routerActivity(sessionId),
     onWait: event => { if (!sideIds.has(event.sessionId)) broadcast("chat:event", { type: "route-wait", ...event } satisfies ChatEvent); },
     onRoute: route => { if (!sideIds.has(route.sessionId)) broadcast("chat:event", { type: "route", ...route } satisfies ChatEvent); },
@@ -572,7 +574,9 @@ async function start() {
   });
   handle("connect:clipboard", z.tuple([dialogId, keyIdSchema, z.boolean()]), ([token, providerId, enabled]) => {
     const provider = providerFor(providerId);
-    if (!provider?.keyPattern || ("auth" in provider && provider.auth.type !== "manual_key")) return;
+    // Источник каталога без известного формата ключа: ловим любой похожий на ключ текст, но только скопированный после включения.
+    const generic = !!provider && !provider.keyPattern && "auth" in provider && provider.auth.type === "manual_key";
+    if (!provider || !provider.keyPattern && !generic || ("auth" in provider && provider.auth.type !== "manual_key")) return;
     if (!enabled) {
       if (watching?.id === token) watching.watch.pause();
       return;
@@ -581,8 +585,8 @@ async function start() {
       watching?.watch.close();
       watching = { id: token, watch: new ClipboardWatch(() => clipboard.readText()) };
     }
-    watching.watch.enable(provider.keyPattern, key => signalConnect({ id: token, type: "clipboard", key }),
-      () => signalConnect({ id: token, type: "clipboard-expired" }));
+    watching.watch.enable(provider.keyPattern ?? genericKeyPattern, key => signalConnect({ id: token, type: "clipboard", key }),
+      () => signalConnect({ id: token, type: "clipboard-expired" }), generic);
   });
   handle("connect:cancel", z.tuple([dialogId]), ([token]) => {
     const running = attempts.get(token);
@@ -615,7 +619,7 @@ async function start() {
       }
       const provider = providerFor(keyIdSchema.parse(providerId));
       if (!provider) throw new Error("Провайдер недоступен.");
-      if ("auth" in provider && provider.auth.type === "oauth_pkce") {
+      if ("auth" in provider && !input && oauthFor(provider)) {
         await connections.oauth(provider, async url => {
           try { await openExternal(url); }
           catch { throw new Error("Не удалось открыть системный браузер."); }

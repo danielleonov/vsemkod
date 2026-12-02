@@ -12,6 +12,7 @@ import type { KeyId } from "../../shared/providers";
 import type { ConnectService } from "../connect-service";
 import { ProviderHealth } from "./health";
 import { parseKeyCredits } from "./quotas";
+import { describeRejection } from "./rejection";
 import { readReplyUsage } from "./reply-usage";
 import { CompletionStream, errorPrefix, providerNotice, replyText, responseChunks, sseFrames, writeChunk } from "./response-stream";
 import { ProviderSlots } from "./slots";
@@ -37,6 +38,8 @@ interface RouterOptions {
   customIds?: () => KeyId[];
   legacyModel?: (id: string) => string | undefined;
   health: ProviderHealth;
+  /** Ручной порядок источников и закреплённые за моделями источники (из настроек). */
+  priority?: () => { order: readonly string[]; pins: Readonly<Record<string, string>> };
   auto?: () => boolean;
   firstByteMs?: number;
   stallMs?: number;
@@ -52,8 +55,11 @@ interface RouterOptions {
 }
 
 class RequestError extends Error {
-  constructor(readonly status: number, message: string) { super(message); }
+  constructor(readonly status: number, message: string, readonly code?: string) { super(message); }
 }
+
+/** Столько разных источников подряд должны отклонить запрос (4xx), чтобы считать, что дело в самом запросе. */
+const MAX_REJECTIONS = 4;
 
 function json(res: ServerResponse, status: number, value: unknown) {
   res.writeHead(status, { "content-type": "application/json; charset=utf-8" });
@@ -90,7 +96,9 @@ export class Router {
       if (res.destroyed) return;
       if (res.headersSent) res.destroy();
       else json(res, error instanceof RequestError ? error.status : 500, {
-        error: { message: error instanceof RequestError ? error.message : "Внутренняя ошибка маршрутизатора." }
+        error: error instanceof RequestError
+          ? { message: error.message, ...(error.code ? { code: error.code } : {}) }
+          : { message: "Внутренняя ошибка маршрутизатора." }
       });
     });
   });
@@ -241,7 +249,8 @@ export class Router {
   }
 
   /**
-   * Порядок источников одной модели: сначала тот, кто быстрее отдаст типичный ответ (~500 токенов).
+   * Порядок источников одной модели. Решает пользователь: закреплённый за моделью источник идёт первым,
+   * за ним — источники в порядке из настроек. Без ручного порядка — тот, кто быстрее отдаст типичный ответ (~500 токенов).
    * Без замеров источник считается средним (25 ток/с, 2,5 с до первого токена), поэтому медленный известный
    * уступает непроверенному. Источник сессии держится ради кеша, пока он не медленнее лучшего в полтора раза.
    */
@@ -255,7 +264,15 @@ export class Router {
     let sticky = first && sessionId ? this.sticky.get(sessionId + "/" + first.modelId) : undefined;
     const held = candidates.find(candidate => candidate.provider.id === sticky);
     if (held && expected.get(held)! > best * 1.5) sticky = undefined;
-    return candidates.toSorted((a, b) => Number(b.provider.id === sticky) - Number(a.provider.id === sticky) ||
+    const { order = [], pins = {} } = this.options.priority?.() ?? {};
+    const pinned = first ? pins[first.modelId] : undefined;
+    const rank = (candidate: Candidate) => {
+      const index = order.indexOf(candidate.provider.id);
+      return index < 0 ? order.length : index;
+    };
+    return candidates.toSorted((a, b) => Number(b.provider.id === pinned) - Number(a.provider.id === pinned) ||
+      rank(a) - rank(b) ||
+      Number(b.provider.id === sticky) - Number(a.provider.id === sticky) ||
       health.routeFailures(a.provider.id, a.upstreamId) - health.routeFailures(b.provider.id, b.upstreamId) ||
       expected.get(a)! - expected.get(b)!);
   }
@@ -274,6 +291,7 @@ export class Router {
     let current: Candidate | undefined;
     let switches = 0;
     let rejection: RequestError | undefined;
+    let rejections = 0;
     let timedOut = false;
     let busy = false;
     let exhausted = false;
@@ -293,7 +311,7 @@ export class Router {
     };
     const live = sessionId && setInterval(() => speed(true), 1000);
     try {
-      for (;;) {
+      search: for (;;) {
         const paused = new Map<string, Candidate>();
         for (const candidates of groups) {
           for (const candidate of this.preferred(candidates, sessionId)) {
@@ -359,17 +377,21 @@ export class Router {
                 return;
               }
               if (result === "aborted") return;
+              // Отказ одного источника (400, 404, 413, 422…) не значит, что откажут все: у каждого свои лимиты
+              // длины, свои ID моделей и свой разбор инструментов. Пробуем следующий, а этот в запросе больше не трогаем.
               if (result instanceof RequestError) {
-                if (personal || ![401, 403, 404].includes(result.status)) throw result;
+                if (personal) throw result;
                 rejection ??= result;
+                rejections++;
               } else if (result === "quota") limited.add(id);
               else if (result === "busy") busy = true;
               else if (result === "timeout") timedOut = true;
-              if (health.routePause(provider.id, upstreamId).remaining > 0) paused.set(id, candidate);
+              if (!(result instanceof RequestError) && health.routePause(provider.id, upstreamId).remaining > 0) paused.set(id, candidate);
               else blocked.add(id);
               if (current && (personal || stream.tools || stream.finished || switches >= 3)) {
                 throw new RequestError(502, "Поток ответа оборвался.");
               }
+              if (rejections >= MAX_REJECTIONS) break search;
             } finally { slot.release(); }
           }
         }
@@ -394,7 +416,9 @@ export class Router {
     if (limited.size) throw new RequestError(429, personal ? "Квота этой модели исчерпана. Повторите позже." : "Квота бесплатных моделей исчерпана. Повторите позже.");
     if (busy) throw new RequestError(429, "У провайдера слишком много одновременных запросов. Повторите позже.");
     if (timedOut) throw new RequestError(504, "Провайдер не ответил вовремя. Повторите запрос или выберите другую модель.");
-    if (rejection) throw rejection;
+    if (rejection) throw rejections > 1
+      ? new RequestError(rejection.status, rejection.message + " Остальные проверенные источники тоже отказали.", rejection.code)
+      : rejection;
     if (first) throw new RequestError(502, "Провайдеры не ответили. Проверьте соединение или повторите позже.");
     throw new RequestError(503, "Для этой модели сейчас нет доступной бесплатной раздачи.");
   }
@@ -417,7 +441,7 @@ export class Router {
     const { provider, modelId, upstreamId, needsKey, limits } = candidate;
     const health = this.options.health;
     const currentKey = () => slot.isCurrent() && (!needsKey || this.options.key(provider.id) === key);
-    health.request(provider.id, Boolean(limits?.rph || limits?.rpd), upstreamId);
+    health.request(provider.id, upstreamId);
     const started = performance.now();
     const deadline = new AbortController();
     const timer = setTimeout(() => deadline.abort(), this.options.firstByteMs ?? (personal ? 35_000 : FREE_FIRST_BYTE_MS));
@@ -441,11 +465,15 @@ export class Router {
     let waitingForFirst = true;
     try {
       let response = await forward();
-      if (response.status === 400 && upstream.stream_options !== undefined &&
-          (await errorPrefix(response)).toLowerCase().includes("stream_options")) {
-        if (currentKey()) this.noStreamOptions.add(provider.id);
-        delete upstream.stream_options;
-        response = await forward();
+      let detail: string | undefined;
+      if (response.status === 400 && upstream.stream_options !== undefined) {
+        detail = await errorPrefix(response);
+        if (detail.toLowerCase().includes("stream_options")) {
+          if (currentKey()) this.noStreamOptions.add(provider.id);
+          delete upstream.stream_options;
+          detail = undefined;
+          response = await forward();
+        }
       }
       if (currentKey()) {
         health.response(provider.id, response.headers);
@@ -455,24 +483,28 @@ export class Router {
       if (!response.ok) {
         const status = response.status;
         const others = status === 429 ? slot.otherRequests() : 0;
+        detail ??= await errorPrefix(response);
         const account = status === 402 || status === 429 &&
-          /insufficient|credits|balance|daily|per day|quota exceeded|limit reached/i.test(await errorPrefix(response));
-        await response.body?.cancel().catch(() => {});
+          /insufficient|credits|balance|daily|per day|quota exceeded|limit reached/i.test(detail);
         const rejected = status === 401 || status === 403;
         const concurrent = status === 429 && !account && others > 0;
+        const refusal = !rejected && status !== 402 && status !== 408 && status !== 429 && status < 500
+          ? describeRejection(provider.name, status, detail) : undefined;
         if (signal.aborted) return "aborted";
         if (currentKey()) {
           if (concurrent) slot.learn(others);
+          // Исчезнувшую у источника модель отодвигаем; отказ из-за содержимого запроса источник не портит.
           health.error(provider.id, upstreamId,
             rejected ? "rejected" : account ? "account" : concurrent ? "concurrent" : status === 429 ? "quota" :
-            status === 408 || status >= 500 ? "unavailable" : undefined, response.headers.get("retry-after"));
+            status === 408 || status >= 500 || status === 404 || refusal?.kind === "model" ? "unavailable" : undefined,
+            response.headers.get("retry-after"), detail);
         }
         if (concurrent) return "busy";
         if (status === 402 || status === 429) return "quota";
         if (status === 408 || status === 504) return "timeout";
         if (status >= 500) return "unavailable";
-        return new RequestError(status, rejected ? provider.name + " отклонил доступ к модели." :
-          provider.name + " отклонил запрос (HTTP " + status + ").");
+        if (!refusal) return new RequestError(status, provider.name + " отклонил доступ к модели.");
+        return new RequestError(status, refusal.message, refusal.kind === "context" ? "context_length_exceeded" : undefined);
       }
       if (!response.body) throw new Error("Пустой ответ.");
       reader = response.body.getReader();

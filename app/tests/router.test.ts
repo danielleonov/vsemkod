@@ -101,6 +101,62 @@ describe("Router", () => {
     expect(server.calls.map(call => call.body.stream_options)).toEqual([{ include_usage: true }, undefined, undefined]);
   });
 
+  it("moves to the next source when one rejects the request with HTTP 400", async () => {
+    const rejecting = await upstream(res => res.writeHead(400, { "content-type": "application/json" })
+      .end(JSON.stringify({ error: { message: "Input exceeds the hourly token limit of the free tier" } })));
+    const working = await upstream();
+    const { router, send } = await fixture([provider("cheapllm", rejecting.url), provider("numes", working.url)],
+      [offer("first", "cheapllm"), offer("first", "numes")]);
+    router.setTurn({ sessionId: "chat", auto: false });
+    const reply = await send("first");
+    expect(reply.status).toBe(200);
+    expect(rejecting.calls).toHaveLength(1);
+    expect(working.calls).toHaveLength(1);
+    expect(router.turnError("chat")).toBeUndefined();
+  });
+
+  it("explains a rejection with the source's own reason when every source refuses", async () => {
+    const body = JSON.stringify({ error: { message: "Provider returned error", metadata: {
+      raw: "{\"error\":{\"message\":\"This model's maximum context length is 131072 tokens. Key sk-abcdefghijklmnop1234 used.\"}}"
+    } } });
+    const servers = await Promise.all([1, 2].map(() => upstream(res => res.writeHead(400, { "content-type": "application/json" }).end(body))));
+    const { router, send } = await fixture([provider("cheapllm", servers[0].url), provider("numes", servers[1].url)],
+      [offer("first", "cheapllm"), offer("first", "numes")]);
+    router.setTurn({ sessionId: "chat", auto: false });
+    const reply = await send("first");
+    expect(reply.status).toBe(400);
+    const error = (await reply.json()).error;
+    expect(error.code).toBe("context_length_exceeded");
+    expect(error.message).toContain("отклонил запрос (HTTP 400): чат длиннее, чем принимает этот источник.");
+    expect(error.message).toContain("maximum context length is 131072 tokens");
+    expect(error.message).toContain("Остальные проверенные источники тоже отказали.");
+    expect(error.message).not.toContain("sk-abcdefghijklmnop1234");
+    expect(router.turnError("chat")).toBe(error.message);
+  });
+
+  it("stops after four sources reject the same request", async () => {
+    const ids = ["cheapllm", "numes", "kilo", "openrouter", "groq"] as const;
+    const servers = await Promise.all(ids.map(() => upstream(res => res.writeHead(422).end("tools are not supported"))));
+    const { send } = await fixture(ids.map((id, index) => provider(id, servers[index].url)), ids.map(id => offer("first", id)));
+    const reply = await send("first");
+    expect(reply.status).toBe(422);
+    expect((await reply.json()).error.message).toContain("не поддерживает инструменты агента");
+    expect(servers.reduce((sum, server) => sum + server.calls.length, 0)).toBe(4);
+  });
+
+  it("follows the user's source order and a source pinned for the model", async () => {
+    const servers = { kilo: await upstream(), numes: await upstream(), cheapllm: await upstream() };
+    let priority = { order: ["cheapllm", "numes"], pins: {} as Record<string, string> };
+    const { send } = await fixture(Object.entries(servers).map(([id, server]) => provider(id as Provider["id"], server.url)),
+      Object.keys(servers).map(id => offer("first", id as Provider["id"])), { priority: () => priority });
+    expect((await send("first", {}, "a")).status).toBe(200);
+    expect(servers.cheapllm.calls).toHaveLength(1);
+    priority = { ...priority, pins: { first: "kilo" } };
+    expect((await send("first", {}, "b")).status).toBe(200);
+    expect(servers.kilo.calls).toHaveLength(1);
+    expect(servers.numes.calls).toHaveLength(0);
+  });
+
   it("isolates fallback policy and errors for simultaneous engine sessions", async () => {
     const firstProvider = await upstream(res => res.writeHead(404).end());
     const secondProvider = await upstream();
@@ -379,11 +435,13 @@ describe("Router", () => {
     const persisted = JSON.parse(await readFile(path, "utf8"));
     expect(persisted).toEqual({
       providers: { kilo: { requests: 1, errors: 1 } }, ttfb: [], windows: { kilo: [expect.any(Number)] },
-      headers: { kilo: { at: expect.any(Number), requests: { limit: 200, remaining: 0, resetAt: expect.any(Number) } } }
+      headers: { kilo: { at: expect.any(Number), requests: { limit: 200, remaining: 0, resetAt: expect.any(Number) } } },
+      exhausted: { kilo: { at: expect.any(Number), model: "kilo-first" } }
     });
     const restored = new ProviderHealth(path);
     await restored.load();
     expect(restored.stats(sample).kilo?.requests).toMatchObject({ limit: 200, remaining: 0, source: "headers" });
+    expect(restored.stats(sample).kilo?.exhausted).toMatchObject({ model: "kilo-first" });
   });
 
   it("pauses a single route for rate limiting and the provider for a 402", async () => {

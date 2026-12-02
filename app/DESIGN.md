@@ -252,6 +252,15 @@ While the agent works, the hippo sits at the end of the thread, right under the 
 ### Mods page
 «Настройки → Моды»: a hint, a primary «Создать мод с агентом» plus a neutral «Открыть папку модов», then one row per mod (14px/600 name, muted version, switch on the right, 13px `--secondary` description, part tags in the catalog-tag style: «Оформление», «/деплой», «Навык …»). Errors are one `--error` line in plain Russian; when the previous version keeps working it says so. Removal asks inline («Удалить мод в корзину?»). A closing note says mods run no programs and to trust a mod's author. Mod themes load as the last stylesheet and should only override tokens; scoping variables under `.sidebar` recolours just the sidebar.
 
+### Model sources and limits
+The «Подписки и лимиты» popover opens with «Источники · <модель>» when the selected model has two or more free sources. Connected sources are listed in the order the router will try them (working, then spent, then without agent tools): 7px tone dot, 13px/600 name with a mint «первый» tag when pinned, a 12px `--secondary` tabular line «~140 ток/с · ответ через 0,9 с», and a third line for the limit («Осталось 198 из 200 в час»; spent limits in `--text`: «Лимит исчерпан, вернётся в 11:00»). Limit text never truncates. The pin action is a quiet text button («Первым» / «Открепить», hover fill), never a bordered pill per row. Unconnected sources collapse into one line «Ещё у модели: OpenRouter, CrowLLM» of mint text links. In the provider list a spent limit shows as a red-dot line plus «Хватило примерно на N запросов»; providers that report nothing say «Остаток не сообщает». The composer pill turns red and reads «лимит вернётся в 11:00» when the current source is spent.
+
+### Source order (settings)
+«Порядок источников» in «Модели и подключения»: hint, a «Свой порядок» switch (off = fastest first per model), and when on a hairline-separated list: grip, numbered disc (provider-value index style), name, and 28px «выше/ниже» chevron buttons for the keyboard. Rows drag; the drop point is a 2px mint line.
+
+### Connect queue
+The connect wizard leads with a primary «Подключить по очереди» and one muted line on what to do on each site. The queue reuses the connect dialog with a 12.5px tabular «Шаг 2 из 5» eyebrow, three numbered steps with mint markers, and a quiet «Пропустить» link. A copied key is caught and checked, then the next source opens by itself; one toast sums up at the end.
+
 ### Work log
 Agent actions are quiet 13px `--secondary` rows with muted icons. Repeated actions collapse into one row with a ×N counter (11px, `--hover` tag); while live, only the latest steps show and earlier ones fold under «Ещё N шагов» (12.5px muted, 12px chevron); when the turn ends the whole log folds into one «Работал 2 с · 1 действие» line. Diffs are mono 12px blocks on `--code-surface`.
 

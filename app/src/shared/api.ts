@@ -74,10 +74,13 @@ export type FilePreview = { info: FileInfo; image?: string; text?: string; trunc
 export type FileAction = "open" | "reveal" | "browser";
 export type QuotaPeriod = "hour" | "day" | "minute";
 export type RequestQuota = { limit: number; remaining: number; resetAt?: number; period?: QuotaPeriod; source: "headers" | "local" };
-export type KeyCredits = { usage: number; limit: number | null; remaining?: number | null; isFreeTier: boolean };
+export type KeyCredits = { usage: number; limit: number | null; remaining?: number | null; isFreeTier: boolean;
+  freeDaily?: { used: number; limit: number; remaining: number } };
+/** Источник упёрся в лимит: until — когда вернётся (если известно), model — ID модели у источника, если лимит у одной модели; used — на сколько запросов хватило. */
+export type Exhaustion = { at: number; until?: number; period?: QuotaPeriod; model?: string; used?: number };
 export type RouterStats = Partial<Record<KeyId, {
   requests?: RequestQuota; tokens?: { limit?: number; remaining?: number; resetAt?: number }; credits?: KeyCredits;
-  ready?: boolean; limited?: boolean; failures?: number;
+  ready?: boolean; limited?: boolean; failures?: number; exhausted?: Exhaustion;
 }>>;
 export type ProjectEntry = { path: string; type: "file" | "directory" };
 export type SkillSummary = { id: string; name: string; description?: string; path: string };

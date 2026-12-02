@@ -1,6 +1,9 @@
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
-import type { CatalogState, ConnectionId, ReplySpeed, RequestQuota, RouterStats, Usage } from "../shared/api";
+import type { CatalogState, ConnectionId, Exhaustion, ReplySpeed, RequestQuota, RouterStats, Usage } from "../shared/api";
 import { activeOffers, rankedModels } from "../shared/catalog";
+import type { Provider } from "../shared/catalog-schema";
+import { oauthFor } from "../shared/provider-oauth";
+import { modelDisplayName } from "../shared/usage";
 import { nativeNames, personalProviders, type KeyId } from "../shared/providers";
 import { catalogConnection, type Connection } from "./connections";
 import { Icon } from "./icons";
@@ -10,6 +13,7 @@ const compact = new Intl.NumberFormat("ru-RU", { notation: "compact", maximumFra
 const decimal = new Intl.NumberFormat("ru-RU", { maximumFractionDigits: 1 });
 const plural = new Intl.PluralRules("ru-RU");
 const periods = { hour: "в час", day: "сегодня", minute: "в минуту" };
+const clock = new Intl.DateTimeFormat("ru-RU", { hour: "2-digit", minute: "2-digit" });
 const usageUrls = {
   openai: "https://chatgpt.com/codex/settings/usage",
   "github-copilot": "https://github.com/settings/copilot",
@@ -114,6 +118,29 @@ function resetText(quota: RequestQuota | undefined, now: number) {
   return "через " + Math.floor(minutes / 60) + " ч" + (minutes % 60 ? " " + minutes % 60 + " мин" : "");
 }
 
+/** Когда вернётся лимит: «через 40 мин», «в 11:00», «завтра в 11:00». */
+function returnText(until: number, now: number) {
+  const minutes = Math.ceil((until - now) / 60_000);
+  if (minutes < 60) return "через " + Math.max(1, minutes) + " мин";
+  const today = new Date(now).toDateString() === new Date(until).toDateString();
+  return (today ? "в " : "завтра в ") + clock.format(until);
+}
+
+/** Модель у источника по ID провайдера и ID модели у него. */
+function upstreamName(state: CatalogState | undefined, providerId: string, upstreamId?: string) {
+  if (!state || !upstreamId) return;
+  const offer = state.catalog.offers.find(offer => offer.providerId === providerId && offer.providerModelId === upstreamId);
+  const model = offer && state.catalog.models.find(model => model.id === offer.modelId);
+  return model ? modelDisplayName(model.name) : undefined;
+}
+
+/** «Лимит Gemini 2.5 Pro исчерпан, вернётся в 11:00» — коротко для строки. */
+function exhaustionText(exhausted: Exhaustion, now: number, model?: string) {
+  const head = "Лимит" + (model ? " " + model : "") + " исчерпан";
+  if (exhausted.until && exhausted.until > now) return head + ", вернётся " + returnText(exhausted.until, now);
+  return head + (exhausted.period === "day" ? " на сегодня" : "");
+}
+
 function quotaFraction(quota?: RequestQuota) { return quota ? quota.remaining / quota.limit : undefined; }
 function tone(fraction?: number) {
   if (fraction === undefined) return "gray";
@@ -122,7 +149,7 @@ function tone(fraction?: number) {
 function quotaTooltip(provider: ProviderRow | undefined, quota: DisplayQuota | undefined, now: number) {
   if (!provider) return "Лимиты появятся после выбора провайдера.";
   if (provider.subscription) return "Лимиты " + (provider.badge ?? provider.name) + " доступны в кабинете провайдера.";
-  if (!quota) return "Провайдер не сообщил размер квоты. Подробности доступны в карточке.";
+  if (!quota) return "Провайдер не сообщает остаток. Когда лимит кончится, покажем, когда он вернётся.";
   const interval = quota.period === "day" ? "в сутки" : quota.period ? periods[quota.period] : "";
   const name = provider.badge ?? provider.name;
   const reset = resetText(quota, now);
@@ -137,13 +164,79 @@ function suggestions(state: CatalogState) {
   const ranked = rankedModels(state.catalog).filter(model => model.tier === "top" || model.tier === "good")
     .flatMap(model => activeOffers(state.catalog, model.id).map(({ provider }) => provider))
     .filter(provider => available.includes(provider));
-  // Сначала то, что подключается быстрее всего (OpenRouter — в один клик), затем по силе моделей.
+  // Сначала то, что подключается быстрее всего (вход в браузере — в один клик), затем по силе моделей.
   const order = [...new Set([...ranked, ...available])];
-  return order.sort((a, b) => (a.clicksToConnect ?? 9) - (b.clicksToConnect ?? 9) || order.indexOf(a) - order.indexOf(b)).slice(0, 3);
+  return order.sort((a, b) => clicks(a) - clicks(b) || order.indexOf(a) - order.indexOf(b)).slice(0, 3);
 }
 
-function LimitsPanel({ id, state, providers, stats, now, onConnect, onDisconnect, onOpen, onSettings, onWizard }: {
-  id: string; state?: CatalogState; providers: ProviderRow[]; stats?: RouterStats; now: number;
+function clicks(provider: Provider) { return oauthFor(provider) ? 1 : provider.clicksToConnect ?? 9; }
+
+export type SourcePriority = { pins: Readonly<Record<string, string>>; order: readonly string[]; pin: (modelId: string, providerId?: string) => void };
+
+/**
+ * Источники выбранной модели в том порядке, в каком к ним пойдёт маршрутизатор: закреплённый, ручной порядок,
+ * затем быстрее ответивший. У каждого — скорость, время до первого токена и остаток лимита.
+ */
+function ModelSources({ state, modelId, stats, now, priority, onConnect }: {
+  state: CatalogState; modelId: string; stats?: RouterStats; now: number; priority: SourcePriority;
+  onConnect: (connection: Connection) => void;
+}) {
+  const model = state.catalog.models.find(model => model.id === modelId);
+  const offers = activeOffers(state.catalog, modelId).filter(({ offer }) => offer.free === true)
+    .filter(({ provider }, index, list) => list.findIndex(item => item.provider.id === provider.id) === index);
+  if (!model || offers.length < 2) return null;
+  const pinned = priority.pins[modelId];
+  const rows = offers.map(({ offer, provider }) => {
+    const connected = provider.auth.type === "none" || state.connected.includes(provider.id);
+    const speed = state.speeds?.find(item => item.providerId === provider.id && item.modelId === modelId)?.tokensPerSecond;
+    const latency = state.latencies?.find(item => item.providerId === provider.id && item.modelId === modelId)?.averageMs;
+    const info = stats?.[provider.id];
+    const exhausted = info?.exhausted;
+    const spent = exhausted && (!exhausted.model || exhausted.model === offer.providerModelId) ? exhausted : undefined;
+    const rank = priority.order.indexOf(provider.id);
+    return { provider, tools: offer.supportsTools, connected, speed, latency, info, spent,
+      expected: (latency ?? 2500) + 500_000 / (speed ?? 25), rank: rank < 0 ? priority.order.length : rank };
+  });
+  // Как пойдёт маршрутизатор: рабочие источники, затем упёршиеся в лимит (их он пропустит), затем без инструментов агента.
+  const usable = rows.filter(row => row.connected).sort((a, b) => Number(b.tools) - Number(a.tools) ||
+    Number(!b.spent) - Number(!a.spent) || Number(b.provider.id === pinned) - Number(a.provider.id === pinned) ||
+    a.rank - b.rank || a.expected - b.expected);
+  const missing = rows.filter(row => !row.connected);
+  const name = modelDisplayName(model.name);
+  return <section className="model-sources" aria-label={"Источники · " + name}>
+    <h3>Источники · {name}</h3>
+    {usable.length > 0 && <ol className="source-list">{usable.map(row => {
+      const quota = displayQuota(row.info);
+      const tone = !row.tools ? "gray" : row.spent ? "red" : row.info?.ready === false ? "amber" : "mint";
+      const meta = [
+        row.speed !== undefined && "~" + numbers.format(Math.round(row.speed)) + " ток/с",
+        row.latency !== undefined && "ответ через " + decimal.format(row.latency / 1000) + " с",
+        !row.tools && "без инструментов агента"
+      ].filter(Boolean);
+      const limit = row.spent ? exhaustionText(row.spent, now) : quota && "Осталось " + remainingText(quota);
+      const first = row.provider.id === pinned;
+      return <li className="source-row" key={row.provider.id}>
+        <span className="quota-dot" data-tone={tone} />
+        <span className="source-copy">
+          <strong>{row.provider.name}{first && <span className="source-badge">первый</span>}</strong>
+          {meta.length > 0 && <span className="source-meta">{meta.join(" · ")}</span>}
+          {limit && <span className="source-limit" data-spent={row.spent ? true : undefined}>{limit}</span>}
+        </span>
+        {row.tools && <button className="source-pin" type="button" aria-pressed={first}
+          aria-label={(first ? "Открепить " : "Ставить первым ") + row.provider.name + " для " + name}
+          onClick={() => priority.pin(modelId, first ? undefined : row.provider.id)}>{first ? "Открепить" : "Первым"}</button>}
+      </li>;
+    })}</ol>}
+    {missing.length > 0 && <p className="source-missing">{usable.length ? "Ещё у модели:" : "Подключите источник:"} {missing.map((row, index) =>
+      <span key={row.provider.id}>{index > 0 && ", "}<button className="text-link" type="button" aria-label={"Подключить " + row.provider.name}
+        onClick={() => onConnect(catalogConnection(row.provider, model))}>{row.provider.name}</button></span>)}</p>}
+    {usable.length > 1 && <p className="status-note">{pinned ? "Если первый упрётся в лимит, vsemkod возьмёт следующий."
+      : priority.order.length ? "Порядок задан вручную в настройках." : "Первым идёт самый быстрый. Можно закрепить свой."}</p>}
+  </section>;
+}
+
+function LimitsPanel({ id, state, providers, stats, now, modelId, priority, onConnect, onDisconnect, onOpen, onSettings, onWizard }: {
+  id: string; state?: CatalogState; providers: ProviderRow[]; stats?: RouterStats; now: number; modelId?: string; priority?: SourcePriority;
   onConnect: (connection: Connection) => void; onDisconnect: (id: ConnectionId) => Promise<void>;
   onOpen: (url: string) => void; onSettings: () => void; onWizard?: () => void;
 }) {
@@ -158,6 +251,7 @@ function LimitsPanel({ id, state, providers, stats, now, onConnect, onDisconnect
     }}
     onClick={event => { if (!(event.target as Element).closest(".quota-row-actions")) setMenu(undefined); }}>
     <div className="status-panel-heading"><h2>Подписки и лимиты</h2></div>
+    {state && modelId && priority && <ModelSources state={state} modelId={modelId} stats={stats} now={now} priority={priority} onConnect={onConnect} />}
     {providers.length === 0 && <p className="status-note">Подключений пока нет</p>}
     <ul className="quota-list">{providers.map(provider => {
       const info = stats?.[provider.id as KeyId];
@@ -170,15 +264,21 @@ function LimitsPanel({ id, state, providers, stats, now, onConnect, onDisconnect
         (typeof creditLimit === "number" ? " из " + decimal.format(creditLimit) : "") + " USD" +
         (credits.isFreeTier ? " · бесплатный тариф" : " · платный тариф") : "";
       const actionsId = id + "-" + provider.id;
+      const exhausted = info?.exhausted;
       return <li className="quota-row" key={provider.id}>
         <Icon name={provider.subscription ? "subscription" : "provider"} />
         <div className="quota-copy">
           <strong>{provider.name}</strong>
-          <p>{quota ? remainingText(quota) + (reset ? " · сброс " + reset : "") : provider.subscription ? "По тарифу" : "Лимит неизвестен"}</p>
+          {exhausted && <p className="quota-spent"><span className="quota-dot" data-tone="red" />
+            {exhaustionText(exhausted, now, upstreamName(state, provider.id, exhausted.model))}</p>}
+          {(!exhausted || quota) && <p>{quota ? remainingText(quota) + (reset ? " · сброс " + reset : "") : provider.subscription ? "По тарифу" : "Остаток не сообщает"}</p>}
           {fraction !== undefined && <div className="status-meter quota-meter" aria-hidden="true">
             <span data-tone={tone(fraction)} style={{ width: width(fraction * 100) }} />
           </div>}
+          {exhausted?.used !== undefined && exhausted.used >= 3 && <p className="status-note">Хватило примерно на {numbers.format(exhausted.used)} {
+            plural.select(exhausted.used) === "one" ? "запрос" : plural.select(exhausted.used) === "few" ? "запроса" : "запросов"}</p>}
           {quota?.source === "local" && <p className="status-note">По нашим подсчётам</p>}
+          {credits?.freeDaily && <p className="status-note">Бесплатных запросов OpenRouter: {numbers.format(credits.freeDaily.limit)} в сутки, счётчик обнуляется в 03:00 по Москве</p>}
           {provider.note && <p className="status-note">{provider.note}</p>}
           {creditText && <p className="status-note">{creditText}</p>}
         </div>
@@ -206,7 +306,7 @@ function LimitsPanel({ id, state, providers, stats, now, onConnect, onDisconnect
     {options.length > 0 && <section className="quota-suggestions">
       <h3>Можно подключить</h3>
       <ul className="quota-list">{options.map(provider => <li key={provider.id}>
-        <Icon name="provider" /><span>{provider.name}{provider.clicksToConnect <= 1 && <small> · в один клик</small>}</span>
+        <Icon name="provider" /><span>{provider.name}{clicks(provider) <= 1 && <small> · в один клик</small>}</span>
         <button className="quota-connect" type="button" aria-label={"Подключить " + provider.name}
           onClick={() => onConnect(catalogConnection(provider))}>Подключить</button>
       </li>)}</ul>
@@ -216,9 +316,9 @@ function LimitsPanel({ id, state, providers, stats, now, onConnect, onDisconnect
   </section>;
 }
 
-export function ComposerStatus({ state, providerId, usage, capacity, speed, typical, cache, stats, demo, demoRemaining,
+export function ComposerStatus({ state, providerId, modelId, priority, usage, capacity, speed, typical, cache, stats, demo, demoRemaining,
   onCompact, onConnect, onDisconnect, onOpen, onSettings, contextSignal, routeSwitch, onWizard }: {
-  state?: CatalogState; providerId?: string; usage?: Usage; capacity?: number; speed?: ReplySpeed; typical?: { value: number; estimated: boolean }; cache?: number;
+  state?: CatalogState; providerId?: string; modelId?: string; priority?: SourcePriority; usage?: Usage; capacity?: number; speed?: ReplySpeed; typical?: { value: number; estimated: boolean }; cache?: number;
   stats?: RouterStats; demo: boolean; demoRemaining?: number; contextSignal?: number; routeSwitch?: string; onWizard?: () => void;
   onCompact?: () => void; onConnect: (connection: Connection) => void; onDisconnect: (id: ConnectionId) => Promise<void>;
   onOpen: (url: string) => void; onSettings: () => void;
@@ -232,6 +332,10 @@ export function ComposerStatus({ state, providerId, usage, capacity, speed, typi
   const providers = !demo && state ? providerRows(state) : [];
   const provider = providers.find(row => row.id === providerId);
   const quota = providerId ? displayQuota(stats?.[providerId as KeyId]) : undefined;
+  // Лимит одной модели у источника (как у Gemini) показываем, только если он у выбранной модели.
+  const exhausted = providerId ? stats?.[providerId as KeyId]?.exhausted : undefined;
+  const spent = exhausted && (!exhausted.model || !modelId || state?.catalog.offers.some(offer => offer.providerId === providerId &&
+    offer.modelId === modelId && offer.providerModelId === exhausted.model)) ? exhausted : undefined;
   const used = usage ? usage.input + usage.output + usage.reasoning + usage.cache.read + usage.cache.write : 0;
   const percent = usage && capacity ? Math.min(100, Math.round(used / capacity * 100)) : undefined;
   const tokensPerSecond = speed ? Math.round(speed.tokensPerSecond) : undefined;
@@ -299,12 +403,13 @@ export function ComposerStatus({ state, providerId, usage, capacity, speed, typi
       <span>Демо{demoRemaining === undefined ? "" : " · " + demoRemaining + " " + messages}</span>
     </Metric> : <>
       <Metric kind="limits" expanded={open === "limits"} panel={limitsId}
-        tip={quotaTooltip(provider, quota, now)} toggle={button => toggle("limits", button)}>
-        <span className="quota-dot" data-tone={tone(quotaFraction(quota))} />
-        <span>{provider ? (provider.badge ?? provider.name) + " · " : ""}{quota ? remainingText(quota) :
-          provider?.subscription ? "по тарифу" : provider ? "лимит неизвестен" : "Лимиты"}</span>
+        tip={spent ? exhaustionText(spent, now, upstreamName(state, provider?.id ?? "", spent.model)) + "." : quotaTooltip(provider, quota, now)}
+        toggle={button => toggle("limits", button)}>
+        <span className="quota-dot" data-tone={spent ? "red" : tone(quotaFraction(quota))} />
+        <span>{provider ? (provider.badge ?? provider.name) + " · " : ""}{spent ? spent.until && spent.until > now ? "лимит вернётся " + returnText(spent.until, now) : "лимит исчерпан"
+          : quota ? remainingText(quota) : provider?.subscription ? "по тарифу" : provider ? "лимит неизвестен" : "Лимиты"}</span>
       </Metric>
-      {open === "limits" && <LimitsPanel id={limitsId} state={state} providers={providers} stats={stats} now={now}
+      {open === "limits" && <LimitsPanel id={limitsId} state={state} providers={providers} stats={stats} now={now} modelId={modelId} priority={priority}
         onConnect={connection => { close(); onConnect(connection); }} onDisconnect={onDisconnect}
         onOpen={onOpen} onWizard={onWizard && (() => { close(); onWizard(); })} onSettings={() => { close(); onSettings(); }} />}
     </>}

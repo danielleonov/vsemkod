@@ -1,5 +1,11 @@
 export const clipboardLimit = 5 * 60_000;
 
+/**
+ * Ключ провайдера без известного формата: 24–200 символов без пробелов, есть и буквы, и цифры.
+ * Такой ловим только в мастере подключения и только если буфер изменился после открытия страницы ключа.
+ */
+export const genericKeyPattern = "(?=\\S*[0-9])(?=\\S*[A-Za-z])[A-Za-z0-9][A-Za-z0-9_.:-]{23,199}";
+
 export function keyFromClipboard(value: string, pattern: RegExp): string | undefined {
   if (value.length > 4096) return;
   const key = value.trim();
@@ -12,12 +18,14 @@ export class ClipboardWatch {
 
   constructor(private readonly read: () => string | Promise<string>, private readonly now = Date.now) {}
 
-  enable(pattern: string, found: (key: string) => void, expired: () => void) {
+  /** fresh — пропускать то, что лежало в буфере при включении: ловим только новое копирование. */
+  enable(pattern: string, found: (key: string) => void, expired: () => void, fresh = false) {
     this.pause();
     const regex = new RegExp("^(?:" + pattern + ")$");
     this.expires ||= this.now() + clipboardLimit;
     if (this.now() >= this.expires) { expired(); return; }
     let reading = false;
+    let baseline: string | null | undefined = fresh ? null : undefined;
     const interval = setInterval(async () => {
       if (this.now() >= this.expires) {
         this.pause();
@@ -27,7 +35,12 @@ export class ClipboardWatch {
       if (reading) return;
       reading = true;
       let key: string | undefined;
-      try { key = keyFromClipboard(await this.read(), regex); }
+      try {
+        const value = await this.read();
+        if (baseline === null) { baseline = value; return; }
+        if (baseline !== undefined && value === baseline) return;
+        key = keyFromClipboard(value, regex);
+      }
       catch { return; }
       finally { reading = false; }
       if (key && this.timer === interval && this.now() < this.expires) {

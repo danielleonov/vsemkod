@@ -10,6 +10,7 @@ import type { Catalog, Provider } from "../shared/catalog-schema";
 import { customIdSchema, personalProviders, remoteModelsSchema, type KeyId, type PersonalId, type PersonalKind, type PersonalProvider, type RemoteModel } from "../shared/providers";
 import type { KeyStore } from "./key-store";
 import { openRouterKey } from "./openrouter-oauth";
+import { oauthFor } from "../shared/provider-oauth";
 
 export function modelReference(providerId: string, modelId: string) {
   return providerId + ":" + createHash("sha256").update(modelId).digest("hex").slice(0, 32);
@@ -331,10 +332,10 @@ export class ConnectService {
   }
 
   async oauth(provider: Provider, open: (url: string) => Promise<void>, signal: AbortSignal) {
-    if (provider.auth.type !== "oauth_pkce") throw new Error("Этот провайдер не поддерживает вход в браузере.");
-    if (provider.id !== "openrouter" || provider.auth.authorizeUrl !== "https://openrouter.ai/auth" ||
-      provider.auth.exchangeUrl !== "https://openrouter.ai/api/v1/auth/keys") throw new Error("В каталоге указан неизвестный адрес входа OpenRouter.");
-    const key = await openRouterKey(provider.auth, open, signal);
+    const endpoints = oauthFor(provider);
+    if (!endpoints) throw new Error(provider.auth.type === "oauth_pkce" ? "В каталоге указан неизвестный адрес входа " + provider.name + "."
+      : "Этот провайдер не поддерживает вход в браузере.");
+    const key = await openRouterKey(endpoints, open, signal, undefined, provider.name);
     if (!signal.aborted) {
       await this.keys.set(provider.id, key);
       this.merged = undefined;

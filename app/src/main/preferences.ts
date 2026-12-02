@@ -21,7 +21,12 @@ export const preferencesSchema = z.object({
   voiceLanguage: z.string().refine(value => value === "auto" || voiceLanguages.includes(value)).optional(),
   voiceSilence: z.union([z.literal(0), z.literal(10), z.literal(30)]).optional(),
   voiceDevice: z.string().max(512).optional(),
-  voiceGroq: z.boolean().optional()
+  voiceGroq: z.boolean().optional(),
+  /** Порядок источников, заданный вручную (ID провайдеров); пусто — сначала самый быстрый. */
+  sourceOrder: z.array(z.string().min(1).max(80)).max(100).optional(),
+  /** Источник, закреплённый первым для модели: modelId → ID провайдера. */
+  modelSources: z.record(z.string().min(1).max(200), z.string().min(1).max(80))
+    .refine(value => Object.keys(value).length <= 300).optional()
 });
 
 export function migratePreferences(input: Partial<z.infer<typeof preferencesSchema>>, directory: string) {

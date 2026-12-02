@@ -151,6 +151,23 @@ function App() {
   const [updateStatus, setUpdateStatus] = useState("");
   const [wizard, setWizard] = useState(false);
   const [firstWizard, setFirstWizard] = useState(false);
+  /** Мастер «по очереди»: какие источники подключаем, на каком шаге и сколько уже подключено. */
+  const [connectQueue, setConnectQueue] = useState<{ items: Connection[]; index: number; connected: number }>();
+  function nextInQueue(added: number) {
+    if (!connectQueue) return;
+    const connected = connectQueue.connected + added;
+    const index = connectQueue.index + 1;
+    if (index < connectQueue.items.length) {
+      setConnectQueue({ ...connectQueue, index, connected });
+      setConnection(connectQueue.items[index]);
+      return;
+    }
+    setConnectQueue(undefined);
+    setConnection(undefined);
+    const word = new Intl.PluralRules("ru-RU").select(connected);
+    notify({ text: connected ? "Готово: подключено " + connected + " " + (word === "one" ? "источник" : word === "few" ? "источника" : "источников")
+      : "Источники не подключены. Вернуться можно в любой момент" });
+  }
   const promptedWizard = useRef(false);
   const draftInput = useRef<HTMLTextAreaElement>(null);
   const currentDirectory = useRef(directory);
@@ -1048,6 +1065,14 @@ function App() {
           openSignal={modelMenu} onSelect={id => editView({ model: id, variant: "", provider: undefined })}
           onAuto={auto => updatePrefs({ auto })} onConnect={setConnection} onSubscriptions={() => setSubscriptions(true)} />} />
     <ComposerStatus key={"stats:" + (chat?.id ?? directory)} state={catalog} providerId={currentProviderId} usage={usage}
+      modelId={ownModel ? undefined : selected?.model.id} priority={prefs && {
+        pins: prefs.modelSources ?? {}, order: prefs.sourceOrder ?? [],
+        pin: (model, provider) => {
+          const pins = { ...prefs.modelSources };
+          if (provider) pins[model] = provider; else delete pins[model];
+          updatePrefs({ modelSources: pins });
+        }
+      }}
       contextSignal={contextSignal} routeSwitch={routeVisible && switchInfo ? providerName(switchInfo.from) + " → " + providerName(switchInfo.to) : undefined}
       onWizard={api.clipboardKey && (() => setWizard(true))} capacity={capacity} speed={view.liveSpeed ?? view.speed} typical={!demo ? typical : undefined} cache={view.cache} stats={routerStats} demo={demo} demoRemaining={demoRemaining}
       onCompact={chat && !demo && !loadingChat && !busy ? () => compactContext() : undefined} onConnect={setConnection} onDisconnect={disconnect}
@@ -1153,12 +1178,16 @@ function App() {
       </div>
     </div>
     {wizard && catalog && <ConnectWizard state={catalog} first={firstWizard} connect={setConnection}
+      run={queue => { setConnectQueue({ items: queue, index: 0, connected: 0 }); setConnection(queue[0]); }}
       close={() => { setWizard(false); setFirstWizard(false); }} />}
     {connection && <ConnectDialog guided={wizard} key={connection.id + "/" + (connection.model?.id ?? "")} connection={connection}
-      clipboard={prefs?.clipboard ?? false} close={() => setConnection(undefined)} connected={state => {
+      step={connectQueue && { index: connectQueue.index, total: connectQueue.items.length }}
+      skip={connectQueue && (() => nextInQueue(0))}
+      clipboard={prefs?.clipboard ?? false} close={() => { setConnection(undefined); setConnectQueue(undefined); }} connected={state => {
         setCatalog(state);
         if (connection.model) setModel(connection.model.id);
         setRouteProvider(undefined);
+        if (connectQueue) { nextInQueue(1); return; }
         setConnection(undefined);
         notify({ text: "Подключено: " + connection.name });
       }} />}

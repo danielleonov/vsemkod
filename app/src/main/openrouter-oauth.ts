@@ -20,11 +20,13 @@ function page(res: ServerResponse, status: number, title: string, detail: string
 <main><strong>vsemkod</strong><h1>${title}</h1><p>${detail}</p></main></html>`);
 }
 
+/** Ключ API через вход в браузере (OAuth PKCE в стиле OpenRouter): локальный callback, обмен кода на ключ. */
 export async function openRouterKey(
   auth: { authorizeUrl: string; exchangeUrl: string },
   open: (url: string) => Promise<void>,
   cancel: AbortSignal,
-  timeoutMs = 300_000
+  timeoutMs = 300_000,
+  name = "OpenRouter"
 ): Promise<string> {
   const deadline = AbortSignal.timeout(timeoutMs);
   const signal = AbortSignal.any([cancel, deadline]);
@@ -74,7 +76,7 @@ export async function openRouterKey(
     });
     const result = await Promise.race([cancelled, Promise.resolve().then(() => open(url.href)).then(() => callback)]);
     browserResponse = result.res;
-    if (!result.code) throw new Error("Вход в OpenRouter отклонён. Попробуйте ещё раз.");
+    if (!result.code) throw new Error("Вход в " + name + " отклонён. Попробуйте ещё раз.");
     const response = await fetch(auth.exchangeUrl, {
       method: "POST", redirect: "error", signal,
       headers: { "content-type": "application/json" },
@@ -82,17 +84,17 @@ export async function openRouterKey(
     });
     if (!response.ok) {
       void response.body?.cancel();
-      throw new Error("OpenRouter отклонил код входа. Попробуйте ещё раз.");
+      throw new Error(name + " отклонил код входа. Попробуйте ещё раз.");
     }
     const resultKey = z.object({ key: z.string().min(1) }).safeParse(await response.json());
-    if (!resultKey.success) throw new Error("OpenRouter не вернул ключ. Попробуйте ещё раз.");
+    if (!resultKey.success) throw new Error(name + " не вернул ключ. Попробуйте ещё раз.");
     page(result.res, 200, "Готово, вернитесь в vsemkod", "Можно закрыть эту вкладку.");
     return resultKey.data.key;
   } catch (error) {
     if (browserResponse) page(browserResponse, 400, "Вход не завершён", "Вернитесь в vsemkod и повторите подключение.");
     if (deadline.aborted) throw new Error("Время входа истекло. Попробуйте ещё раз.");
     if (cancel.aborted) throw new Error("Вход отменён.");
-    if (error instanceof TypeError || error instanceof SyntaxError) throw new Error("Не удалось связаться с OpenRouter. Проверьте соединение.");
+    if (error instanceof TypeError || error instanceof SyntaxError) throw new Error("Не удалось связаться с " + name + ". Проверьте соединение.");
     throw error;
   } finally {
     if (abort) signal.removeEventListener("abort", abort);

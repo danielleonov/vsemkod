@@ -4,6 +4,7 @@ import type { Model, Provider } from "../shared/catalog-schema";
 import { nativeNames, personalProviders, type KeyId, type RemoteModel } from "../shared/providers";
 import { customBaseUrl } from "../shared/model-tags";
 import { providerPlan, type ProviderValue } from "../shared/provider-plan";
+import { oauthFor } from "../shared/provider-oauth";
 import { modelDisplayName } from "../shared/usage";
 import { Icon } from "./icons";
 import { WindowControls } from "./window-controls";
@@ -17,7 +18,7 @@ export type Connection =
 
 export function catalogConnection(provider: Provider, model?: Model): Connection {
   const common = { id: provider.id, name: provider.name, model, community: provider.trust === "community" };
-  return provider.auth.type === "oauth_pkce" ? { ...common, kind: "oauth" } : {
+  return oauthFor(provider) ? { ...common, kind: "oauth" } : {
     ...common, kind: "manual", cloudflare: provider.auth.type === "cloudflare", keyPageUrl: provider.keyPageUrl ?? provider.signupUrl, keyPattern: provider.keyPattern ?? undefined
   };
 }
@@ -26,8 +27,10 @@ export function readableError(error: unknown) {
   return typeof error === "string" ? error : error instanceof Error ? error.message.replace(/^Error invoking remote method '[^']+': (?:Error: )?/, "") : "Не удалось выполнить действие.";
 }
 
-export function ConnectDialog({ connection, clipboard, close, connected, guided = false }: {
+/** step и skip — когда мастер ведёт по источникам по очереди: «Шаг 2 из 4» и «Пропустить». */
+export function ConnectDialog({ connection, clipboard, close, connected, guided = false, step, skip }: {
   guided?: boolean; connection: Connection; clipboard: boolean; close: () => void; connected: (state: CatalogState) => void;
+  step?: { index: number; total: number }; skip?: () => void;
 }) {
   const api = window.vsemkod;
   const dialog = useRef<HTMLDialogElement>(null);
@@ -85,11 +88,13 @@ export function ConnectDialog({ connection, clipboard, close, connected, guided 
       restoreFocus?.focus();
     };
   }, [api, token]);
+  // В мастере ключ ловим и у источников без известного формата: только то, что скопировано после открытия страницы ключа.
+  const watchable = connection.kind === "manual" && (!!connection.keyPattern || guided && !connection.cloudflare && connection.id !== "custom-api");
   useEffect(() => {
-    if (connection.kind === "manual" && connection.keyPattern) {
+    if (watchable) {
       void api.watchClipboard(token, connection.id, catchKey).catch(error => { if (active.current) setError(readableError(error)); });
     }
-  }, [api, token, connection, catchKey]);
+  }, [api, token, connection, catchKey, watchable]);
 
   function open(url: string) {
     void api.openExternal(url).catch(() => setError("Не удалось открыть системный браузер."));
@@ -125,23 +130,31 @@ export function ConnectDialog({ connection, clipboard, close, connected, guided 
     <WindowControls floating />
     <button autoFocus className="composer-control attach dialog-close" type="button" title="Закрыть" aria-label="Закрыть" onClick={close}><Icon name="close" /></button>
     <span className="monogram" aria-hidden="true">{(connection.model?.name || connection.name)[0]}</span>
+    {step && <p className="connect-step">Шаг {step.index + 1} из {step.total}</p>}
     <h1 id="connect-title">{title}</h1>
     <p className="connect-intro" id="connect-intro">
       {connection.model && <>Бесплатно через {connection.name}. </>}
       {manual ? custom ? "Укажите адрес API и ключ. Список моделей загрузится с вашего сервера."
         : cloudflare ? "Откройте дашборд Cloudflare → Workers AI → Use REST API и скопируйте Account ID и API-токен."
         : plan ? "Возьмите ключ кодинг-плана в личном кабинете " + connection.name + ". Обычный ключ с оплатой за токены сюда не подойдёт."
+        : guided ? "Три шага на сайте " + connection.name + ", остальное vsemkod сделает сам."
         : "Возьмите ключ API в личном кабинете провайдера."
+        : connection.kind === "oauth" ? "Войдите в " + connection.name + " в браузере — ключ появится в vsemkod сам."
         : copilot ? "Подтвердите вход кодом на GitHub, чтобы использовать свой план Copilot."
           : grok ? "Подтвердите вход кодом на x.ai, чтобы использовать свою подписку SuperGrok или X Premium."
           : "Откройте браузер и войдите."}
     </p>
+    {guided && watchable && !plan && phase !== "done" && <ol className="connect-steps">
+      <li>Войдите или зарегистрируйтесь</li>
+      <li>Создайте ключ API</li>
+      <li>Нажмите «Копировать» — vsemkod подставит ключ сам</li>
+    </ol>}
     {connection.community && phase !== "done" && <p className="connect-warning" role="note">Новый сервис из сообщества: запросы видит его владелец. Не отправляйте через него пароли, ключи и личные данные.</p>}
     {phase === "done" ? <p className="connect-status" role="status"><Icon name="check" />Подключено</p> :
       <form className="provider-actions" onSubmit={event => { event.preventDefault(); void connect(); }}>
         {manual && <>
           {connection.keyPageUrl && <button className="google-button" type="button"
-            onClick={() => { open(connection.keyPageUrl!); if (guided && connection.keyPattern) {
+            onClick={() => { open(connection.keyPageUrl!); if (guided && watchable) {
               setCatchKey(true);
               setClipboardStatus("Жду ключ… скопируйте его, и я подставлю сам");
             } }}>{guided ? "Открыть страницу ключа" : "Открыть страницу ключей"}</button>}
@@ -179,8 +192,10 @@ export function ConnectDialog({ connection, clipboard, close, connected, guided 
           {clipboardStatus && <p className="connect-feedback" role="status">{clipboardStatus}</p>}
         </>}
         {phase === "idle" && <button className={manual ? "small-button connect-submit" : "google-button"} type="submit" disabled={loadingModels || (choices !== undefined && !choices.some(item => item.checked))}>
-          {manual || copilot || grok ? "Подключить" : connection.id === "openai" ? "Войти через ChatGPT" : "Продолжить в браузере"}
+          {manual || copilot || grok ? "Подключить" : connection.id === "openai" ? "Войти через ChatGPT"
+            : connection.kind === "oauth" ? "Войти через " + connection.name : "Продолжить в браузере"}
         </button>}
+        {skip && phase === "idle" && <button className="text-link connect-skip" type="button" onClick={skip}>Пропустить</button>}
         {pending && <>
           <p className="connect-status" role="status"><span className="status-dot" />{manual ? "Проверяем ключ…" :
             phase === "starting" ? "Запускаем вход…" : "Ждём вход…"}</p>
@@ -475,6 +490,7 @@ export function ModelSettings({ state, prefs, update, subscriptionsPage, connect
           action={() => connect(catalogConnection(openRouter))} />}
         <button className="composer-control subscription-link" type="button" onClick={subscriptionsPage}><Icon name="plus" />Подписки и ключи</button>
       </section>
+      {state && <SourceOrder state={state} order={prefs?.sourceOrder ?? []} update={sourceOrder => update({ sourceOrder })} />}
       {api.saveCustomProvider ? <CustomProviders state={state} onCatalog={onCatalog} onError={onError} />
         : state?.personal.includes("custom-api") && <section className="settings-group"><h2>Свой OpenAI-совместимый</h2>
         <CustomProviderModels enabled={state.personalModels.filter(model => model.providerId === "custom-api").map(model => model.upstreamId ?? model.id)}
@@ -490,6 +506,66 @@ export function ModelSettings({ state, prefs, update, subscriptionsPage, connect
         }}>{refreshing ? "Обновляем…" : "Обновить каталог"}</button>
       </section>
   </>;
+}
+
+/** Бесплатные источники, к которым маршрутизатор может пойти: подключённые и работающие без ключа. */
+function routableSources(state: CatalogState) {
+  const serving = new Set(state.catalog.offers.filter(offer => offer.status === "active" && offer.free === true).map(offer => offer.providerId));
+  return state.catalog.providers.filter(provider => serving.has(provider.id) &&
+    (provider.auth.type === "none" || state.connected.includes(provider.id)));
+}
+
+/**
+ * Ручной порядок источников: сверху вниз, к кому идти первым, когда у модели их несколько.
+ * Перетаскивание мышью и кнопки «выше/ниже» для клавиатуры. Выключено — первым идёт самый быстрый.
+ */
+function SourceOrder({ state, order, update }: { state: CatalogState; order: readonly string[]; update: (order: string[]) => void }) {
+  const available = routableSources(state);
+  const [dragging, setDragging] = useState<string>();
+  const [target, setTarget] = useState<number>();
+  const list = order.length ? [...order.flatMap(id => available.filter(provider => provider.id === id)),
+    ...available.filter(provider => !order.includes(provider.id))] : available;
+  if (available.length < 2) return null;
+  const manual = order.length > 0;
+  function move(id: string, to: number) {
+    const ids = list.map(provider => provider.id).filter(item => item !== id);
+    ids.splice(Math.max(0, Math.min(to, ids.length)), 0, id);
+    update(ids);
+  }
+  function drop() {
+    if (dragging !== undefined && target !== undefined) {
+      const from = list.findIndex(provider => provider.id === dragging);
+      move(dragging, target > from ? target - 1 : target);
+    }
+    setDragging(undefined);
+    setTarget(undefined);
+  }
+  return <section className="settings-group"><h2>Порядок источников</h2>
+    <p className="settings-hint">У модели бывает несколько бесплатных источников. vsemkod идёт к ним по очереди: если источник упёрся в лимит или не ответил, берёт следующий. Для отдельной модели источник можно закрепить первым в панели лимитов под полем ввода.</p>
+    <PreferenceSwitch title="Свой порядок" detail={manual ? "Первым идёт верхний в списке" : "Сейчас первым идёт самый быстрый для каждой модели"}
+      value={manual} toggle={on => update(on ? available.map(provider => provider.id) : [])} />
+    {manual && <ol className="source-order" onDragOver={event => event.preventDefault()} onDrop={event => { event.preventDefault(); drop(); }}>
+      {list.map((provider, index) => <li key={provider.id} className="source-order-row" draggable
+        data-dragging={dragging === provider.id || undefined}
+        data-drop={target === index && dragging !== provider.id && list[index - 1]?.id !== dragging ? "before" : undefined}
+        onDragStart={event => { event.dataTransfer.effectAllowed = "move"; event.dataTransfer.setData("text/plain", provider.id); setDragging(provider.id); }}
+        onDragEnd={() => { setDragging(undefined); setTarget(undefined); }}
+        onDragOver={event => {
+          event.preventDefault();
+          const box = event.currentTarget.getBoundingClientRect();
+          setTarget(event.clientY > box.top + box.height / 2 ? index + 1 : index);
+        }}>
+        <Icon name="grip" className="source-grip" />
+        <span className="provider-value-index" aria-hidden="true">{index + 1}</span>
+        <span className="source-order-name">{provider.name}</span>
+        <button type="button" className="composer-control source-move" aria-label={"Выше · " + provider.name}
+          disabled={index === 0} onClick={() => move(provider.id, index - 1)}><Icon name="chevron" className="chevron-up" /></button>
+        <button type="button" className="composer-control source-move" aria-label={"Ниже · " + provider.name}
+          disabled={index === list.length - 1} onClick={() => move(provider.id, index + 1)}><Icon name="chevron" /></button>
+      </li>)}
+      {target === list.length && dragging && <li className="source-order-end" aria-hidden="true" />}
+    </ol>}
+  </section>;
 }
 
 export function PreferenceSwitch({ title, detail, value, toggle }: {

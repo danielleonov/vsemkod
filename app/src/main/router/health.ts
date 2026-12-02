@@ -3,7 +3,7 @@ import { customIdSchema, keyIdSchema, nativeIdSchema, personalIdSchema, type Key
 import type { KeyCredits, ModelLatency, ModelSpeed, ReplySpeed, RouterStats } from "../../shared/api";
 import type { Catalog } from "../../shared/catalog-schema";
 import { readJson, writeJson } from "../storage";
-import { day, keyCredits, parseRateHeaders, providerQuota, rateHeaders } from "./quotas";
+import { day, keyCredits, openRouterDaily, parseRateHeaders, providerQuota, quotaReset, rateHeaders } from "./quotas";
 
 const counters = z.partialRecord(keyIdSchema, z.object({
   requests: z.int().nonnegative(),
@@ -22,8 +22,15 @@ const speedSample = z.object({
 const recentReply = z.object({
   sessionId: z.string(), speed: z.object({ tokensPerSecond: z.number().positive(), firstTokenMs: z.number().nonnegative(), estimated: z.boolean().optional() })
 });
+/** Последний раз, когда источник упёрся в лимит: когда вернётся, за какой период и на сколько запросов хватило. */
+const exhaustion = z.object({
+  at: z.number(), until: z.number().optional(), period: z.enum(["minute", "hour", "day"]).optional(),
+  model: z.string().max(300).optional(), used: z.int().nonnegative().optional()
+});
+const exhausted = z.partialRecord(keyIdSchema, exhaustion);
 const usage = z.object({ providers: counters, ttfb: z.array(sample),
-  windows: windows.optional(), headers: headers.optional(), credits: keyCredits.optional(), creditsCheckedAt: z.number().optional(), speeds: z.array(speedSample).optional(), replies: z.array(recentReply).optional() });
+  windows: windows.optional(), headers: headers.optional(), credits: keyCredits.optional(), creditsCheckedAt: z.number().optional(), speeds: z.array(speedSample).optional(), replies: z.array(recentReply).optional(),
+  exhausted: exhausted.optional() });
 
 const recentMs = 600_000;
 type Pause = { failures: number; until: number; limited: boolean };
@@ -39,6 +46,7 @@ export class ProviderHealth {
   private headers: z.infer<typeof headers> = Object.create(null);
   private credits?: KeyCredits;
   private creditsCheckedAt?: number;
+  private exhausted: z.infer<typeof exhausted> = Object.create(null);
   private cooling = new Map<KeyId, Pause>();
   private routes = new Map<KeyId, Map<string, RouteHealth>>();
   private writes = Promise.resolve();
@@ -53,6 +61,7 @@ export class ProviderHealth {
     this.headers = Object.assign(Object.create(null), persisted?.headers);
     this.credits = persisted?.credits;
     this.creditsCheckedAt = persisted?.creditsCheckedAt;
+    this.exhausted = Object.assign(Object.create(null), persisted?.exhausted);
     for (const entry of persisted?.replies?.slice(-1000) ?? []) this.lastReplies.set(entry.sessionId, entry.speed);
     for (const entry of persisted?.speeds ?? []) this.replySpeeds.set(entry.providerId + "/" + entry.modelId, entry);
     for (const entry of persisted?.ttfb ?? []) this.firstBytes.set(entry.providerId + "/" + entry.modelId, entry);
@@ -161,14 +170,21 @@ export class ProviderHealth {
     };
   }
 
-  request(id: KeyId, trackWindow = true, upstreamId?: string): void {
+  /** Окно запросов за сутки ведём для всех: по нему видно, на сколько запросов хватило лимита. */
+  request(id: KeyId, upstreamId?: string): void {
     if (upstreamId !== undefined) this.route(id, upstreamId).attemptedAt = this.now();
     (this.counts[id] ??= { requests: 0, errors: 0 }).requests++;
-    if (trackWindow) {
-      const now = this.now();
-      this.windows[id] = [...(this.windows[id] ?? []).filter(at => at > now - day && at <= now), now];
-    }
+    const now = this.now();
+    this.windows[id] = [...(this.windows[id] ?? []).filter(at => at > now - day && at <= now), now];
     this.save();
+  }
+
+  /** Лимит, в который источник упёрся и который ещё не вернулся; кончившийся лимит без известного сброса помним 15 минут, суточный — до полуночи UTC. */
+  private activeExhaustion(id: KeyId, now: number) {
+    const entry = this.exhausted[id];
+    if (!entry) return;
+    const until = entry.until ?? (entry.period === "day" ? Math.floor(entry.at / day) * day + day : entry.at + 900_000);
+    return until > now ? entry : undefined;
   }
 
   response(id: KeyId, responseHeaders: Headers): void {
@@ -187,12 +203,14 @@ export class ProviderHealth {
     for (const id of ids) {
       const limits = catalog.providers.find(provider => provider.id === id)?.freeLimits ?? {};
       const entry = this.headers[id];
-      const requests = providerQuota(id, limits, entry, this.windows[id] ?? [], now);
-      const tokens = entry?.tokens && now < (entry.tokens.resetAt ?? entry.at + day) ? entry.tokens : undefined;
       const credits = id === "openrouter" ? this.credits : undefined;
+      const requests = (credits && openRouterDaily(credits, this.creditsCheckedAt, this.windows[id] ?? [], now)) ??
+        providerQuota(id, limits, entry, this.windows[id] ?? [], now);
+      const tokens = entry?.tokens && now < (entry.tokens.resetAt ?? entry.at + day) ? entry.tokens : undefined;
       const failures = this.failures(id);
-      if (requests || tokens || credits || failures) result[id] = {
-        requests, tokens, credits, ready: this.ready(id), limited: this.limited(id), failures
+      const exhausted = this.activeExhaustion(id, now);
+      if (requests || tokens || credits || failures || exhausted) result[id] = {
+        requests, tokens, credits, ready: this.ready(id), limited: this.limited(id), failures, exhausted
       };
     }
     return result;
@@ -218,20 +236,36 @@ export class ProviderHealth {
     route.limited = false;
     const provider = this.cooling.get(id);
     if (provider && provider.until <= this.now()) this.cooling.delete(id);
+    const spent = this.exhausted[id];
+    if (spent && (spent.model === undefined || spent.model === upstreamId)) {
+      delete this.exhausted[id];
+      this.save();
+    }
   }
 
-  error(id: KeyId, upstreamId: string, cooldown?: Cooldown, retryAfter?: string | null): void {
+  /** detail — начало тела ошибки: из него берём, когда вернётся лимит (retryDelay, «per day» и т. п.). */
+  error(id: KeyId, upstreamId: string, cooldown?: Cooldown, retryAfter?: string | null, detail = ""): void {
     (this.counts[id] ??= { requests: 0, errors: 0 }).errors++;
     if (cooldown) {
       const now = this.now();
       const account = cooldown === "account" || cooldown === "rejected";
       const state = account ? this.cooling.get(id) : this.route(id, upstreamId);
       const failures = (state?.failures ?? 0) + 1;
-      const retryMs = retryAfter && /^\d+(\.\d+)?$/.test(retryAfter.trim())
+      const spent = cooldown === "quota" || cooldown === "account";
+      const reset = spent ? quotaReset(id, detail, retryAfter, now) : undefined;
+      const retryMs = reset ? (reset.until ?? NaN) - now : retryAfter && /^\d+(\.\d+)?$/.test(retryAfter.trim())
         ? Number(retryAfter) * 1000
         : (retryAfter ? Date.parse(retryAfter) - now : NaN);
       const backoff = account ? 900_000 : Math.min(300_000, 15_000 * 2 ** Math.min(failures - 1, 5));
-      const delay = Number.isFinite(retryMs) ? Math.max(0, Math.min(3_600_000, retryMs)) : backoff;
+      // Суточный лимит ждём до его сброса (до 26 часов), остальное — не дольше часа.
+      const delay = Number.isFinite(retryMs) ? Math.max(0, Math.min(reset?.period === "day" ? 26 * 3_600_000 : 3_600_000, retryMs)) : backoff;
+      if (spent) {
+        const since = reset?.period === "minute" ? now - 60_000 : reset?.period === "hour" ? now - 3_600_000 : now - day;
+        this.exhausted[id] = {
+          at: now, until: reset?.until, period: reset?.period, model: account ? undefined : upstreamId,
+          used: Math.max(0, (this.windows[id] ?? []).filter(at => at > since && at <= now).length - 1) || undefined
+        };
+      }
       const until = cooldown === "rejected" ? now + recentMs
         : cooldown === "concurrent" ? now + Math.min(3000, delay) : now + delay;
       const next = { failures, until: Math.max(until, state?.until ?? 0), limited: cooldown === "quota" || cooldown === "account" };
@@ -246,6 +280,7 @@ export class ProviderHealth {
     this.routes.delete(id);
     delete this.windows[id];
     delete this.headers[id];
+    delete this.exhausted[id];
     if (id === "openrouter") this.credits = undefined;
     this.save();
   }
@@ -257,6 +292,7 @@ export class ProviderHealth {
     if (path) this.writes = this.writes.then(() => writeJson(path, {
       providers: this.counts, ttfb: [...this.firstBytes.values()], windows: this.windows, headers: this.headers,
       credits: this.credits, creditsCheckedAt: this.creditsCheckedAt,
+      exhausted: Object.keys(this.exhausted).length ? this.exhausted : undefined,
       replies: this.lastReplies.size ? [...this.lastReplies].map(([sessionId, speed]) => ({ sessionId, speed })) : undefined,
       speeds: this.replySpeeds.size ? [...this.replySpeeds.values()] : undefined
     })).catch(() => {});
