@@ -19,12 +19,20 @@
 - Модель упёрлась в лимит — vsemkod сам переключится на другого провайдера или на следующую лучшую модель.
 - Чаты и ключи хранятся только на твоём компьютере.
 
+## Установка
+
+- **Windows (PowerShell):** `irm https://vsemkod.ru/install.ps1 | iex`
+- **macOS и Linux:** `curl -fsSL https://vsemkod.ru/install.sh | sh`
+- Или скачайте установщик со страницы [релизов](https://github.com/danielleonov1488-ship-it/vsemkod/releases/latest).
+
+**Mac пишет «Приложение повреждено»?** Нажмите «Отменить» и посмотрите [короткую инструкцию для Mac](MACOS.md) — это две минуты.
+
 ## Состав репозитория
 
 | Папка | Что внутри | Статус |
 |---|---|---|
 | [`catalog-bot/`](catalog-bot) | Бот, который собирает каталог бесплатных моделей → [`catalog-bot/data/catalog.json`](catalog-bot/data/catalog.json) | ✅ работает, обновляется каждые 30 минут через GitHub Actions |
-| `app/` | Десктоп-приложение (Electron + движок OpenCode) | 🚧 в разработке |
+| [`app/`](app) | Десктоп-приложение (Electron + движок OpenCode) | ✅ [релизы](https://github.com/danielleonov1488-ship-it/vsemkod/releases/latest) для Windows, macOS и Linux |
 | [`site/`](site) | Лендинг [vsemkod.ru](https://vsemkod.ru) | ✅ GitHub Pages, пересобирается после каждого обновления каталога |
 | [`brand/`](brand) | Логотип и аватар | ✅ |
 
