@@ -1,5 +1,12 @@
 [
   {
+    "date": "2026-12-03T19:03:04.515Z",
+    "modelId": "deepseek-v4.1-flash",
+    "providerModelId": "deepseek-v4.1-flash-1017",
+    "text": "Условия раздачи DeepSeek V4.1 Flash у CheapLLM изменились",
+    "type": "offer_changed"
+  },
+  {
     "date": "2026-12-03T07:23:51.895Z",
     "modelId": "gemini-3.5-flash-lite",
     "text": "Уровень Gemini 3.5 Flash-Lite изменился на good",
@@ -83,6 +90,13 @@
   {
     "date": "2026-12-03T07:23:51.895Z",
     "modelId": "deepseek-v4.1-flash",
+    "providerModelId": "deepseek/deepseek-v4.1-flash-free",
+    "text": "Раздача DeepSeek V4.1 Flash у OrcaRouter закончилась",
+    "type": "offer_ended"
+  },
+  {
+    "date": "2026-12-03T07:23:51.895Z",
+    "modelId": "deepseek-v4.1-flash",
     "providerId": "modelscope",
     "providerModelId": "deepseek-ai/DeepSeek-V4.1-Flash",
     "text": "Раздача DeepSeek V4.1 Flash у ModelScope закончилась",
@@ -94,13 +108,6 @@
     "providerId": "modelscope",
     "providerModelId": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
     "text": "Раздача DeepSeek V4.1 Flash у ModelScope закончилась",
-    "type": "offer_ended"
-  },
-  {
-    "date": "2026-12-03T07:23:51.895Z",
-    "modelId": "deepseek-v4.1-flash",
-    "providerModelId": "deepseek/deepseek-v4.1-flash-free",
-    "text": "Раздача DeepSeek V4.1 Flash у OrcaRouter закончилась",
     "type": "offer_ended"
   },
   {
@@ -138,15 +145,15 @@
   {
     "date": "2026-12-03T07:23:51.895Z",
     "modelId": "glm-5.3-flash",
-    "providerModelId": "zai-org/GLM-5.3-Flash",
-    "text": "Раздача GLM 5.3 Flash у Gonka Broker закончилась",
+    "providerModelId": "z-ai/glm-5.3-flash-free",
+    "text": "Раздача GLM 5.3 Flash у OrcaRouter закончилась",
     "type": "offer_ended"
   },
   {
     "date": "2026-12-03T07:23:51.895Z",
     "modelId": "glm-5.3-flash",
-    "providerModelId": "z-ai/glm-5.3-flash-free",
-    "text": "Раздача GLM 5.3 Flash у OrcaRouter закончилась",
+    "providerModelId": "zai-org/GLM-5.3-Flash",
+    "text": "Раздача GLM 5.3 Flash у Gonka Broker закончилась",
     "type": "offer_ended"
   },
   {
