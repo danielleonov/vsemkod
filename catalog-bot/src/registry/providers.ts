@@ -10,6 +10,11 @@ export const numesPublicModelsUrl = "https://numes.ai/api/public-catalogue/model
 export const retiredProviders: ReadonlySet<string> = new Set([
   "amd-token-lab", "axforge", "cloudflare", "cohere", "hetzner", "inferx", "inkstone", "k-exaone", "kenari",
   "llm7", "longcat", "nous", "nvidia-nim", "sensenova", "synap", "tokenhub", "vercel", "zro",
+  // 2026-12-03: в каталоге только источники, где хватает входа через Google или почту — без SMS, карты,
+  // подтверждения личности и требований к возрасту GitHub-аккаунта.
+  // Gonka Broker — SMS; Runcrate — карта при входе через Google, иначе GitHub старше 30 дней;
+  // ModelScope — аккаунт Alibaba Cloud с подтверждённой личностью; OrcaRouter — бесплатно только с GitHub старше 30 дней.
+  "gonkabroker", "runcrate", "modelscope", "orcarouter",
 ]);
 
 const registeredProviders: Record<ProviderId, Provider> = {

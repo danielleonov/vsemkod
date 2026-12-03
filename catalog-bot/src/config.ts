@@ -4,9 +4,7 @@ import { publicModelProviders } from "./sources/publicModels.js";
 import type { ProviderId } from "./schema.js";
 
 export const watchedPages = [
-  { providerId: "runcrate", url: "https://www.runcrate.ai/inference/free" },
   { providerId: "zai", url: "https://docs.z.ai/guides/overview/pricing" },
-  { providerId: "modelscope", url: "https://www.modelscope.cn/docs/model-service/API-Inference/limits.md" },
   { providerId: "groq", url: "https://console.groq.com/docs/rate-limits" },
   { providerId: "numes", url: "https://numes.ai/docs/models.md" },
 ] as const;

@@ -42,12 +42,12 @@ it("не вызывает LLM без ключа или остатка бюдже
 });
 
 it("отдаёт сохранённый результат при неизменном хеше страницы тарифов", async () => {
-  const entry = { providerId: "runcrate", providerModelId: "openai/gpt-oss-120b", free: true, promo: false, expiresAt: null };
+  const entry = { providerId: "zai", providerModelId: "glm-4.7-flash", free: true, promo: false, expiresAt: null };
   const fetcher = vi.fn().mockResolvedValue(reply(JSON.stringify({ offers: [entry] })));
   const client = new LlmClient(config, fetcher);
   const state = newState();
-  const first = await processPage(watchedPages[0], "Free gpt-oss-120b", client, state, "2026-11-24T00:00:00Z");
-  const next = await processPage(watchedPages[0], "Free gpt-oss-120b", client, state, "2026-11-24T01:00:00Z");
+  const first = await processPage(watchedPages[0], "Free glm-4.7-flash", client, state, "2026-11-24T00:00:00Z");
+  const next = await processPage(watchedPages[0], "Free glm-4.7-flash", client, state, "2026-11-24T01:00:00Z");
   expect(fetcher).toHaveBeenCalledTimes(1);
   expect(next).toEqual(first);
   expect(next.observations[0].confidence).toBe("page");

@@ -1,13 +1,10 @@
-import { z } from "zod";
 import { watchedPages } from "../config.js";
 import type { ProviderId } from "../schema.js";
 import { registryModelId } from "../registry/offers.js";
-import { providers } from "../registry/providers.js";
-import { matchModel } from "../match.js";
 import type { State } from "../state.js";
 import { extractOffers } from "../llm/extract.js";
 import type { LlmClient } from "../llm/client.js";
-import { requestJson, requestText, sha256 } from "./common.js";
+import { requestText, sha256 } from "./common.js";
 import type { SourceResult } from "./common.js";
 
 export type WatchedPage = (typeof watchedPages)[number];
@@ -47,7 +44,7 @@ function forPrompt(text: string, providerId: ProviderId): string {
   const lines = text.split("\n");
   const kept = new Set<number>();
   lines.forEach((line, i) => {
-    if (freeKeywords.test(line) || /gpt-oss|qwen3\.8|glm-4\.7|modelscope|magicubes/i.test(line)) {
+    if (freeKeywords.test(line) || /gpt-oss|qwen3\.8|glm-4\.7/i.test(line)) {
       for (let j = Math.max(0, i - 1); j <= Math.min(lines.length - 1, i + 1); j++) kept.add(j);
     }
   });
@@ -55,24 +52,10 @@ function forPrompt(text: string, providerId: ProviderId): string {
   return intro + (relevant.length > 300 ? relevant : text).slice(0, max);
 }
 
-const modelScopeList = z.object({ data: z.array(z.object({ id: z.string() })) });
-const modelScopeQuotaUrl = "https://www.modelscope.cn/docs/magicube/intro.md";
-
 export async function fetchPageText(page: WatchedPage): Promise<string> {
   const raw = await requestText(page.url);
-  let text = normalizeText(/^\s*<(?:!doctype|html)\b/i.test(raw) ? htmlText(raw) : raw);
+  const text = normalizeText(/^\s*<(?:!doctype|html)\b/i.test(raw) ? htmlText(raw) : raw);
   if (text.length < 80) throw new Error("Страница тарифов пуста");
-
-  if (page.providerId === "modelscope") {
-    const [response, quota] = await Promise.all([
-      requestJson(providers.modelscope.baseUrl + "/models"),
-      requestText(modelScopeQuotaUrl),
-    ]);
-    const ids = modelScopeList.parse(response).data.map(({ id }) => id).filter(matchModel).sort();
-    const rules = normalizeText(quota);
-    if (!rules.includes("API-Inference") || /^\s*</.test(rules)) throw new Error("Недоступны правила начисления Magicubes");
-    text += "\nПубличный список известных ID в API-Inference ModelScope\n" + ids.join("\n") + "\n" + rules;
-  }
   return text;
 }
 

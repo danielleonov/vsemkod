@@ -4,7 +4,8 @@ import { classifyCatalog, indexVersionWarning } from "../src/quality.js";
 import { makeChanges, mergeCatalog } from "../src/merge.js";
 import { legacyCatalog, notifyTelegram } from "../src/publish.js";
 import { registryBatches } from "../src/registry/offers.js";
-import { catalogSchema, type Catalog } from "../src/schema.js";
+import { retiredProviders } from "../src/registry/providers.js";
+import { catalogSchema, legacyProviderIds, type Catalog } from "../src/schema.js";
 import { fetchBenchmarks, type Benchmarks } from "../src/sources/artificialAnalysis.js";
 import { newState } from "../src/state.js";
 import { catalogSchema as legacySchema } from "./fixtures/catalog-0.1.5/catalog-schema.js";
@@ -85,7 +86,7 @@ it("сохраняет слабую новую модель вместе с оф
   expect(next.models.some(model => model.id === "weak-70b")).toBe(true);
 });
 
-it("каталог проходит строгую схему 0.1.5 и сохраняет семь старых провайдеров", () => {
+it("каталог проходит строгую схему 0.1.5 и отдаёт старым версиям только действующих старых провайдеров", () => {
   const raw = read("../data/catalog-v2.json");
   const previous = catalogSchema.parse(raw);
   const v2 = mergeCatalog(previous, newState(), registryBatches(), { ...options, now: previous.generatedAt }).catalog;
@@ -97,6 +98,8 @@ it("каталог проходит строгую схему 0.1.5 и сохр�
     if (pollinations.auth.type === "cloudflare") pollinations.auth = { type: "none" };
     expect(legacySchema.safeParse({ ...catalog, providers: [pollinations, ...catalog.providers.slice(1)] }).success).toBe(false);
   }
-  expect(catalogSchema.parse(legacyCatalog(v2)).providers).toHaveLength(7);
-  expect(catalogSchema.parse(read("../data/catalog.json")).providers).toHaveLength(7);
+  const active = legacyProviderIds.filter(id => !retiredProviders.has(id)).sort();
+  expect(catalogSchema.parse(legacyCatalog(v2)).providers.map(p => p.id).sort()).toEqual(active);
+  const published = catalogSchema.parse(read("../data/catalog.json")).providers;
+  expect(published.every(p => (legacyProviderIds as readonly string[]).includes(p.id))).toBe(true);
 });

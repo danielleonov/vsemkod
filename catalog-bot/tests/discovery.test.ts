@@ -12,6 +12,7 @@ import { mergeCatalog } from "../src/merge.js";
 import { probeCandidate, publicAddress } from "../src/probe.js";
 import { legacyCatalog } from "../src/publish.js";
 import { registryBatches } from "../src/registry/offers.js";
+import { retiredProviders } from "../src/registry/providers.js";
 import { catalogSchema, legacyProviderIds, radarSchema } from "../src/schema.js";
 import type { DiscoveredInput, Radar } from "../src/schema.js";
 import { parseFreeInference } from "../src/sources/freeInference.js";
@@ -190,8 +191,9 @@ it("splits legacy and complete catalog formats and preserves Cent AI's date", ()
     providerModelId: "hy4-flash:free", expiresAt: "2026-11-30T23:59:59Z", promo: true, status: "active",
   });
   const legacy = legacyCatalog(catalog);
-  expect(legacy.providers.map(provider => provider.id).sort()).toEqual([...legacyProviderIds].sort());
-  expect(legacy.offers).toHaveLength(13);
+  expect(legacy.providers.map(provider => provider.id).sort())
+    .toEqual(legacyProviderIds.filter(id => !retiredProviders.has(id)).sort());
+  expect(legacy.offers).toHaveLength(4);
   expect(legacy.providers.every(provider => !provider.trust && !provider.freeLimits.allModelsFree)).toBe(true);
   expect(catalogSchema.parse(legacy)).toEqual(legacy);
 });
