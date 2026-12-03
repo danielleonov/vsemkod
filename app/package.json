@@ -1,6 +1,6 @@
 {
   "name": "vsemkod",
-  "version": "0.1.15",
+  "version": "0.1.16",
   "description": "Десктопное приложение для работы с кодом через ИИ",
   "author": "vsemkod",
   "private": true,
