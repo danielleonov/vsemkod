@@ -14,7 +14,7 @@ const execute = promisify(execFile);
 async function catalogSource() {
   const sources = [
     ["vsemkod.ru", "https://vsemkod.ru/catalog.json"],
-    ["зеркало GitHub", "https://raw.githubusercontent.com/danielleonov1488-ship-it/vsemkod/main/catalog-bot/data/catalog.json"]
+    ["зеркало GitHub", "https://raw.githubusercontent.com/danielleonov/vsemkod/main/catalog-bot/data/catalog.json"]
   ];
   for (const [name, url] of sources) {
     try {

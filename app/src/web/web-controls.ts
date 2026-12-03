@@ -1,6 +1,6 @@
 import type { Availability, createDemo } from "./demo-api";
 
-const release = "https://github.com/danielleonov1488-ship-it/vsemkod/releases/latest";
+const release = "https://github.com/danielleonov/vsemkod/releases/latest";
 const themeSelect = '.settings-content select[aria-label="Тема"]';
 const connectButton = 'button[aria-label^="Подключить "]';
 const connectSelector = `.model-picker ${connectButton}, .settings-panel ${connectButton}`;

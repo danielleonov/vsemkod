@@ -39,7 +39,7 @@ Renderer (React + TS + Vite) — экраны по макетам
 - Отключение провайдера и удаление ключа — в настройках.
 
 ### CatalogService
-- Загрузка `https://vsemkod.ru/catalog.json` → запасной `https://raw.githubusercontent.com/danielleonov1488-ship-it/vsemkod/main/catalog-bot/data/catalog.json` → кэш в userData → встроенная копия каталога в ресурсах (на случай первого запуска без сети). Валидация zod-схемой (скопируй схему из `../catalog-bot/src/schema.ts` в `src/shared/catalog-schema.ts`). Обновление каждые 30 мин.
+- Загрузка `https://vsemkod.ru/catalog.json` → запасной `https://raw.githubusercontent.com/danielleonov/vsemkod/main/catalog-bot/data/catalog.json` → кэш в userData → встроенная копия каталога в ресурсах (на случай первого запуска без сети). Валидация zod-схемой (скопируй схему из `../catalog-bot/src/schema.ts` в `src/shared/catalog-schema.ts`). Обновление каждые 30 мин.
 - `changes.json` → тост «Новая раздача: Kimi K3.1 Pro бесплатно у Numes · Подключить» (только события про модели tier top).
 
 ## UI (renderer) — по макетам

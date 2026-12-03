@@ -1,6 +1,6 @@
 export const DEMO_API = "https://vsemkod-demo.vsemkod.workers.dev";
 export const TURNSTILE_SITEKEY = "0x4AAAAAAGSiofqewQIBBTcx";
-const RELEASE_URL = "https://github.com/danielleonov1488-ship-it/vsemkod/releases/latest";
+const RELEASE_URL = "https://github.com/danielleonov/vsemkod/releases/latest";
 const RELEASED = true;
 // Постоянные ссылки: GitHub сам отдаёт файл из последнего релиза.
 const DOWNLOAD_URL = RELEASE_URL + "/download/";
@@ -13,7 +13,7 @@ const ASSETS = {
 
 const CATALOG_URL = "/catalog.json";
 const CHANGES_URL = "/changes.json";
-const FALLBACK_DATA_URL = "https://raw.githubusercontent.com/danielleonov1488-ship-it/vsemkod/main/catalog-bot/data/";
+const FALLBACK_DATA_URL = "https://raw.githubusercontent.com/danielleonov/vsemkod/main/catalog-bot/data/";
 const THEME_KEY = "vsemkod-theme";
 const LOGOS = {
   "Moonshot AI": "kimi",

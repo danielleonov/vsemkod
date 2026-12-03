@@ -6,13 +6,13 @@
 #
 # Что делает скрипт: берёт последнюю версию с GitHub Releases, проверяет контрольную сумму,
 # ставит vsemkod для текущего пользователя (без прав администратора) и запускает его.
-# Исходник: https://github.com/danielleonov1488-ship-it/vsemkod/blob/main/site/install-windows.ps1
+# Исходник: https://github.com/danielleonov/vsemkod/blob/main/site/install-windows.ps1
 
 $ErrorActionPreference = 'Stop'
 $ProgressPreference = 'SilentlyContinue'
 try { [Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12 } catch {}
 
-$Releases = 'https://github.com/danielleonov1488-ship-it/vsemkod/releases/latest/download'
+$Releases = 'https://github.com/danielleonov/vsemkod/releases/latest/download'
 
 function Say([string]$Text, [string]$Color = 'Gray') { Write-Host $Text -ForegroundColor $Color }
 

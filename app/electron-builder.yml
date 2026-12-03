@@ -21,7 +21,7 @@ extraResources:
     to: THIRD_PARTY_NOTICES.md
 publish:
   provider: github
-  owner: danielleonov1488-ship-it
+  owner: danielleonov
   repo: vsemkod
   releaseType: draft
 win:

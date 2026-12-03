@@ -238,7 +238,7 @@ export function Settings({ prefs, version, directory, projects, choose, update, 
         {section === 11 && prefs && <VoiceSettings prefs={prefs} update={update} onError={onError} connected={models.state?.personal.includes("groq-api") ?? false} />}
         {section === 10 && <><Group title="vsemkod"><p className="subtle settings-detail">Версия {version} · лицензия MIT</p>
           <div className="settings-actions">
-            <button className="text-link" type="button" onClick={() => open("https://github.com/danielleonov1488-ship-it/vsemkod")}>GitHub</button>
+            <button className="text-link" type="button" onClick={() => open("https://github.com/danielleonov/vsemkod")}>GitHub</button>
             <button className="text-link" type="button" onClick={() => open("https://vsemkod.ru")}>vsemkod.ru</button>
             <button className="text-link" type="button" onClick={() => open("https://t.me/leonovlabs")}>Сообщество в Telegram</button>
           </div></Group></>}

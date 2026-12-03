@@ -60,7 +60,7 @@ it("tries the v2 site and mirror and falls back to the bundled catalog", async (
     expect(service.current.providers.at(-1)?.id).toBe("new-provider");
     expect(urls).toEqual(Array.from({ length: 2 }, () => [
       "https://vsemkod.ru/catalog-v2.json",
-      "https://raw.githubusercontent.com/danielleonov1488-ship-it/vsemkod/main/catalog-bot/data/catalog-v2.json",
+      "https://raw.githubusercontent.com/danielleonov/vsemkod/main/catalog-bot/data/catalog-v2.json",
     ]).flat());
   } finally {
     vi.unstubAllGlobals();

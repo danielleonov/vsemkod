@@ -18,7 +18,7 @@ defaults:
 
 jobs:
   draft:
-    if: github.repository == 'danielleonov1488-ship-it/vsemkod'
+    if: github.repository == 'danielleonov/vsemkod'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7

@@ -12,7 +12,7 @@
 ## 2. GitHub Actions: `.github/workflows/release.yml` (в корне репозитория)
 - Триггер: push тега `v*` + `workflow_dispatch`.
 - Матрица: `windows-latest`, `macos-latest` (собрать arm64 и x64), `ubuntu-latest`; `working-directory: app`; `npm ci` (с кэшами, как в проекте), fetch-engine для нужной платформы, `electron-vite build`, electron-builder `--publish always` с `GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}`, permissions `contents: write`.
-- Публикация в GitHub Releases репозитория `danielleonov1488-ship-it/vsemkod` как **черновик (draft)** — владелец сам нажимает Publish. Версия берётся из тега (синхронизируй `app/package.json` с тегом или проверяй совпадение и падай с понятной ошибкой).
+- Публикация в GitHub Releases репозитория `danielleonov/vsemkod` как **черновик (draft)** — владелец сам нажимает Publish. Версия берётся из тега (синхронизируй `app/package.json` с тегом или проверяй совпадение и падай с понятной ошибкой).
 - Используй актуальные мажорные версии actions (проверь теги через `git ls-remote --tags`).
 
 ## 3. Автообновления (electron-updater)

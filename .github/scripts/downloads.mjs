@@ -5,7 +5,7 @@
 import { readFile, writeFile } from "node:fs/promises";
 
 const page = process.argv[2] ?? "_site/index.html";
-const repo = process.env.GITHUB_REPOSITORY || "danielleonov1488-ship-it/vsemkod";
+const repo = process.env.GITHUB_REPOSITORY || "danielleonov/vsemkod";
 const token = process.env.GITHUB_TOKEN;
 const PLACEHOLDER = 'data-downloads=""';
 const COUNTED = /\.(exe|dmg|AppImage)$|^vsemkod-cli-[a-z]+-[a-z0-9]+$/;

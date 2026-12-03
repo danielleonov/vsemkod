@@ -6,10 +6,10 @@
 #
 # Что делает скрипт: берёт последнюю версию с GitHub Releases, проверяет контрольную сумму
 # и ставит vsemkod для текущего пользователя. Исходник:
-# https://github.com/danielleonov1488-ship-it/vsemkod/blob/main/site/install.sh
+# https://github.com/danielleonov/vsemkod/blob/main/site/install.sh
 set -eu
 
-RELEASES="https://github.com/danielleonov1488-ship-it/vsemkod/releases/latest/download"
+RELEASES="https://github.com/danielleonov/vsemkod/releases/latest/download"
 MODE=app
 [ "${1:-}" = "--cli" ] && MODE=cli
 

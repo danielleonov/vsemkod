@@ -6,7 +6,7 @@ import { catalogSchema, changesSchema, type Catalog, type Change } from "../shar
 import { readJson, writeJson } from "./storage";
 
 const publicOrigin = "https://vsemkod.ru";
-const mirror = "https://raw.githubusercontent.com/danielleonov1488-ship-it/vsemkod/main/catalog-bot/data";
+const mirror = "https://raw.githubusercontent.com/danielleonov/vsemkod/main/catalog-bot/data";
 
 async function download<T>(url: string, schema: ZodType<T>, signal: AbortSignal): Promise<T | undefined> {
   if (signal.aborted) return;

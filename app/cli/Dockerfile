@@ -8,7 +8,7 @@ RUN apt-get update \
 RUN set -eu; \
     case "$TARGETARCH" in amd64) arch=x64 ;; arm64) arch=arm64 ;; *) exit 1 ;; esac; \
     asset="vsemkod-cli-linux-$arch"; \
-    repo=https://github.com/danielleonov1488-ship-it/vsemkod/releases; \
+    repo=https://github.com/danielleonov/vsemkod/releases; \
     if [ "$VSEMKOD_RELEASE" = latest ]; then url="$repo/latest/download"; else url="$repo/download/$VSEMKOD_RELEASE"; fi; \
     cd /tmp; \
     curl -fsSLO "$url/$asset"; \

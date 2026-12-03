@@ -6,7 +6,7 @@ import { downloadFile, verifySha256 } from "./download";
 
 declare const __VSEMKOD_STANDALONE__: boolean | undefined;
 const standalone = typeof __VSEMKOD_STANDALONE__ !== "undefined" && __VSEMKOD_STANDALONE__;
-const repository = "danielleonov1488-ship-it/vsemkod";
+const repository = "danielleonov/vsemkod";
 const checksumAsset = "vsemkod-cli-checksums.txt";
 const releaseSchema = z.object({
   tag_name: z.string().regex(/^v\d+\.\d+\.\d+$/),

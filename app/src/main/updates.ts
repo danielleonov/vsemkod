@@ -2,7 +2,7 @@ import { app, shell } from "electron";
 import electronUpdater from "electron-updater";
 import type { UpdateCheck, UpdateProgress, UpdateReady } from "../shared/api";
 
-const releaseUrl = "https://github.com/danielleonov1488-ship-it/vsemkod/releases/latest";
+const releaseUrl = "https://github.com/danielleonov/vsemkod/releases/latest";
 const checkInterval = 60 * 60 * 1000;
 /** Окно показали или компьютер проснулся: проверяем снова, если прошло больше 10 минут. */
 const staleAfter = 10 * 60 * 1000;
