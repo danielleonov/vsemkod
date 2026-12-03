@@ -152,7 +152,7 @@ test("the free and paid route sets are disjoint even when the free routes are pa
   }));
   const health = new ProviderHealth();
   const router = new Router({ catalog: () => catalog, key: id => service.key(id), personal: () => service.personalRoutes(),
-    health, auto: () => true });
+    health, auto: () => true, personalRetryMs: [0, 0] });
   await router.start();
   cleanups.push(() => router.close());
   const send = (model: string) => fetch(router.baseUrl + "/chat/completions", {
@@ -164,8 +164,48 @@ test("the free and paid route sets are disjoint even when the free routes are pa
   expect(hits).toEqual(["free", "free"]);
   router.resetProvider("kilo");
   router.resetProvider("numes");
-  expect((await send(paidId)).status).toBe(502);
-  expect(hits).toEqual(["free", "free", "paid"]);
+  const failed = await send(paidId);
+  expect(failed.status).toBe(502);
+  expect((await failed.json()).error.message).toBe("DeepSeek не ответил (ответ 503). Попыток: 3. Повторите запрос чуть позже.");
+  expect(hits).toEqual(["free", "free", "paid", "paid", "paid"]);
+});
+
+test("an own key is retried after a transient failure and is not skipped while its route is paused", async () => {
+  const flash = "deepseek-v4.1-flash";
+  const statuses = [503, 200, 200];
+  let hits = 0;
+  const paid = await upstream((req, res) => {
+    const status = statuses[hits++] ?? 200;
+    if (status !== 200) {
+      res.writeHead(status, { "content-type": "application/json" }).end(JSON.stringify({ error: { message: "Server overloaded" } }));
+      return;
+    }
+    res.writeHead(200, { "content-type": "text/event-stream" });
+    res.end("data: " + JSON.stringify({ choices: [{ index: 0, delta: { content: "ok" }, finish_reason: "stop" }] }) + "\n\ndata: [DONE]\n\n");
+  });
+  const { keys } = await keyStore();
+  await keys.set("deepseek-api", "paid-key", { baseUrl: paid, models: [{ id: flash, name: "DeepSeek Flash" }] });
+  const service = new ConnectService(keys);
+  const route = service.personalRoutes()[0];
+  const health = new ProviderHealth();
+  const router = new Router({ catalog: () => catalogSchema.parse(bundled), key: id => service.key(id),
+    personal: () => service.personalRoutes(), health, personalRetryMs: [10] });
+  await router.start();
+  cleanups.push(() => router.close());
+  const send = () => fetch(router.baseUrl + "/chat/completions", {
+    method: "POST", headers: { authorization: "Bearer " + router.token, "content-type": "application/json" },
+    body: JSON.stringify({ model: route.model.id, stream: true, messages: [{ role: "user", content: "hi" }] })
+  });
+  const first = await send();
+  expect(first.status).toBe(200);
+  expect(await first.text()).toContain("[DONE]");
+  expect(hits).toBe(2);
+  // Сбой поставил маршрут на паузу; свой ключ всё равно должен уйти к источнику, а не получить мгновенную ошибку.
+  health.error("deepseek-api", flash, "unavailable");
+  expect(health.routePause("deepseek-api", flash).remaining).toBeGreaterThan(0);
+  const second = await send();
+  expect(second.status).toBe(200);
+  expect(hits).toBe(3);
 });
 
 test("creates and updates independent custom profiles, probes manual models and uses the legacy profile", async () => {

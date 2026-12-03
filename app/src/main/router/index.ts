@@ -45,6 +45,8 @@ interface RouterOptions {
   stallMs?: number;
   waitBudgetMs?: number;
   slotWaitMs?: number;
+  /** Паузы между повторами своего ключа после временного сбоя (5xx, обрыв сети, нет первого байта). */
+  personalRetryMs?: readonly number[];
   onActivity?: (sessionId: string) => void;
   onWait?: (event: Omit<Extract<ChatEvent, { type: "route-wait" }>, "type">) => void;
   onRoute?: (event: Route) => void;
@@ -56,6 +58,30 @@ interface RouterOptions {
 
 class RequestError extends Error {
   constructor(readonly status: number, message: string, readonly code?: string) { super(message); }
+}
+
+/** Что именно случилось при последней неудачной попытке — чтобы в ошибке была причина, а не «проверьте соединение». */
+type Failure = { detail?: string };
+
+function shortText(text: string, limit = 160) {
+  const flat = text.replace(/\s+/g, " ").trim();
+  return flat.length > limit ? flat.slice(0, limit - 1) + "…" : flat;
+}
+
+function upstreamDetail(status: number, body: string) {
+  let message: unknown;
+  try {
+    const parsed = JSON.parse(body);
+    message = parsed?.error?.message ?? parsed?.message ?? parsed?.error;
+  } catch { message = body; }
+  const text = typeof message === "string" ? shortText(message) : "";
+  return "ответ " + status + (text ? ": " + text : "");
+}
+
+function networkDetail(error: unknown) {
+  const cause = error instanceof Error ? (error.cause as { code?: unknown } | undefined) : undefined;
+  if (typeof cause?.code === "string") return "сеть: " + cause.code;
+  return error instanceof Error && error.message ? shortText(error.message) : "соединение оборвалось";
 }
 
 /** Столько разных источников подряд должны отклонить запрос (4xx), чтобы считать, что дело в самом запросе. */
@@ -302,6 +328,12 @@ export class Router {
       }
     };
     const waitBudget = this.options.waitBudgetMs ?? 180_000;
+    // Свой ключ — единственный маршрут: подменить его нечем, поэтому временный сбой повторяем здесь же.
+    const retryDelays = personal ? this.options.personalRetryMs ?? [2000, 5000, 10_000] : [];
+    let retries = 0;
+    let retryPersonal = false;
+    let lastResult: string | undefined;
+    const failure: Failure = {};
     let retryUntil: number | undefined;
     let usage: ReturnType<typeof readReplyUsage> | undefined;
     const started = performance.now();
@@ -322,7 +354,9 @@ export class Router {
             const { provider, modelId, upstreamId } = candidate;
             first ??= candidate;
             const pause = health.routePause(provider.id, upstreamId);
-            if (pause.remaining > 0) {
+            // Пауза после сбоя нужна, чтобы уйти на другой источник. У своего ключа другого нет: пропуск
+            // гарантировал бы мгновенную ошибку на каждом повторе, поэтому к нему идём всегда.
+            if (pause.remaining > 0 && !personal) {
               paused.set(id, candidate);
               if (pause.limited) limited.add(id);
               continue;
@@ -333,7 +367,7 @@ export class Router {
             if (!slot) { blocked.add(id); continue; }
             const continuation = current !== undefined;
             try {
-              if (keyFor(candidate) !== key || health.routePause(provider.id, upstreamId).remaining > 0) {
+              if (keyFor(candidate) !== key || !personal && health.routePause(provider.id, upstreamId).remaining > 0) {
                 paused.set(id, candidate);
                 continue;
               }
@@ -368,7 +402,7 @@ export class Router {
                 (isSse, chunk) => {
                   usage ??= readReplyUsage(isSse, started);
                   usage.push(chunk);
-                }, () => usage?.nextStream(), continuation, personal);
+                }, () => usage?.nextStream(), continuation, personal, failure);
               if (result === undefined) {
                 res.end();
                 const cachePercent = usage?.finish();
@@ -377,6 +411,12 @@ export class Router {
                 return;
               }
               if (result === "aborted") return;
+              lastResult = typeof result === "string" ? result : undefined;
+              if (personal && !current && retries < retryDelays.length &&
+                (result === "unavailable" || result === "timeout" || result === "busy")) {
+                retryPersonal = true;
+                continue;
+              }
               // Отказ одного источника (400, 404, 413, 422…) не значит, что откажут все: у каждого свои лимиты
               // длины, свои ID моделей и свой разбор инструментов. Пробуем следующий, а этот в запросе больше не трогаем.
               if (result instanceof RequestError) {
@@ -396,7 +436,14 @@ export class Router {
           }
         }
 
-        if (personal || waitBudget <= 0 || signal.aborted) break;
+        if (personal) {
+          if (!retryPersonal || signal.aborted) break;
+          retryPersonal = false;
+          await this.wait(performance.now(), retryDelays[retries++], activity, signal);
+          if (signal.aborted) return;
+          continue;
+        }
+        if (waitBudget <= 0 || signal.aborted) break;
         retryUntil ??= performance.now() + waitBudget;
         const remainingBudget = retryUntil - performance.now();
         if (remainingBudget <= 0) break;
@@ -414,15 +461,22 @@ export class Router {
     reportExhausted();
     if (current) throw new RequestError(502, "Поток ответа оборвался.");
     if (limited.size) throw new RequestError(429, personal ? "Квота этой модели исчерпана. Повторите позже." : "Квота бесплатных моделей исчерпана. Повторите позже.");
+    if (personal && first) {
+      const reason = failure.detail ? " (" + failure.detail + ")" : "";
+      throw new RequestError(lastResult === "timeout" ? 504 : lastResult === "busy" ? 429 : 502,
+        first.provider.name + " не ответил" + reason + ". Попыток: " + (retries + 1) + ". Повторите запрос чуть позже.");
+    }
     if (busy) throw new RequestError(429, "У провайдера слишком много одновременных запросов. Повторите позже.");
     if (timedOut) throw new RequestError(504, "Провайдер не ответил вовремя. Повторите запрос или выберите другую модель.");
     if (rejection) throw rejections > 1
       ? new RequestError(rejection.status, rejection.message + " Остальные проверенные источники тоже отказали.", rejection.code)
       : rejection;
-    if (first) throw new RequestError(502, "Провайдеры не ответили. Проверьте соединение или повторите позже.");
+    if (first) throw new RequestError(502, "Провайдеры не ответили" + (failure.detail ? " (последняя ошибка — " + failure.detail + ")" : "") +
+      ". Повторите позже или выберите другую модель.");
     throw new RequestError(503, "Для этой модели сейчас нет доступной бесплатной раздачи.");
   }
 
+  /** Без sessionId ожидание не показывается в чате как «все бесплатные источники на паузе» — только держит сессию живой. */
   private async wait(until: number, ms: number, activity: () => void, signal: AbortSignal, sessionId?: string) {
     if (sessionId) this.options.onWait?.({ sessionId, until });
     activity();
@@ -437,14 +491,16 @@ export class Router {
 
   private async attempt(res: ServerResponse, candidate: Candidate, body: Completion, key: string | undefined, stream: CompletionStream,
     signal: AbortSignal, slot: NonNullable<Awaited<ReturnType<ProviderSlots["acquire"]>>>, markStarted: Started,
-    observe: (isStream: boolean, chunk: Uint8Array) => void, nextStream: () => void, continuation: boolean, personal: boolean) {
+    observe: (isStream: boolean, chunk: Uint8Array) => void, nextStream: () => void, continuation: boolean, personal: boolean,
+    failure: Failure) {
     const { provider, modelId, upstreamId, needsKey, limits } = candidate;
     const health = this.options.health;
     const currentKey = () => slot.isCurrent() && (!needsKey || this.options.key(provider.id) === key);
     health.request(provider.id, upstreamId);
     const started = performance.now();
     const deadline = new AbortController();
-    const timer = setTimeout(() => deadline.abort(), this.options.firstByteMs ?? (personal ? 35_000 : FREE_FIRST_BYTE_MS));
+    const firstByteMs = this.options.firstByteMs ?? (personal ? 35_000 : FREE_FIRST_BYTE_MS);
+    const timer = setTimeout(() => deadline.abort(), firstByteMs);
     const stallMs = this.options.stallMs ?? (personal ? 90_000 : 60_000);
     const upstream: Completion = { ...body, model: upstreamId };
     if (continuation && stream.text) upstream.messages = [...body.messages, { role: "assistant", content: stream.text },
@@ -484,6 +540,7 @@ export class Router {
         const status = response.status;
         const others = status === 429 ? slot.otherRequests() : 0;
         detail ??= await errorPrefix(response);
+        failure.detail = upstreamDetail(status, detail);
         const account = status === 402 || status === 429 &&
           /insufficient|credits|balance|daily|per day|quota exceeded|limit reached/i.test(detail);
         const rejected = status === 401 || status === 403;
@@ -561,8 +618,11 @@ export class Router {
         if (!res.write(result)) await once(res, "drain", { signal });
       }
       if (currentKey()) health.success(provider.id, upstreamId);
-    } catch {
+    } catch (error) {
       if (signal.aborted) return "aborted";
+      failure.detail = deadline.signal.aborted
+        ? waitingForFirst ? "нет ответа " + Math.round(firstByteMs / 1000) + " с" : "поток молчал дольше " + Math.round(stallMs / 1000) + " с"
+        : networkDetail(error);
       if (currentKey()) health.error(provider.id, upstreamId, "unavailable");
       return waitingForFirst && deadline.signal.aborted ? "timeout" : "unavailable";
     } finally {

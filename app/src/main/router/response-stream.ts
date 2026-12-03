@@ -30,7 +30,11 @@ export class CompletionStream {
     let event: { choices?: Choice[]; error?: unknown };
     try { event = JSON.parse(data); }
     catch { return frame; }
-    if (event?.error) throw new Error("Поставщик вернул ошибку в потоке.");
+    if (event?.error) {
+      const error = event.error as { message?: unknown } | string;
+      const message = typeof error === "string" ? error : typeof error?.message === "string" ? error.message : "";
+      throw new Error("источник прислал ошибку в потоке" + (message ? ": " + message.replace(/\s+/g, " ").slice(0, 160) : ""));
+    }
     if (!Array.isArray(event?.choices)) return frame;
     const choice = event.choices.find((choice, index) => choice && (choice.index ?? index) === 0);
     if (!choice) return frame;
