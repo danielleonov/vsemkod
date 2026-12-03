@@ -2,54 +2,11 @@
   "candidates": [
     {
       "confidence": "news",
-      "contextWindow": 0,
-      "expiresAt": null,
-      "firstSeen": "2026-11-25T12:06:35.747Z",
-      "free": true,
-      "lastSeen": "2026-11-25T12:06:35.747Z",
-      "lastVerified": null,
-      "limits": {
-        "note": "Бесплатно для зарегистрированных пользователей; требуется привязка аккаунта Alibaba Cloud и верификация личности; лимит 2000 запросов/день суммарно, на модель до 500.",
-        "rpd": 2000
-      },
-      "modelId": "api-inference",
-      "promo": false,
-      "providerId": "modelscope",
-      "providerModelId": "API-Inference",
-      "sources": [
-        "https://github.com/mnfst/awesome-free-llm-apis"
-      ],
-      "status": "ended",
-      "supportsTools": false
-    },
-    {
-      "confidence": "news",
-      "contextWindow": 0,
-      "expiresAt": null,
-      "firstSeen": "2026-11-25T12:06:35.747Z",
-      "free": true,
-      "lastSeen": "2026-11-25T12:06:35.747Z",
-      "lastVerified": null,
-      "limits": {
-        "note": "Бесплатное использование пяти открытых моделей при входе через GitHub (аккаунт старше 30 дней), без карты; недельная квота, сброс каждый понедельник; при входе через Google требуется карта."
-      },
-      "modelId": "five-open-models",
-      "promo": false,
-      "providerId": "runcrate",
-      "providerModelId": "five open models",
-      "sources": [
-        "https://github.com/mnfst/awesome-free-llm-apis"
-      ],
-      "status": "ended",
-      "supportsTools": false
-    },
-    {
-      "confidence": "news",
       "contextWindow": 256000,
       "expiresAt": null,
       "firstSeen": "2026-11-25T12:06:35.747Z",
       "free": true,
-      "lastSeen": "2026-12-02T17:25:25.046Z",
+      "lastSeen": "2026-12-03T07:23:51.895Z",
       "lastVerified": null,
       "limits": {
         "note": "200 req/hr per IP; no API key required; may route to providers that log prompts",
@@ -84,7 +41,7 @@
       "sources": [
         "https://github.com/mnfst/awesome-free-llm-apis"
       ],
-      "status": "unverified",
+      "status": "ended",
       "supportsTools": false
     },
     {
@@ -126,7 +83,7 @@
       "sources": [
         "https://github.com/mnfst/awesome-free-llm-apis"
       ],
-      "status": "unverified",
+      "status": "ended",
       "supportsTools": false
     },
     {
@@ -135,7 +92,7 @@
       "expiresAt": null,
       "firstSeen": "2026-11-25T12:06:35.747Z",
       "free": true,
-      "lastSeen": "2026-12-02T17:25:25.046Z",
+      "lastSeen": "2026-12-03T07:23:51.895Z",
       "lastVerified": null,
       "limits": {
         "note": "GLM-4.7-Flash бесплатна. Ограничение параллельных запросов смотрите в кабинете API."
@@ -156,7 +113,7 @@
       "expiresAt": null,
       "firstSeen": "2026-11-25T12:06:35.747Z",
       "free": true,
-      "lastSeen": "2026-12-02T17:25:25.046Z",
+      "lastSeen": "2026-12-03T07:23:51.895Z",
       "lastVerified": null,
       "limits": {
         "note": "GLM-4.7-Flash бесплатна. Ограничение параллельных запросов смотрите в кабинете API."
@@ -177,7 +134,7 @@
       "expiresAt": null,
       "firstSeen": "2026-11-24T14:58:16.109Z",
       "free": true,
-      "lastSeen": "2026-12-02T17:25:25.046Z",
+      "lastSeen": "2026-12-03T07:23:51.895Z",
       "lastVerified": null,
       "limits": {
         "note": "На IP-адрес",
@@ -199,7 +156,7 @@
       "expiresAt": null,
       "firstSeen": "2026-11-24T14:58:16.109Z",
       "free": true,
-      "lastSeen": "2026-12-02T17:25:25.046Z",
+      "lastSeen": "2026-12-03T07:23:51.895Z",
       "lastVerified": null,
       "limits": {
         "note": "1000 запросов в сутки после покупки не менее $10 кредитов. Из России может понадобиться VPN",
@@ -222,7 +179,7 @@
       "expiresAt": null,
       "firstSeen": "2026-11-24T14:58:16.109Z",
       "free": true,
-      "lastSeen": "2026-12-02T17:25:25.046Z",
+      "lastSeen": "2026-12-03T07:23:51.895Z",
       "lastVerified": null,
       "limits": {
         "note": "На IP-адрес",
@@ -244,7 +201,7 @@
       "expiresAt": null,
       "firstSeen": "2026-11-24T14:58:16.109Z",
       "free": true,
-      "lastSeen": "2026-12-02T17:25:25.046Z",
+      "lastSeen": "2026-12-03T07:23:51.895Z",
       "lastVerified": null,
       "limits": {
         "note": "1000 запросов в сутки после покупки не менее $10 кредитов. Из России может понадобиться VPN",
@@ -267,7 +224,7 @@
       "expiresAt": null,
       "firstSeen": "2026-11-24T14:58:16.109Z",
       "free": true,
-      "lastSeen": "2026-12-02T17:25:25.046Z",
+      "lastSeen": "2026-12-03T07:23:51.895Z",
       "lastVerified": null,
       "limits": {
         "note": "На IP-адрес",
@@ -289,7 +246,7 @@
       "expiresAt": null,
       "firstSeen": "2026-11-24T14:58:16.109Z",
       "free": true,
-      "lastSeen": "2026-12-02T17:25:25.046Z",
+      "lastSeen": "2026-12-03T07:23:51.895Z",
       "lastVerified": null,
       "limits": {
         "note": "1000 запросов в сутки после покупки не менее $10 кредитов. Из России может понадобиться VPN",
@@ -302,49 +259,6 @@
       "providerModelId": "google/lyria-3-pro-preview",
       "sources": [
         "openrouter:/api/v1/models"
-      ],
-      "status": "unverified",
-      "supportsTools": false
-    },
-    {
-      "confidence": "news",
-      "contextWindow": 0,
-      "expiresAt": null,
-      "firstSeen": "2026-11-27T13:42:15.137Z",
-      "free": true,
-      "lastSeen": "2026-12-02T17:25:25.046Z",
-      "lastVerified": null,
-      "limits": {
-        "note": "2,000 req/day total; per-model daily quota capped at 500; Alibaba Cloud binding + real-name verification",
-        "rpd": 2000
-      },
-      "modelId": "modelscope",
-      "promo": false,
-      "providerId": "modelscope",
-      "providerModelId": "modelscope",
-      "sources": [
-        "https://github.com/mnfst/awesome-free-llm-apis"
-      ],
-      "status": "unverified",
-      "supportsTools": false
-    },
-    {
-      "confidence": "news",
-      "contextWindow": 0,
-      "expiresAt": null,
-      "firstSeen": "2026-11-27T13:42:15.137Z",
-      "free": true,
-      "lastSeen": "2026-12-02T17:25:25.046Z",
-      "lastVerified": null,
-      "limits": {
-        "note": "Free usage on five open models; GitHub sign-in ≥30 days old, no card; weekly allowance resetting Monday"
-      },
-      "modelId": "runcrate",
-      "promo": false,
-      "providerId": "runcrate",
-      "providerModelId": "runcrate",
-      "sources": [
-        "https://github.com/mnfst/awesome-free-llm-apis"
       ],
       "status": "unverified",
       "supportsTools": false
@@ -371,7 +285,7 @@
       "supportsTools": false
     }
   ],
-  "generatedAt": "2026-12-02T17:25:25.046Z",
+  "generatedAt": "2026-12-03T07:23:51.895Z",
   "models": [
     {
       "capabilities": [
@@ -399,20 +313,6 @@
       "name": "GLM 5.3",
       "rank": 20,
       "tier": "top",
-      "vendor": "Z.ai"
-    },
-    {
-      "capabilities": [
-        "code",
-        "reasoning",
-        "tools"
-      ],
-      "contextWindow": 1048576,
-      "description": "Для разбора и исправления больших кодовых баз",
-      "id": "glm-5.2",
-      "name": "GLM 5.2",
-      "rank": 30,
-      "tier": "basic",
       "vendor": "Z.ai"
     },
     {
@@ -456,20 +356,6 @@
       "rank": 60,
       "tier": "top",
       "vendor": "Alibaba"
-    },
-    {
-      "capabilities": [
-        "code",
-        "reasoning",
-        "tools"
-      ],
-      "contextWindow": 1048576,
-      "description": "Для многошаговой разработки с инструментами",
-      "id": "minimax-m3",
-      "name": "MiniMax M3",
-      "rank": 70,
-      "tier": "good",
-      "vendor": "MiniMax"
     },
     {
       "capabilities": [
@@ -590,12 +476,12 @@
         "tools"
       ],
       "contextWindow": 1048576,
-      "description": "Для быстрого разбора кода",
-      "id": "deepseek-v4-flash",
-      "name": "DeepSeek V4 Flash",
-      "rank": 165,
+      "description": "Для многошаговых задач с большим контекстом",
+      "id": "hy4-preview",
+      "name": "HY4 Preview",
+      "rank": 166,
       "tier": "basic",
-      "vendor": "DeepSeek"
+      "vendor": "Tencent"
     },
     {
       "capabilities": [
@@ -624,20 +510,6 @@
       "rank": 170,
       "tier": "good",
       "vendor": "Moonshot AI"
-    },
-    {
-      "capabilities": [
-        "code",
-        "reasoning",
-        "tools"
-      ],
-      "contextWindow": 1048576,
-      "description": "Для длинных задач с инструментами",
-      "id": "deepseek-v4-pro",
-      "name": "DeepSeek V4 Pro",
-      "rank": 171,
-      "tier": "good",
-      "vendor": "DeepSeek"
     },
     {
       "capabilities": [
@@ -738,18 +610,6 @@
     },
     {
       "capabilities": [
-        "tools"
-      ],
-      "contextWindow": 524288,
-      "description": "Новая бесплатная модель. Мало проверена — может работать нестабильно.",
-      "id": "dots-3-note-preview",
-      "name": "Dots 3 Note Preview (free)",
-      "rank": 211,
-      "tier": "basic",
-      "vendor": "Неизвестно"
-    },
-    {
-      "capabilities": [
         "reasoning",
         "tools"
       ],
@@ -781,8 +641,34 @@
       ],
       "contextWindow": 262144,
       "description": "Новая бесплатная модель. Мало проверена — может работать нестабильно.",
+      "id": "flint-latest",
+      "name": "Recursive: Flint Latest (free)",
+      "rank": 211,
+      "tier": "basic",
+      "vendor": "Неизвестно"
+    },
+    {
+      "capabilities": [
+        "reasoning",
+        "tools"
+      ],
+      "contextWindow": 262144,
+      "description": "Новая бесплатная модель. Мало проверена — может работать нестабильно.",
       "id": "flint-v1.0",
       "name": "Recursive: Flint",
+      "rank": 211,
+      "tier": "basic",
+      "vendor": "Recursive"
+    },
+    {
+      "capabilities": [
+        "reasoning",
+        "tools"
+      ],
+      "contextWindow": 262144,
+      "description": "Новая бесплатная модель. Мало проверена — может работать нестабильно.",
+      "id": "flint-v1.1",
+      "name": "Recursive: Flint v1.1",
       "rank": 211,
       "tier": "basic",
       "vendor": "Recursive"
@@ -923,7 +809,7 @@
       "expiresAt": null,
       "firstSeen": "2026-12-02T17:25:25.046Z",
       "free": true,
-      "lastSeen": "2026-12-02T17:25:25.046Z",
+      "lastSeen": "2026-12-03T07:23:51.895Z",
       "lastVerified": null,
       "limits": {
         "note": "На IP-адрес",
@@ -962,120 +848,12 @@
       "supportsTools": true
     },
     {
-      "confidence": "page",
-      "contextWindow": 1048576,
-      "expiresAt": null,
-      "firstSeen": "2026-11-27T13:42:15.137Z",
-      "free": true,
-      "lastSeen": "2026-12-02T17:25:25.046Z",
-      "lastVerified": null,
-      "limits": {
-        "note": "Бесплатно через API-Inference с ограниченной квотой: требуется привязка и верификация аккаунта Alibaba Cloud; ежедневно начисляется 200 коротких «магических гранул» (действуют 24 ч) + 50 при привязке Alibaba Cloud; вызовы списывают гранулы (0.5/1/2 за лёгкую/основную/флагманскую модель), при исчерпании квоты вызовы недоступны, автоматических денежных списаний нет."
-      },
-      "modelId": "deepseek-v4-flash",
-      "promo": false,
-      "providerId": "modelscope",
-      "providerModelId": "deepseek-ai/DeepSeek-V4-Flash-0731",
-      "sources": [
-        "https://www.modelscope.cn/docs/model-service/API-Inference/limits.md"
-      ],
-      "status": "active",
-      "supportsTools": false
-    },
-    {
-      "confidence": "page",
-      "contextWindow": 1048576,
-      "expiresAt": null,
-      "firstSeen": "2026-11-27T13:42:15.137Z",
-      "free": true,
-      "lastSeen": "2026-12-02T17:25:25.046Z",
-      "lastVerified": null,
-      "limits": {
-        "note": "Бесплатно через API-Inference с ограниченной квотой: требуется привязка и верификация аккаунта Alibaba Cloud; ежедневно начисляется 200 коротких «магических гранул» (действуют 24 ч) + 50 при привязке Alibaba Cloud; вызовы списывают гранулы (0.5/1/2 за лёгкую/основную/флагманскую модель), при исчерпании квоты вызовы недоступны, автоматических денежных списаний нет."
-      },
-      "modelId": "deepseek-v4-pro",
-      "promo": false,
-      "providerId": "modelscope",
-      "providerModelId": "deepseek-ai/DeepSeek-V4-Pro",
-      "sources": [
-        "https://www.modelscope.cn/docs/model-service/API-Inference/limits.md"
-      ],
-      "status": "active",
-      "supportsTools": false
-    },
-    {
-      "confidence": "page",
-      "contextWindow": 1048576,
-      "expiresAt": null,
-      "firstSeen": "2026-11-27T13:42:15.137Z",
-      "free": true,
-      "lastSeen": "2026-12-02T17:25:25.046Z",
-      "lastVerified": null,
-      "limits": {
-        "note": "Бесплатно через API-Inference с ограниченной квотой: требуется привязка и верификация аккаунта Alibaba Cloud; ежедневно начисляется 200 коротких «магических гранул» (действуют 24 ч) + 50 при привязке Alibaba Cloud; вызовы списывают гранулы (0.5/1/2 за лёгкую/основную/флагманскую модель), при исчерпании квоты вызовы недоступны, автоматических денежных списаний нет."
-      },
-      "modelId": "deepseek-v4-pro",
-      "promo": false,
-      "providerId": "modelscope",
-      "providerModelId": "deepseek-ai/DeepSeek-V4-Pro-0813",
-      "sources": [
-        "https://www.modelscope.cn/docs/model-service/API-Inference/limits.md"
-      ],
-      "status": "active",
-      "supportsTools": false
-    },
-    {
-      "confidence": "page",
-      "contextWindow": 1048576,
-      "expiresAt": null,
-      "firstSeen": "2026-11-24T15:12:29.146Z",
-      "free": true,
-      "lastSeen": "2026-12-02T17:25:25.046Z",
-      "lastVerified": null,
-      "limits": {
-        "note": "Бесплатно через API-Inference с ограниченной квотой: требуется привязка и верификация аккаунта Alibaba Cloud; ежедневно начисляется 200 коротких «магических гранул» (действуют 24 ч) + 50 при привязке Alibaba Cloud; вызовы списывают гранулы (0.5/1/2 за лёгкую/основную/флагманскую модель), при исчерпании квоты вызовы недоступны, автоматических денежных списаний нет."
-      },
-      "modelId": "deepseek-v4.1-flash",
-      "promo": false,
-      "providerId": "modelscope",
-      "providerModelId": "deepseek-ai/DeepSeek-V4.1-Flash",
-      "reviewBy": "2026-12-08T00:00:00.000Z",
-      "sources": [
-        "https://www.modelscope.cn/docs/model-service/API-Inference/limits.md",
-        "registry:modelscope"
-      ],
-      "status": "active",
-      "supportsTools": false,
-      "verifiedAt": "2026-11-24T00:00:00Z"
-    },
-    {
-      "confidence": "page",
-      "contextWindow": 1048576,
-      "expiresAt": null,
-      "firstSeen": "2026-11-25T12:06:35.747Z",
-      "free": true,
-      "lastSeen": "2026-12-02T17:25:25.046Z",
-      "lastVerified": null,
-      "limits": {
-        "note": "Бесплатно через API-Inference с ограниченной квотой: требуется привязка и верификация аккаунта Alibaba Cloud; ежедневно начисляется 200 коротких «магических гранул» (действуют 24 ч) + 50 при привязке Alibaba Cloud; вызовы списывают гранулы (0.5/1/2 за лёгкую/основную/флагманскую модель), при исчерпании квоты вызовы недоступны, автоматических денежных списаний нет."
-      },
-      "modelId": "deepseek-v4.1-flash",
-      "promo": false,
-      "providerId": "modelscope",
-      "providerModelId": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
-      "sources": [
-        "https://www.modelscope.cn/docs/model-service/API-Inference/limits.md"
-      ],
-      "status": "active",
-      "supportsTools": false
-    },
-    {
       "confidence": "structured",
       "contextWindow": 1048576,
       "expiresAt": null,
       "firstSeen": "2026-11-24T14:58:16.109Z",
       "free": true,
-      "lastSeen": "2026-12-02T17:25:25.046Z",
+      "lastSeen": "2026-12-03T07:23:51.895Z",
       "lastVerified": null,
       "limits": {
         "note": "Отдельная квота для бесплатных запросов. Требуется подтверждённый email."
@@ -1089,30 +867,6 @@
       ],
       "status": "active",
       "supportsTools": true
-    },
-    {
-      "confidence": "page",
-      "contextWindow": 1048576,
-      "expiresAt": null,
-      "firstSeen": "2026-11-24T15:12:29.146Z",
-      "free": true,
-      "lastSeen": "2026-12-02T17:25:25.046Z",
-      "lastVerified": null,
-      "limits": {
-        "note": "Бесплатная недельная квота на workspace, сбрасывается каждый понедельник; при исчерпании запросы останавливаются до сброса. Для входа через Google требуется подтверждённая карта. При включении Extra usage запросы сверх квоты тарифицируются (половина прайса на shared capacity, полный прайс при занятости)."
-      },
-      "modelId": "deepseek-v4.1-flash",
-      "promo": false,
-      "providerId": "runcrate",
-      "providerModelId": "deepseek-ai/DeepSeek-V4.1-Flash",
-      "reviewBy": "2026-12-08T00:00:00.000Z",
-      "sources": [
-        "https://www.runcrate.ai/inference/free",
-        "registry:runcrate"
-      ],
-      "status": "active",
-      "supportsTools": true,
-      "verifiedAt": "2026-11-24T00:00:00Z"
     },
     {
       "confidence": "structured",
@@ -1137,56 +891,11 @@
     },
     {
       "confidence": "structured",
-      "contextWindow": 512000,
-      "expiresAt": null,
-      "firstSeen": "2026-11-24T14:58:16.109Z",
-      "free": true,
-      "lastSeen": "2026-11-24T15:12:29.146Z",
-      "lastVerified": null,
-      "limits": {
-        "note": "На IP-адрес",
-        "rph": 200
-      },
-      "modelId": "dots-3-note-preview",
-      "promo": false,
-      "providerId": "kilo",
-      "providerModelId": "dots-studio/dots-3-note-preview:free",
-      "sources": [
-        "kilo:/api/v1/models"
-      ],
-      "status": "ended",
-      "supportsTools": true
-    },
-    {
-      "confidence": "structured",
-      "contextWindow": 512000,
-      "expiresAt": null,
-      "firstSeen": "2026-11-24T14:58:16.109Z",
-      "free": true,
-      "lastSeen": "2026-11-24T15:12:29.146Z",
-      "lastVerified": null,
-      "limits": {
-        "note": "1000 запросов в сутки после покупки не менее $10 кредитов",
-        "rpd": 50,
-        "rpm": 20
-      },
-      "modelId": "dots-3-note-preview",
-      "promo": false,
-      "providerId": "openrouter",
-      "providerModelId": "dots-studio/dots-3-note-preview:free",
-      "sources": [
-        "openrouter:/api/v1/models"
-      ],
-      "status": "ended",
-      "supportsTools": true
-    },
-    {
-      "confidence": "structured",
       "contextWindow": 1048576,
       "expiresAt": null,
       "firstSeen": "2026-12-02T17:25:25.046Z",
       "free": true,
-      "lastSeen": "2026-12-02T17:25:25.046Z",
+      "lastSeen": "2026-12-03T07:23:51.895Z",
       "lastVerified": null,
       "limits": {
         "note": "Отдельная квота для бесплатных запросов. Требуется подтверждённый email."
@@ -1207,7 +916,7 @@
       "expiresAt": null,
       "firstSeen": "2026-11-24T14:58:16.109Z",
       "free": true,
-      "lastSeen": "2026-12-02T17:25:25.046Z",
+      "lastSeen": "2026-12-03T07:23:51.895Z",
       "lastVerified": null,
       "limits": {
         "note": "На IP-адрес",
@@ -1229,7 +938,7 @@
       "expiresAt": null,
       "firstSeen": "2026-11-24T14:58:16.109Z",
       "free": true,
-      "lastSeen": "2026-12-02T17:25:25.046Z",
+      "lastSeen": "2026-12-03T07:23:51.895Z",
       "lastVerified": null,
       "limits": {
         "note": "1000 запросов в сутки после покупки не менее $10 кредитов. Из России может понадобиться VPN",
@@ -1240,6 +949,29 @@
       "promo": false,
       "providerId": "openrouter",
       "providerModelId": "baidu/ernie-5.5-flash-preview:free",
+      "sources": [
+        "openrouter:/api/v1/models"
+      ],
+      "status": "active",
+      "supportsTools": true
+    },
+    {
+      "confidence": "structured",
+      "contextWindow": 262144,
+      "expiresAt": null,
+      "firstSeen": "2026-12-03T07:23:51.895Z",
+      "free": true,
+      "lastSeen": "2026-12-03T07:23:51.895Z",
+      "lastVerified": null,
+      "limits": {
+        "note": "1000 запросов в сутки после покупки не менее $10 кредитов. Из России может понадобиться VPN",
+        "rpd": 50,
+        "rpm": 20
+      },
+      "modelId": "flint-latest",
+      "promo": false,
+      "providerId": "openrouter",
+      "providerModelId": "~recursive/flint-latest:free",
       "sources": [
         "openrouter:/api/v1/models"
       ],
@@ -1296,7 +1028,7 @@
       "expiresAt": null,
       "firstSeen": "2026-11-24T14:58:16.109Z",
       "free": true,
-      "lastSeen": "2026-12-02T17:25:25.046Z",
+      "lastSeen": "2026-12-03T07:23:51.895Z",
       "lastVerified": null,
       "limits": {
         "note": "1000 запросов в сутки после покупки не менее $10 кредитов. Из России может понадобиться VPN",
@@ -1318,9 +1050,76 @@
       "confidence": "structured",
       "contextWindow": 262144,
       "expiresAt": null,
+      "firstSeen": "2026-12-03T07:23:51.895Z",
+      "free": true,
+      "lastSeen": "2026-12-03T07:23:51.895Z",
+      "lastVerified": null,
+      "limits": {
+        "note": "На IP-адрес",
+        "rph": 200
+      },
+      "modelId": "flint-v1.1",
+      "promo": false,
+      "providerId": "kilo",
+      "providerModelId": "recursive/flint-v1.1",
+      "sources": [
+        "kilo:/api/v1/models"
+      ],
+      "status": "active",
+      "supportsTools": true
+    },
+    {
+      "confidence": "structured",
+      "contextWindow": 262144,
+      "expiresAt": null,
+      "firstSeen": "2026-12-03T07:23:51.895Z",
+      "free": true,
+      "lastSeen": "2026-12-03T07:23:51.895Z",
+      "lastVerified": null,
+      "limits": {
+        "note": "На IP-адрес",
+        "rph": 200
+      },
+      "modelId": "flint-v1.1",
+      "promo": false,
+      "providerId": "kilo",
+      "providerModelId": "recursive/flint-v1.1:free",
+      "sources": [
+        "kilo:/api/v1/models"
+      ],
+      "status": "active",
+      "supportsTools": true
+    },
+    {
+      "confidence": "structured",
+      "contextWindow": 262144,
+      "expiresAt": null,
+      "firstSeen": "2026-12-03T07:23:51.895Z",
+      "free": true,
+      "lastSeen": "2026-12-03T07:23:51.895Z",
+      "lastVerified": null,
+      "limits": {
+        "note": "1000 запросов в сутки после покупки не менее $10 кредитов. Из России может понадобиться VPN",
+        "rpd": 50,
+        "rpm": 20
+      },
+      "modelId": "flint-v1.1",
+      "promo": false,
+      "providerId": "openrouter",
+      "providerModelId": "recursive/flint-v1.1:free",
+      "sources": [
+        "openrouter:/api/v1/models"
+      ],
+      "status": "active",
+      "supportsTools": true
+    },
+    {
+      "confidence": "structured",
+      "contextWindow": 262144,
+      "expiresAt": null,
       "firstSeen": "2026-11-24T14:58:16.109Z",
       "free": true,
-      "lastSeen": "2026-12-02T17:25:25.046Z",
+      "lastSeen": "2026-12-03T07:23:51.895Z",
       "lastVerified": null,
       "limits": {
         "note": "1000 запросов в сутки после покупки не менее $10 кредитов. Из России может понадобиться VPN",
@@ -1344,7 +1143,7 @@
       "expiresAt": null,
       "firstSeen": "2026-11-24T14:58:16.109Z",
       "free": true,
-      "lastSeen": "2026-12-02T17:25:25.046Z",
+      "lastSeen": "2026-12-03T07:23:51.895Z",
       "lastVerified": null,
       "limits": {
         "note": "1000 запросов в сутки после покупки не менее $10 кредитов. Из России может понадобиться VPN",
@@ -1366,30 +1165,9 @@
       "confidence": "page",
       "contextWindow": 200000,
       "expiresAt": null,
-      "firstSeen": "2026-11-25T12:06:35.747Z",
-      "free": true,
-      "lastSeen": "2026-12-02T17:25:25.046Z",
-      "lastVerified": null,
-      "limits": {
-        "note": "Бесплатно через API-Inference с ограниченной квотой: требуется привязка и верификация аккаунта Alibaba Cloud; ежедневно начисляется 200 коротких «магических гранул» (действуют 24 ч) + 50 при привязке Alibaba Cloud; вызовы списывают гранулы (0.5/1/2 за лёгкую/основную/флагманскую модель), при исчерпании квоты вызовы недоступны, автоматических денежных списаний нет."
-      },
-      "modelId": "glm-4.7-flash",
-      "promo": false,
-      "providerId": "modelscope",
-      "providerModelId": "ZhipuAI/GLM-4.7-Flash",
-      "sources": [
-        "https://www.modelscope.cn/docs/model-service/API-Inference/limits.md"
-      ],
-      "status": "active",
-      "supportsTools": false
-    },
-    {
-      "confidence": "page",
-      "contextWindow": 200000,
-      "expiresAt": null,
       "firstSeen": "2026-11-24T15:12:29.146Z",
       "free": true,
-      "lastSeen": "2026-12-02T17:25:25.046Z",
+      "lastSeen": "2026-12-03T07:23:51.895Z",
       "lastVerified": null,
       "limits": {
         "note": "GLM-4.7-Flash бесплатна. Ограничение параллельных запросов смотрите в кабинете API."
@@ -1405,30 +1183,6 @@
       ],
       "status": "active",
       "supportsTools": true,
-      "verifiedAt": "2026-11-24T00:00:00Z"
-    },
-    {
-      "confidence": "page",
-      "contextWindow": 1048576,
-      "expiresAt": null,
-      "firstSeen": "2026-11-24T15:12:29.146Z",
-      "free": true,
-      "lastSeen": "2026-12-02T17:25:25.046Z",
-      "lastVerified": null,
-      "limits": {
-        "note": "Бесплатно через API-Inference с ограниченной квотой: требуется привязка и верификация аккаунта Alibaba Cloud; ежедневно начисляется 200 коротких «магических гранул» (действуют 24 ч) + 50 при привязке Alibaba Cloud; вызовы списывают гранулы (0.5/1/2 за лёгкую/основную/флагманскую модель), при исчерпании квоты вызовы недоступны, автоматических денежных списаний нет."
-      },
-      "modelId": "glm-5.2",
-      "promo": false,
-      "providerId": "modelscope",
-      "providerModelId": "ZhipuAI/GLM-5.2",
-      "reviewBy": "2026-12-08T00:00:00.000Z",
-      "sources": [
-        "https://www.modelscope.cn/docs/model-service/API-Inference/limits.md",
-        "registry:modelscope"
-      ],
-      "status": "active",
-      "supportsTools": false,
       "verifiedAt": "2026-11-24T00:00:00Z"
     },
     {
@@ -1453,30 +1207,6 @@
       "supportsTools": true
     },
     {
-      "confidence": "page",
-      "contextWindow": 1048576,
-      "expiresAt": null,
-      "firstSeen": "2026-11-24T15:12:29.146Z",
-      "free": true,
-      "lastSeen": "2026-12-02T17:25:25.046Z",
-      "lastVerified": null,
-      "limits": {
-        "note": "Бесплатная недельная квота на workspace, сбрасывается каждый понедельник; при исчерпании запросы останавливаются до сброса. Для входа через Google требуется подтверждённая карта. При включении Extra usage запросы сверх квоты тарифицируются."
-      },
-      "modelId": "glm-5.3",
-      "promo": false,
-      "providerId": "runcrate",
-      "providerModelId": "zai-org/GLM-5.3",
-      "reviewBy": "2026-12-08T00:00:00.000Z",
-      "sources": [
-        "https://www.runcrate.ai/inference/free",
-        "registry:runcrate"
-      ],
-      "status": "active",
-      "supportsTools": true,
-      "verifiedAt": "2026-11-24T00:00:00Z"
-    },
-    {
       "confidence": "structured",
       "contextWindow": 1048576,
       "expiresAt": null,
@@ -1496,30 +1226,6 @@
       ],
       "status": "active",
       "supportsTools": true
-    },
-    {
-      "confidence": "page",
-      "contextWindow": 1048576,
-      "expiresAt": null,
-      "firstSeen": "2026-11-24T15:12:29.146Z",
-      "free": true,
-      "lastSeen": "2026-12-02T17:25:25.046Z",
-      "lastVerified": null,
-      "limits": {
-        "note": "Бесплатная недельная квота на workspace, сбрасывается каждый понедельник; при исчерпании запросы останавливаются до сброса. Для входа через Google требуется подтверждённая карта. При включении Extra usage запросы сверх квоты тарифицируются."
-      },
-      "modelId": "glm-5.3-flash",
-      "promo": false,
-      "providerId": "runcrate",
-      "providerModelId": "zai-org/GLM-5.3-Flash",
-      "reviewBy": "2026-12-08T00:00:00.000Z",
-      "sources": [
-        "https://www.runcrate.ai/inference/free",
-        "registry:runcrate"
-      ],
-      "status": "active",
-      "supportsTools": true,
-      "verifiedAt": "2026-11-24T00:00:00Z"
     },
     {
       "confidence": "structured",
@@ -1569,7 +1275,7 @@
       "expiresAt": null,
       "firstSeen": "2026-11-24T14:58:16.109Z",
       "free": true,
-      "lastSeen": "2026-12-02T17:25:25.046Z",
+      "lastSeen": "2026-12-03T07:23:51.895Z",
       "lastVerified": null,
       "limits": {
         "note": "На IP-адрес",
@@ -1592,7 +1298,7 @@
       "expiresAt": null,
       "firstSeen": "2026-11-24T15:12:29.146Z",
       "free": true,
-      "lastSeen": "2026-12-02T17:25:25.046Z",
+      "lastSeen": "2026-12-03T07:23:51.895Z",
       "lastVerified": null,
       "limits": {
         "note": "Бесплатный план для gpt-oss-120b, gpt-oss-20b и Qwen3.8-27B. Из России может понадобиться VPN",
@@ -1619,31 +1325,7 @@
       "expiresAt": null,
       "firstSeen": "2026-11-24T15:12:29.146Z",
       "free": true,
-      "lastSeen": "2026-12-02T17:25:25.046Z",
-      "lastVerified": null,
-      "limits": {
-        "note": "Бесплатная недельная квота на workspace, сбрасывается каждый понедельник; при исчерпании запросы останавливаются до сброса. Для входа через Google требуется подтверждённая карта. При включении Extra usage запросы сверх квоты тарифицируются."
-      },
-      "modelId": "gpt-oss-120b",
-      "promo": false,
-      "providerId": "runcrate",
-      "providerModelId": "openai/gpt-oss-120b",
-      "reviewBy": "2026-12-08T00:00:00.000Z",
-      "sources": [
-        "https://www.runcrate.ai/inference/free",
-        "registry:runcrate"
-      ],
-      "status": "active",
-      "supportsTools": true,
-      "verifiedAt": "2026-11-24T00:00:00Z"
-    },
-    {
-      "confidence": "page",
-      "contextWindow": 131072,
-      "expiresAt": null,
-      "firstSeen": "2026-11-24T15:12:29.146Z",
-      "free": true,
-      "lastSeen": "2026-12-02T17:25:25.046Z",
+      "lastSeen": "2026-12-03T07:23:51.895Z",
       "lastVerified": null,
       "limits": {
         "note": "Бесплатный план для gpt-oss-120b, gpt-oss-20b и Qwen3.8-27B. Из России может понадобиться VPN",
@@ -1684,30 +1366,6 @@
       ],
       "status": "active",
       "supportsTools": true
-    },
-    {
-      "confidence": "page",
-      "contextWindow": 1048576,
-      "expiresAt": null,
-      "firstSeen": "2026-11-24T15:12:29.146Z",
-      "free": true,
-      "lastSeen": "2026-12-02T17:25:25.046Z",
-      "lastVerified": null,
-      "limits": {
-        "note": "Бесплатно через API-Inference с ограниченной квотой: требуется привязка и верификация аккаунта Alibaba Cloud; ежедневно начисляется 200 коротких «магических гранул» (действуют 24 ч) + 50 при привязке Alibaba Cloud; вызовы списывают гранулы (0.5/1/2 за лёгкую/основную/флагманскую модель), при исчерпании квоты вызовы недоступны, автоматических денежных списаний нет."
-      },
-      "modelId": "kimi-k3.1-pro",
-      "promo": false,
-      "providerId": "modelscope",
-      "providerModelId": "moonshotai/Kimi-K3.1-Pro",
-      "reviewBy": "2026-12-08T00:00:00.000Z",
-      "sources": [
-        "https://www.modelscope.cn/docs/model-service/API-Inference/limits.md",
-        "registry:modelscope"
-      ],
-      "status": "active",
-      "supportsTools": false,
-      "verifiedAt": "2026-11-24T00:00:00Z"
     },
     {
       "confidence": "structured",
@@ -1776,36 +1434,12 @@
       "supportsTools": true
     },
     {
-      "confidence": "page",
-      "contextWindow": 1048576,
-      "expiresAt": null,
-      "firstSeen": "2026-11-24T15:12:29.146Z",
-      "free": true,
-      "lastSeen": "2026-12-02T17:25:25.046Z",
-      "lastVerified": null,
-      "limits": {
-        "note": "Бесплатно через API-Inference с ограниченной квотой: требуется привязка и верификация аккаунта Alibaba Cloud; ежедневно начисляется 200 коротких «магических гранул» (действуют 24 ч) + 50 при привязке Alibaba Cloud; вызовы списывают гранулы (0.5/1/2 за лёгкую/основную/флагманскую модель), при исчерпании квоты вызовы недоступны, автоматических денежных списаний нет."
-      },
-      "modelId": "minimax-m3",
-      "promo": false,
-      "providerId": "modelscope",
-      "providerModelId": "MiniMax/MiniMax-M3",
-      "reviewBy": "2026-12-08T00:00:00.000Z",
-      "sources": [
-        "https://www.modelscope.cn/docs/model-service/API-Inference/limits.md",
-        "registry:modelscope"
-      ],
-      "status": "active",
-      "supportsTools": false,
-      "verifiedAt": "2026-11-24T00:00:00Z"
-    },
-    {
       "confidence": "structured",
       "contextWindow": 256000,
       "expiresAt": null,
       "firstSeen": "2026-11-24T14:58:16.109Z",
       "free": true,
-      "lastSeen": "2026-12-02T17:25:25.046Z",
+      "lastSeen": "2026-12-03T07:23:51.895Z",
       "lastVerified": null,
       "limits": {
         "note": "На IP-адрес",
@@ -1828,7 +1462,7 @@
       "expiresAt": null,
       "firstSeen": "2026-11-24T14:58:16.109Z",
       "free": true,
-      "lastSeen": "2026-12-02T17:25:25.046Z",
+      "lastSeen": "2026-12-03T07:23:51.895Z",
       "lastVerified": null,
       "limits": {
         "note": "1000 запросов в сутки после покупки не менее $10 кредитов. Из России может понадобиться VPN",
@@ -1852,7 +1486,7 @@
       "expiresAt": null,
       "firstSeen": "2026-11-24T14:58:16.109Z",
       "free": true,
-      "lastSeen": "2026-12-02T17:25:25.046Z",
+      "lastSeen": "2026-12-03T07:23:51.895Z",
       "lastVerified": null,
       "limits": {
         "note": "На IP-адрес",
@@ -1896,7 +1530,7 @@
       "expiresAt": null,
       "firstSeen": "2026-11-24T14:58:16.109Z",
       "free": true,
-      "lastSeen": "2026-12-02T17:25:25.046Z",
+      "lastSeen": "2026-12-03T07:23:51.895Z",
       "lastVerified": null,
       "limits": {
         "note": "1000 запросов в сутки после покупки не менее $10 кредитов. Из России может понадобиться VPN",
@@ -1920,7 +1554,7 @@
       "expiresAt": null,
       "firstSeen": "2026-11-24T14:58:16.109Z",
       "free": true,
-      "lastSeen": "2026-12-02T17:25:25.046Z",
+      "lastSeen": "2026-12-03T07:23:51.895Z",
       "lastVerified": null,
       "limits": {
         "note": "На IP-адрес",
@@ -1943,7 +1577,7 @@
       "expiresAt": null,
       "firstSeen": "2026-11-24T14:58:16.109Z",
       "free": true,
-      "lastSeen": "2026-12-02T17:25:25.046Z",
+      "lastSeen": "2026-12-03T07:23:51.895Z",
       "lastVerified": null,
       "limits": {
         "note": "1000 запросов в сутки после покупки не менее $10 кредитов. Из России может понадобиться VPN",
@@ -1967,7 +1601,7 @@
       "expiresAt": null,
       "firstSeen": "2026-11-24T14:58:16.109Z",
       "free": true,
-      "lastSeen": "2026-12-02T17:25:25.046Z",
+      "lastSeen": "2026-12-03T07:23:51.895Z",
       "lastVerified": null,
       "limits": {
         "note": "На IP-адрес",
@@ -1990,7 +1624,7 @@
       "expiresAt": null,
       "firstSeen": "2026-11-24T14:58:16.109Z",
       "free": true,
-      "lastSeen": "2026-12-02T17:25:25.046Z",
+      "lastSeen": "2026-12-03T07:23:51.895Z",
       "lastVerified": null,
       "limits": {
         "note": "1000 запросов в сутки после покупки не менее $10 кредитов. Из России может понадобиться VPN",
@@ -2014,7 +1648,7 @@
       "expiresAt": null,
       "firstSeen": "2026-11-24T14:58:16.109Z",
       "free": true,
-      "lastSeen": "2026-12-01T03:07:52.439Z",
+      "lastSeen": "2026-12-03T07:23:51.895Z",
       "lastVerified": null,
       "limits": {
         "note": "На IP-адрес",
@@ -2036,7 +1670,7 @@
       "expiresAt": null,
       "firstSeen": "2026-11-24T14:58:16.109Z",
       "free": true,
-      "lastSeen": "2026-12-01T03:07:52.439Z",
+      "lastSeen": "2026-12-03T07:23:51.895Z",
       "lastVerified": null,
       "limits": {
         "note": "1000 запросов в сутки после покупки не менее $10 кредитов. Из России может понадобиться VPN",
@@ -2059,7 +1693,7 @@
       "expiresAt": null,
       "firstSeen": "2026-11-24T15:12:29.146Z",
       "free": true,
-      "lastSeen": "2026-12-02T17:25:25.046Z",
+      "lastSeen": "2026-12-03T07:23:51.895Z",
       "lastVerified": null,
       "limits": {
         "note": "Бесплатный план для gpt-oss-120b, gpt-oss-20b и Qwen3.8-27B. Из России может понадобиться VPN",
@@ -2082,57 +1716,12 @@
       "verifiedAt": "2026-11-24T00:00:00Z"
     },
     {
-      "confidence": "page",
-      "contextWindow": 1024000,
-      "expiresAt": null,
-      "firstSeen": "2026-11-25T12:06:35.747Z",
-      "free": true,
-      "lastSeen": "2026-12-02T17:25:25.046Z",
-      "lastVerified": null,
-      "limits": {
-        "note": "Бесплатно через API-Inference с ограниченной квотой: требуется привязка и верификация аккаунта Alibaba Cloud; ежедневно начисляется 200 коротких «магических гранул» (действуют 24 ч) + 50 при привязке Alibaba Cloud; вызовы списывают гранулы (0.5/1/2 за лёгкую/основную/флагманскую модель), при исчерпании квоты вызовы недоступны, автоматических денежных списаний нет."
-      },
-      "modelId": "qwen3.8-27b",
-      "promo": false,
-      "providerId": "modelscope",
-      "providerModelId": "Qwen/Qwen3.8-27B",
-      "sources": [
-        "https://www.modelscope.cn/docs/model-service/API-Inference/limits.md"
-      ],
-      "status": "active",
-      "supportsTools": false
-    },
-    {
-      "confidence": "page",
-      "contextWindow": 1000000,
-      "expiresAt": null,
-      "firstSeen": "2026-11-24T15:12:29.146Z",
-      "free": true,
-      "lastSeen": "2026-12-02T17:25:25.046Z",
-      "lastVerified": null,
-      "limits": {
-        "note": "Бесплатная недельная квота на workspace, сбрасывается каждый понедельник; при исчерпании запросы останавливаются до сброса. Для входа через Google требуется подтверждённая карта. При включении Extra usage запросы сверх квоты тарифицируются."
-      },
-      "modelId": "qwen3.8-flash",
-      "promo": false,
-      "providerId": "runcrate",
-      "providerModelId": "Qwen/Qwen3.8-Flash",
-      "reviewBy": "2026-12-08T00:00:00.000Z",
-      "sources": [
-        "https://www.runcrate.ai/inference/free",
-        "registry:runcrate"
-      ],
-      "status": "active",
-      "supportsTools": true,
-      "verifiedAt": "2026-11-24T00:00:00Z"
-    },
-    {
       "confidence": "structured",
       "contextWindow": 1000000,
       "expiresAt": null,
       "firstSeen": "2026-12-01T21:55:46.275Z",
       "free": true,
-      "lastSeen": "2026-12-02T17:25:25.046Z",
+      "lastSeen": "2026-12-03T07:23:51.895Z",
       "lastVerified": null,
       "limits": {
         "note": "На IP-адрес",
@@ -2154,7 +1743,7 @@
       "expiresAt": null,
       "firstSeen": "2026-12-01T21:55:46.275Z",
       "free": true,
-      "lastSeen": "2026-12-02T17:25:25.046Z",
+      "lastSeen": "2026-12-03T07:23:51.895Z",
       "lastVerified": null,
       "limits": {
         "note": "На IP-адрес",
@@ -2176,7 +1765,7 @@
       "expiresAt": null,
       "firstSeen": "2026-12-01T21:55:46.275Z",
       "free": true,
-      "lastSeen": "2026-12-02T17:25:25.046Z",
+      "lastSeen": "2026-12-03T07:23:51.895Z",
       "lastVerified": null,
       "limits": {
         "note": "1000 запросов в сутки после покупки не менее $10 кредитов. Из России может понадобиться VPN",
@@ -2247,26 +1836,6 @@
       "auth": {
         "type": "manual_key"
       },
-      "baseUrl": "https://api-inference.modelscope.cn/v1",
-      "clicksToConnect": 3,
-      "dataPolicy": "Запросы обрабатываются на вычислительных ресурсах Alibaba Cloud.",
-      "freeLimits": {
-        "note": "До 250 бесплатных Magicubes в день за ежедневный вход и привязку Alibaba Cloud. Вызов расходует 0,5–2 Magicubes. Нужны подтверждённый email и верифицированный аккаунт Alibaba Cloud."
-      },
-      "id": "modelscope",
-      "keyPageUrl": "https://modelscope.cn/my/myaccesstoken",
-      "keyPattern": "^ms-[A-Za-z0-9_-]+$",
-      "loginMethods": [],
-      "name": "ModelScope",
-      "notes": "Некоммерческое использование. Нужен привязанный аккаунт Alibaba Cloud с подтверждённой личностью.",
-      "signupUrl": "https://modelscope.cn/",
-      "termsUrl": "https://www.modelscope.cn/docs/model-service/API-Inference/limits"
-    },
-    {
-      "api": "openai",
-      "auth": {
-        "type": "manual_key"
-      },
       "baseUrl": "https://api.numes.ai/api/v1",
       "clicksToConnect": 3,
       "dataPolicy": "Numes хранит метаданные, обработка содержимого зависит от выбранного поставщика.",
@@ -2312,29 +1881,6 @@
       "notes": "OAuth PKCE для сторонних приложений.",
       "signupUrl": "https://openrouter.ai/",
       "termsUrl": "https://openrouter.ai/terms"
-    },
-    {
-      "api": "openai",
-      "auth": {
-        "type": "manual_key"
-      },
-      "baseUrl": "https://api.runcrate.ai/v1",
-      "clicksToConnect": 3,
-      "dataPolicy": "Запросы обслуживают сторонние поставщики на своих условиях.",
-      "freeLimits": {
-        "note": "Общая квота рабочего пространства, обновляется по понедельникам. Вход через Google требует карту, сверх квоты возможна автодоплата."
-      },
-      "id": "runcrate",
-      "keyPageUrl": "https://www.runcrate.ai/dashboard/api-keys",
-      "keyPattern": "^rc_live_[A-Za-z0-9_-]+$",
-      "loginMethods": [
-        "github",
-        "google"
-      ],
-      "name": "Runcrate",
-      "notes": "Для бесплатного доступа без карты аккаунт GitHub должен быть старше 30 дней. При входе через Google нужна карта, сверх квоты возможна автодоплата.",
-      "signupUrl": "https://www.runcrate.ai/inference/free",
-      "termsUrl": "https://www.runcrate.ai/terms"
     },
     {
       "api": "openai",

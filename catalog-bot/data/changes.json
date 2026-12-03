@@ -1,5 +1,217 @@
 [
   {
+    "date": "2026-12-03T07:23:51.895Z",
+    "modelId": "gemini-3.5-flash-lite",
+    "text": "Уровень Gemini 3.5 Flash-Lite изменился на good",
+    "type": "model_tier_changed"
+  },
+  {
+    "date": "2026-12-03T07:23:51.895Z",
+    "modelId": "mimo-v2.6-flash",
+    "text": "Уровень MiMo V2.6 Flash изменился на top",
+    "type": "model_tier_changed"
+  },
+  {
+    "date": "2026-12-03T07:23:51.895Z",
+    "modelId": "mimo-v2.6-pro",
+    "text": "Уровень MiMo V2.6 Pro изменился на top",
+    "type": "model_tier_changed"
+  },
+  {
+    "date": "2026-12-03T07:23:51.895Z",
+    "modelId": "flint-latest",
+    "providerId": "openrouter",
+    "providerModelId": "~recursive/flint-latest:free",
+    "text": "Новая модель: Recursive: Flint Latest (free) бесплатно у OpenRouter",
+    "type": "offer_added"
+  },
+  {
+    "date": "2026-12-03T07:23:51.895Z",
+    "modelId": "flint-v1.1",
+    "providerId": "kilo",
+    "providerModelId": "recursive/flint-v1.1",
+    "text": "Новая модель: Recursive: Flint v1.1 бесплатно у Kilo Gateway",
+    "type": "offer_added"
+  },
+  {
+    "date": "2026-12-03T07:23:51.895Z",
+    "modelId": "flint-v1.1",
+    "providerId": "kilo",
+    "providerModelId": "recursive/flint-v1.1:free",
+    "text": "Новая модель: Recursive: Flint v1.1 бесплатно у Kilo Gateway",
+    "type": "offer_added"
+  },
+  {
+    "date": "2026-12-03T07:23:51.895Z",
+    "modelId": "flint-v1.1",
+    "providerId": "openrouter",
+    "providerModelId": "recursive/flint-v1.1:free",
+    "text": "Новая модель: Recursive: Flint v1.1 бесплатно у OpenRouter",
+    "type": "offer_added"
+  },
+  {
+    "date": "2026-12-03T07:23:51.895Z",
+    "modelId": "deepseek-v4-flash",
+    "providerModelId": "deepseek-ai/DeepSeek-V4-Flash-0731",
+    "text": "Раздача DeepSeek V4 Flash у Gonka Broker закончилась",
+    "type": "offer_ended"
+  },
+  {
+    "date": "2026-12-03T07:23:51.895Z",
+    "modelId": "deepseek-v4-flash",
+    "providerId": "modelscope",
+    "providerModelId": "deepseek-ai/DeepSeek-V4-Flash-0731",
+    "text": "Раздача DeepSeek V4 Flash у ModelScope закончилась",
+    "type": "offer_ended"
+  },
+  {
+    "date": "2026-12-03T07:23:51.895Z",
+    "modelId": "deepseek-v4-pro",
+    "providerId": "modelscope",
+    "providerModelId": "deepseek-ai/DeepSeek-V4-Pro",
+    "text": "Раздача deepseek-ai/DeepSeek-V4-Pro у ModelScope закончилась",
+    "type": "offer_ended"
+  },
+  {
+    "date": "2026-12-03T07:23:51.895Z",
+    "modelId": "deepseek-v4-pro",
+    "providerId": "modelscope",
+    "providerModelId": "deepseek-ai/DeepSeek-V4-Pro-0813",
+    "text": "Раздача deepseek-ai/DeepSeek-V4-Pro-0813 у ModelScope закончилась",
+    "type": "offer_ended"
+  },
+  {
+    "date": "2026-12-03T07:23:51.895Z",
+    "modelId": "deepseek-v4.1-flash",
+    "providerId": "modelscope",
+    "providerModelId": "deepseek-ai/DeepSeek-V4.1-Flash",
+    "text": "Раздача DeepSeek V4.1 Flash у ModelScope закончилась",
+    "type": "offer_ended"
+  },
+  {
+    "date": "2026-12-03T07:23:51.895Z",
+    "modelId": "deepseek-v4.1-flash",
+    "providerId": "modelscope",
+    "providerModelId": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+    "text": "Раздача DeepSeek V4.1 Flash у ModelScope закончилась",
+    "type": "offer_ended"
+  },
+  {
+    "date": "2026-12-03T07:23:51.895Z",
+    "modelId": "deepseek-v4.1-flash",
+    "providerModelId": "deepseek/deepseek-v4.1-flash-free",
+    "text": "Раздача DeepSeek V4.1 Flash у OrcaRouter закончилась",
+    "type": "offer_ended"
+  },
+  {
+    "date": "2026-12-03T07:23:51.895Z",
+    "modelId": "deepseek-v4.1-flash",
+    "providerId": "runcrate",
+    "providerModelId": "deepseek-ai/DeepSeek-V4.1-Flash",
+    "text": "Раздача DeepSeek V4.1 Flash у Runcrate закончилась",
+    "type": "offer_ended"
+  },
+  {
+    "date": "2026-12-03T07:23:51.895Z",
+    "modelId": "glm-4.7-flash",
+    "providerId": "modelscope",
+    "providerModelId": "ZhipuAI/GLM-4.7-Flash",
+    "text": "Раздача GLM-4.7-Flash у ModelScope закончилась",
+    "type": "offer_ended"
+  },
+  {
+    "date": "2026-12-03T07:23:51.895Z",
+    "modelId": "glm-5.2",
+    "providerId": "modelscope",
+    "providerModelId": "ZhipuAI/GLM-5.2",
+    "text": "Раздача GLM 5.2 у ModelScope закончилась",
+    "type": "offer_ended"
+  },
+  {
+    "date": "2026-12-03T07:23:51.895Z",
+    "modelId": "glm-5.3",
+    "providerId": "runcrate",
+    "providerModelId": "zai-org/GLM-5.3",
+    "text": "Раздача GLM 5.3 у Runcrate закончилась",
+    "type": "offer_ended"
+  },
+  {
+    "date": "2026-12-03T07:23:51.895Z",
+    "modelId": "glm-5.3-flash",
+    "providerModelId": "zai-org/GLM-5.3-Flash",
+    "text": "Раздача GLM 5.3 Flash у Gonka Broker закончилась",
+    "type": "offer_ended"
+  },
+  {
+    "date": "2026-12-03T07:23:51.895Z",
+    "modelId": "glm-5.3-flash",
+    "providerModelId": "z-ai/glm-5.3-flash-free",
+    "text": "Раздача GLM 5.3 Flash у OrcaRouter закончилась",
+    "type": "offer_ended"
+  },
+  {
+    "date": "2026-12-03T07:23:51.895Z",
+    "modelId": "glm-5.3-flash",
+    "providerId": "runcrate",
+    "providerModelId": "zai-org/GLM-5.3-Flash",
+    "text": "Раздача GLM 5.3 Flash у Runcrate закончилась",
+    "type": "offer_ended"
+  },
+  {
+    "date": "2026-12-03T07:23:51.895Z",
+    "modelId": "gpt-oss-120b",
+    "providerId": "runcrate",
+    "providerModelId": "openai/gpt-oss-120b",
+    "text": "Раздача gpt-oss-120b у Runcrate закончилась",
+    "type": "offer_ended"
+  },
+  {
+    "date": "2026-12-03T07:23:51.895Z",
+    "modelId": "hy4-preview",
+    "providerModelId": "tencent/hy4-preview-free",
+    "text": "Раздача HY4 Preview у OrcaRouter закончилась",
+    "type": "offer_ended"
+  },
+  {
+    "date": "2026-12-03T07:23:51.895Z",
+    "modelId": "kimi-k3.1-pro",
+    "providerId": "modelscope",
+    "providerModelId": "moonshotai/Kimi-K3.1-Pro",
+    "text": "Раздача Kimi K3.1 Pro у ModelScope закончилась",
+    "type": "offer_ended"
+  },
+  {
+    "date": "2026-12-03T07:23:51.895Z",
+    "modelId": "minimax-m2.7",
+    "providerModelId": "MiniMaxAI/MiniMax-M2.7",
+    "text": "Раздача MiniMax M2.7 у Gonka Broker закончилась",
+    "type": "offer_ended"
+  },
+  {
+    "date": "2026-12-03T07:23:51.895Z",
+    "modelId": "minimax-m3",
+    "providerId": "modelscope",
+    "providerModelId": "MiniMax/MiniMax-M3",
+    "text": "Раздача MiniMax M3 у ModelScope закончилась",
+    "type": "offer_ended"
+  },
+  {
+    "date": "2026-12-03T07:23:51.895Z",
+    "modelId": "qwen3.8-27b",
+    "providerId": "modelscope",
+    "providerModelId": "Qwen/Qwen3.8-27B",
+    "text": "Раздача Qwen3.8-27B у ModelScope закончилась",
+    "type": "offer_ended"
+  },
+  {
+    "date": "2026-12-03T07:23:51.895Z",
+    "modelId": "qwen3.8-flash",
+    "providerId": "runcrate",
+    "providerModelId": "Qwen/Qwen3.8-Flash",
+    "text": "Раздача Qwen3.8 Flash у Runcrate закончилась",
+    "type": "offer_ended"
+  },
+  {
     "date": "2026-12-02T17:25:25.046Z",
     "modelId": "beam-contributor",
     "providerId": "kilo",
