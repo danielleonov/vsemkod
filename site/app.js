@@ -182,6 +182,40 @@ function configureInstallCommand(platform, mobile) {
   });
 }
 
+// Счётчик скачиваний: число вписывается при сборке сайта (.github/scripts/downloads.mjs),
+// посетитель никуда лишний раз не обращается. Маленькое число не показываем.
+const MIN_SHOWN = 100;
+
+function plural(count, one, few, many) {
+  const tens = count % 100;
+  const units = count % 10;
+  if (units === 1 && tens !== 11) return one;
+  if (units >= 2 && units <= 4 && (tens < 12 || tens > 14)) return few;
+  return many;
+}
+
+function configureDownloadCount(direct) {
+  const counters = [...document.querySelectorAll("[data-download-count]")];
+  const total = Number(counters[0]?.dataset.downloads || NaN);
+  if (!Number.isInteger(total) || total < MIN_SHOWN) return;
+  const render = (before, value, after, bumped = false) => counters.forEach((counter) => {
+    const number = document.createElement("b");
+    number.textContent = value;
+    if (bumped) number.className = "is-bumped";
+    counter.replaceChildren(before, number, after);
+    counter.hidden = false;
+  });
+  render("Скачали ", total.toLocaleString("ru-RU"), " " + plural(total, "раз", "раза", "раз"));
+  // С телефона ссылка ведёт на страницу релиза, а не на файл, поэтому там не прибавляем.
+  if (!direct) return;
+  let counted = false;
+  document.querySelectorAll("[data-release]").forEach((link) => link.addEventListener("click", () => {
+    if (counted) return;
+    counted = true;
+    render("Вы — ", (total + 1).toLocaleString("ru-RU") + "-й", ", кто скачал vsemkod", true);
+  }));
+}
+
 function configureDownload(motion) {
   const agent = navigator.userAgent;
   const mobile = /Android|iPhone|iPad|iPod/i.test(agent) ||
@@ -203,6 +237,7 @@ function configureDownload(motion) {
       .catch(() => {});
   }
   configureInstallCommand(platform, mobile);
+  configureDownloadCount(direct);
   document.getElementById("platform-label").textContent = label;
   document.getElementById("step-download-label").textContent = label;
   document.getElementById("release-status").hidden = RELEASED;

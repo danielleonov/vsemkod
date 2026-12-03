@@ -123,6 +123,12 @@ summary::-webkit-details-marker { display: none; }
 .hero-copy p { margin-top: 8px; color: var(--muted); font-size: clamp(15px, 1.15vw, 17px); letter-spacing: -.012em; }
 .hero-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
 .release-status { width: 100%; color: var(--faint); font-size: 12px; text-align: right; }
+/* Счётчик скачиваний: число вписывается при сборке, после нажатия «Скачать» прибавляет единицу.
+   Подпись под главной кнопкой; contain не даёт строке расширять ряд кнопок. */
+.download-count { width: 100%; contain: inline-size; text-indent: 4px; color: var(--faint); font-size: 12.5px; line-height: 1.4; }
+.download-count b { display: inline-block; text-indent: 0; color: var(--text); font-weight: 620; font-variant-numeric: tabular-nums; }
+.download-count b.is-bumped { color: var(--accent-text); animation: count-bump 420ms var(--ease) both; }
+@keyframes count-bump { from { opacity: 0; transform: translateY(.5em); } }
 /* «Из терминала»: третья кнопка в ряду скачивания и всплывающая команда. */
 .install-terminal { position: relative; }
 .install-terminal[hidden] { display: none; }
@@ -323,7 +329,8 @@ summary::-webkit-details-marker { display: none; }
 .story-steps .is-active b { color: var(--on-accent); border-color: var(--accent); background: var(--accent); }
 .story-steps .is-active i { transform: scaleX(1); transition: transform var(--step-ms, 5000ms) linear; }
 .story-steps .is-done b { color: var(--accent-text); border-color: color-mix(in srgb, var(--accent) 50%, var(--line)); }
-.story-cta { display: flex; justify-content: center; margin-top: 22px; }
+.story-cta { display: flex; flex-direction: column; align-items: center; gap: 10px; margin-top: 22px; }
+.story-cta .download-count { width: auto; contain: none; text-indent: 0; text-align: center; }
 .step-cta { position: relative; overflow: clip; min-height: 50px; padding-inline: 26px; font-size: 15px; }
 .step-cta-label { display: grid; place-items: center; }
 .step-cta-label span { grid-area: 1 / 1; transition: opacity 150ms ease; }
