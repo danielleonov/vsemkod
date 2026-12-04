@@ -1,154 +1,159 @@
 {
-  "generatedAt": "2026-12-03T07:23:51.895Z",
+  "generatedAt": "2026-12-04T09:55:51.583Z",
   "models": {
     "beam-free": {
       "index": 18,
-      "speed": 372,
+      "speed": 363,
       "ttft": 0.71
     },
     "command-a": {
-      "speed": 62,
-      "ttft": 4.69
+      "speed": 53,
+      "ttft": 5.81
     },
     "deepseek-v4-flash": {
-      "speed": 119,
-      "ttft": 1.39
+      "speed": 128,
+      "ttft": 1.26
     },
     "deepseek-v4.1-flash": {
       "index": 32,
-      "speed": 161,
-      "ttft": 0.91
+      "speed": 160,
+      "ttft": 0.9
     },
     "ernie-5.5-flash-preview": {
       "index": 31,
-      "speed": 162,
-      "ttft": 10.64
+      "speed": 148,
+      "ttft": 8.87
     },
     "gemini-3.5-flash-lite": {
       "index": 12,
-      "speed": 315,
-      "ttft": 4.62
+      "speed": 317,
+      "ttft": 4.63
     },
     "gemini-3.6-flash": {
-      "speed": 124,
-      "ttft": 12.97
+      "speed": 132,
+      "ttft": 10.87
     },
     "gemini-3.8-flash": {
       "index": 31,
-      "speed": 91,
-      "ttft": 22.64
+      "speed": 93,
+      "ttft": 20.05
     },
     "gemini-4-hydrogen": {
       "index": 54,
-      "speed": 164,
-      "ttft": 45.51
+      "speed": 166,
+      "ttft": 43.9
     },
     "gemma-4-26b-a4b-it": {
       "index": 4,
-      "speed": 108,
-      "ttft": 1.42
+      "speed": 112,
+      "ttft": 1.15
     },
     "gemma-4-31b-it": {
       "index": 4,
       "speed": 36,
-      "ttft": 0.99
+      "ttft": 0.97
     },
     "glm-4.7-flash": {
-      "speed": 136,
-      "ttft": 1.99
+      "speed": 125,
+      "ttft": 1.94
     },
     "glm-5.2": {
-      "speed": 128,
+      "speed": 129,
       "ttft": 1.55
     },
     "glm-5.3": {
       "index": 32,
-      "speed": 82,
-      "ttft": 1.88
+      "speed": 84,
+      "ttft": 1.65
     },
     "glm-5.3-flash": {
       "index": 28,
-      "speed": 54,
-      "ttft": 2.82
+      "speed": 53,
+      "ttft": 2.53
     },
     "gpt-oss-120b": {
       "index": 4,
-      "speed": 178,
-      "ttft": 1.29
+      "speed": 172,
+      "ttft": 1.26
     },
     "gpt-oss-20b": {
-      "speed": 179,
+      "speed": 160,
       "ttft": 1.22
+    },
+    "hy4-flash": {
+      "index": 24,
+      "speed": 154,
+      "ttft": 4.1
     },
     "k2-horizon": {
       "index": 18,
-      "speed": 277,
-      "ttft": 2.94
+      "speed": 251,
+      "ttft": 3.37
     },
     "kimi-k2.7-code": {
-      "speed": 72,
-      "ttft": 6.34
+      "speed": 69,
+      "ttft": 6.38
     },
     "kimi-k3.1-pro": {
       "index": 47,
-      "speed": 33,
-      "ttft": 4.14
+      "speed": 31,
+      "ttft": 4.01
     },
     "mimo-v2.5": {},
     "mimo-v2.6-flash": {
       "index": 27,
-      "speed": 35,
-      "ttft": 3.99
+      "speed": 33,
+      "ttft": 4.23
     },
     "mimo-v2.6-pro": {
       "index": 30,
-      "speed": 49,
-      "ttft": 4.22
+      "speed": 48,
+      "ttft": 4.04
     },
     "minimax-m2.7": {
-      "speed": 42,
+      "speed": 43,
       "ttft": 4.2
     },
     "minimax-m3": {
       "index": 19,
-      "speed": 84,
-      "ttft": 1.75
+      "speed": 90,
+      "ttft": 1.81
     },
     "nemotron-3-nano-omni-30b-a3b-reasoning": {},
     "nemotron-3-ultra": {
       "index": 12,
-      "speed": 182,
-      "ttft": 1.16
+      "speed": 180,
+      "ttft": 1.14
     },
     "nemotron-3.5-lightning": {
       "index": 6,
-      "speed": 303,
-      "ttft": 0.77
+      "speed": 277,
+      "ttft": 0.8
     },
     "nemotron-3.5-super": {
       "index": 14,
-      "speed": 340,
-      "ttft": 0.88
+      "speed": 329,
+      "ttft": 0.89
     },
     "north-mini-code": {
       "index": 3,
-      "speed": 243,
+      "speed": 258,
       "ttft": 0.58
     },
     "qwen3.8": {
       "index": 34,
       "speed": 59,
-      "ttft": 3.55
+      "ttft": 3.5
     },
     "qwen3.8-27b": {
       "index": 20,
-      "speed": 68,
-      "ttft": 4.74
+      "speed": 65,
+      "ttft": 4.73
     },
     "step-5-preview": {
       "index": 29,
-      "speed": 78,
-      "ttft": 18.26
+      "speed": 72,
+      "ttft": 18.42
     }
   },
   "schemaVersion": 1,
