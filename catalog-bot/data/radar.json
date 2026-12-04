@@ -2770,37 +2770,6 @@
   ],
   "freeLlm": [
     {
-      "baseUrl": "https://developer.amd.com.cn/radeon/api/v1",
-      "firstSeen": "2026-11-30T02:12:03.428Z",
-      "keyHelpUrl": "https://free-llm.com/provider/amd-radeon-cloud-china",
-      "models": [
-        {
-          "catalogModelId": "deepseek-v4.1-flash",
-          "id": "DeepSeek-V4.1-Flash"
-        },
-        {
-          "catalogModelId": "glm-5.3-flash",
-          "id": "GLM-5.3-Flash"
-        },
-        {
-          "catalogModelId": "gemma-4-31b-it",
-          "id": "Gemma-4-31B-IT"
-        },
-        {
-          "catalogModelId": "mimo-v2.6-flash",
-          "id": "MiMo-V2.6-Flash"
-        },
-        {
-          "catalogModelId": "qwen3.8-27b",
-          "id": "Qwen3.8-27B"
-        }
-      ],
-      "provider": "AMD Radeon Cloud (Token Factory)",
-      "rateLimit": "20 RPM per account, 30 RPM per API key, 120 RPM per IP, 8 concurrent requests per key",
-      "signup": "registration",
-      "slug": "amd-radeon-cloud-china"
-    },
-    {
       "baseUrl": "https://api.hanzo.ai/v1",
       "firstSeen": "2026-11-30T02:12:03.428Z",
       "keyHelpUrl": "https://free-llm.com/provider/hanzo",
@@ -2839,7 +2808,7 @@
       "slug": "llm-kiwi"
     }
   ],
-  "generatedAt": "2026-12-03T19:03:04.515Z",
+  "generatedAt": "2026-12-04T18:59:41.007Z",
   "models": [
     {
       "active": false,
@@ -2860,7 +2829,7 @@
       "firstSeen": "2026-11-25T14:01:23.871Z",
       "free": true,
       "id": "big-pickle",
-      "lastSeen": "2026-12-03T19:03:04.515Z",
+      "lastSeen": "2026-12-04T18:59:41.007Z",
       "name": "Big Pickle",
       "source": "opencode-zen",
       "tools": true
@@ -2872,7 +2841,7 @@
       "firstSeen": "2026-11-25T14:01:23.871Z",
       "free": true,
       "id": "deepseek-v4.1-flash-free",
-      "lastSeen": "2026-12-03T19:03:04.515Z",
+      "lastSeen": "2026-12-04T18:59:41.007Z",
       "name": "DeepSeek V4.1 Flash Free",
       "source": "opencode-zen",
       "tools": true
@@ -2884,7 +2853,7 @@
       "firstSeen": "2026-11-25T14:01:23.871Z",
       "free": true,
       "id": "flint-40b-free",
-      "lastSeen": "2026-12-03T19:03:04.515Z",
+      "lastSeen": "2026-12-04T18:59:41.007Z",
       "name": "Flint 40B Free",
       "source": "opencode-zen",
       "tools": true
@@ -2896,7 +2865,7 @@
       "firstSeen": "2026-11-25T14:01:23.871Z",
       "free": true,
       "id": "hy4-flash-free",
-      "lastSeen": "2026-12-03T19:03:04.515Z",
+      "lastSeen": "2026-12-04T18:59:41.007Z",
       "name": "Hy4 flash Free",
       "source": "opencode-zen",
       "tools": true
@@ -2908,7 +2877,7 @@
       "firstSeen": "2026-11-25T14:01:23.871Z",
       "free": true,
       "id": "iceman-free",
-      "lastSeen": "2026-12-03T19:03:04.515Z",
+      "lastSeen": "2026-12-04T18:59:41.007Z",
       "name": "Iceman Free",
       "source": "opencode-zen",
       "tools": true
@@ -2920,7 +2889,7 @@
       "firstSeen": "2026-11-25T14:01:23.871Z",
       "free": true,
       "id": "jev-1.13-free",
-      "lastSeen": "2026-12-03T19:03:04.515Z",
+      "lastSeen": "2026-12-04T18:59:41.007Z",
       "name": "Jev 1.13 Free",
       "source": "opencode-zen",
       "tools": false
@@ -2932,7 +2901,7 @@
       "firstSeen": "2026-11-25T14:01:23.871Z",
       "free": true,
       "id": "mimo-v2.6-flash-free",
-      "lastSeen": "2026-12-03T19:03:04.515Z",
+      "lastSeen": "2026-12-04T18:59:41.007Z",
       "name": "MiMo-V2.6-Flash Free",
       "source": "opencode-zen",
       "tools": true
@@ -2944,7 +2913,7 @@
       "firstSeen": "2026-11-25T14:01:23.871Z",
       "free": true,
       "id": "nemotron-3.5-lightning-free",
-      "lastSeen": "2026-12-03T19:03:04.515Z",
+      "lastSeen": "2026-12-04T18:59:41.007Z",
       "name": "Nemotron 3.5 Lightning Free",
       "source": "opencode-zen",
       "tools": true
@@ -2956,7 +2925,7 @@
       "firstSeen": "2026-11-25T14:01:23.871Z",
       "free": true,
       "id": "nemotron-3.5-super-vl-free",
-      "lastSeen": "2026-12-03T19:03:04.515Z",
+      "lastSeen": "2026-12-04T18:59:41.007Z",
       "name": "Nemotron 3.5 Super VL Free",
       "source": "opencode-zen",
       "tools": true
@@ -2968,7 +2937,7 @@
       "firstSeen": "2026-11-26T03:04:04.312Z",
       "free": true,
       "id": "seaglass-alpha-free",
-      "lastSeen": "2026-12-03T19:03:04.515Z",
+      "lastSeen": "2026-12-04T18:59:41.007Z",
       "name": "Seaglass Alpha Free",
       "source": "opencode-zen",
       "tools": true

@@ -1,5 +1,85 @@
 [
   {
+    "date": "2026-12-04T18:59:41.007Z",
+    "modelId": "free",
+    "providerId": "openrouter",
+    "providerModelId": "openrouter/free",
+    "text": "Проверяем сведения о бесплатной модели openrouter/free у OpenRouter",
+    "type": "candidate_added"
+  },
+  {
+    "date": "2026-12-04T18:59:41.007Z",
+    "modelId": "glm-4-flash",
+    "providerId": "zai",
+    "providerModelId": "glm-4-flash",
+    "text": "Проверяем сведения о бесплатной модели glm-4-flash у Z.ai",
+    "type": "candidate_added"
+  },
+  {
+    "date": "2026-12-04T18:59:41.007Z",
+    "modelId": "deepseek-v4.1-flash-uncensored-fp8",
+    "providerId": "numes",
+    "providerModelId": "dealignai/deepseek-v4.1-flash-uncensored-fp8:free",
+    "text": "Раздача DeepSeek V4.1 Flash Uncensored FP8 (free) у Numes закончилась",
+    "type": "offer_ended"
+  },
+  {
+    "date": "2026-12-04T18:59:41.007Z",
+    "modelId": "glm-5.3",
+    "providerId": "numes",
+    "providerModelId": "z-ai/glm-5.3:free",
+    "text": "Раздача GLM 5.3 у Numes закончилась",
+    "type": "offer_ended"
+  },
+  {
+    "date": "2026-12-04T18:59:41.007Z",
+    "modelId": "glm-5.3-flash",
+    "providerId": "numes",
+    "providerModelId": "z-ai/glm-5.3-flash:free",
+    "text": "Раздача GLM 5.3 Flash у Numes закончилась",
+    "type": "offer_ended"
+  },
+  {
+    "date": "2026-12-04T18:59:41.007Z",
+    "modelId": "glm-5.3-flash-uncensored-fp8",
+    "providerId": "numes",
+    "providerModelId": "dealignai/glm-5.3-flash-uncensored-fp8:free",
+    "text": "Раздача GLM 5.3 Flash Uncensored FP8 (free) у Numes закончилась",
+    "type": "offer_ended"
+  },
+  {
+    "date": "2026-12-04T18:59:41.007Z",
+    "modelId": "glm-5.3-uncensored-fp8",
+    "providerId": "numes",
+    "providerModelId": "dealignai/glm-5.3-uncensored-fp8:free",
+    "text": "Раздача GLM 5.3 Uncensored FP8 (free) у Numes закончилась",
+    "type": "offer_ended"
+  },
+  {
+    "date": "2026-12-04T18:59:41.007Z",
+    "modelId": "kimi-k3-abliterated-v1",
+    "providerId": "numes",
+    "providerModelId": "uniboshi/kimi-k3-abliterated-v1:free",
+    "text": "Раздача Kimi K3 Abliterated (free) у Numes закончилась",
+    "type": "offer_ended"
+  },
+  {
+    "date": "2026-12-04T18:59:41.007Z",
+    "modelId": "kimi-k3.1-pro",
+    "providerId": "numes",
+    "providerModelId": "moonshotai/kimi-k3.1-pro:free",
+    "text": "Раздача Kimi K3.1 Pro у Numes закончилась",
+    "type": "offer_ended"
+  },
+  {
+    "date": "2026-12-04T18:59:41.007Z",
+    "modelId": "nemotron-3-ultra",
+    "providerId": "numes",
+    "providerModelId": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "text": "Раздача Nemotron 3 Ultra у Numes закончилась",
+    "type": "offer_ended"
+  },
+  {
     "date": "2026-12-04T09:55:51.583Z",
     "modelId": "hy4-flash",
     "text": "Уровень HY4 Flash изменился на good",
