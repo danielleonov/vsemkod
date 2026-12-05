@@ -1,5 +1,5 @@
 {
-  "benchmarksAttemptedAt": "2026-12-04T09:55:51.583Z",
+  "benchmarksAttemptedAt": "2026-12-05T10:27:59.749Z",
   "discoveryFailures": {
     "ark": 1,
     "assemblyai": 7,
@@ -527,6 +527,10 @@
       "observations": [],
       "savedAt": "2026-12-03T07:23:51.895Z"
     },
+    "0e3a5d485e3ada0c0e63cccf7de8847a58186b1e71969e846a907b75bd4c6f9f": {
+      "observations": [],
+      "savedAt": "2026-12-05T10:27:59.749Z"
+    },
     "0eb9c8304f69bbf5f5c38154a26f28fa879040c499b2981449eae2a26bde3a70": {
       "observations": [],
       "savedAt": "2026-12-04T09:55:51.583Z"
@@ -602,6 +606,10 @@
     "263a5f2206b56bd41a99b43eb29aab4b654bd50d2d8d6cd3f7bbf946f6f3e49b": {
       "observations": [],
       "savedAt": "2026-12-03T07:23:51.895Z"
+    },
+    "2676c6bac483b4e3651f85c6550b75c2be88a21b7d3cae0ed0255d27ab3f7e03": {
+      "observations": [],
+      "savedAt": "2026-12-05T10:27:59.749Z"
     },
     "26f23dcdeb4be7430919c02198004c441e2e228b6a5d0fdb625a5c9995f14ed2": {
       "observations": [],
@@ -1532,6 +1540,10 @@
     "6c3d06daae60892d3a1e4b6ff88e1f9265942af4bbb04f3943d46b0256602091": {
       "observations": [],
       "savedAt": "2026-11-27T13:42:15.137Z"
+    },
+    "6c9cfb3902081729ad016defd5a9347757b3f1af87813950f3a13701107c61e2": {
+      "observations": [],
+      "savedAt": "2026-12-05T10:27:59.749Z"
     },
     "6d100027373e088d925c21f64b40dd652d0d3f7a701e8b4919401efc69ccd6db": {
       "observations": [],
@@ -3177,6 +3189,10 @@
       ],
       "savedAt": "2026-11-30T12:16:22.539Z"
     },
+    "ea06930528d13a7f93e28734d873cf31c832a7a685c8b94fd0f0603826c1f855": {
+      "observations": [],
+      "savedAt": "2026-12-05T10:27:59.749Z"
+    },
     "ea6124987c7b017c037499ba5407cd4e6880653e8f9a238032901530999b7bc4": {
       "observations": [],
       "savedAt": "2026-12-01T03:07:52.439Z"
@@ -3374,6 +3390,10 @@
     "f581162f93b40b0f6bfc53aa93c31a119a2c18a0a7025bc83fed2dc4ad1ba7a4": {
       "observations": [],
       "savedAt": "2026-11-25T12:06:35.747Z"
+    },
+    "f588b77882f2bddb43cb89c54a67779c38d93e2803af84d98f6c3631a9258aa6": {
+      "observations": [],
+      "savedAt": "2026-12-05T10:27:59.749Z"
     },
     "f77c32cbade4c75c2f7cb6cd426f704cbf611192d33b26cdb131b1ed0c856724": {
       "observations": [],
@@ -6661,7 +6681,7 @@
     },
     "hn:50729554": {
       "observations": [],
-      "savedAt": "2026-12-03T07:23:51.895Z"
+      "savedAt": "2026-12-05T10:27:59.749Z"
     },
     "hn:50730448": {
       "observations": [],
@@ -6922,12 +6942,32 @@
     "hn:50768780": {
       "observations": [],
       "savedAt": "2026-12-05T01:45:07.445Z"
+    },
+    "hn:50769767": {
+      "observations": [],
+      "savedAt": "2026-12-05T10:27:59.749Z"
+    },
+    "hn:50769832": {
+      "observations": [],
+      "savedAt": "2026-12-05T10:27:59.749Z"
+    },
+    "hn:50770393": {
+      "observations": [],
+      "savedAt": "2026-12-05T10:27:59.749Z"
+    },
+    "hn:50771404": {
+      "observations": [],
+      "savedAt": "2026-12-05T10:27:59.749Z"
+    },
+    "hn:50771415": {
+      "observations": [],
+      "savedAt": "2026-12-05T10:27:59.749Z"
     }
   },
   "telegramLastPost": {
     "freemodelradar": 40,
-    "neuro_channel": 3296,
-    "rubiconzone": 157
+    "neuro_channel": 3298,
+    "rubiconzone": 158
   },
   "trackerCheckedAt": {
     "claw": "2026-12-05T01:45:07.445Z",
@@ -7469,7 +7509,7 @@
     "axforge:open-models": {
       "evidence": {
         "github": {
-          "missedRuns": 1,
+          "missedRuns": 2,
           "observation": {
             "confidence": "news",
             "expiresAt": null,
@@ -7709,7 +7749,7 @@
     "cloudflare:@cf/google/gemma-4-26b-a4b-it": {
       "evidence": {
         "hn": {
-          "missedRuns": 4,
+          "missedRuns": 5,
           "observation": {
             "confidence": "news",
             "expiresAt": null,
@@ -8202,7 +8242,7 @@
     "gonkabroker:v1/models": {
       "evidence": {
         "github": {
-          "missedRuns": 1,
+          "missedRuns": 2,
           "observation": {
             "confidence": "news",
             "expiresAt": null,
@@ -8821,9 +8861,10 @@
       }
     },
     "kilo:recursive/flint-v1.0": {
+      "endedAt": "2026-12-05T10:27:59.749Z",
       "evidence": {
         "kilo": {
-          "missedRuns": 5,
+          "missedRuns": 6,
           "observation": {
             "confidence": "structured",
             "contextWindow": 262144,
@@ -8839,9 +8880,10 @@
       }
     },
     "kilo:recursive/flint-v1.0:free": {
+      "endedAt": "2026-12-05T10:27:59.749Z",
       "evidence": {
         "kilo": {
-          "missedRuns": 5,
+          "missedRuns": 6,
           "observation": {
             "confidence": "structured",
             "contextWindow": 262144,
@@ -9154,7 +9196,7 @@
     "modelscope:api-inference": {
       "evidence": {
         "github": {
-          "missedRuns": 1,
+          "missedRuns": 2,
           "observation": {
             "confidence": "news",
             "expiresAt": null,
@@ -9959,7 +10001,7 @@
     "openrouter:openrouter/free": {
       "evidence": {
         "github": {
-          "missedRuns": 1,
+          "missedRuns": 2,
           "observation": {
             "confidence": "news",
             "expiresAt": null,
@@ -9994,6 +10036,7 @@
       }
     },
     "openrouter:recursive/flint-v1.0:free": {
+      "endedAt": "2026-12-05T10:27:59.749Z",
       "evidence": {
         "github": {
           "missedRuns": 0,
@@ -10013,7 +10056,7 @@
           }
         },
         "openrouter": {
-          "missedRuns": 5,
+          "missedRuns": 6,
           "observation": {
             "confidence": "structured",
             "contextWindow": 262144,
@@ -10336,7 +10379,7 @@
     "runcrate:open-models": {
       "evidence": {
         "github": {
-          "missedRuns": 1,
+          "missedRuns": 2,
           "observation": {
             "confidence": "news",
             "expiresAt": null,
@@ -10974,7 +11017,7 @@
     "zai:glm-4-flash": {
       "evidence": {
         "github": {
-          "missedRuns": 1,
+          "missedRuns": 2,
           "observation": {
             "confidence": "news",
             "expiresAt": null,
