@@ -47,6 +47,7 @@
     <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M5 17v4h14v-4"/></symbol>
     <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></symbol>
     <symbol id="i-copied" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></symbol>
     <symbol id="i-terminal" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="15" rx="2.5"/><path d="m7.5 10 2.5 2.5-2.5 2.5M12.5 15.5h4"/></symbol>
     <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
     <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></symbol>
@@ -107,6 +108,12 @@
             <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg><span id="platform-label">Скачать для Windows</span>
           </a>
           <a class="button button-secondary" href="https://github.com/danielleonov/vsemkod/releases">Все загрузки</a>
+          <span class="android-download">
+            <a class="button button-secondary" href="https://github.com/Azamatcool/vsemkod-mobile/releases/latest" rel="noopener" aria-describedby="android-note">
+              <svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg><span>Android</span>
+            </a>
+            <span class="android-note" id="android-note">Неофициальная версия от сообщества</span>
+          </span>
           <div class="install-terminal" id="install-line">
             <button type="button" class="button button-secondary install-toggle" id="install-toggle" aria-expanded="false" aria-controls="install-popover">
               <svg class="icon" aria-hidden="true"><use href="#i-terminal"/></svg><span>Из терминала</span>
@@ -144,11 +151,11 @@
     <section class="section models-section" id="models" aria-labelledby="models-title">
       <div class="section-heading wrap" data-reveal>
         <h2 id="models-title">Бесплатно прямо сейчас</h2>
-        <a class="section-link" href="/catalog.json">Весь каталог <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a class="section-link" href="/catalog-v2.json">Весь каталог <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
       </div>
       <div class="model-rails" id="model-rails" aria-busy="true"></div>
       <p class="wrap catalog-note" id="catalog-note" role="status" hidden></p>
-      <noscript><p class="wrap catalog-note"><a href="/catalog.json">Открыть каталог моделей</a></p></noscript>
+      <noscript><p class="wrap catalog-note"><a href="/catalog-v2.json">Открыть каталог моделей</a></p></noscript>
     </section>
 
     <section class="section wrap" id="how" aria-labelledby="how-title">
@@ -332,7 +339,7 @@
       <nav class="footer-nav" aria-label="Ссылки проекта">
         <a href="https://github.com/danielleonov/vsemkod">GitHub</a>
         <a href="https://t.me/leonovlabs" target="_blank" rel="noopener">Сообщество в Telegram</a>
-        <a href="/catalog.json">Каталог JSON</a>
+        <a href="/catalog-v2.json">Каталог JSON</a>
         <a data-release href="https://github.com/danielleonov/vsemkod/releases/latest">Скачать</a>
       </nav>
     </div>

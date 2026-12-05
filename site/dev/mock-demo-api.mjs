@@ -151,7 +151,7 @@ async function staticPage(req, res, path) {
     return;
   }
 
-  const data = path === "/catalog.json" || path === "/changes.json"
+  const data = path === "/catalog.json" || path === "/catalog-v2.json" || path === "/changes.json"
     ? await readFile(new URL(path.slice(1), catalog))
     : await readFile(file);
   const body = serveDemo && path === "/app.js"

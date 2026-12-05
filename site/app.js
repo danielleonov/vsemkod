@@ -11,7 +11,7 @@ const ASSETS = {
   Linux: "vsemkod-linux-x86_64.AppImage",
 };
 
-const CATALOG_URL = "/catalog.json";
+const CATALOG_URL = "/catalog-v2.json";
 const CHANGES_URL = "/changes.json";
 const FALLBACK_DATA_URL = "https://raw.githubusercontent.com/danielleonov/vsemkod/main/catalog-bot/data/";
 const THEME_KEY = "vsemkod-theme";
@@ -492,7 +492,7 @@ async function renderAnnouncement(models) {
 async function renderCatalog() {
   const rails = document.getElementById("model-rails");
   const note = document.getElementById("catalog-note");
-  const fallback = FALLBACK_DATA_URL + "catalog.json";
+  const fallback = FALLBACK_DATA_URL + "catalog-v2.json";
 
   try {
     const catalog = await fetchCatalog(CATALOG_URL).catch(() => fetchCatalog(fallback));
