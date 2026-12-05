@@ -1,5 +1,13 @@
 [
   {
+    "date": "2026-12-05T18:58:00.498Z",
+    "modelId": "glm-4.5-flash",
+    "providerId": "zai",
+    "providerModelId": "glm-4.5-flash",
+    "text": "Проверяем сведения о бесплатной модели glm-4.5-flash у Z.ai",
+    "type": "candidate_added"
+  },
+  {
     "date": "2026-12-05T10:27:59.749Z",
     "modelId": "glyph-cluster",
     "text": "Уровень Glyph Cluster изменился на new",
@@ -1549,14 +1557,6 @@
     "providerId": "numes",
     "providerModelId": "z-ai/glm-5.3:free",
     "text": "GLM 5.3 теперь бесплатно у Numes",
-    "type": "offer_added"
-  },
-  {
-    "date": "2026-11-24T14:58:16.109Z",
-    "modelId": "glm-5.3-flash",
-    "providerId": "numes",
-    "providerModelId": "z-ai/glm-5.3-flash:free",
-    "text": "GLM 5.3 Flash теперь бесплатно у Numes",
     "type": "offer_added"
   }
 ]
