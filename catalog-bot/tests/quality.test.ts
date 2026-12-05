@@ -33,6 +33,15 @@ it("применяет границы 12 и 25 и сохраняет исклю�
   expect(makeChanges(catalog, classified).filter(c => c.type === "model_tier_changed")).toHaveLength(7);
 });
 
+it("показывает стелс-модель без оценки как новую, а с оценкой — по общим границам", () => {
+  const base = catalogSchema.parse(read("../data/catalog-v2.json"));
+  const ids = ["tinsel-alpha", "scored-alpha", "plain-unknown"];
+  const catalog: Catalog = { ...base, models: ids.map(id => ({ ...base.models[0], id, name: id, tier: "new" })),
+    offers: ["tinsel-alpha", "scored-alpha"].map(id => ({ ...base.offers[0], modelId: id, providerModelId: "stealth/" + id })) };
+  const classified = classifyCatalog(catalog, undefined, snapshot("5", { "scored-alpha": { index: 8 } }));
+  expect(classified.models.map(m => m.tier)).toEqual(["new", "basic", "basic"]);
+});
+
 it("замораживает уровни после смены версии и отправляет владельцу предупреждение", async () => {
   const previous = catalogSchema.parse(read("../data/catalog-v2.json"));
   const [old] = previous.models;
