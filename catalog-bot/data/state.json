@@ -7509,7 +7509,7 @@
     "axforge:open-models": {
       "evidence": {
         "github": {
-          "missedRuns": 2,
+          "missedRuns": 3,
           "observation": {
             "confidence": "news",
             "expiresAt": null,
@@ -7747,9 +7747,10 @@
       }
     },
     "cloudflare:@cf/google/gemma-4-26b-a4b-it": {
+      "endedAt": "2026-12-05T10:36:05.643Z",
       "evidence": {
         "hn": {
-          "missedRuns": 5,
+          "missedRuns": 6,
           "observation": {
             "confidence": "news",
             "expiresAt": null,
@@ -8242,7 +8243,7 @@
     "gonkabroker:v1/models": {
       "evidence": {
         "github": {
-          "missedRuns": 2,
+          "missedRuns": 3,
           "observation": {
             "confidence": "news",
             "expiresAt": null,
@@ -9196,7 +9197,7 @@
     "modelscope:api-inference": {
       "evidence": {
         "github": {
-          "missedRuns": 2,
+          "missedRuns": 3,
           "observation": {
             "confidence": "news",
             "expiresAt": null,
@@ -10001,7 +10002,7 @@
     "openrouter:openrouter/free": {
       "evidence": {
         "github": {
-          "missedRuns": 2,
+          "missedRuns": 3,
           "observation": {
             "confidence": "news",
             "expiresAt": null,
@@ -10379,7 +10380,7 @@
     "runcrate:open-models": {
       "evidence": {
         "github": {
-          "missedRuns": 2,
+          "missedRuns": 3,
           "observation": {
             "confidence": "news",
             "expiresAt": null,
@@ -11017,7 +11018,7 @@
     "zai:glm-4-flash": {
       "evidence": {
         "github": {
-          "missedRuns": 2,
+          "missedRuns": 3,
           "observation": {
             "confidence": "news",
             "expiresAt": null,
