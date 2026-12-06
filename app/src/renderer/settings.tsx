@@ -39,6 +39,7 @@ function AgentSettings({ prefs, update, onError }: {
   const [rules, setRules] = useState<string>();
   const [saved, setSaved] = useState("");
   const [steps, setSteps] = useState(prefs.agentSteps);
+  const [localWait, setLocalWait] = useState(prefs.localWaitMinutes ?? 20);
   const [writing, setWriting] = useState(false);
   useEffect(() => {
     let current = true;
@@ -64,6 +65,15 @@ function AgentSettings({ prefs, update, onError }: {
         <input type="number" className="field-control short-number" min={0} max={200} value={steps}
           onChange={event => setSteps(Number(event.target.value))}
           onBlur={() => { const valid = Math.max(0, Math.min(200, Math.floor(steps))); setSteps(valid); update({ agentSteps: valid }); }} />
+      </label>
+      <label className="settings-row"><span>Ждать локальную модель, минут <small className="subtle">· модель на этом компьютере или в локальной сети</small></span>
+        <input type="number" className="field-control short-number" min={1} max={120} value={localWait}
+          onChange={event => setLocalWait(Number(event.target.value))}
+          onBlur={() => {
+            const valid = Number.isFinite(localWait) ? Math.max(1, Math.min(120, Math.floor(localWait))) : 20;
+            setLocalWait(valid);
+            update({ localWaitMinutes: valid });
+          }} />
       </label>
     </Group>
   </>;

@@ -10,7 +10,9 @@ import type { ChatEvent, ModelSpeed, ReplySpeed, RouterStats } from "../../share
 import type { Catalog, Limits } from "../../shared/catalog-schema";
 import type { KeyId } from "../../shared/providers";
 import type { ConnectService } from "../connect-service";
+import { isLocalEndpoint } from "../../shared/local-endpoint";
 import { ProviderHealth } from "./health";
+import { LOCAL_FIRST_TOKEN_MS, LOCAL_HEARTBEAT_MS, LOCAL_PROGRESS_STALL_MS, LOCAL_STALL_MS, LocalWait, promptProgress } from "./local-wait";
 import { parseKeyCredits } from "./quotas";
 import { describeRejection } from "./rejection";
 import { readReplyUsage } from "./reply-usage";
@@ -47,6 +49,14 @@ interface RouterOptions {
   slotWaitMs?: number;
   /** Паузы между повторами своего ключа после временного сбоя (5xx, обрыв сети, нет первого байта). */
   personalRetryMs?: readonly number[];
+  /** Сколько ждать первый токен от модели на этом компьютере или в локальной сети (из настроек). */
+  localFirstTokenMs?: () => number;
+  /** Какой адрес считать локальным; по умолчанию — этот компьютер и частные сети. */
+  localEndpoint?: (baseUrl: string) => boolean;
+  localStallMs?: number;
+  progressStallMs?: number;
+  heartbeatMs?: number;
+  onProgress?: (event: Omit<Extract<ChatEvent, { type: "model-progress" }>, "type">) => void;
   onActivity?: (sessionId: string) => void;
   onWait?: (event: Omit<Extract<ChatEvent, { type: "route-wait" }>, "type">) => void;
   onRoute?: (event: Route) => void;
@@ -76,6 +86,15 @@ function upstreamDetail(status: number, body: string) {
   } catch { message = body; }
   const text = typeof message === "string" ? shortText(message) : "";
   return "ответ " + status + (text ? ": " + text : "");
+}
+
+/** Меняется, когда в потоке появился ответ: текст, рассуждение, вызов инструмента или завершение. */
+function answerMark(stream: CompletionStream) {
+  return stream.text.length + "/" + stream.reasoning + "/" + stream.tools + "/" + stream.finished + "/" + stream.done;
+}
+
+function streamBroken(failure: Failure) {
+  return "Поток ответа оборвался" + (failure.detail ? " (" + failure.detail + ")" : "") + ".";
 }
 
 function networkDetail(error: unknown) {
@@ -115,6 +134,7 @@ export class Router {
   private turns = new Map<string, { sessionId: string; auto: boolean; preferredModel?: string; error?: string }>();
   private slots = new ProviderSlots();
   private noStreamOptions = new Set<KeyId>();
+  private noProgress = new Set<KeyId>();
   private sticky = new Map<string, KeyId>();
   private lastRoutes = new Map<string, Candidate>();
   private server = createServer((req, res) => {
@@ -130,6 +150,10 @@ export class Router {
   });
 
   constructor(private readonly options: RouterOptions) {}
+
+  private isLocal(baseUrl: string) {
+    return (this.options.localEndpoint ?? isLocalEndpoint)(baseUrl);
+  }
 
   get baseUrl(): string {
     if (!this.endpoint) throw new Error("Маршрутизатор ещё не запущен.");
@@ -175,6 +199,7 @@ export class Router {
     this.options.health.reset(id);
     this.slots.reset(id);
     this.noStreamOptions.delete(id);
+    this.noProgress.delete(id);
   }
 
   stats(): RouterStats {
@@ -374,7 +399,8 @@ export class Router {
               const markStarted: Started = (response, averageMs) => {
                 const previous = current ?? (body.model === "auto" && sessionId ? this.lastRoutes.get(sessionId) ?? first : first);
                 const fallback = previous && (previous.modelId !== modelId || previous.provider.id !== provider.id);
-                if (!continuation) {
+                // Заголовки уже могли уйти раньше: пока локальная модель читает запрос, роутер подтверждает движку связь.
+                if (!continuation && !res.headersSent) {
                   res.writeHead(response.status, {
                     "content-type": response.headers.get("content-type") ?? (body.stream === true ? "text/event-stream" : "application/json"),
                     "cache-control": "no-store", "x-vsemkod-model": modelId,
@@ -402,7 +428,7 @@ export class Router {
                 (isSse, chunk) => {
                   usage ??= readReplyUsage(isSse, started);
                   usage.push(chunk);
-                }, () => usage?.nextStream(), continuation, personal, failure);
+                }, () => usage?.nextStream(), continuation, personal, failure, { activity, sessionId });
               if (result === undefined) {
                 res.end();
                 const cachePercent = usage?.finish();
@@ -412,8 +438,9 @@ export class Router {
               }
               if (result === "aborted") return;
               lastResult = typeof result === "string" ? result : undefined;
+              // Локальная модель, не успевшая за отведённые минуты, второй раз быстрее не успеет — не повторяем.
               if (personal && !current && retries < retryDelays.length &&
-                (result === "unavailable" || result === "timeout" || result === "busy")) {
+                (result === "unavailable" || result === "busy" || result === "timeout" && !this.isLocal(provider.baseUrl))) {
                 retryPersonal = true;
                 continue;
               }
@@ -429,7 +456,7 @@ export class Router {
               if (!(result instanceof RequestError) && health.routePause(provider.id, upstreamId).remaining > 0) paused.set(id, candidate);
               else blocked.add(id);
               if (current && (personal || stream.tools || stream.finished || switches >= 3)) {
-                throw new RequestError(502, "Поток ответа оборвался.");
+                throw new RequestError(502, streamBroken(failure));
               }
               if (rejections >= MAX_REJECTIONS) break search;
             } finally { slot.release(); }
@@ -459,7 +486,7 @@ export class Router {
 
     if (signal.aborted) return;
     reportExhausted();
-    if (current) throw new RequestError(502, "Поток ответа оборвался.");
+    if (current) throw new RequestError(502, streamBroken(failure));
     if (limited.size) throw new RequestError(429, personal ? "Квота этой модели исчерпана. Повторите позже." : "Квота бесплатных моделей исчерпана. Повторите позже.");
     if (personal && first) {
       const reason = failure.detail ? " (" + failure.detail + ")" : "";
@@ -492,23 +519,43 @@ export class Router {
   private async attempt(res: ServerResponse, candidate: Candidate, body: Completion, key: string | undefined, stream: CompletionStream,
     signal: AbortSignal, slot: NonNullable<Awaited<ReturnType<ProviderSlots["acquire"]>>>, markStarted: Started,
     observe: (isStream: boolean, chunk: Uint8Array) => void, nextStream: () => void, continuation: boolean, personal: boolean,
-    failure: Failure) {
+    failure: Failure, turn: { activity: () => void; sessionId?: string }) {
     const { provider, modelId, upstreamId, needsKey, limits } = candidate;
     const health = this.options.health;
     const currentKey = () => slot.isCurrent() && (!needsKey || this.options.key(provider.id) === key);
     health.request(provider.id, upstreamId);
     const started = performance.now();
     const deadline = new AbortController();
-    const firstByteMs = this.options.firstByteMs ?? (personal ? 35_000 : FREE_FIRST_BYTE_MS);
-    const timer = setTimeout(() => deadline.abort(), firstByteMs);
-    const stallMs = this.options.stallMs ?? (personal ? 90_000 : 60_000);
+    // Модель на этом компьютере или в локальной сети: первый токен ждём минутами, а не секундами.
+    const local = personal && this.isLocal(provider.baseUrl);
+    const localFirstTokenMs = local ? this.options.localFirstTokenMs?.() ?? LOCAL_FIRST_TOKEN_MS : 0;
+    const firstByteMs = local ? localFirstTokenMs : this.options.firstByteMs ?? (personal ? 35_000 : FREE_FIRST_BYTE_MS);
+    const stallMs = local ? this.options.localStallMs ?? LOCAL_STALL_MS : this.options.stallMs ?? (personal ? 90_000 : 60_000);
     const upstream: Completion = { ...body, model: upstreamId };
     if (continuation && stream.text) upstream.messages = [...body.messages, { role: "assistant", content: stream.text },
       { role: "user", content: "Продолжи свой предыдущий ответ ровно с места, где он оборвался. Не повторяй уже написанное и ничего не объясняй." }];
     if (body.stream === true) {
       if (this.noStreamOptions.has(provider.id)) delete upstream.stream_options;
       else upstream.stream_options ??= { include_usage: true };
+      // llama.cpp сообщает, сколько токенов запроса уже прочитано; остальные серверы это поле игнорируют.
+      if (local && !this.noProgress.has(provider.id)) upstream.return_progress = true;
     }
+    // Сроки потока с локальной моделью ведёт LocalWait; у облачных — таймер первого байта.
+    const wait = local && body.stream === true ? new LocalWait({
+      firstTokenMs: localFirstTokenMs,
+      progressStallMs: this.options.progressStallMs ?? LOCAL_PROGRESS_STALL_MS,
+      heartbeatMs: this.options.heartbeatMs ?? LOCAL_HEARTBEAT_MS,
+      abort: () => deadline.abort(),
+      activity: turn.activity,
+      heartbeat: () => {
+        if (res.destroyed || res.writableEnded) return;
+        if (!res.headersSent) res.writeHead(200, { "content-type": "text/event-stream", "cache-control": "no-store", "x-vsemkod-model": modelId });
+        res.write(": vsemkod: модель читает запрос\n\n");
+      },
+      report: event => { if (turn.sessionId) this.options.onProgress?.({ sessionId: turn.sessionId, ...event }); }
+    }) : undefined;
+    const timer = wait ? undefined : setTimeout(() => deadline.abort(), firstByteMs);
+    wait?.start();
     const forward = () => fetch(provider.baseUrl.replace(/\/+$/, "") + "/chat/completions", {
       method: "POST", redirect: "error", signal: AbortSignal.any([signal, deadline.signal]),
       headers: {
@@ -522,11 +569,21 @@ export class Router {
     try {
       let response = await forward();
       let detail: string | undefined;
-      if (response.status === 400 && upstream.stream_options !== undefined) {
+      if (response.status === 400 && (upstream.stream_options !== undefined || upstream.return_progress !== undefined)) {
         detail = await errorPrefix(response);
-        if (detail.toLowerCase().includes("stream_options")) {
+        const lower = detail.toLowerCase();
+        let retry = false;
+        if (upstream.stream_options !== undefined && lower.includes("stream_options")) {
           if (currentKey()) this.noStreamOptions.add(provider.id);
           delete upstream.stream_options;
+          retry = true;
+        }
+        if (upstream.return_progress !== undefined && lower.includes("return_progress")) {
+          if (currentKey()) this.noProgress.add(provider.id);
+          delete upstream.return_progress;
+          retry = true;
+        }
+        if (retry) {
           detail = undefined;
           response = await forward();
         }
@@ -568,10 +625,11 @@ export class Router {
       const first = await reader.read();
       if (first.done) throw new Error("Пустой ответ.");
       clearTimeout(timer);
-      waitingForFirst = false;
+      // У локальной модели первый байт — ещё не ответ: это может быть сердцебиение или прогресс чтения.
+      if (!wait) waitingForFirst = false;
       const elapsed = performance.now() - started;
       const averageMs = currentKey() ? health.firstByte(provider.id, modelId, elapsed, upstreamId) : elapsed;
-      const chunks = responseChunks(reader, first.value, deadline, stallMs);
+      const chunks = responseChunks(reader, first.value, deadline, wait ? () => wait.done ? stallMs : Infinity : stallMs);
       const contentType = response.headers.get("content-type");
       const isSse = body.stream === true && (!contentType || contentType.includes("text/event-stream"));
       const notice = () => {
@@ -584,8 +642,20 @@ export class Router {
         const textStart = stream.text.length;
         const held: string[] = [];
         for await (const frame of sseFrames(chunks)) {
+          const progress = wait && !wait.done ? promptProgress(frame) : undefined;
+          if (progress) wait!.progress(progress);
+          const before = wait && !wait.done ? answerMark(stream) : undefined;
           const output = stream.event(frame, continuation);
           if (!output) continue;
+          if (wait && !wait.done) {
+            // Сердцебиение и прогресс чтения подтверждают только связь; пустую роль придержим до начала ответа.
+            if (answerMark(stream) === before) {
+              if (!progress && !/^\s*:/.test(frame)) held.push(output);
+              continue;
+            }
+            wait.finish();
+            waitingForFirst = false;
+          }
           if (!opened && !stream.tools) {
             const verdict = providerNotice(stream.text.slice(textStart));
             if (verdict === "notice") return notice();
@@ -620,13 +690,16 @@ export class Router {
       if (currentKey()) health.success(provider.id, upstreamId);
     } catch (error) {
       if (signal.aborted) return "aborted";
-      failure.detail = deadline.signal.aborted
+      failure.detail = wait?.reason ?? (deadline.signal.aborted
         ? waitingForFirst ? "нет ответа " + Math.round(firstByteMs / 1000) + " с" : "поток молчал дольше " + Math.round(stallMs / 1000) + " с"
-        : networkDetail(error);
+        : local && networkDetail(error) === "сеть: ECONNREFUSED"
+          ? "сервер не запущен по адресу " + new URL(provider.baseUrl).host
+          : networkDetail(error));
       if (currentKey()) health.error(provider.id, upstreamId, "unavailable");
       return waitingForFirst && deadline.signal.aborted ? "timeout" : "unavailable";
     } finally {
       clearTimeout(timer);
+      wait?.finish();
       await reader?.cancel().catch(() => {});
       this.publishStats();
     }

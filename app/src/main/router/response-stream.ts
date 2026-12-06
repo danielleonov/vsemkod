@@ -71,11 +71,13 @@ export async function writeChunk(res: ServerResponse, chunk: string, signal: Abo
 }
 
 export async function* responseChunks(
-  reader: ReadableStreamDefaultReader<Uint8Array>, first: Uint8Array, controller: AbortController, stallMs: number
+  reader: ReadableStreamDefaultReader<Uint8Array>, first: Uint8Array, controller: AbortController, stallMs: number | (() => number)
 ) {
   yield first;
   for (;;) {
-    const timer = setTimeout(() => controller.abort(), stallMs);
+    // Бесконечный лимит — пауза не считается обрывом (локальная модель ещё читает запрос, её сроки ведёт LocalWait).
+    const limit = typeof stallMs === "function" ? stallMs() : stallMs;
+    const timer = Number.isFinite(limit) ? setTimeout(() => controller.abort(), limit) : undefined;
     const next = await reader.read().finally(() => clearTimeout(timer));
     if (next.done) return;
     yield next.value;

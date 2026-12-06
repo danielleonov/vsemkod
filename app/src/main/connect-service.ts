@@ -11,6 +11,7 @@ import { customIdSchema, personalProviders, remoteModelsSchema, type KeyId, type
 import type { KeyStore } from "./key-store";
 import { openRouterKey } from "./openrouter-oauth";
 import { oauthFor } from "../shared/provider-oauth";
+import { isLocalEndpoint } from "../shared/local-endpoint";
 
 export function modelReference(providerId: string, modelId: string) {
   return providerId + ":" + createHash("sha256").update(modelId).digest("hex").slice(0, 32);
@@ -20,10 +21,10 @@ function endpoint(value: string) {
   let url: URL;
   try { url = new URL(value); }
   catch { throw new Error("Введите базовый URL, например https://example.com/v1."); }
-  const local = ["localhost", "127.0.0.1", "[::1]"].includes(url.hostname);
+  const local = isLocalEndpoint(url.href);
   if ((url.protocol !== "https:" && !(local && url.protocol === "http:")) ||
     url.username || url.password || url.search || url.hash) {
-    throw new Error("Укажите HTTPS-адрес без логина, параметров и фрагмента. Для localhost доступен HTTP.");
+    throw new Error("Укажите HTTPS-адрес без логина, параметров и фрагмента. Для этого компьютера и локальной сети доступен HTTP.");
   }
   return url.href.replace(/\/+$/, "");
 }

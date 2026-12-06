@@ -18,7 +18,7 @@ import type { ChatEvent, ConnectEvent, Conversation, McpEntry, Notice, Preferenc
 import { accessModes } from "../shared/workspace";
 import { Attachments, attachmentLimit } from "./attachments";
 import { chatMarkdown } from "./chat-export";
-import { migratePreferences, preferencesSchema } from "./preferences";
+import { migratePreferences, preferenceDefaults, preferencesSchema } from "./preferences";
 import { checkedFile, previewFile } from "./file-preview";
 import { projectPath } from "./engine/revert-files";
 import { CatalogService } from "./catalog-service";
@@ -282,6 +282,8 @@ async function start() {
     health,
     priority: () => ({ order: preferences.sourceOrder ?? [], pins: preferences.modelSources ?? {} }),
     onActivity: sessionId => engine.routerActivity(sessionId),
+    localFirstTokenMs: () => (preferences.localWaitMinutes ?? preferenceDefaults.localWaitMinutes) * 60_000,
+    onProgress: event => { if (!sideIds.has(event.sessionId)) broadcast("chat:event", { type: "model-progress", ...event } satisfies ChatEvent); },
     onWait: event => { if (!sideIds.has(event.sessionId)) broadcast("chat:event", { type: "route-wait", ...event } satisfies ChatEvent); },
     onRoute: route => { if (!sideIds.has(route.sessionId)) broadcast("chat:event", { type: "route", ...route } satisfies ChatEvent); },
     onExhausted: event => { if (!sideIds.has(event.sessionId)) broadcast("chat:event", event); },

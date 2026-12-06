@@ -10,7 +10,8 @@ import { FileChip, FileLink, LocalImage, TurnFiles, type ChatFiles } from "./cha
 import { Hippo } from "./hippo";
 import { Icon } from "./icons";
 import { HookOutput } from "./automations";
-import type { ChatView } from "./chat-state";
+import type { ChatView, LocalProgress } from "./chat-state";
+import { localProgressText } from "./local-progress";
 import { modelWaitState } from "../shared/model-wait";
 import { chatStatusLabel, commandLabel, duration, groupTurns, liveVisibleSteps, mergeRepeats, turnContent, type ChatStatus } from "./turns";
 
@@ -294,7 +295,7 @@ export function Chat({ title, parts, permissions, questions, busy, answer, answe
   headerTools: ReactNode; openBrowser: (url: string) => void; insertDraft: (text: string) => void; copy: (text: string) => void;
   edit: (part: UserPart) => void; revert: (id?: string) => void; retry: (part: UserPart) => void;
   reverted: boolean; executePlan?: () => void;
-  status?: ChatStatus; progress?: { started: number; since: number | null; routeWait?: number }; failure?: string;
+  status?: ChatStatus; progress?: { started: number; since: number | null; routeWait?: number; local?: LocalProgress }; failure?: string;
   retryFailed: () => void; chooseModel: () => void;
   directory: string; preview: (ref: FileReference) => void; onError: (error: unknown) => void; hook?: ChatView["hook"];
 }) {
@@ -408,7 +409,9 @@ export function Chat({ title, parts, permissions, questions, busy, answer, answe
                 </summary>
                 {work.length ? work : <p className="subtle">Без вызовов инструментов.</p>}
               </details>}
-              {live && status === "working" && (routeWait ? <div className="model-wait" role="status">
+              {live && status === "working" && (progress?.local ? <div className="model-wait" role="status">
+                <span>{localProgressText(progress.local, clock)}</span>
+              </div> : routeWait ? <div className="model-wait" role="status">
                 <span>Все бесплатные источники на паузе. Продолжу сам через {routeWait} с.</span>
                 <button type="button" className="text-link" onClick={chooseModel}>Сменить модель</button>
               </div> : (wait === "slow" || wait === "timeout") && <div className="model-wait" role="status">

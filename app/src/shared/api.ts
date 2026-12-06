@@ -58,6 +58,11 @@ export type ChatEvent =
     providerId: KeyId; averageMs: number; reason?: "quota" | "unavailable"; midStream?: boolean }
   /** Все бесплатные источники на паузе: роутер ждёт до until (мс) и сам повторит. null — ожидание закончилось. */
   | { type: "route-wait"; sessionId: string; until: number | null }
+  /**
+   * Локальная модель читает запрос до первого токена: since — начало ожидания (мс), processed и total — сколько токенов
+   * запроса уже обработано, если сервер это сообщает (llama.cpp с return_progress). since: null — ожидание закончилось.
+   */
+  | { type: "model-progress"; sessionId: string; since: number | null; processed?: number; total?: number }
   /** Хук запустил команду после ответа агента. */
   | { type: "hook"; sessionId: string; hook: string; command: string; status: "running" | "passed" | "failed"; exitCode?: number; output?: string };
 

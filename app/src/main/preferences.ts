@@ -6,7 +6,9 @@ export const preferenceDefaults = {
   ...voiceDefaults,
   auto: true, clipboard: false, catalogUpdates: true, theme: "system", fontSize: "normal",
   defaultAccess: "ask", fullAccessConfirmed: false, busyEnter: "queue",
-  connectionWizardSeen: false, openAtLogin: false, autoUpdate: true, trayHintShown: false, notifications: true, notificationSound: true, keepAwake: false, panelWidth: 360, agentSteps: 0, webSearch: false
+  connectionWizardSeen: false, openAtLogin: false, autoUpdate: true, trayHintShown: false, notifications: true, notificationSound: true, keepAwake: false, panelWidth: 360, agentSteps: 0, webSearch: false,
+  /** Сколько минут ждать первый токен от модели на этом компьютере или в локальной сети. */
+  localWaitMinutes: 20
 } as const;
 
 export const preferencesSchema = z.object({
@@ -17,6 +19,7 @@ export const preferencesSchema = z.object({
   closeToTray: z.boolean().optional(), openAtLogin: z.boolean().optional(), autoUpdate: z.boolean().optional(), trayHintShown: z.boolean().optional(),
   notifications: z.boolean(), notificationSound: z.boolean(), keepAwake: z.boolean(),
   panelWidth: z.number().int().min(260).max(700), agentSteps: z.number().int().min(0).max(200), webSearch: z.boolean(),
+  localWaitMinutes: z.number().int().min(1).max(120).optional(),
   voiceModel: z.enum(voiceModels).optional(),
   voiceLanguage: z.string().refine(value => value === "auto" || voiceLanguages.includes(value)).optional(),
   voiceSilence: z.union([z.literal(0), z.literal(10), z.literal(30)]).optional(),

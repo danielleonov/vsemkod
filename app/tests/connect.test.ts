@@ -251,7 +251,8 @@ test("a custom key is validated, its model streams through Router, and disconnec
   const response = await send();
   expect(response.status).toBe(200);
   expect(await response.text()).toContain("[DONE]");
-  expect(completion).toEqual({ ...payload, model: "mock/chat-v1", stream_options: { include_usage: true } });
+  // Сервер на 127.0.0.1 — локальный: роутер просит у него прогресс чтения запроса (llama.cpp return_progress).
+  expect(completion).toEqual({ ...payload, model: "mock/chat-v1", stream_options: { include_usage: true }, return_progress: true });
   await service.disconnect(provider.id);
   await restarted.load();
   expect(restarted.get(provider.id)).toBeUndefined();
