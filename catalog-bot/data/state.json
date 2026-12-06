@@ -1,31 +1,31 @@
 {
-  "benchmarksAttemptedAt": "2026-12-05T10:27:59.749Z",
+  "benchmarksAttemptedAt": "2026-12-06T08:48:01.526Z",
   "discoveryFailures": {
-    "ark": 1,
-    "assemblyai": 7,
-    "cloud": 7,
-    "deepgram": 7,
-    "dots": 7,
-    "endpoints": 7,
-    "free": 7,
-    "generativelanguage": 7,
-    "hanzo": 1,
-    "kilo-2": 7,
-    "miapi": 7,
-    "mixedbread": 7,
-    "nlpcloud": 5,
-    "oai": 7,
-    "oai-2": 7,
-    "opencode": 7,
-    "opencode-2": 7,
-    "opentyphoon": 7,
-    "scnet": 7,
+    "assemblyai": 8,
+    "blockrun": 1,
+    "bytez": 1,
+    "cloud": 8,
+    "deepgram": 8,
+    "dots": 8,
+    "endpoints": 8,
+    "free": 8,
+    "generativelanguage": 8,
+    "kilo-2": 8,
+    "miapi": 8,
+    "mixedbread": 8,
+    "nlpcloud": 6,
+    "oai": 8,
+    "oai-2": 8,
+    "opencode": 8,
+    "opencode-2": 8,
+    "opentyphoon": 8,
+    "scnet": 8,
     "synap402": 1,
-    "twigpine": 7,
-    "vlm": 7
+    "twigpine": 8,
+    "vlm": 8
   },
-  "freeInferenceCheckedAt": "2026-12-05T01:45:07.445Z",
-  "freeListCheckedAt": "2026-12-05T01:45:07.445Z",
+  "freeInferenceCheckedAt": "2026-12-06T08:48:01.526Z",
+  "freeListCheckedAt": "2026-12-06T08:48:01.526Z",
   "freeListProviders": [
     {
       "name": "Aion Labs",
@@ -883,6 +883,10 @@
     "570536be7feeb1b7caf626d2befc03a92d6a069eb3c2515097d3aeda360a5c73": {
       "observations": [],
       "savedAt": "2026-12-01T21:55:46.275Z"
+    },
+    "58e28ea45f9b6c28af1103b2518359e4f4f42667abc4996db7bf72750aaf37dd": {
+      "observations": [],
+      "savedAt": "2026-12-06T08:48:01.526Z"
     },
     "5a1b3dd782fd8156c41e0758ba95a7e2acc6b4c488368f6f01e543b896f1eeba": {
       "observations": [],
@@ -3550,6 +3554,10 @@
       "observations": [],
       "savedAt": "2026-12-05T10:27:59.749Z"
     },
+    "ea1222a7928f3b60b0a2c9076cd3ca3d231b8e9dbc0997f04f5014967c76a0de": {
+      "observations": [],
+      "savedAt": "2026-12-06T08:48:01.526Z"
+    },
     "ea6124987c7b017c037499ba5407cd4e6880653e8f9a238032901530999b7bc4": {
       "observations": [],
       "savedAt": "2026-12-01T03:07:52.439Z"
@@ -3589,6 +3597,10 @@
     "f11a774387e11bbc11d6cc31e2bb82368ccb83b06847c917966584b80604840f": {
       "observations": [],
       "savedAt": "2026-12-04T18:59:41.007Z"
+    },
+    "f138edfb12e1c90c5ffc03ec948d60274f96f0126801d3326b136d1c902710f0": {
+      "observations": [],
+      "savedAt": "2026-12-06T08:48:01.526Z"
     },
     "f1a5097a6cd36d3df718626d3ca1c2eba97ddff52b171a7ce4a0c8b30e7cc49b": {
       "observations": [],
@@ -4200,18 +4212,18 @@
     }
   },
   "publicModelsCheckedAt": {
-    "aihubmix": "2026-12-05T01:45:07.445Z",
-    "bazaarlink": "2026-12-05T01:45:07.445Z",
-    "beatapi": "2026-12-05T01:45:07.445Z",
-    "cheapllm": "2026-12-05T01:45:07.445Z",
-    "crowllm": "2026-12-05T01:45:07.445Z",
-    "gonkabroker": "2026-12-05T01:45:07.445Z",
-    "llm7": "2026-12-05T01:45:07.445Z",
-    "nous": "2026-12-05T01:45:07.445Z",
-    "pollinations": "2026-12-05T01:45:07.445Z",
-    "synap": "2026-12-05T01:45:07.445Z",
-    "tokenrouter": "2026-12-05T01:45:07.445Z",
-    "vercel": "2026-12-05T01:45:07.445Z"
+    "aihubmix": "2026-12-06T08:48:01.526Z",
+    "bazaarlink": "2026-12-06T08:48:01.526Z",
+    "beatapi": "2026-12-06T08:48:01.526Z",
+    "cheapllm": "2026-12-06T08:48:01.526Z",
+    "crowllm": "2026-12-06T08:48:01.526Z",
+    "gonkabroker": "2026-12-06T08:48:01.526Z",
+    "llm7": "2026-12-06T08:48:01.526Z",
+    "nous": "2026-12-06T08:48:01.526Z",
+    "pollinations": "2026-12-06T08:48:01.526Z",
+    "synap": "2026-12-06T08:48:01.526Z",
+    "tokenrouter": "2026-12-06T08:48:01.526Z",
+    "vercel": "2026-12-06T08:48:01.526Z"
   },
   "radarMissingSince": {
     "beam-free": "2026-12-01T21:55:46.275Z",
@@ -7692,19 +7704,31 @@
     "hn:50779728": {
       "observations": [],
       "savedAt": "2026-12-06T00:55:58.677Z"
+    },
+    "hn:50781361": {
+      "observations": [],
+      "savedAt": "2026-12-06T08:48:01.526Z"
+    },
+    "hn:50781511": {
+      "observations": [],
+      "savedAt": "2026-12-06T08:48:01.526Z"
+    },
+    "hn:50782119": {
+      "observations": [],
+      "savedAt": "2026-12-06T08:48:01.526Z"
     }
   },
   "telegramLastPost": {
-    "freemodelradar": 40,
+    "freemodelradar": 41,
     "neuro_channel": 3298,
     "rubiconzone": 160
   },
   "trackerCheckedAt": {
-    "claw": "2026-12-05T01:45:07.445Z",
-    "coding": "2026-12-05T01:45:07.445Z",
-    "freeLlm": "2026-12-05T01:45:07.445Z",
-    "markdown": "2026-12-05T01:45:07.445Z",
-    "radar": "2026-12-05T01:45:07.445Z"
+    "claw": "2026-12-06T08:48:01.526Z",
+    "coding": "2026-12-06T08:48:01.526Z",
+    "freeLlm": "2026-12-06T08:48:01.526Z",
+    "markdown": "2026-12-06T08:48:01.526Z",
+    "radar": "2026-12-06T08:48:01.526Z"
   },
   "tracks": {
     "aihubmix:coding-glm-4.6-free": {
@@ -8293,7 +8317,7 @@
     "bazaarlink:beam-free": {
       "evidence": {
         "bazaarlink": {
-          "missedRuns": 3,
+          "missedRuns": 4,
           "observation": {
             "confidence": "structured",
             "contextWindow": 1048576,
@@ -8361,7 +8385,7 @@
     "bazaarlink:reflection/beam-free:free": {
       "evidence": {
         "bazaarlink": {
-          "missedRuns": 3,
+          "missedRuns": 4,
           "observation": {
             "confidence": "structured",
             "contextWindow": 1048576,
@@ -8484,7 +8508,7 @@
           "missedRuns": 0,
           "observation": {
             "confidence": "structured",
-            "contextWindow": 655360,
+            "contextWindow": 196608,
             "documentedRoute": true,
             "providerId": "cheapllm",
             "providerModelId": "deepseek-v4.1-flash-1017",
@@ -8750,7 +8774,7 @@
     "crowllm:longcat-2.5:free": {
       "evidence": {
         "crowllm": {
-          "missedRuns": 3,
+          "missedRuns": 4,
           "observation": {
             "confidence": "structured",
             "documentedRoute": true,
@@ -10166,7 +10190,7 @@
     "nous:stepfun/step-3.7-flash:free": {
       "evidence": {
         "nous": {
-          "missedRuns": 0,
+          "missedRuns": 1,
           "observation": {
             "confidence": "structured",
             "contextWindow": 256000,
@@ -10183,7 +10207,7 @@
     "nous:tencent/hy4-flash:free": {
       "evidence": {
         "nous": {
-          "missedRuns": 4,
+          "missedRuns": 5,
           "observation": {
             "confidence": "structured",
             "contextWindow": 1048576,
@@ -10218,7 +10242,7 @@
       "endedAt": "2026-12-03T00:00:00.000Z",
       "evidence": {
         "nous": {
-          "missedRuns": 2,
+          "missedRuns": 3,
           "observation": {
             "confidence": "structured",
             "contextWindow": 524288,
@@ -11628,7 +11652,7 @@
     "vercel:recursive/flint-v1.0": {
       "evidence": {
         "vercel": {
-          "missedRuns": 2,
+          "missedRuns": 3,
           "observation": {
             "confidence": "structured",
             "contextWindow": 262144,
@@ -11662,7 +11686,7 @@
     "vercel:reflection/beam": {
       "evidence": {
         "vercel": {
-          "missedRuns": 3,
+          "missedRuns": 4,
           "observation": {
             "confidence": "structured",
             "contextWindow": 1048576,
@@ -11696,7 +11720,7 @@
     "vercel:reflection/beam-free": {
       "evidence": {
         "vercel": {
-          "missedRuns": 3,
+          "missedRuns": 4,
           "observation": {
             "confidence": "structured",
             "contextWindow": 1048576,
@@ -11738,6 +11762,23 @@
             "name": "Glyph Cluster",
             "providerId": "vercel",
             "providerModelId": "stealth/glyph-cluster",
+            "source": "https://ai-gateway.vercel.sh/v1/models",
+            "supportsTools": true
+          }
+        }
+      }
+    },
+    "vercel:stealth/tinsel-alpha": {
+      "evidence": {
+        "vercel": {
+          "missedRuns": 0,
+          "observation": {
+            "confidence": "structured",
+            "contextWindow": 1048576,
+            "documentedRoute": true,
+            "name": "Tinsel Alpha",
+            "providerId": "vercel",
+            "providerModelId": "stealth/tinsel-alpha",
             "source": "https://ai-gateway.vercel.sh/v1/models",
             "supportsTools": true
           }

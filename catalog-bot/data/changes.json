@@ -1,5 +1,12 @@
 [
   {
+    "date": "2026-12-06T08:48:01.526Z",
+    "modelId": "deepseek-v4.1-flash",
+    "providerModelId": "deepseek-v4.1-flash-1017",
+    "text": "Условия раздачи DeepSeek V4.1 Flash у CheapLLM изменились",
+    "type": "offer_changed"
+  },
+  {
     "date": "2026-12-05T18:58:00.498Z",
     "modelId": "glm-4.5-flash",
     "providerId": "zai",
@@ -1549,14 +1556,6 @@
     "providerId": "numes",
     "providerModelId": "deepseek/deepseek-v4.1-flash:free",
     "text": "DeepSeek V4.1 Flash теперь бесплатно у Numes",
-    "type": "offer_added"
-  },
-  {
-    "date": "2026-11-24T14:58:16.109Z",
-    "modelId": "glm-5.3",
-    "providerId": "numes",
-    "providerModelId": "z-ai/glm-5.3:free",
-    "text": "GLM 5.3 теперь бесплатно у Numes",
     "type": "offer_added"
   }
 ]
