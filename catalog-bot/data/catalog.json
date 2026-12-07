@@ -6,7 +6,7 @@
       "expiresAt": null,
       "firstSeen": "2026-11-25T12:06:35.747Z",
       "free": true,
-      "lastSeen": "2026-12-07T00:08:20.947Z",
+      "lastSeen": "2026-12-07T08:44:49.661Z",
       "lastVerified": null,
       "limits": {
         "note": "200 req/hr per IP; no API key required; may route to providers that log prompts",
@@ -115,7 +115,7 @@
       "expiresAt": null,
       "firstSeen": "2026-11-25T12:06:35.747Z",
       "free": true,
-      "lastSeen": "2026-12-07T00:08:20.947Z",
+      "lastSeen": "2026-12-07T08:44:49.661Z",
       "lastVerified": null,
       "limits": {
         "note": "GLM-4.7-Flash бесплатна. Ограничение параллельных запросов смотрите в кабинете API."
@@ -136,7 +136,7 @@
       "expiresAt": null,
       "firstSeen": "2026-12-05T18:58:00.498Z",
       "free": true,
-      "lastSeen": "2026-12-07T00:08:20.947Z",
+      "lastSeen": "2026-12-07T08:44:49.661Z",
       "lastVerified": null,
       "limits": {
         "note": "Permanent free models; no credit card required"
@@ -157,7 +157,7 @@
       "expiresAt": null,
       "firstSeen": "2026-11-25T12:06:35.747Z",
       "free": true,
-      "lastSeen": "2026-12-07T00:08:20.947Z",
+      "lastSeen": "2026-12-07T08:44:49.661Z",
       "lastVerified": null,
       "limits": {
         "note": "GLM-4.7-Flash бесплатна. Ограничение параллельных запросов смотрите в кабинете API."
@@ -178,7 +178,7 @@
       "expiresAt": null,
       "firstSeen": "2026-11-24T14:58:16.109Z",
       "free": true,
-      "lastSeen": "2026-12-07T00:08:20.947Z",
+      "lastSeen": "2026-12-07T08:44:49.661Z",
       "lastVerified": null,
       "limits": {
         "note": "На IP-адрес",
@@ -200,7 +200,7 @@
       "expiresAt": null,
       "firstSeen": "2026-11-24T14:58:16.109Z",
       "free": true,
-      "lastSeen": "2026-12-07T00:08:20.947Z",
+      "lastSeen": "2026-12-07T08:44:49.661Z",
       "lastVerified": null,
       "limits": {
         "note": "1000 запросов в сутки после покупки не менее $10 кредитов. Из России может понадобиться VPN",
@@ -245,7 +245,7 @@
       "expiresAt": null,
       "firstSeen": "2026-11-24T14:58:16.109Z",
       "free": true,
-      "lastSeen": "2026-12-07T00:08:20.947Z",
+      "lastSeen": "2026-12-07T08:44:49.661Z",
       "lastVerified": null,
       "limits": {
         "note": "1000 запросов в сутки после покупки не менее $10 кредитов. Из России может понадобиться VPN",
@@ -290,7 +290,7 @@
       "expiresAt": null,
       "firstSeen": "2026-11-24T14:58:16.109Z",
       "free": true,
-      "lastSeen": "2026-12-07T00:08:20.947Z",
+      "lastSeen": "2026-12-07T08:44:49.661Z",
       "lastVerified": null,
       "limits": {
         "note": "1000 запросов в сутки после покупки не менее $10 кредитов. Из России может понадобиться VPN",
@@ -329,7 +329,7 @@
       "supportsTools": false
     }
   ],
-  "generatedAt": "2026-12-07T00:08:20.947Z",
+  "generatedAt": "2026-12-07T08:44:49.661Z",
   "models": [
     {
       "capabilities": [
@@ -617,19 +617,6 @@
         "reasoning",
         "tools"
       ],
-      "contextWindow": 1000000,
-      "description": "Новая бесплатная модель. Мало проверена — может работать нестабильно.",
-      "id": "ampersand-v0.1",
-      "name": "Ampersand v0.1",
-      "rank": 211,
-      "tier": "basic",
-      "vendor": "Humans&"
-    },
-    {
-      "capabilities": [
-        "reasoning",
-        "tools"
-      ],
       "contextWindow": 1048576,
       "description": "Новая бесплатная модель. Мало проверена — может работать нестабильно.",
       "id": "beam-contributor",
@@ -841,33 +828,11 @@
   "offers": [
     {
       "confidence": "structured",
-      "contextWindow": 1000000,
-      "expiresAt": null,
-      "firstSeen": "2026-11-24T14:58:16.109Z",
-      "free": true,
-      "lastSeen": "2026-11-27T17:55:20.968Z",
-      "lastVerified": null,
-      "limits": {
-        "note": "На IP-адрес",
-        "rph": 200
-      },
-      "modelId": "ampersand-v0.1",
-      "promo": false,
-      "providerId": "kilo",
-      "providerModelId": "humansand/ampersand-v0.1",
-      "sources": [
-        "kilo:/api/v1/models"
-      ],
-      "status": "ended",
-      "supportsTools": true
-    },
-    {
-      "confidence": "structured",
       "contextWindow": 1048576,
       "expiresAt": null,
       "firstSeen": "2026-12-02T17:25:25.046Z",
       "free": true,
-      "lastSeen": "2026-12-07T00:08:20.947Z",
+      "lastSeen": "2026-12-07T08:44:49.661Z",
       "lastVerified": null,
       "limits": {
         "note": "На IP-адрес",
@@ -911,7 +876,7 @@
       "expiresAt": null,
       "firstSeen": "2026-11-24T14:58:16.109Z",
       "free": true,
-      "lastSeen": "2026-12-07T00:08:20.947Z",
+      "lastSeen": "2026-12-07T08:44:49.661Z",
       "lastVerified": null,
       "limits": {
         "note": "Отдельная квота для бесплатных запросов. Требуется подтверждённый email."
@@ -953,7 +918,7 @@
       "expiresAt": null,
       "firstSeen": "2026-12-02T17:25:25.046Z",
       "free": true,
-      "lastSeen": "2026-12-07T00:08:20.947Z",
+      "lastSeen": "2026-12-07T08:44:49.661Z",
       "lastVerified": null,
       "limits": {
         "note": "Отдельная квота для бесплатных запросов. Требуется подтверждённый email."
@@ -1019,7 +984,7 @@
       "expiresAt": null,
       "firstSeen": "2026-12-03T07:23:51.895Z",
       "free": true,
-      "lastSeen": "2026-12-07T00:08:20.947Z",
+      "lastSeen": "2026-12-07T08:44:49.661Z",
       "lastVerified": null,
       "limits": {
         "note": "1000 запросов в сутки после покупки не менее $10 кредитов. Из России может понадобиться VPN",
@@ -1132,7 +1097,7 @@
       "expiresAt": null,
       "firstSeen": "2026-12-03T07:23:51.895Z",
       "free": true,
-      "lastSeen": "2026-12-07T00:08:20.947Z",
+      "lastSeen": "2026-12-07T08:44:49.661Z",
       "lastVerified": null,
       "limits": {
         "note": "На IP-адрес",
@@ -1154,7 +1119,7 @@
       "expiresAt": null,
       "firstSeen": "2026-12-03T07:23:51.895Z",
       "free": true,
-      "lastSeen": "2026-12-07T00:08:20.947Z",
+      "lastSeen": "2026-12-07T08:44:49.661Z",
       "lastVerified": null,
       "limits": {
         "note": "1000 запросов в сутки после покупки не менее $10 кредитов. Из России может понадобиться VPN",
@@ -1177,7 +1142,7 @@
       "expiresAt": null,
       "firstSeen": "2026-11-24T14:58:16.109Z",
       "free": true,
-      "lastSeen": "2026-12-07T00:08:20.947Z",
+      "lastSeen": "2026-12-07T08:44:49.661Z",
       "lastVerified": null,
       "limits": {
         "note": "1000 запросов в сутки после покупки не менее $10 кредитов. Из России может понадобиться VPN",
@@ -1201,7 +1166,7 @@
       "expiresAt": null,
       "firstSeen": "2026-11-24T14:58:16.109Z",
       "free": true,
-      "lastSeen": "2026-12-07T00:08:20.947Z",
+      "lastSeen": "2026-12-07T08:44:49.661Z",
       "lastVerified": null,
       "limits": {
         "note": "1000 запросов в сутки после покупки не менее $10 кредитов. Из России может понадобиться VPN",
@@ -1225,7 +1190,7 @@
       "expiresAt": null,
       "firstSeen": "2026-11-24T15:12:29.146Z",
       "free": true,
-      "lastSeen": "2026-12-07T00:08:20.947Z",
+      "lastSeen": "2026-12-07T08:44:49.661Z",
       "lastVerified": null,
       "limits": {
         "note": "GLM-4.7-Flash бесплатна. Ограничение параллельных запросов смотрите в кабинете API."
@@ -1333,7 +1298,7 @@
       "expiresAt": null,
       "firstSeen": "2026-11-24T14:58:16.109Z",
       "free": true,
-      "lastSeen": "2026-12-07T00:08:20.947Z",
+      "lastSeen": "2026-12-07T08:44:49.661Z",
       "lastVerified": null,
       "limits": {
         "note": "На IP-адрес",
@@ -1356,7 +1321,7 @@
       "expiresAt": null,
       "firstSeen": "2026-11-24T15:12:29.146Z",
       "free": true,
-      "lastSeen": "2026-12-07T00:08:20.947Z",
+      "lastSeen": "2026-12-07T08:44:49.661Z",
       "lastVerified": null,
       "limits": {
         "note": "Бесплатный план для gpt-oss-120b, gpt-oss-20b и Qwen3.8-27B. Из России может понадобиться VPN",
@@ -1383,7 +1348,7 @@
       "expiresAt": null,
       "firstSeen": "2026-11-24T15:12:29.146Z",
       "free": true,
-      "lastSeen": "2026-12-07T00:08:20.947Z",
+      "lastSeen": "2026-12-07T08:44:49.661Z",
       "lastVerified": null,
       "limits": {
         "note": "Бесплатный план для gpt-oss-120b, gpt-oss-20b и Qwen3.8-27B. Из России может понадобиться VPN",
@@ -1452,7 +1417,7 @@
       "expiresAt": null,
       "firstSeen": "2026-11-24T14:58:16.109Z",
       "free": true,
-      "lastSeen": "2026-12-07T00:08:20.947Z",
+      "lastSeen": "2026-12-07T08:44:49.661Z",
       "lastVerified": null,
       "limits": {
         "note": "На IP-адрес",
@@ -1475,7 +1440,7 @@
       "expiresAt": null,
       "firstSeen": "2026-11-24T14:58:16.109Z",
       "free": true,
-      "lastSeen": "2026-12-07T00:08:20.947Z",
+      "lastSeen": "2026-12-07T08:44:49.661Z",
       "lastVerified": null,
       "limits": {
         "note": "1000 запросов в сутки после покупки не менее $10 кредитов. Из России может понадобиться VPN",
@@ -1499,7 +1464,7 @@
       "expiresAt": null,
       "firstSeen": "2026-11-24T14:58:16.109Z",
       "free": true,
-      "lastSeen": "2026-12-07T00:08:20.947Z",
+      "lastSeen": "2026-12-07T08:44:49.661Z",
       "lastVerified": null,
       "limits": {
         "note": "На IP-адрес",
@@ -1543,7 +1508,7 @@
       "expiresAt": null,
       "firstSeen": "2026-11-24T14:58:16.109Z",
       "free": true,
-      "lastSeen": "2026-12-07T00:08:20.947Z",
+      "lastSeen": "2026-12-07T08:44:49.661Z",
       "lastVerified": null,
       "limits": {
         "note": "1000 запросов в сутки после покупки не менее $10 кредитов. Из России может понадобиться VPN",
@@ -1567,7 +1532,7 @@
       "expiresAt": null,
       "firstSeen": "2026-11-24T14:58:16.109Z",
       "free": true,
-      "lastSeen": "2026-12-07T00:08:20.947Z",
+      "lastSeen": "2026-12-07T08:44:49.661Z",
       "lastVerified": null,
       "limits": {
         "note": "На IP-адрес",
@@ -1590,7 +1555,7 @@
       "expiresAt": null,
       "firstSeen": "2026-11-24T14:58:16.109Z",
       "free": true,
-      "lastSeen": "2026-12-07T00:08:20.947Z",
+      "lastSeen": "2026-12-07T08:44:49.661Z",
       "lastVerified": null,
       "limits": {
         "note": "1000 запросов в сутки после покупки не менее $10 кредитов. Из России может понадобиться VPN",
@@ -1614,7 +1579,7 @@
       "expiresAt": null,
       "firstSeen": "2026-11-24T14:58:16.109Z",
       "free": true,
-      "lastSeen": "2026-12-07T00:08:20.947Z",
+      "lastSeen": "2026-12-07T08:44:49.661Z",
       "lastVerified": null,
       "limits": {
         "note": "На IP-адрес",
@@ -1637,7 +1602,7 @@
       "expiresAt": null,
       "firstSeen": "2026-11-24T14:58:16.109Z",
       "free": true,
-      "lastSeen": "2026-12-07T00:08:20.947Z",
+      "lastSeen": "2026-12-07T08:44:49.661Z",
       "lastVerified": null,
       "limits": {
         "note": "1000 запросов в сутки после покупки не менее $10 кредитов. Из России может понадобиться VPN",
@@ -1661,7 +1626,7 @@
       "expiresAt": null,
       "firstSeen": "2026-11-24T14:58:16.109Z",
       "free": true,
-      "lastSeen": "2026-12-07T00:08:20.947Z",
+      "lastSeen": "2026-12-07T08:44:49.661Z",
       "lastVerified": null,
       "limits": {
         "note": "На IP-адрес",
@@ -1683,7 +1648,7 @@
       "expiresAt": null,
       "firstSeen": "2026-11-24T14:58:16.109Z",
       "free": true,
-      "lastSeen": "2026-12-07T00:08:20.947Z",
+      "lastSeen": "2026-12-07T08:44:49.661Z",
       "lastVerified": null,
       "limits": {
         "note": "1000 запросов в сутки после покупки не менее $10 кредитов. Из России может понадобиться VPN",
@@ -1706,7 +1671,7 @@
       "expiresAt": null,
       "firstSeen": "2026-11-24T15:12:29.146Z",
       "free": true,
-      "lastSeen": "2026-12-07T00:08:20.947Z",
+      "lastSeen": "2026-12-07T08:44:49.661Z",
       "lastVerified": null,
       "limits": {
         "note": "Бесплатный план для gpt-oss-120b, gpt-oss-20b и Qwen3.8-27B. Из России может понадобиться VPN",
@@ -1756,7 +1721,7 @@
       "expiresAt": null,
       "firstSeen": "2026-12-05T01:45:07.445Z",
       "free": true,
-      "lastSeen": "2026-12-07T00:08:20.947Z",
+      "lastSeen": "2026-12-07T08:44:49.661Z",
       "lastVerified": null,
       "limits": {
         "note": "На IP-адрес",
@@ -1778,7 +1743,7 @@
       "expiresAt": null,
       "firstSeen": "2026-12-05T01:45:07.445Z",
       "free": true,
-      "lastSeen": "2026-12-07T00:08:20.947Z",
+      "lastSeen": "2026-12-07T08:44:49.661Z",
       "lastVerified": null,
       "limits": {
         "note": "1000 запросов в сутки после покупки не менее $10 кредитов. Из России может понадобиться VPN",
@@ -1823,7 +1788,7 @@
       "expiresAt": null,
       "firstSeen": "2026-12-01T21:55:46.275Z",
       "free": true,
-      "lastSeen": "2026-12-07T00:08:20.947Z",
+      "lastSeen": "2026-12-07T08:44:49.661Z",
       "lastVerified": null,
       "limits": {
         "note": "На IP-адрес",
@@ -1845,7 +1810,7 @@
       "expiresAt": null,
       "firstSeen": "2026-12-01T21:55:46.275Z",
       "free": true,
-      "lastSeen": "2026-12-07T00:08:20.947Z",
+      "lastSeen": "2026-12-07T08:44:49.661Z",
       "lastVerified": null,
       "limits": {
         "note": "1000 запросов в сутки после покупки не менее $10 кредитов. Из России может понадобиться VPN",

@@ -1,5 +1,5 @@
 {
-  "benchmarksAttemptedAt": "2026-12-06T08:48:01.526Z",
+  "benchmarksAttemptedAt": "2026-12-07T08:44:49.661Z",
   "discoveryFailures": {
     "assemblyai": 8,
     "blockrun": 1,
@@ -1660,6 +1660,10 @@
     "7b1cd4640aef3603f799e52c73b381fb3ef8b98f56bb00334294c7f845bc0ab7": {
       "observations": [],
       "savedAt": "2026-11-26T12:19:22.119Z"
+    },
+    "7cd81ce0869d8c455ccd4eb570e699d7bf16d41c8a57061e0121f24b8ccb5acf": {
+      "observations": [],
+      "savedAt": "2026-12-07T08:44:49.661Z"
     },
     "7dbb324f2120c2aa50fb7059bb12fc32a00dd1ed9ecfaab98a82344f11c47c2b": {
       "observations": [],
@@ -3735,6 +3739,10 @@
       "observations": [],
       "savedAt": "2026-11-25T20:09:57.184Z"
     },
+    "c2d77e0fd92866f0b74dca4d4937f5f1a39f1b8ed7a406b52037bc434f938715": {
+      "observations": [],
+      "savedAt": "2026-12-07T08:44:49.661Z"
+    },
     "c2ee804e6894fccdb81289f2b02336d57b9f96add43550e8e751d46a52515157": {
       "observations": [],
       "savedAt": "2026-11-26T21:53:59.801Z"
@@ -3758,6 +3766,10 @@
     "c8af83715b7ecf3943f98480799cc74a2cba3bf46192755f7a834410359539ff": {
       "observations": [],
       "savedAt": "2026-12-03T07:23:51.895Z"
+    },
+    "c94e7692b18847af5bdb05396d7ad0a8db1687567cc40dbe1b0262f8c92091d2": {
+      "observations": [],
+      "savedAt": "2026-12-07T08:44:49.661Z"
     },
     "c98485a42946b4ba5841dd191572d9338e4e7dc3844e0358b9d30f3cb9141374": {
       "observations": [],
@@ -8689,7 +8701,7 @@
     },
     "hn:50732652": {
       "observations": [],
-      "savedAt": "2026-12-04T09:55:51.583Z"
+      "savedAt": "2026-12-07T08:44:49.661Z"
     },
     "hn:50733032": {
       "observations": [],
@@ -8721,7 +8733,7 @@
     },
     "hn:50737612": {
       "observations": [],
-      "savedAt": "2026-12-05T01:45:07.445Z"
+      "savedAt": "2026-12-07T08:44:49.661Z"
     },
     "hn:50737766": {
       "observations": [],
@@ -9038,10 +9050,26 @@
     "hn:50786908": {
       "observations": [],
       "savedAt": "2026-12-07T00:08:20.947Z"
+    },
+    "hn:50789756": {
+      "observations": [],
+      "savedAt": "2026-12-07T08:44:49.661Z"
+    },
+    "hn:50790068": {
+      "observations": [],
+      "savedAt": "2026-12-07T08:44:49.661Z"
+    },
+    "hn:50791935": {
+      "observations": [],
+      "savedAt": "2026-12-07T08:44:49.661Z"
+    },
+    "hn:50792252": {
+      "observations": [],
+      "savedAt": "2026-12-07T08:44:49.661Z"
     }
   },
   "telegramLastPost": {
-    "freemodelradar": 41,
+    "freemodelradar": 42,
     "neuro_channel": 3299,
     "rubiconzone": 162
   },
@@ -9567,7 +9595,7 @@
     "axforge:axforge": {
       "evidence": {
         "github": {
-          "missedRuns": 4,
+          "missedRuns": 5,
           "observation": {
             "confidence": "news",
             "expiresAt": null,
@@ -9603,7 +9631,7 @@
     "axforge:open-models": {
       "evidence": {
         "github": {
-          "missedRuns": 1,
+          "missedRuns": 2,
           "observation": {
             "confidence": "news",
             "expiresAt": null,
@@ -9970,7 +9998,7 @@
     "cohere:command": {
       "evidence": {
         "github": {
-          "missedRuns": 1,
+          "missedRuns": 2,
           "observation": {
             "confidence": "news",
             "expiresAt": null,
@@ -10351,7 +10379,7 @@
     "gonkabroker:gonkabroker": {
       "evidence": {
         "github": {
-          "missedRuns": 4,
+          "missedRuns": 5,
           "observation": {
             "confidence": "news",
             "expiresAt": null,
@@ -10688,7 +10716,7 @@
     "kilo:baidu/ernie-5.5-flash-preview:free": {
       "evidence": {
         "kilo": {
-          "missedRuns": 0,
+          "missedRuns": 1,
           "observation": {
             "confidence": "structured",
             "contextWindow": 1024000,
@@ -10706,7 +10734,7 @@
     "kilo:google/lyria-3-clip-preview": {
       "evidence": {
         "kilo": {
-          "missedRuns": 0,
+          "missedRuns": 1,
           "observation": {
             "confidence": "structured",
             "contextWindow": 1048576,
@@ -10724,7 +10752,7 @@
     "kilo:google/lyria-3-pro-preview": {
       "evidence": {
         "kilo": {
-          "missedRuns": 0,
+          "missedRuns": 1,
           "observation": {
             "confidence": "structured",
             "contextWindow": 1048576,
@@ -10735,25 +10763,6 @@
             "supportsReasoning": false,
             "supportsTools": false,
             "supportsVision": true
-          }
-        }
-      }
-    },
-    "kilo:humansand/ampersand-v0.1": {
-      "endedAt": "2026-11-30T02:12:03.428Z",
-      "evidence": {
-        "kilo": {
-          "missedRuns": 6,
-          "observation": {
-            "confidence": "structured",
-            "contextWindow": 1000000,
-            "name": "Ampersand v0.1",
-            "providerId": "kilo",
-            "providerModelId": "humansand/ampersand-v0.1",
-            "source": "kilo:/api/v1/models",
-            "supportsReasoning": true,
-            "supportsTools": true,
-            "supportsVision": false
           }
         }
       }
@@ -11012,7 +11021,7 @@
     "kilo:recursive/flint-v1.1": {
       "evidence": {
         "kilo": {
-          "missedRuns": 0,
+          "missedRuns": 1,
           "observation": {
             "confidence": "structured",
             "contextWindow": 262144,
@@ -11085,7 +11094,7 @@
     "kilo:scaledown/toolcall": {
       "evidence": {
         "kilo": {
-          "missedRuns": 0,
+          "missedRuns": 1,
           "observation": {
             "confidence": "structured",
             "contextWindow": 1000000,
@@ -11173,7 +11182,7 @@
     "kilo:subquadratic/subq-savant-1.4": {
       "evidence": {
         "kilo": {
-          "missedRuns": 0,
+          "missedRuns": 1,
           "observation": {
             "confidence": "structured",
             "contextWindow": 4194304,
@@ -11258,7 +11267,7 @@
     "modelscope:Qwen/Qwen2.5-7B-Instruct": {
       "evidence": {
         "github": {
-          "missedRuns": 1,
+          "missedRuns": 2,
           "observation": {
             "confidence": "news",
             "expiresAt": null,
@@ -11486,7 +11495,7 @@
     "modelscope:modelscope": {
       "evidence": {
         "github": {
-          "missedRuns": 4,
+          "missedRuns": 5,
           "observation": {
             "confidence": "news",
             "expiresAt": null,
@@ -11812,7 +11821,7 @@
     "nvidia-nim:meta/llama-3.1-8b-instruct": {
       "evidence": {
         "github": {
-          "missedRuns": 1,
+          "missedRuns": 2,
           "observation": {
             "confidence": "news",
             "expiresAt": null,
@@ -11848,7 +11857,7 @@
     "nvidia-nim:nvidia-nim": {
       "evidence": {
         "github": {
-          "missedRuns": 4,
+          "missedRuns": 5,
           "observation": {
             "confidence": "news",
             "expiresAt": null,
@@ -11904,7 +11913,7 @@
     "openrouter:baidu/ernie-5.5-flash-preview:free": {
       "evidence": {
         "openrouter": {
-          "missedRuns": 0,
+          "missedRuns": 1,
           "observation": {
             "confidence": "structured",
             "contextWindow": 1024000,
@@ -12225,7 +12234,7 @@
       "endedAt": "2026-12-05T10:27:59.749Z",
       "evidence": {
         "github": {
-          "missedRuns": 1,
+          "missedRuns": 2,
           "observation": {
             "confidence": "news",
             "contextWindow": 262000,
@@ -12565,7 +12574,7 @@
     "runcrate:open-models": {
       "evidence": {
         "github": {
-          "missedRuns": 1,
+          "missedRuns": 2,
           "observation": {
             "confidence": "news",
             "expiresAt": null,
@@ -12616,7 +12625,7 @@
     "runcrate:runcrate": {
       "evidence": {
         "github": {
-          "missedRuns": 4,
+          "missedRuns": 5,
           "observation": {
             "confidence": "news",
             "expiresAt": null,
@@ -13238,7 +13247,7 @@
     "zai:glm-4-flash": {
       "evidence": {
         "github": {
-          "missedRuns": 1,
+          "missedRuns": 2,
           "observation": {
             "confidence": "news",
             "expiresAt": null,
@@ -13301,7 +13310,7 @@
     "zai:zai": {
       "evidence": {
         "github": {
-          "missedRuns": 4,
+          "missedRuns": 5,
           "observation": {
             "confidence": "news",
             "expiresAt": null,
