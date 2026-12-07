@@ -1,5 +1,13 @@
 [
   {
+    "date": "2026-12-07T22:46:54.933Z",
+    "modelId": "gemma-4-31b-it",
+    "providerId": "kilo",
+    "providerModelId": "google/gemma-4-31b-it:free",
+    "text": "Gemma 4 31B теперь бесплатно у Kilo Gateway",
+    "type": "offer_added"
+  },
+  {
     "date": "2026-12-07T00:08:20.947Z",
     "modelId": "subq-savant-1.4",
     "providerId": "kilo",
@@ -1548,14 +1556,6 @@
     "providerId": "kilo",
     "providerModelId": "particle-ai/particle-1:free",
     "text": "Проверяем сведения о бесплатной модели particle-ai/particle-1:free у Kilo Gateway",
-    "type": "candidate_added"
-  },
-  {
-    "date": "2026-11-24T14:58:16.109Z",
-    "modelId": "particle-1",
-    "providerId": "openrouter",
-    "providerModelId": "particle-ai/particle-1:free",
-    "text": "Проверяем сведения о бесплатной модели particle-ai/particle-1:free у OpenRouter",
     "type": "candidate_added"
   }
 ]
