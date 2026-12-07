@@ -6,7 +6,7 @@
       "expiresAt": null,
       "firstSeen": "2026-11-25T12:06:35.747Z",
       "free": true,
-      "lastSeen": "2026-12-07T08:44:49.661Z",
+      "lastSeen": "2026-12-07T08:55:12.004Z",
       "lastVerified": null,
       "limits": {
         "note": "200 req/hr per IP; no API key required; may route to providers that log prompts",
@@ -73,7 +73,7 @@
       "expiresAt": null,
       "firstSeen": "2026-11-30T13:19:47.338Z",
       "free": true,
-      "lastSeen": "2026-12-07T08:44:49.661Z",
+      "lastSeen": "2026-12-07T08:55:12.004Z",
       "lastVerified": null,
       "limits": {
         "note": "Free tier; deprecation shutdown May 7, 2027; prompts may be used to improve products (except EEA/UK/CH)"
@@ -136,7 +136,7 @@
       "expiresAt": null,
       "firstSeen": "2026-11-25T12:06:35.747Z",
       "free": true,
-      "lastSeen": "2026-12-07T08:44:49.661Z",
+      "lastSeen": "2026-12-07T08:55:12.004Z",
       "lastVerified": null,
       "limits": {
         "note": "GLM-4.7-Flash бесплатна. Ограничение параллельных запросов смотрите в кабинете API."
@@ -157,7 +157,7 @@
       "expiresAt": null,
       "firstSeen": "2026-12-05T18:58:00.498Z",
       "free": true,
-      "lastSeen": "2026-12-07T08:44:49.661Z",
+      "lastSeen": "2026-12-07T08:55:12.004Z",
       "lastVerified": null,
       "limits": {
         "note": "Permanent free models; no credit card required"
@@ -178,7 +178,7 @@
       "expiresAt": null,
       "firstSeen": "2026-11-25T12:06:35.747Z",
       "free": true,
-      "lastSeen": "2026-12-07T08:44:49.661Z",
+      "lastSeen": "2026-12-07T08:55:12.004Z",
       "lastVerified": null,
       "limits": {
         "note": "GLM-4.7-Flash бесплатна. Ограничение параллельных запросов смотрите в кабинете API."
@@ -199,7 +199,7 @@
       "expiresAt": null,
       "firstSeen": "2026-11-24T14:58:16.109Z",
       "free": true,
-      "lastSeen": "2026-12-07T08:44:49.661Z",
+      "lastSeen": "2026-12-07T08:55:12.004Z",
       "lastVerified": null,
       "limits": {
         "note": "На IP-адрес",
@@ -221,7 +221,7 @@
       "expiresAt": null,
       "firstSeen": "2026-11-24T14:58:16.109Z",
       "free": true,
-      "lastSeen": "2026-12-07T08:44:49.661Z",
+      "lastSeen": "2026-12-07T08:55:12.004Z",
       "lastVerified": null,
       "limits": {
         "note": "1000 запросов в сутки после покупки не менее $10 кредитов. Из России может понадобиться VPN",
@@ -266,7 +266,7 @@
       "expiresAt": null,
       "firstSeen": "2026-11-24T14:58:16.109Z",
       "free": true,
-      "lastSeen": "2026-12-07T08:44:49.661Z",
+      "lastSeen": "2026-12-07T08:55:12.004Z",
       "lastVerified": null,
       "limits": {
         "note": "1000 запросов в сутки после покупки не менее $10 кредитов. Из России может понадобиться VPN",
@@ -311,7 +311,7 @@
       "expiresAt": null,
       "firstSeen": "2026-11-24T14:58:16.109Z",
       "free": true,
-      "lastSeen": "2026-12-07T08:44:49.661Z",
+      "lastSeen": "2026-12-07T08:55:12.004Z",
       "lastVerified": null,
       "limits": {
         "note": "1000 запросов в сутки после покупки не менее $10 кредитов. Из России может понадобиться VPN",
@@ -346,11 +346,11 @@
       "sources": [
         "https://github.com/mnfst/awesome-free-llm-apis"
       ],
-      "status": "unverified",
+      "status": "ended",
       "supportsTools": false
     }
   ],
-  "generatedAt": "2026-12-07T08:44:49.661Z",
+  "generatedAt": "2026-12-07T08:55:12.004Z",
   "models": [
     {
       "capabilities": [
@@ -1293,7 +1293,7 @@
       "expiresAt": null,
       "firstSeen": "2026-12-02T17:25:25.046Z",
       "free": true,
-      "lastSeen": "2026-12-07T08:44:49.661Z",
+      "lastSeen": "2026-12-07T08:55:12.004Z",
       "lastVerified": null,
       "limits": {
         "note": "На IP-адрес",
@@ -1383,7 +1383,7 @@
       "expiresAt": null,
       "firstSeen": "2026-11-27T13:36:02.639Z",
       "free": true,
-      "lastSeen": "2026-12-06T08:48:01.526Z",
+      "lastSeen": "2026-12-07T08:55:12.004Z",
       "lastVerified": null,
       "limits": {
         "note": "У coding-моделей обычно 5 запросов в минуту и 100–500 в сутки на модель."
@@ -1404,7 +1404,7 @@
       "expiresAt": null,
       "firstSeen": "2026-11-27T13:36:02.639Z",
       "free": true,
-      "lastSeen": "2026-12-06T08:48:01.526Z",
+      "lastSeen": "2026-12-07T08:55:12.004Z",
       "lastVerified": null,
       "limits": {
         "note": "У coding-моделей обычно 5 запросов в минуту и 100–500 в сутки на модель."
@@ -1425,7 +1425,7 @@
       "expiresAt": null,
       "firstSeen": "2026-11-27T13:36:02.639Z",
       "free": true,
-      "lastSeen": "2026-12-06T08:48:01.526Z",
+      "lastSeen": "2026-12-07T08:55:12.004Z",
       "lastVerified": null,
       "limits": {
         "note": "У coding-моделей обычно 5 запросов в минуту и 100–500 в сутки на модель."
@@ -1446,7 +1446,7 @@
       "expiresAt": null,
       "firstSeen": "2026-11-27T13:36:02.639Z",
       "free": true,
-      "lastSeen": "2026-12-06T08:48:01.526Z",
+      "lastSeen": "2026-12-07T08:55:12.004Z",
       "lastVerified": null,
       "limits": {
         "note": "У coding-моделей обычно 5 запросов в минуту и 100–500 в сутки на модель."
@@ -1467,7 +1467,7 @@
       "expiresAt": null,
       "firstSeen": "2026-11-27T13:36:02.639Z",
       "free": true,
-      "lastSeen": "2026-12-06T08:48:01.526Z",
+      "lastSeen": "2026-12-07T08:55:12.004Z",
       "lastVerified": null,
       "limits": {
         "note": "У coding-моделей обычно 5 запросов в минуту и 100–500 в сутки на модель."
@@ -1488,7 +1488,7 @@
       "expiresAt": null,
       "firstSeen": "2026-12-02T17:25:25.046Z",
       "free": true,
-      "lastSeen": "2026-12-06T08:48:01.526Z",
+      "lastSeen": "2026-12-07T08:55:12.004Z",
       "lastVerified": null,
       "limits": {
         "note": "У coding-моделей обычно 5 запросов в минуту и 100–500 в сутки на модель."
@@ -1509,7 +1509,7 @@
       "expiresAt": null,
       "firstSeen": "2026-11-27T13:36:02.639Z",
       "free": true,
-      "lastSeen": "2026-12-06T08:48:01.526Z",
+      "lastSeen": "2026-12-07T08:55:12.004Z",
       "lastVerified": null,
       "limits": {
         "note": "У coding-моделей обычно 5 запросов в минуту и 100–500 в сутки на модель."
@@ -1530,7 +1530,7 @@
       "expiresAt": null,
       "firstSeen": "2026-11-27T13:36:02.639Z",
       "free": true,
-      "lastSeen": "2026-12-06T08:48:01.526Z",
+      "lastSeen": "2026-12-07T08:55:12.004Z",
       "lastVerified": null,
       "limits": {
         "note": "У coding-моделей обычно 5 запросов в минуту и 100–500 в сутки на модель."
@@ -1551,7 +1551,7 @@
       "expiresAt": null,
       "firstSeen": "2026-11-27T13:36:02.639Z",
       "free": true,
-      "lastSeen": "2026-12-06T08:48:01.526Z",
+      "lastSeen": "2026-12-07T08:55:12.004Z",
       "lastVerified": null,
       "limits": {
         "note": "У coding-моделей обычно 5 запросов в минуту и 100–500 в сутки на модель."
@@ -1572,7 +1572,7 @@
       "expiresAt": null,
       "firstSeen": "2026-11-27T13:36:02.639Z",
       "free": true,
-      "lastSeen": "2026-12-06T08:48:01.526Z",
+      "lastSeen": "2026-12-07T08:55:12.004Z",
       "lastVerified": null,
       "limits": {
         "note": "У coding-моделей обычно 5 запросов в минуту и 100–500 в сутки на модель."
@@ -1593,7 +1593,7 @@
       "expiresAt": null,
       "firstSeen": "2026-11-27T13:36:02.639Z",
       "free": true,
-      "lastSeen": "2026-12-06T08:48:01.526Z",
+      "lastSeen": "2026-12-07T08:55:12.004Z",
       "lastVerified": null,
       "limits": {
         "concurrent": 2,
@@ -1658,7 +1658,7 @@
       "expiresAt": null,
       "firstSeen": "2026-11-27T11:06:03.117Z",
       "free": true,
-      "lastSeen": "2026-12-07T08:44:49.661Z",
+      "lastSeen": "2026-12-07T08:55:12.004Z",
       "lastVerified": null,
       "limits": {
         "note": "100 млн токенов при регистрации. Бесплатные токены сгорают после 7 дней без запросов."
@@ -1681,7 +1681,7 @@
       "expiresAt": null,
       "firstSeen": "2026-11-27T11:06:03.117Z",
       "free": true,
-      "lastSeen": "2026-12-07T08:44:49.661Z",
+      "lastSeen": "2026-12-07T08:55:12.004Z",
       "lastVerified": null,
       "limits": {
         "note": "Стартовая квота 1 млн токенов, без карты. Актуальный баланс доступен в кабинете."
@@ -1704,7 +1704,7 @@
       "expiresAt": null,
       "firstSeen": "2026-11-27T13:36:02.639Z",
       "free": true,
-      "lastSeen": "2026-12-06T08:48:01.526Z",
+      "lastSeen": "2026-12-07T08:55:12.004Z",
       "lastVerified": null,
       "limits": {
         "note": "1 успешный запрос в минуту до пополнения. После пополнения до 10.",
@@ -1726,7 +1726,7 @@
       "expiresAt": null,
       "firstSeen": "2026-11-27T13:36:02.639Z",
       "free": true,
-      "lastSeen": "2026-12-06T08:48:01.526Z",
+      "lastSeen": "2026-12-07T08:55:12.004Z",
       "lastVerified": null,
       "limits": {
         "note": "Бесплатная бета. После беты от 5000 входных и 1000 выходных токенов в час."
@@ -1747,7 +1747,7 @@
       "expiresAt": null,
       "firstSeen": "2026-11-24T14:58:16.109Z",
       "free": true,
-      "lastSeen": "2026-12-07T08:44:49.661Z",
+      "lastSeen": "2026-12-07T08:55:12.004Z",
       "lastVerified": null,
       "limits": {
         "note": "Отдельная квота для бесплатных запросов. Требуется подтверждённый email."
@@ -1768,7 +1768,7 @@
       "expiresAt": null,
       "firstSeen": "2026-11-27T13:36:02.639Z",
       "free": true,
-      "lastSeen": "2026-12-06T08:48:01.526Z",
+      "lastSeen": "2026-12-07T08:55:12.004Z",
       "lastVerified": null,
       "limits": {
         "note": "Бесплатные маршруты группы default. Числовая квота не опубликована."
@@ -1810,7 +1810,7 @@
       "expiresAt": null,
       "firstSeen": "2026-11-27T13:36:02.639Z",
       "free": true,
-      "lastSeen": "2026-12-06T08:48:01.526Z",
+      "lastSeen": "2026-12-07T08:55:12.004Z",
       "lastVerified": null,
       "limits": {
         "note": "У coding-моделей обычно 5 запросов в минуту и 100–500 в сутки на модель."
@@ -1831,7 +1831,7 @@
       "expiresAt": null,
       "firstSeen": "2026-12-02T17:25:25.046Z",
       "free": true,
-      "lastSeen": "2026-12-07T08:44:49.661Z",
+      "lastSeen": "2026-12-07T08:55:12.004Z",
       "lastVerified": null,
       "limits": {
         "note": "Отдельная квота для бесплатных запросов. Требуется подтверждённый email."
@@ -1852,7 +1852,7 @@
       "expiresAt": null,
       "firstSeen": "2026-11-27T13:36:02.639Z",
       "free": true,
-      "lastSeen": "2026-12-06T08:48:01.526Z",
+      "lastSeen": "2026-12-07T08:55:12.004Z",
       "lastVerified": null,
       "limits": {
         "note": "Бесплатный тариф ограничивает частоту запросов. Текущая квота в кабинете."
@@ -1918,7 +1918,7 @@
       "expiresAt": null,
       "firstSeen": "2026-12-03T07:23:51.895Z",
       "free": true,
-      "lastSeen": "2026-12-07T08:44:49.661Z",
+      "lastSeen": "2026-12-07T08:55:12.004Z",
       "lastVerified": null,
       "limits": {
         "note": "1000 запросов в сутки после покупки не менее $10 кредитов. Из России может понадобиться VPN",
@@ -2031,7 +2031,7 @@
       "expiresAt": null,
       "firstSeen": "2026-12-03T07:23:51.895Z",
       "free": true,
-      "lastSeen": "2026-12-07T08:44:49.661Z",
+      "lastSeen": "2026-12-07T08:55:12.004Z",
       "lastVerified": null,
       "limits": {
         "note": "На IP-адрес",
@@ -2053,7 +2053,7 @@
       "expiresAt": null,
       "firstSeen": "2026-12-03T07:23:51.895Z",
       "free": true,
-      "lastSeen": "2026-12-07T08:44:49.661Z",
+      "lastSeen": "2026-12-07T08:55:12.004Z",
       "lastVerified": null,
       "limits": {
         "note": "1000 запросов в сутки после покупки не менее $10 кредитов. Из России может понадобиться VPN",
@@ -2076,7 +2076,7 @@
       "expiresAt": null,
       "firstSeen": "2026-11-30T13:19:47.338Z",
       "free": true,
-      "lastSeen": "2026-12-07T08:44:49.661Z",
+      "lastSeen": "2026-12-07T08:55:12.004Z",
       "lastVerified": null,
       "limits": {
         "note": "Бесплатный уровень Gemini API без карты. Лимиты по моделям — в AI Studio. Из России недоступно — нужен VPN."
@@ -2100,7 +2100,7 @@
       "expiresAt": null,
       "firstSeen": "2026-11-30T13:19:47.338Z",
       "free": true,
-      "lastSeen": "2026-12-07T08:44:49.661Z",
+      "lastSeen": "2026-12-07T08:55:12.004Z",
       "lastVerified": null,
       "limits": {
         "note": "Бесплатный уровень Gemini API без карты. Лимиты по моделям — в AI Studio. Из России недоступно — нужен VPN."
@@ -2123,7 +2123,7 @@
       "expiresAt": null,
       "firstSeen": "2026-11-30T13:19:47.338Z",
       "free": true,
-      "lastSeen": "2026-12-07T08:44:49.661Z",
+      "lastSeen": "2026-12-07T08:55:12.004Z",
       "lastVerified": null,
       "limits": {
         "note": "Бесплатный уровень Gemini API без карты. Лимиты по моделям — в AI Studio. Из России недоступно — нужен VPN."
@@ -2146,7 +2146,7 @@
       "expiresAt": null,
       "firstSeen": "2026-11-30T13:19:47.338Z",
       "free": true,
-      "lastSeen": "2026-12-07T08:44:49.661Z",
+      "lastSeen": "2026-12-07T08:55:12.004Z",
       "lastVerified": null,
       "limits": {
         "note": "Бесплатный уровень Gemini API без карты. Лимиты по моделям — в AI Studio. Из России недоступно — нужен VPN."
@@ -2169,7 +2169,7 @@
       "expiresAt": null,
       "firstSeen": "2026-11-27T13:36:02.639Z",
       "free": true,
-      "lastSeen": "2026-12-06T08:48:01.526Z",
+      "lastSeen": "2026-12-07T08:55:12.004Z",
       "lastVerified": null,
       "limits": {
         "note": "У coding-моделей обычно 5 запросов в минуту и 100–500 в сутки на модель."
@@ -2190,7 +2190,7 @@
       "expiresAt": null,
       "firstSeen": "2026-11-24T14:58:16.109Z",
       "free": true,
-      "lastSeen": "2026-12-07T08:44:49.661Z",
+      "lastSeen": "2026-12-07T08:55:12.004Z",
       "lastVerified": null,
       "limits": {
         "note": "1000 запросов в сутки после покупки не менее $10 кредитов. Из России может понадобиться VPN",
@@ -2214,7 +2214,7 @@
       "expiresAt": null,
       "firstSeen": "2026-11-27T13:36:02.639Z",
       "free": true,
-      "lastSeen": "2026-12-06T08:48:01.526Z",
+      "lastSeen": "2026-12-07T08:55:12.004Z",
       "lastVerified": null,
       "limits": {
         "note": "У coding-моделей обычно 5 запросов в минуту и 100–500 в сутки на модель."
@@ -2235,7 +2235,7 @@
       "expiresAt": null,
       "firstSeen": "2026-11-24T14:58:16.109Z",
       "free": true,
-      "lastSeen": "2026-12-07T08:44:49.661Z",
+      "lastSeen": "2026-12-07T08:55:12.004Z",
       "lastVerified": null,
       "limits": {
         "note": "1000 запросов в сутки после покупки не менее $10 кредитов. Из России может понадобиться VPN",
@@ -2259,7 +2259,7 @@
       "expiresAt": null,
       "firstSeen": "2026-11-27T11:06:03.117Z",
       "free": true,
-      "lastSeen": "2026-12-07T08:44:49.661Z",
+      "lastSeen": "2026-12-07T08:55:12.004Z",
       "lastVerified": null,
       "limits": {
         "note": "200 запросов в день на бесплатных моделях, карта не нужна.",
@@ -2283,7 +2283,7 @@
       "expiresAt": null,
       "firstSeen": "2026-11-27T13:36:02.639Z",
       "free": true,
-      "lastSeen": "2026-12-06T08:48:01.526Z",
+      "lastSeen": "2026-12-07T08:55:12.004Z",
       "lastVerified": null,
       "limits": {
         "note": "У coding-моделей обычно 5 запросов в минуту и 100–500 в сутки на модель."
@@ -2304,7 +2304,7 @@
       "expiresAt": null,
       "firstSeen": "2026-11-24T15:12:29.146Z",
       "free": true,
-      "lastSeen": "2026-12-07T08:44:49.661Z",
+      "lastSeen": "2026-12-07T08:55:12.004Z",
       "lastVerified": null,
       "limits": {
         "note": "GLM-4.7-Flash бесплатна. Ограничение параллельных запросов смотрите в кабинете API."
@@ -2328,7 +2328,7 @@
       "expiresAt": null,
       "firstSeen": "2026-11-27T13:36:02.639Z",
       "free": true,
-      "lastSeen": "2026-12-06T08:48:01.526Z",
+      "lastSeen": "2026-12-07T08:55:12.004Z",
       "lastVerified": null,
       "limits": {
         "note": "У coding-моделей обычно 5 запросов в минуту и 100–500 в сутки на модель."
@@ -2349,7 +2349,7 @@
       "expiresAt": null,
       "firstSeen": "2026-11-27T13:36:02.639Z",
       "free": true,
-      "lastSeen": "2026-12-06T08:48:01.526Z",
+      "lastSeen": "2026-12-07T08:55:12.004Z",
       "lastVerified": null,
       "limits": {
         "note": "У coding-моделей обычно 5 запросов в минуту и 100–500 в сутки на модель."
@@ -2391,7 +2391,7 @@
       "expiresAt": null,
       "firstSeen": "2026-11-27T13:36:02.639Z",
       "free": true,
-      "lastSeen": "2026-12-06T08:48:01.526Z",
+      "lastSeen": "2026-12-07T08:55:12.004Z",
       "lastVerified": null,
       "limits": {
         "note": "У coding-моделей обычно 5 запросов в минуту и 100–500 в сутки на модель."
@@ -2412,7 +2412,7 @@
       "expiresAt": null,
       "firstSeen": "2026-11-27T13:36:02.639Z",
       "free": true,
-      "lastSeen": "2026-12-06T08:48:01.526Z",
+      "lastSeen": "2026-12-07T08:55:12.004Z",
       "lastVerified": null,
       "limits": {
         "note": "1 успешный запрос в минуту до пополнения. После пополнения до 10.",
@@ -2434,7 +2434,7 @@
       "expiresAt": null,
       "firstSeen": "2026-11-27T11:06:03.117Z",
       "free": true,
-      "lastSeen": "2026-12-07T08:44:49.661Z",
+      "lastSeen": "2026-12-07T08:55:12.004Z",
       "lastVerified": null,
       "limits": {
         "note": "€5 стартового баланса на пробном плане, лимиты общие для аккаунта."
@@ -2457,7 +2457,7 @@
       "expiresAt": null,
       "firstSeen": "2026-11-27T13:36:02.639Z",
       "free": true,
-      "lastSeen": "2026-12-06T08:48:01.526Z",
+      "lastSeen": "2026-12-07T08:55:12.004Z",
       "lastVerified": null,
       "limits": {
         "note": "Бесплатный тариф ограничивает частоту запросов. Текущая квота в кабинете."
@@ -2478,7 +2478,7 @@
       "expiresAt": null,
       "firstSeen": "2026-11-27T11:06:03.117Z",
       "free": true,
-      "lastSeen": "2026-12-07T08:44:49.661Z",
+      "lastSeen": "2026-12-07T08:55:12.004Z",
       "lastVerified": null,
       "limits": {
         "note": "Стартовая квота 1 млн токенов, без карты. Актуальный баланс доступен в кабинете."
@@ -2564,7 +2564,7 @@
       "expiresAt": null,
       "firstSeen": "2026-11-24T14:58:16.109Z",
       "free": true,
-      "lastSeen": "2026-12-07T08:44:49.661Z",
+      "lastSeen": "2026-12-07T08:55:12.004Z",
       "lastVerified": null,
       "limits": {
         "note": "На IP-адрес",
@@ -2587,7 +2587,7 @@
       "expiresAt": null,
       "firstSeen": "2026-11-24T15:12:29.146Z",
       "free": true,
-      "lastSeen": "2026-12-07T08:44:49.661Z",
+      "lastSeen": "2026-12-07T08:55:12.004Z",
       "lastVerified": null,
       "limits": {
         "note": "Бесплатный план для gpt-oss-120b, gpt-oss-20b и Qwen3.8-27B. Из России может понадобиться VPN",
@@ -2614,7 +2614,7 @@
       "expiresAt": null,
       "firstSeen": "2026-11-24T15:12:29.146Z",
       "free": true,
-      "lastSeen": "2026-12-07T08:44:49.661Z",
+      "lastSeen": "2026-12-07T08:55:12.004Z",
       "lastVerified": null,
       "limits": {
         "note": "Бесплатный план для gpt-oss-120b, gpt-oss-20b и Qwen3.8-27B. Из России может понадобиться VPN",
@@ -2641,7 +2641,7 @@
       "expiresAt": null,
       "firstSeen": "2026-11-27T13:36:02.639Z",
       "free": true,
-      "lastSeen": "2026-12-06T08:48:01.526Z",
+      "lastSeen": "2026-12-07T08:55:12.004Z",
       "lastVerified": null,
       "limits": {
         "note": "1 успешный запрос в минуту до пополнения. После пополнения до 10.",
@@ -2663,7 +2663,7 @@
       "expiresAt": "2026-11-30T23:59:59Z",
       "firstSeen": "2026-11-27T11:06:03.117Z",
       "free": true,
-      "lastSeen": "2026-12-07T08:44:49.661Z",
+      "lastSeen": "2026-12-07T08:55:12.004Z",
       "lastVerified": null,
       "limits": {
         "note": "Акция HY4 Flash до 30 ноября 2026 года."
@@ -2686,7 +2686,7 @@
       "expiresAt": null,
       "firstSeen": "2026-11-27T11:06:03.117Z",
       "free": true,
-      "lastSeen": "2026-12-07T08:44:49.661Z",
+      "lastSeen": "2026-12-07T08:55:12.004Z",
       "lastVerified": null,
       "limits": {
         "allModelsFree": true,
@@ -2711,7 +2711,7 @@
       "expiresAt": null,
       "firstSeen": "2026-11-27T13:36:02.639Z",
       "free": true,
-      "lastSeen": "2026-12-06T08:48:01.526Z",
+      "lastSeen": "2026-12-07T08:55:12.004Z",
       "lastVerified": null,
       "limits": {
         "note": "Бесплатный тариф ограничивает частоту запросов. Текущая квота в кабинете."
@@ -2732,7 +2732,7 @@
       "expiresAt": null,
       "firstSeen": "2026-11-27T11:06:03.117Z",
       "free": true,
-      "lastSeen": "2026-12-07T08:44:49.661Z",
+      "lastSeen": "2026-12-07T08:55:12.004Z",
       "lastVerified": null,
       "limits": {
         "allModelsFree": true,
@@ -2757,7 +2757,7 @@
       "expiresAt": null,
       "firstSeen": "2026-11-27T13:36:02.639Z",
       "free": true,
-      "lastSeen": "2026-12-06T08:48:01.526Z",
+      "lastSeen": "2026-12-07T08:55:12.004Z",
       "lastVerified": null,
       "limits": {
         "note": "У coding-моделей обычно 5 запросов в минуту и 100–500 в сутки на модель."
@@ -2778,7 +2778,7 @@
       "expiresAt": null,
       "firstSeen": "2026-11-27T13:36:02.639Z",
       "free": true,
-      "lastSeen": "2026-12-06T08:48:01.526Z",
+      "lastSeen": "2026-12-07T08:55:12.004Z",
       "lastVerified": null,
       "limits": {
         "note": "У coding-моделей обычно 5 запросов в минуту и 100–500 в сутки на модель."
@@ -2820,7 +2820,7 @@
       "expiresAt": null,
       "firstSeen": "2026-11-27T11:06:03.117Z",
       "free": true,
-      "lastSeen": "2026-12-07T08:44:49.661Z",
+      "lastSeen": "2026-12-07T08:55:12.004Z",
       "lastVerified": null,
       "limits": {
         "note": "€5 стартового баланса на пробном плане, лимиты общие для аккаунта."
@@ -2864,7 +2864,7 @@
       "expiresAt": null,
       "firstSeen": "2026-12-02T17:25:25.046Z",
       "free": true,
-      "lastSeen": "2026-12-06T08:48:01.526Z",
+      "lastSeen": "2026-12-07T08:55:12.004Z",
       "lastVerified": null,
       "limits": {
         "note": "У coding-моделей обычно 5 запросов в минуту и 100–500 в сутки на модель."
@@ -2906,7 +2906,7 @@
       "expiresAt": null,
       "firstSeen": "2026-11-27T11:06:03.117Z",
       "free": true,
-      "lastSeen": "2026-12-07T08:44:49.661Z",
+      "lastSeen": "2026-12-07T08:55:12.004Z",
       "lastVerified": null,
       "limits": {
         "note": "Бесплатный маршрут из публичного списка. Доступность и квоту проверяйте в кабинете."
@@ -2929,7 +2929,7 @@
       "expiresAt": null,
       "firstSeen": "2026-12-02T17:25:25.046Z",
       "free": true,
-      "lastSeen": "2026-12-06T08:48:01.526Z",
+      "lastSeen": "2026-12-07T08:55:12.004Z",
       "lastVerified": null,
       "limits": {
         "note": "У coding-моделей обычно 5 запросов в минуту и 100–500 в сутки на модель."
@@ -2950,7 +2950,7 @@
       "expiresAt": null,
       "firstSeen": "2026-12-02T17:25:25.046Z",
       "free": true,
-      "lastSeen": "2026-12-06T08:48:01.526Z",
+      "lastSeen": "2026-12-07T08:55:12.004Z",
       "lastVerified": null,
       "limits": {
         "note": "У coding-моделей обычно 5 запросов в минуту и 100–500 в сутки на модель."
@@ -2971,7 +2971,7 @@
       "expiresAt": null,
       "firstSeen": "2026-11-27T13:36:02.639Z",
       "free": true,
-      "lastSeen": "2026-12-06T08:48:01.526Z",
+      "lastSeen": "2026-12-07T08:55:12.004Z",
       "lastVerified": null,
       "limits": {
         "note": "У coding-моделей обычно 5 запросов в минуту и 100–500 в сутки на модель."
@@ -2992,7 +2992,7 @@
       "expiresAt": null,
       "firstSeen": "2026-11-27T11:06:03.117Z",
       "free": true,
-      "lastSeen": "2026-12-07T08:44:49.661Z",
+      "lastSeen": "2026-12-07T08:55:12.004Z",
       "lastVerified": null,
       "limits": {
         "note": "100 млн токенов при регистрации. Бесплатные токены сгорают после 7 дней без запросов."
@@ -3015,7 +3015,7 @@
       "expiresAt": null,
       "firstSeen": "2026-11-27T11:06:03.117Z",
       "free": true,
-      "lastSeen": "2026-12-07T08:44:49.661Z",
+      "lastSeen": "2026-12-07T08:55:12.004Z",
       "lastVerified": null,
       "limits": {
         "note": "Стартовая квота 1 млн токенов, без карты. Актуальный баланс доступен в кабинете."
@@ -3038,7 +3038,7 @@
       "expiresAt": null,
       "firstSeen": "2026-11-27T13:36:02.639Z",
       "free": true,
-      "lastSeen": "2026-12-06T08:48:01.526Z",
+      "lastSeen": "2026-12-07T08:55:12.004Z",
       "lastVerified": null,
       "limits": {
         "note": "У coding-моделей обычно 5 запросов в минуту и 100–500 в сутки на модель."
@@ -3059,7 +3059,7 @@
       "expiresAt": null,
       "firstSeen": "2026-11-27T11:06:03.117Z",
       "free": true,
-      "lastSeen": "2026-12-07T08:44:49.661Z",
+      "lastSeen": "2026-12-07T08:55:12.004Z",
       "lastVerified": null,
       "limits": {
         "note": "200 запросов в день на бесплатных моделях, карта не нужна.",
@@ -3083,7 +3083,7 @@
       "expiresAt": null,
       "firstSeen": "2026-11-27T13:36:02.639Z",
       "free": true,
-      "lastSeen": "2026-12-06T08:48:01.526Z",
+      "lastSeen": "2026-12-07T08:55:12.004Z",
       "lastVerified": null,
       "limits": {
         "note": "У coding-моделей обычно 5 запросов в минуту и 100–500 в сутки на модель."
@@ -3104,7 +3104,7 @@
       "expiresAt": null,
       "firstSeen": "2026-11-24T14:58:16.109Z",
       "free": true,
-      "lastSeen": "2026-12-07T08:44:49.661Z",
+      "lastSeen": "2026-12-07T08:55:12.004Z",
       "lastVerified": null,
       "limits": {
         "note": "На IP-адрес",
@@ -3127,7 +3127,7 @@
       "expiresAt": null,
       "firstSeen": "2026-11-24T14:58:16.109Z",
       "free": true,
-      "lastSeen": "2026-12-07T08:44:49.661Z",
+      "lastSeen": "2026-12-07T08:55:12.004Z",
       "lastVerified": null,
       "limits": {
         "note": "1000 запросов в сутки после покупки не менее $10 кредитов. Из России может понадобиться VPN",
@@ -3151,7 +3151,7 @@
       "expiresAt": null,
       "firstSeen": "2026-11-27T11:06:03.117Z",
       "free": true,
-      "lastSeen": "2026-12-07T08:44:49.661Z",
+      "lastSeen": "2026-12-07T08:55:12.004Z",
       "lastVerified": null,
       "limits": {
         "note": "200 запросов в день на бесплатных моделях, карта не нужна.",
@@ -3175,7 +3175,7 @@
       "expiresAt": null,
       "firstSeen": "2026-11-27T13:36:02.639Z",
       "free": true,
-      "lastSeen": "2026-12-06T08:48:01.526Z",
+      "lastSeen": "2026-12-07T08:55:12.004Z",
       "lastVerified": null,
       "limits": {
         "note": "Бесплатные маршруты группы default. Числовая квота не опубликована."
@@ -3196,7 +3196,7 @@
       "expiresAt": null,
       "firstSeen": "2026-11-27T13:36:02.639Z",
       "free": true,
-      "lastSeen": "2026-12-06T08:48:01.526Z",
+      "lastSeen": "2026-12-07T08:55:12.004Z",
       "lastVerified": null,
       "limits": {
         "note": "У coding-моделей обычно 5 запросов в минуту и 100–500 в сутки на модель."
@@ -3217,7 +3217,7 @@
       "expiresAt": null,
       "firstSeen": "2026-11-27T13:36:02.639Z",
       "free": true,
-      "lastSeen": "2026-12-06T08:48:01.526Z",
+      "lastSeen": "2026-12-07T08:55:12.004Z",
       "lastVerified": null,
       "limits": {
         "note": "Бесплатный тариф ограничивает частоту запросов. Текущая квота в кабинете."
@@ -3238,7 +3238,7 @@
       "expiresAt": null,
       "firstSeen": "2026-11-24T14:58:16.109Z",
       "free": true,
-      "lastSeen": "2026-12-07T08:44:49.661Z",
+      "lastSeen": "2026-12-07T08:55:12.004Z",
       "lastVerified": null,
       "limits": {
         "note": "На IP-адрес",
@@ -3282,7 +3282,7 @@
       "expiresAt": null,
       "firstSeen": "2026-11-24T14:58:16.109Z",
       "free": true,
-      "lastSeen": "2026-12-07T08:44:49.661Z",
+      "lastSeen": "2026-12-07T08:55:12.004Z",
       "lastVerified": null,
       "limits": {
         "note": "1000 запросов в сутки после покупки не менее $10 кредитов. Из России может понадобиться VPN",
@@ -3306,7 +3306,7 @@
       "expiresAt": null,
       "firstSeen": "2026-11-27T11:06:03.117Z",
       "free": true,
-      "lastSeen": "2026-12-07T08:44:49.661Z",
+      "lastSeen": "2026-12-07T08:55:12.004Z",
       "lastVerified": null,
       "limits": {
         "note": "200 запросов в день на бесплатных моделях, карта не нужна.",
@@ -3330,7 +3330,7 @@
       "expiresAt": null,
       "firstSeen": "2026-11-27T13:36:02.639Z",
       "free": true,
-      "lastSeen": "2026-12-06T08:48:01.526Z",
+      "lastSeen": "2026-12-07T08:55:12.004Z",
       "lastVerified": null,
       "limits": {
         "note": "У coding-моделей обычно 5 запросов в минуту и 100–500 в сутки на модель."
@@ -3351,7 +3351,7 @@
       "expiresAt": null,
       "firstSeen": "2026-11-27T13:36:02.639Z",
       "free": true,
-      "lastSeen": "2026-12-06T08:48:01.526Z",
+      "lastSeen": "2026-12-07T08:55:12.004Z",
       "lastVerified": null,
       "limits": {
         "concurrent": 2,
@@ -3374,7 +3374,7 @@
       "expiresAt": null,
       "firstSeen": "2026-11-27T13:36:02.639Z",
       "free": true,
-      "lastSeen": "2026-12-06T08:48:01.526Z",
+      "lastSeen": "2026-12-07T08:55:12.004Z",
       "lastVerified": null,
       "limits": {
         "concurrent": 2,
@@ -3397,7 +3397,7 @@
       "expiresAt": null,
       "firstSeen": "2026-11-24T14:58:16.109Z",
       "free": true,
-      "lastSeen": "2026-12-07T08:44:49.661Z",
+      "lastSeen": "2026-12-07T08:55:12.004Z",
       "lastVerified": null,
       "limits": {
         "note": "На IP-адрес",
@@ -3420,7 +3420,7 @@
       "expiresAt": null,
       "firstSeen": "2026-11-24T14:58:16.109Z",
       "free": true,
-      "lastSeen": "2026-12-07T08:44:49.661Z",
+      "lastSeen": "2026-12-07T08:55:12.004Z",
       "lastVerified": null,
       "limits": {
         "note": "1000 запросов в сутки после покупки не менее $10 кредитов. Из России может понадобиться VPN",
@@ -3444,7 +3444,7 @@
       "expiresAt": null,
       "firstSeen": "2026-11-27T11:06:03.117Z",
       "free": true,
-      "lastSeen": "2026-12-07T08:44:49.661Z",
+      "lastSeen": "2026-12-07T08:55:12.004Z",
       "lastVerified": null,
       "limits": {
         "note": "200 запросов в день на бесплатных моделях, карта не нужна.",
@@ -3468,7 +3468,7 @@
       "expiresAt": null,
       "firstSeen": "2026-11-27T13:36:02.639Z",
       "free": true,
-      "lastSeen": "2026-12-06T08:48:01.526Z",
+      "lastSeen": "2026-12-07T08:55:12.004Z",
       "lastVerified": null,
       "limits": {
         "note": "Бесплатный тариф ограничивает частоту запросов. Текущая квота в кабинете."
@@ -3489,7 +3489,7 @@
       "expiresAt": null,
       "firstSeen": "2026-11-24T14:58:16.109Z",
       "free": true,
-      "lastSeen": "2026-12-07T08:44:49.661Z",
+      "lastSeen": "2026-12-07T08:55:12.004Z",
       "lastVerified": null,
       "limits": {
         "note": "На IP-адрес",
@@ -3512,7 +3512,7 @@
       "expiresAt": null,
       "firstSeen": "2026-11-24T14:58:16.109Z",
       "free": true,
-      "lastSeen": "2026-12-07T08:44:49.661Z",
+      "lastSeen": "2026-12-07T08:55:12.004Z",
       "lastVerified": null,
       "limits": {
         "note": "1000 запросов в сутки после покупки не менее $10 кредитов. Из России может понадобиться VPN",
@@ -3536,7 +3536,7 @@
       "expiresAt": null,
       "firstSeen": "2026-11-27T13:36:02.639Z",
       "free": true,
-      "lastSeen": "2026-12-06T08:48:01.526Z",
+      "lastSeen": "2026-12-07T08:55:12.004Z",
       "lastVerified": null,
       "limits": {
         "note": "У coding-моделей обычно 5 запросов в минуту и 100–500 в сутки на модель."
@@ -3557,7 +3557,7 @@
       "expiresAt": null,
       "firstSeen": "2026-11-27T13:36:02.639Z",
       "free": true,
-      "lastSeen": "2026-12-06T08:48:01.526Z",
+      "lastSeen": "2026-12-07T08:55:12.004Z",
       "lastVerified": null,
       "limits": {
         "note": "Анонимный текстовый API. Числовой лимит старого маршрута не опубликован."
@@ -3578,7 +3578,7 @@
       "expiresAt": null,
       "firstSeen": "2026-11-24T14:58:16.109Z",
       "free": true,
-      "lastSeen": "2026-12-07T08:44:49.661Z",
+      "lastSeen": "2026-12-07T08:55:12.004Z",
       "lastVerified": null,
       "limits": {
         "note": "На IP-адрес",
@@ -3600,7 +3600,7 @@
       "expiresAt": null,
       "firstSeen": "2026-11-24T14:58:16.109Z",
       "free": true,
-      "lastSeen": "2026-12-07T08:44:49.661Z",
+      "lastSeen": "2026-12-07T08:55:12.004Z",
       "lastVerified": null,
       "limits": {
         "note": "1000 запросов в сутки после покупки не менее $10 кредитов. Из России может понадобиться VPN",
@@ -3623,7 +3623,7 @@
       "expiresAt": null,
       "firstSeen": "2026-12-02T17:25:25.046Z",
       "free": true,
-      "lastSeen": "2026-12-06T08:48:01.526Z",
+      "lastSeen": "2026-12-07T08:55:12.004Z",
       "lastVerified": null,
       "limits": {
         "note": "У coding-моделей обычно 5 запросов в минуту и 100–500 в сутки на модель."
@@ -3644,7 +3644,7 @@
       "expiresAt": null,
       "firstSeen": "2026-11-24T15:12:29.146Z",
       "free": true,
-      "lastSeen": "2026-12-07T08:44:49.661Z",
+      "lastSeen": "2026-12-07T08:55:12.004Z",
       "lastVerified": null,
       "limits": {
         "note": "Бесплатный план для gpt-oss-120b, gpt-oss-20b и Qwen3.8-27B. Из России может понадобиться VPN",
@@ -3672,7 +3672,7 @@
       "expiresAt": null,
       "firstSeen": "2026-11-27T13:36:02.639Z",
       "free": true,
-      "lastSeen": "2026-12-06T08:48:01.526Z",
+      "lastSeen": "2026-12-07T08:55:12.004Z",
       "lastVerified": null,
       "limits": {
         "note": "Бесплатный тариф ограничивает частоту запросов. Текущая квота в кабинете."
@@ -3715,7 +3715,7 @@
       "expiresAt": null,
       "firstSeen": "2026-12-05T01:45:07.445Z",
       "free": true,
-      "lastSeen": "2026-12-07T08:44:49.661Z",
+      "lastSeen": "2026-12-07T08:55:12.004Z",
       "lastVerified": null,
       "limits": {
         "note": "На IP-адрес",
@@ -3737,7 +3737,7 @@
       "expiresAt": null,
       "firstSeen": "2026-12-05T01:45:07.445Z",
       "free": true,
-      "lastSeen": "2026-12-07T08:44:49.661Z",
+      "lastSeen": "2026-12-07T08:55:12.004Z",
       "lastVerified": null,
       "limits": {
         "note": "1000 запросов в сутки после покупки не менее $10 кредитов. Из России может понадобиться VPN",
@@ -3782,7 +3782,7 @@
       "expiresAt": null,
       "firstSeen": "2026-12-01T21:55:46.275Z",
       "free": true,
-      "lastSeen": "2026-12-07T08:44:49.661Z",
+      "lastSeen": "2026-12-07T08:55:12.004Z",
       "lastVerified": null,
       "limits": {
         "note": "На IP-адрес",
@@ -3804,7 +3804,7 @@
       "expiresAt": null,
       "firstSeen": "2026-12-01T21:55:46.275Z",
       "free": true,
-      "lastSeen": "2026-12-07T08:44:49.661Z",
+      "lastSeen": "2026-12-07T08:55:12.004Z",
       "lastVerified": null,
       "limits": {
         "note": "1000 запросов в сутки после покупки не менее $10 кредитов. Из России может понадобиться VPN",
