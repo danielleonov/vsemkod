@@ -1,5 +1,13 @@
 [
   {
+    "date": "2026-12-07T00:08:20.947Z",
+    "modelId": "subq-savant-1.4",
+    "providerId": "kilo",
+    "providerModelId": "subquadratic/subq-savant-1.4",
+    "text": "Новая модель: SubQ Savant 1.4 бесплатно у Kilo Gateway",
+    "type": "offer_added"
+  },
+  {
     "date": "2026-12-06T08:48:01.526Z",
     "modelId": "deepseek-v4.1-flash",
     "providerModelId": "deepseek-v4.1-flash-1017",
@@ -1549,13 +1557,5 @@
     "providerModelId": "particle-ai/particle-1:free",
     "text": "Проверяем сведения о бесплатной модели particle-ai/particle-1:free у OpenRouter",
     "type": "candidate_added"
-  },
-  {
-    "date": "2026-11-24T14:58:16.109Z",
-    "modelId": "deepseek-v4.1-flash",
-    "providerId": "numes",
-    "providerModelId": "deepseek/deepseek-v4.1-flash:free",
-    "text": "DeepSeek V4.1 Flash теперь бесплатно у Numes",
-    "type": "offer_added"
   }
 ]
