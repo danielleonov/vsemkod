@@ -20,6 +20,8 @@ export const modelList = z.object({
   data: z.array(modelDetailsSchema.extend({
     id: z.string().min(1).max(250),
     pricing: z.object({ prompt: priceSchema, completion: priceSchema }).nullish(),
+    // Kilo: нулевая цена бывает и у моделей «только после входа»; без ключа они отвечают 401 PAID_MODEL_AUTH_REQUIRED.
+    isFree: z.boolean().nullish(),
     autoRouting: z.unknown().optional(),
   })),
 });
@@ -52,6 +54,8 @@ export function parseOpenAIModels(
       if (!hasQualifier(model.id, "free") || /:org-/i.test(model.id)) return [];
     } else if (!hasQualifier(model.id, "free") &&
       !(isZeroPrice(model.pricing?.prompt) && isZeroPrice(model.pricing?.completion))) {
+      return [];
+    } else if (providerId === "kilo" && model.isFree === false) {
       return [];
     }
     const details = textModelDetails(model);

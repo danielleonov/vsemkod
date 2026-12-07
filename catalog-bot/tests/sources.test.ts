@@ -57,6 +57,17 @@ it("читает название, reasoning и vision, отбрасывает �
   }]);
 });
 
+it("не берёт у Kilo модели с нулевой ценой, которым нужен вход в аккаунт", async () => {
+  const { parseOpenAIModels } = await import("../src/sources/openrouter.js");
+  const zero = { prompt: "0", completion: "0" };
+  expect(parseOpenAIModels({ data: [
+    { id: "subquadratic/subq-savant-1.4", pricing: zero, isFree: false },
+    { id: "recursive/flint-v1.1:free", pricing: zero, isFree: true },
+    { id: "stealth/tinsel-alpha", pricing: zero, isFree: true },
+    { id: "example/old-entry", pricing: zero },
+  ] }, "kilo").map(row => row.providerModelId)).toEqual(["recursive/flint-v1.1:free", "stealth/tinsel-alpha", "example/old-entry"]);
+});
+
 it("читает все страницы публичного каталога Numes и использует совместимый ID", async () => {
   const row = { id: "uuid", compatible_request_id: "moonshotai/kimi-k3.1-pro:free", supported_parameters: ["tools"] };
   const fetchMock = vi.fn()
