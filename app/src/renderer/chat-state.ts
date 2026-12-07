@@ -17,8 +17,8 @@ export type ChatView = {
   failure?: { message: string; turn: PendingTurn };
 };
 
-/** Локальная модель читает запрос: с какого момента ждём и сколько токенов запроса уже прочитано. */
-export type LocalProgress = { since: number; processed?: number; total?: number };
+/** Локальная модель читает запрос: с какого момента ждём, сколько токенов запроса уже прочитано и сколько ещё запросов идёт на тот же сервер. */
+export type LocalProgress = { since: number; processed?: number; total?: number; others?: number };
 
 export const emptyView: ChatView = { parts: [], changes: [], permissions: [], questions: [], draft: "", files: [], variant: "" };
 
@@ -86,7 +86,7 @@ export function applyChatEvent(view: ChatView, event: ChatEvent): Partial<ChatVi
       return { progress: view.progress && { ...view.progress, routeWait: event.until ?? undefined } };
     case "model-progress":
       return { progress: view.progress && { ...view.progress,
-        local: event.since === null ? undefined : { since: event.since, processed: event.processed, total: event.total } } };
+        local: event.since === null ? undefined : { since: event.since, processed: event.processed, total: event.total, others: event.others } } };
     case "hook":
       return { hook: { name: event.hook, command: event.command, status: event.status, exitCode: event.exitCode, output: event.output } };
     case "permission":

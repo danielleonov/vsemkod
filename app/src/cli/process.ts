@@ -5,11 +5,13 @@ import { mkdir, mkdtemp, rm } from "node:fs/promises";
 import { join } from "node:path";
 import { createInterface } from "node:readline";
 import { writeJson } from "../main/storage";
+import { writeAgentRules } from "../main/engine/agent-rules";
 
 export async function engineEnvironment(data: string) {
   const home = join(data, "opencode");
   const temporary = join(home, "tmp");
-  await Promise.all([mkdir(join(home, "home"), { recursive: true }), mkdir(temporary, { recursive: true })]);
+  const configDirectory = join(home, "config", "opencode");
+  await Promise.all([mkdir(join(home, "home"), { recursive: true }), mkdir(temporary, { recursive: true }), writeAgentRules(configDirectory)]);
   const env: NodeJS.ProcessEnv = {};
   for (const name of ["PATH", "Path", "SystemRoot", "WINDIR", "ComSpec", "PATHEXT", "SHELL", "TERM", "COLORTERM",
     "LANG", "LC_ALL", "LC_CTYPE", "CI", "NO_COLOR", "FORCE_COLOR", "HOME", "USERPROFILE", "HOMEDRIVE", "HOMEPATH",
@@ -34,7 +36,7 @@ export async function engineEnvironment(data: string) {
     OPENCODE_DISABLE_FREE_MODELS: "true",
     DO_NOT_TRACK: "1"
   });
-  return { env, temporary, configDirectory: join(home, "config", "opencode") };
+  return { env, temporary, configDirectory };
 }
 
 export async function withEngineConfig<T>(env: NodeJS.ProcessEnv, temporary: string, config: object, run: () => Promise<T>) {

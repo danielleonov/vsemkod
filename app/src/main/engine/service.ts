@@ -12,6 +12,7 @@ import type { Router } from "../router";
 import { readJson, writeJson } from "../storage";
 import { applyFileChanges } from "./revert-files";
 import { engineConfig, type EngineSettings } from "./config";
+import { writeAgentRules } from "./agent-rules";
 import { EngineAdapter, type EngineModel } from "./adapter";
 import { TurnQueue } from "./turn-queue";
 import { accessAllows } from "./access";
@@ -282,7 +283,7 @@ export class EngineService {
     await access(this.executable).catch(() => { throw new Error("Бинарник OpenCode отсутствует. Выполните npm run fetch:engine."); });
     const temp = join(this.data, "tmp");
     const engineHome = join(this.data, "home");
-    await Promise.all([mkdir(temp, { recursive: true }), mkdir(engineHome, { recursive: true })]);
+    await Promise.all([mkdir(temp, { recursive: true }), mkdir(engineHome, { recursive: true }), writeAgentRules(this.configDirectory)]);
     const catalog = this.catalog();
     const personal = this.personalModels();
     const password = randomBytes(32).toString("base64url");

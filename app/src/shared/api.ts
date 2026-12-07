@@ -60,9 +60,11 @@ export type ChatEvent =
   | { type: "route-wait"; sessionId: string; until: number | null }
   /**
    * Локальная модель читает запрос до первого токена: since — начало ожидания (мс), processed и total — сколько токенов
-   * запроса уже обработано, если сервер это сообщает (llama.cpp с return_progress). since: null — ожидание закончилось.
+   * запроса уже обработано, если сервер это сообщает (llama.cpp с return_progress) и прогресс точно этого запроса;
+   * others — сколько ещё запросов vsemkod идёт на тот же сервер (этот, скорее всего, ждёт очереди).
+   * since: null — ожидание закончилось.
    */
-  | { type: "model-progress"; sessionId: string; since: number | null; processed?: number; total?: number }
+  | { type: "model-progress"; sessionId: string; since: number | null; processed?: number; total?: number; others?: number }
   /** Хук запустил команду после ответа агента. */
   | { type: "hook"; sessionId: string; hook: string; command: string; status: "running" | "passed" | "failed"; exitCode?: number; output?: string };
 

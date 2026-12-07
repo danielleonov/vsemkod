@@ -320,6 +320,20 @@ describe("Router", () => {
     expect(routes[0]).toMatchObject({ modelId: "first", previousProviderId: "numes", providerId: "runcrate" });
   });
 
+  it("a sign-in-only model at a keyless source closes that model, not the whole source", async () => {
+    const kilo = await upstream((res, call) => {
+      if (call.body.model === "kilo-first") {
+        res.writeHead(401, { "content-type": "application/json" })
+          .end(JSON.stringify({ error: { code: "PAID_MODEL_AUTH_REQUIRED", message: "You need to sign in to use this model." } }));
+      } else text(res);
+    });
+    const { send } = await fixture([provider("kilo", kilo.url)], [offer("first", "kilo"), offer("second", "kilo")]);
+    expect((await send("first")).status).toBeGreaterThanOrEqual(500);
+    const open = await send("second");
+    expect(open.status).toBe(200);
+    expect(open.headers.get("x-vsemkod-model")).toBe("second");
+  });
+
   it("uses top before good and emits the model switch only with fallback enabled", async () => {
     const failure = await upstream(res => res.writeHead(503).end());
     const top = await upstream();

@@ -3,6 +3,7 @@ import { rankedModels } from "../../shared/catalog";
 import type { Catalog } from "../../shared/catalog-schema";
 import type { PersonalModel } from "../../shared/providers";
 import { sessionAccess } from "./access";
+import { agentRulesPath } from "./agent-rules";
 
 const filePermissions = sessionAccess("ask").permissions;
 
@@ -35,7 +36,8 @@ export function engineConfig(
     formatter: false,
     lsp: false,
     snapshots: true,
-    instructions: ["AGENTS.md", ...mods?.instructions ?? []],
+    // Сначала общие правила vsemkod, затем правила проекта и модов: они уточняют общие.
+    instructions: [agentRulesPath(configDirectory), "AGENTS.md", ...mods?.instructions ?? []],
     // builtin-skills — навыки самого vsemkod (например, как собрать мод); дальше навыки включённых модов.
     skills: [join(configDirectory, "skills"), ".opencode/skills", join(configDirectory, "builtin-skills"), ...mods?.skills ?? []],
     ...mods && Object.keys(mods.commands).length ? { commands: mods.commands } : {},

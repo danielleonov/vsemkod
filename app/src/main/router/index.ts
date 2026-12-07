@@ -12,7 +12,8 @@ import type { KeyId } from "../../shared/providers";
 import type { ConnectService } from "../connect-service";
 import { isLocalEndpoint } from "../../shared/local-endpoint";
 import { ProviderHealth } from "./health";
-import { LOCAL_FIRST_TOKEN_MS, LOCAL_HEARTBEAT_MS, LOCAL_PROGRESS_STALL_MS, LOCAL_STALL_MS, LocalWait, promptProgress } from "./local-wait";
+import { requestTools, TextToolCalls } from "./text-tools";
+import { estimateTokens, LOCAL_FIRST_TOKEN_MS, LOCAL_HEARTBEAT_MS, LOCAL_PROGRESS_STALL_MS, LOCAL_STALL_MS, LocalWait, promptProgress } from "./local-wait";
 import { parseKeyCredits } from "./quotas";
 import { describeRejection } from "./rejection";
 import { readReplyUsage } from "./reply-usage";
@@ -128,6 +129,23 @@ async function readCompletion(req: IncomingMessage): Promise<Completion> {
   return body;
 }
 
+/**
+ * Заглушка reasoning_content для вызовов инструментов в текущем ходе (после последнего сообщения пользователя).
+ * Сообщения копируются: тот же запрос может уйти другим источникам, которым это поле не нужно.
+ */
+function withReasoning(upstream: Completion) {
+  const lastUser = upstream.messages.findLastIndex(message => (message as { role?: unknown })?.role === "user");
+  let changed = false;
+  upstream.messages = upstream.messages.map((message, index) => {
+    const value = message as { role?: unknown; tool_calls?: unknown; reasoning_content?: unknown };
+    if (index <= lastUser || value?.role !== "assistant" || !Array.isArray(value.tool_calls) || !value.tool_calls.length ||
+      typeof value.reasoning_content === "string" && value.reasoning_content) return message;
+    changed = true;
+    return { ...value, reasoning_content: "(reasoning omitted)" };
+  });
+  return changed;
+}
+
 export class Router {
   readonly token = randomBytes(32).toString("base64url");
   private endpoint?: string;
@@ -135,6 +153,9 @@ export class Router {
   private slots = new ProviderSlots();
   private noStreamOptions = new Set<KeyId>();
   private noProgress = new Set<KeyId>();
+  private needsReasoning = new Set<KeyId>();
+  /** Сколько запросов сейчас идёт на каждый локальный сервер (host:port). */
+  private localRequests = new Map<string, number>();
   private sticky = new Map<string, KeyId>();
   private lastRoutes = new Map<string, Candidate>();
   private server = createServer((req, res) => {
@@ -200,6 +221,7 @@ export class Router {
     this.slots.reset(id);
     this.noStreamOptions.delete(id);
     this.noProgress.delete(id);
+    this.needsReasoning.delete(id);
   }
 
   stats(): RouterStats {
@@ -532,6 +554,7 @@ export class Router {
     const firstByteMs = local ? localFirstTokenMs : this.options.firstByteMs ?? (personal ? 35_000 : FREE_FIRST_BYTE_MS);
     const stallMs = local ? this.options.localStallMs ?? LOCAL_STALL_MS : this.options.stallMs ?? (personal ? 90_000 : 60_000);
     const upstream: Completion = { ...body, model: upstreamId };
+    const tools = requestTools(body);
     if (continuation && stream.text) upstream.messages = [...body.messages, { role: "assistant", content: stream.text },
       { role: "user", content: "Продолжи свой предыдущий ответ ровно с места, где он оборвался. Не повторяй уже написанное и ничего не объясняй." }];
     if (body.stream === true) {
@@ -540,11 +563,17 @@ export class Router {
       // llama.cpp сообщает, сколько токенов запроса уже прочитано; остальные серверы это поле игнорируют.
       if (local && !this.noProgress.has(provider.id)) upstream.return_progress = true;
     }
+    if (this.needsReasoning.has(provider.id)) withReasoning(upstream);
+    // Один сервер обычно читает запросы по очереди: соседние запросы нужны, чтобы не принять чужой прогресс за свой.
+    const server = local ? new URL(provider.baseUrl).host : "";
+    if (local) this.localRequests.set(server, (this.localRequests.get(server) ?? 0) + 1);
     // Сроки потока с локальной моделью ведёт LocalWait; у облачных — таймер первого байта.
     const wait = local && body.stream === true ? new LocalWait({
       firstTokenMs: localFirstTokenMs,
       progressStallMs: this.options.progressStallMs ?? LOCAL_PROGRESS_STALL_MS,
       heartbeatMs: this.options.heartbeatMs ?? LOCAL_HEARTBEAT_MS,
+      others: () => (this.localRequests.get(server) ?? 1) - 1,
+      expectedTokens: estimateTokens(upstream),
       abort: () => deadline.abort(),
       activity: turn.activity,
       heartbeat: () => {
@@ -569,7 +598,7 @@ export class Router {
     try {
       let response = await forward();
       let detail: string | undefined;
-      if (response.status === 400 && (upstream.stream_options !== undefined || upstream.return_progress !== undefined)) {
+      if (response.status === 400) {
         detail = await errorPrefix(response);
         const lower = detail.toLowerCase();
         let retry = false;
@@ -581,6 +610,12 @@ export class Router {
         if (upstream.return_progress !== undefined && lower.includes("return_progress")) {
           if (currentKey()) this.noProgress.add(provider.id);
           delete upstream.return_progress;
+          retry = true;
+        }
+        // DeepSeek в режиме размышлений отказывает, если у вызова инструмента в текущем ходе нет reasoning_content,
+        // например когда предыдущий шаг сделала другая модель.
+        if (lower.includes("reasoning_content") && withReasoning(upstream)) {
+          if (currentKey()) this.needsReasoning.add(provider.id);
           retry = true;
         }
         if (retry) {
@@ -600,9 +635,11 @@ export class Router {
         failure.detail = upstreamDetail(status, detail);
         const account = status === 402 || status === 429 &&
           /insufficient|credits|balance|daily|per day|quota exceeded|limit reached/i.test(detail);
-        const rejected = status === 401 || status === 403;
+        // Kilo без ключа отвечает 401 на модель «только после входа»: закрыта одна модель, а не весь источник.
+        const locked = (status === 401 || status === 403) && /paid_model_auth_required|sign in to use this model/i.test(detail);
+        const rejected = (status === 401 || status === 403) && !locked;
         const concurrent = status === 429 && !account && others > 0;
-        const refusal = !rejected && status !== 402 && status !== 408 && status !== 429 && status < 500
+        const refusal = !rejected && !locked && status !== 402 && status !== 408 && status !== 429 && status < 500
           ? describeRejection(provider.name, status, detail) : undefined;
         if (signal.aborted) return "aborted";
         if (currentKey()) {
@@ -610,13 +647,13 @@ export class Router {
           // Исчезнувшую у источника модель отодвигаем; отказ из-за содержимого запроса источник не портит.
           health.error(provider.id, upstreamId,
             rejected ? "rejected" : account ? "account" : concurrent ? "concurrent" : status === 429 ? "quota" :
-            status === 408 || status >= 500 || status === 404 || refusal?.kind === "model" ? "unavailable" : undefined,
+            locked || status === 408 || status >= 500 || status === 404 || refusal?.kind === "model" ? "unavailable" : undefined,
             response.headers.get("retry-after"), detail);
         }
         if (concurrent) return "busy";
         if (status === 402 || status === 429) return "quota";
         if (status === 408 || status === 504) return "timeout";
-        if (status >= 500) return "unavailable";
+        if (status >= 500 || locked) return "unavailable";
         if (!refusal) return new RequestError(status, provider.name + " отклонил доступ к модели.");
         return new RequestError(status, refusal.message, refusal.kind === "context" ? "context_length_exceeded" : undefined);
       }
@@ -637,6 +674,7 @@ export class Router {
         return "quota" as const;
       };
       if (isSse) {
+        const textTools = tools.size ? new TextToolCalls(tools) : undefined;
         let opened = false;
         const restart = continuation && !stream.text;
         const textStart = stream.text.length;
@@ -671,9 +709,12 @@ export class Router {
             opened = true;
           }
           for (const piece of [...held.splice(0), output]) {
-            observe(true, Buffer.from(piece));
-            await writeChunk(res, piece, signal);
+            const ready = textTools ? textTools.push(piece) : piece;
+            if (!ready) continue;
+            observe(true, Buffer.from(ready));
+            await writeChunk(res, ready, signal);
           }
+          if (textTools?.converted) stream.tools = true;
           if (stream.done) break;
         }
         if (!stream.finished && !stream.done) throw new Error("Поток ответа оборвался.");
@@ -700,6 +741,11 @@ export class Router {
     } finally {
       clearTimeout(timer);
       wait?.finish();
+      if (local) {
+        const left = (this.localRequests.get(server) ?? 1) - 1;
+        if (left > 0) this.localRequests.set(server, left);
+        else this.localRequests.delete(server);
+      }
       await reader?.cancel().catch(() => {});
       this.publishStats();
     }

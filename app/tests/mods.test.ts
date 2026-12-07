@@ -125,7 +125,7 @@ describe("моды vsemkod", () => {
     const mods = { skills: ["/mods/a/skills"], instructions: ["/out/a.md"], commands: { "деплой": { template: "Опубликуй $ARGUMENTS" } }, revision: 3 };
     const config = engineConfig(catalog, [], { baseUrl: "http://127.0.0.1:1/v1", token: "t" }, "/engine",
       () => ({ agentSteps: 0, webSearch: false, mcp: {}, mods }));
-    expect(config.instructions).toEqual(["AGENTS.md", "/out/a.md"]);
+    expect(config.instructions).toEqual([join("/engine", "vsemkod", "agent-rules.md"), "AGENTS.md", "/out/a.md"]);
     expect(config.skills.slice(-2)).toEqual([join("/engine", "builtin-skills"), "/mods/a/skills"]);
     expect(config).toMatchObject({ commands: { "деплой": { template: "Опубликуй $ARGUMENTS" } } });
     const plain = engineConfig(catalog, [], { baseUrl: "http://127.0.0.1:1/v1", token: "t" }, "/engine", () => ({ agentSteps: 0, webSearch: false, mcp: {} }));

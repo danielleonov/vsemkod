@@ -61,7 +61,7 @@ async function localRouter(baseUrl: string, options: Partial<ConstructorParamete
   await keys.set("custom-loc4qwen", "local-key", { baseUrl, models: [{ id: "qwen4", name: "Qwen 4" }], name: "Ноутбук" });
   const service = new ConnectService(keys);
   const route = service.personalRoutes()[0];
-  const events: { since: number | null; processed?: number; total?: number }[] = [];
+  const events: { sessionId: string; since: number | null; processed?: number; total?: number; others?: number }[] = [];
   const activity = vi.fn();
   const router = new Router({
     catalog: () => catalogSchema.parse(bundled), key: id => service.key(id), personal: () => service.personalRoutes(),
@@ -74,13 +74,63 @@ async function localRouter(baseUrl: string, options: Partial<ConstructorParamete
   await router.start();
   cleanups.push(() => router.close());
   const sessionId = "session-local";
-  router.setTurn({ sessionId, auto: false });
-  const send = (signal?: AbortSignal) => fetch(router.baseUrl + "/chat/completions", {
-    method: "POST", signal,
-    headers: { authorization: "Bearer " + router.token, "content-type": "application/json", "x-vsemkod-session": sessionId },
-    body: JSON.stringify({ model: route.model.id, stream: true, messages: [{ role: "user", content: "Почини тест" }] })
-  });
+  /** text — сам запрос: его размер сверяется с total в prompt_progress. */
+  const send = (signal?: AbortSignal, { text = "Почини тест", session = sessionId } = {}) => {
+    router.setTurn({ sessionId: session, auto: false });
+    return fetch(router.baseUrl + "/chat/completions", {
+      method: "POST", signal,
+      headers: { authorization: "Bearer " + router.token, "content-type": "application/json", "x-vsemkod-session": session },
+      body: JSON.stringify({ model: route.model.id, stream: true, messages: [{ role: "user", content: text }] })
+    });
+  };
   return { router, send, events, activity, sessionId };
+}
+
+const sleep = (ms: number) => new Promise(resolve => setTimeout(resolve, ms));
+/** Запросы, которые сервер оценит примерно в 14,3 тыс. и 5,7 тыс. токенов. */
+const LONG = "Разбери проект. " + "x".repeat(50_000);
+const SHORT = "Почини тест. " + "y".repeat(20_000);
+
+/**
+ * Локальный сервер, как PolyStrata: читает запросы строго по одному, а prompt_progress активного запроса
+ * отправляет во все открытые потоки, в том числе ждущим в очереди.
+ */
+async function queueServer(plan: (body: { messages: { content: string }[] }) => {
+  total: number; steps: number[]; words: string[]; wordMs: number; before?: () => Promise<unknown>;
+}) {
+  const open = new Set<ServerResponse>();
+  const closed: string[] = [];
+  let queue: Promise<unknown> = Promise.resolve();
+  const arrived: string[] = [];
+  const baseUrl = await upstream(async (req, res) => {
+    const body = await readBody(req);
+    const text = body.messages[0].content as string;
+    arrived.push(text);
+    res.writeHead(200, { "content-type": "text/event-stream" });
+    open.add(res);
+    res.on("close", () => { open.delete(res); closed.push(text); });
+    const { total, steps, words, wordMs, before } = plan(body);
+    const turn = queue.then(async () => {
+      await before?.();
+      if (res.destroyed) return;
+      for (const processed of steps) {
+        for (const stream of open) stream.write(progress(processed, total));
+        await sleep(30);
+      }
+      for (const word of words) {
+        res.write(content(word));
+        await sleep(wordMs);
+      }
+      res.end(content(" конец", "stop") + "data: [DONE]\n\n");
+    });
+    queue = turn.catch(() => {});
+  });
+  return { baseUrl, arrived, closed };
+}
+
+async function until(check: () => boolean) {
+  for (let step = 0; step < 200 && !check(); step++) await sleep(10);
+  expect(check()).toBe(true);
 }
 
 test("recognizes this computer and private networks as local endpoints", () => {
@@ -150,6 +200,62 @@ test("gives up at the first-token deadline and when reported progress stops grow
   stuck.finish();
 });
 
+test("progress that arrives while another request is on the same server is not trusted", () => {
+  vi.useFakeTimers();
+  let others = 1;
+  const abort = vi.fn();
+  const reports: { since: number | null; processed?: number; total?: number; others?: number }[] = [];
+  const wait = new LocalWait({ firstTokenMs: 20 * 60_000, progressStallMs: 180_000, heartbeatMs: 15_000,
+    abort, activity: () => {}, heartbeat: () => {}, report: event => reports.push(event), others: () => others,
+    expectedTokens: 6000, now: () => Date.now() });
+  wait.start();
+  expect(reports[0]).toEqual({ since: expect.any(Number), others: 1 });
+  // Прогресс соседнего запроса: в очереди ждём хоть 10 минут, а не обрываем через 3.
+  wait.progress({ processed: 13_318, total: 14_435 });
+  vi.advanceTimersByTime(10 * 60_000);
+  expect(abort).not.toHaveBeenCalled();
+  expect(reports.some(event => event.processed !== undefined)).toBe(false);
+
+  // Сосед закончил: свой прогресс снова виден, и настоящее зависание ловится как прежде.
+  others = 0;
+  vi.advanceTimersByTime(1000);
+  expect(reports.at(-1)).toEqual({ since: expect.any(Number) });
+  wait.progress({ processed: 2048, total: 5800 });
+  expect(reports.at(-1)).toEqual({ since: expect.any(Number), processed: 2048, total: 5800 });
+  vi.advanceTimersByTime(181_000);
+  expect(abort).toHaveBeenCalledTimes(1);
+  expect(wait.reason).toBe("сервер перестал читать запрос на 2048 из 5800 токенах за 3 мин");
+  wait.finish();
+});
+
+test("progress whose total jumps or does not fit the request size is not trusted", () => {
+  vi.useFakeTimers();
+  const options = { firstTokenMs: 20 * 60_000, progressStallMs: 180_000, heartbeatMs: 15_000,
+    activity: () => {}, heartbeat: () => {}, report: () => {}, now: () => Date.now() };
+  const mixed = new LocalWait({ ...options, abort: vi.fn(), expectedTokens: 6000 });
+  mixed.start();
+  mixed.progress({ processed: 1000, total: 5800 });
+  mixed.progress({ processed: 13_318, total: 14_435 });
+  vi.advanceTimersByTime(19 * 60_000);
+  expect(mixed.reason).toBeUndefined();
+  vi.advanceTimersByTime(60_000);
+  expect(mixed.reason).toBe("нет первого токена за 20 мин");
+  mixed.finish();
+
+  const small = new LocalWait({ ...options, abort: vi.fn(), expectedTokens: 400 });
+  small.start();
+  small.progress({ processed: 13_318, total: 14_435 });
+  vi.advanceTimersByTime(10 * 60_000);
+  expect(small.reason).toBeUndefined();
+  small.finish();
+
+  const queued = new LocalWait({ ...options, abort: vi.fn(), others: () => 2 });
+  queued.start();
+  vi.advanceTimersByTime(20 * 60_000 + 1000);
+  expect(queued.reason).toBe("нет первого токена за 20 мин; сервер был занят другими запросами vsemkod");
+  queued.finish();
+});
+
 test("router activity keeps the two-minute model watchdog from firing during a long local read", () => {
   vi.useFakeTimers();
   const timeout = vi.fn();
@@ -178,7 +284,7 @@ test("streams a local answer whose first token comes long after the cloud deadli
     res.end(content("Готово", "stop") + "data: [DONE]\n\n");
   });
   const { send, events, activity, router, sessionId } = await localRouter(baseUrl);
-  const response = await send();
+  const response = await send(undefined, { text: "Почини тест. " + "x".repeat(28_000) });
   expect(response.status).toBe(200);
   const text = await response.text();
   expect(text).toContain(": vsemkod: модель читает запрос");
@@ -241,6 +347,73 @@ test("Stop cancels the request to the local server", async () => {
     new Promise(resolve => setTimeout(() => resolve("still open"), 2000))])).resolves.toBe("closed");
 });
 
+test("a request waits in the local queue longer than the progress limit, then reads its own prompt and answers", async () => {
+  let shortArrived!: () => void;
+  const short = new Promise<void>(resolve => { shortArrived = resolve; });
+  const server = await queueServer(body => {
+    if (body.messages[0].content === SHORT) {
+      shortArrived();
+      return { total: 5_800, steps: [2048, 4096, 5_800], words: ["Короткий ответ"], wordMs: 0, before: () => sleep(50) };
+    }
+    // Длинный запрос начинает читаться, когда второй уже ждёт, и долго генерирует.
+    return { total: 14_435, steps: [4096, 8192, 12_288, 13_318], words: Array(10).fill("слово "), wordMs: 100, before: () => short };
+  });
+  const { send, events, router } = await localRouter(server.baseUrl,
+    { progressStallMs: 300, localFirstTokenMs: () => 10_000, heartbeatMs: 50 });
+  const first = send(undefined, { text: LONG, session: "session-long" });
+  await until(() => server.arrived.length === 1);
+  const second = send(undefined, { text: SHORT, session: "session-short" });
+  const [long, quick] = await Promise.all([first, second]);
+  expect(await long.text()).toContain("конец");
+  expect(await quick.text()).toContain("Короткий ответ");
+  expect(router.turnError("session-long")).toBeUndefined();
+  expect(router.turnError("session-short")).toBeUndefined();
+
+  const waited = events.filter(event => event.sessionId === "session-short");
+  expect(waited).toContainEqual({ sessionId: "session-short", since: expect.any(Number), others: 1 });
+  const seen = waited.flatMap(event => event.processed === undefined ? [] : [event.processed]);
+  expect(seen).not.toContain(13_318);
+  expect(seen.at(-1)).toBe(5_800);
+  expect(waited.filter(event => event.total !== undefined).every(event => event.total === 5_800)).toBe(true);
+});
+
+test("Stop cancels a request that waits in the local queue, and the neighbour finishes", async () => {
+  const server = await queueServer(body => body.messages[0].content === LONG
+    ? { total: 14_435, steps: [4096, 13_318], words: Array(6).fill("слово "), wordMs: 100 }
+    : { total: 5_800, steps: [2048, 5_800], words: ["Ответ"], wordMs: 0 });
+  const { send, events } = await localRouter(server.baseUrl, { progressStallMs: 300, localFirstTokenMs: () => 10_000 });
+  const first = send(undefined, { text: LONG, session: "session-long" });
+  await until(() => server.arrived.length === 1);
+  const stop = new AbortController();
+  const queued = send(stop.signal, { text: SHORT, session: "session-short" });
+  await until(() => server.arrived.length === 2);
+  stop.abort();
+  await expect(queued.then(response => response.text())).rejects.toThrow();
+  await until(() => server.closed.includes(SHORT));
+  expect(await (await first).text()).toContain("конец");
+
+  // Счётчик соседей не протёк: следующий одиночный запрос снова видит свой прогресс.
+  const alone = await send(undefined, { text: SHORT, session: "session-alone" });
+  expect(await alone.text()).toContain("Ответ");
+  const own = events.filter(event => event.sessionId === "session-alone");
+  expect(own.some(event => event.others)).toBe(false);
+  expect(own.flatMap(event => event.processed === undefined ? [] : [event.processed])).toEqual([2048, 5_800]);
+});
+
+test("a local server that really stops reading the prompt is still cut off with the reason", async () => {
+  const baseUrl = await upstream((_req, res) => {
+    res.writeHead(200, { "content-type": "text/event-stream" });
+    res.write(progress(1000, 5_800));
+    const beat = setInterval(() => res.write(": keep-alive\n\n"), 50);
+    res.on("close", () => clearInterval(beat));
+  });
+  const { send, router, sessionId } = await localRouter(baseUrl, { progressStallMs: 1000, localFirstTokenMs: () => 10_000 });
+  const response = await send(undefined, { text: SHORT });
+  await expect(response.text()).rejects.toThrow();
+  expect(router.turnError(sessionId))
+    .toBe("Ноутбук не ответил (сервер перестал читать запрос на 1000 из 5800 токенах за 1 с). Попыток: 1. Повторите запрос чуть позже.");
+});
+
 test("a cloud key keeps its short deadlines and gets no llama.cpp fields", async () => {
   let request: Record<string, unknown> | undefined;
   const baseUrl = await upstream(async (req, res) => {
@@ -272,4 +445,8 @@ test("the chat banner shows real progress when the server reports it, and elapse
     .toBe("Локальная модель читает запрос: 42 тыс. из 118 тыс. токенов (35%) · 2:31");
   expect(localProgressText({ since }, since + 65_000))
     .toBe("Локальная модель читает запрос · 1:05. На ноутбуке длинный запрос может читаться несколько минут.");
+  expect(localProgressText({ since, others: 1 }, since + 192_000))
+    .toBe("Локальная модель занята другим запросом vsemkod, этот ждёт очереди · 3:12");
+  expect(localProgressText({ since, others: 2 }, since + 5000))
+    .toBe("Локальная модель занята другими запросами vsemkod (2), этот ждёт очереди · 0:05");
 });
