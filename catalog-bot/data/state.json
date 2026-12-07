@@ -1,31 +1,29 @@
 {
   "benchmarksAttemptedAt": "2026-12-07T08:44:49.661Z",
   "discoveryFailures": {
-    "assemblyai": 8,
-    "blockrun": 1,
-    "bytez": 1,
-    "cloud": 8,
-    "deepgram": 8,
-    "dots": 8,
-    "endpoints": 8,
-    "free": 8,
-    "generativelanguage": 8,
-    "kilo-2": 8,
-    "miapi": 8,
-    "mixedbread": 8,
-    "nlpcloud": 6,
-    "oai": 8,
-    "oai-2": 8,
-    "opencode": 8,
-    "opencode-2": 8,
-    "opentyphoon": 8,
-    "scnet": 8,
+    "assemblyai": 9,
+    "cloud": 9,
+    "deepgram": 9,
+    "dots": 9,
+    "endpoints": 9,
+    "free": 9,
+    "generativelanguage": 9,
+    "kilo-2": 9,
+    "miapi": 9,
+    "mixedbread": 9,
+    "nlpcloud": 7,
+    "oai": 9,
+    "oai-2": 9,
+    "opencode": 9,
+    "opencode-2": 9,
+    "opentyphoon": 9,
+    "scnet": 9,
     "synap402": 1,
-    "twigpine": 8,
-    "vlm": 8
+    "twigpine": 9,
+    "vlm": 9
   },
-  "freeInferenceCheckedAt": "2026-12-06T08:48:01.526Z",
-  "freeListCheckedAt": "2026-12-06T08:48:01.526Z",
+  "freeInferenceCheckedAt": "2026-12-07T08:55:12.004Z",
+  "freeListCheckedAt": "2026-12-07T08:55:12.004Z",
   "freeListProviders": [
     {
       "name": "Aion Labs",
@@ -66,6 +64,11 @@
       "name": "Groq",
       "section": "inference_provider",
       "url": "https://console.groq.com/keys"
+    },
+    {
+      "name": "Inpherio",
+      "section": "inference_provider",
+      "url": "https://inpherio.co.uk/register"
     },
     {
       "name": "Kilo Code",
@@ -4885,18 +4888,18 @@
     }
   },
   "publicModelsCheckedAt": {
-    "aihubmix": "2026-12-06T08:48:01.526Z",
-    "bazaarlink": "2026-12-06T08:48:01.526Z",
-    "beatapi": "2026-12-06T08:48:01.526Z",
-    "cheapllm": "2026-12-06T08:48:01.526Z",
-    "crowllm": "2026-12-06T08:48:01.526Z",
-    "gonkabroker": "2026-12-06T08:48:01.526Z",
-    "llm7": "2026-12-06T08:48:01.526Z",
-    "nous": "2026-12-06T08:48:01.526Z",
-    "pollinations": "2026-12-06T08:48:01.526Z",
-    "synap": "2026-12-06T08:48:01.526Z",
-    "tokenrouter": "2026-12-06T08:48:01.526Z",
-    "vercel": "2026-12-06T08:48:01.526Z"
+    "aihubmix": "2026-12-07T08:55:12.004Z",
+    "bazaarlink": "2026-12-07T08:55:12.004Z",
+    "beatapi": "2026-12-07T08:55:12.004Z",
+    "cheapllm": "2026-12-07T08:55:12.004Z",
+    "crowllm": "2026-12-07T08:55:12.004Z",
+    "gonkabroker": "2026-12-07T08:55:12.004Z",
+    "llm7": "2026-12-07T08:55:12.004Z",
+    "nous": "2026-12-07T08:55:12.004Z",
+    "pollinations": "2026-12-07T08:55:12.004Z",
+    "synap": "2026-12-07T08:55:12.004Z",
+    "tokenrouter": "2026-12-07T08:55:12.004Z",
+    "vercel": "2026-12-07T08:55:12.004Z"
   },
   "radarMissingSince": {
     "beam-free": "2026-12-01T21:55:46.275Z",
@@ -9074,11 +9077,11 @@
     "rubiconzone": 162
   },
   "trackerCheckedAt": {
-    "claw": "2026-12-06T08:48:01.526Z",
-    "coding": "2026-12-06T08:48:01.526Z",
-    "freeLlm": "2026-12-06T08:48:01.526Z",
-    "markdown": "2026-12-06T08:48:01.526Z",
-    "radar": "2026-12-06T08:48:01.526Z"
+    "claw": "2026-12-07T08:55:12.004Z",
+    "coding": "2026-12-07T08:55:12.004Z",
+    "freeLlm": "2026-12-07T08:55:12.004Z",
+    "markdown": "2026-12-07T08:55:12.004Z",
+    "radar": "2026-12-07T08:55:12.004Z"
   },
   "tracks": {
     "aihubmix:coding-glm-4.6-free": {
@@ -9593,9 +9596,10 @@
       }
     },
     "axforge:axforge": {
+      "endedAt": "2026-12-07T08:55:12.004Z",
       "evidence": {
         "github": {
-          "missedRuns": 5,
+          "missedRuns": 6,
           "observation": {
             "confidence": "news",
             "expiresAt": null,
@@ -9631,7 +9635,7 @@
     "axforge:open-models": {
       "evidence": {
         "github": {
-          "missedRuns": 2,
+          "missedRuns": 3,
           "observation": {
             "confidence": "news",
             "expiresAt": null,
@@ -9667,7 +9671,7 @@
     "bazaarlink:beam-free": {
       "evidence": {
         "bazaarlink": {
-          "missedRuns": 4,
+          "missedRuns": 5,
           "observation": {
             "confidence": "structured",
             "contextWindow": 1048576,
@@ -9735,7 +9739,7 @@
     "bazaarlink:reflection/beam-free:free": {
       "evidence": {
         "bazaarlink": {
-          "missedRuns": 4,
+          "missedRuns": 5,
           "observation": {
             "confidence": "structured",
             "contextWindow": 1048576,
@@ -9998,7 +10002,7 @@
     "cohere:command": {
       "evidence": {
         "github": {
-          "missedRuns": 2,
+          "missedRuns": 3,
           "observation": {
             "confidence": "news",
             "expiresAt": null,
@@ -10049,7 +10053,7 @@
     "crowllm:deepseek-v4-flash-0731-thinking:free": {
       "evidence": {
         "crowllm": {
-          "missedRuns": 0,
+          "missedRuns": 1,
           "observation": {
             "confidence": "structured",
             "documentedRoute": true,
@@ -10064,7 +10068,7 @@
     "crowllm:deepseek-v4-flash-0731:free": {
       "evidence": {
         "crowllm": {
-          "missedRuns": 0,
+          "missedRuns": 1,
           "observation": {
             "confidence": "structured",
             "documentedRoute": true,
@@ -10124,7 +10128,7 @@
     "crowllm:longcat-2.5:free": {
       "evidence": {
         "crowllm": {
-          "missedRuns": 4,
+          "missedRuns": 5,
           "observation": {
             "confidence": "structured",
             "documentedRoute": true,
@@ -10377,9 +10381,10 @@
       }
     },
     "gonkabroker:gonkabroker": {
+      "endedAt": "2026-12-07T08:55:12.004Z",
       "evidence": {
         "github": {
-          "missedRuns": 5,
+          "missedRuns": 6,
           "observation": {
             "confidence": "news",
             "expiresAt": null,
@@ -10716,7 +10721,7 @@
     "kilo:baidu/ernie-5.5-flash-preview:free": {
       "evidence": {
         "kilo": {
-          "missedRuns": 1,
+          "missedRuns": 2,
           "observation": {
             "confidence": "structured",
             "contextWindow": 1024000,
@@ -10734,7 +10739,7 @@
     "kilo:google/lyria-3-clip-preview": {
       "evidence": {
         "kilo": {
-          "missedRuns": 1,
+          "missedRuns": 2,
           "observation": {
             "confidence": "structured",
             "contextWindow": 1048576,
@@ -10752,7 +10757,7 @@
     "kilo:google/lyria-3-pro-preview": {
       "evidence": {
         "kilo": {
-          "missedRuns": 1,
+          "missedRuns": 2,
           "observation": {
             "confidence": "structured",
             "contextWindow": 1048576,
@@ -11021,7 +11026,7 @@
     "kilo:recursive/flint-v1.1": {
       "evidence": {
         "kilo": {
-          "missedRuns": 1,
+          "missedRuns": 2,
           "observation": {
             "confidence": "structured",
             "contextWindow": 262144,
@@ -11094,7 +11099,7 @@
     "kilo:scaledown/toolcall": {
       "evidence": {
         "kilo": {
-          "missedRuns": 1,
+          "missedRuns": 2,
           "observation": {
             "confidence": "structured",
             "contextWindow": 1000000,
@@ -11182,7 +11187,7 @@
     "kilo:subquadratic/subq-savant-1.4": {
       "evidence": {
         "kilo": {
-          "missedRuns": 1,
+          "missedRuns": 2,
           "observation": {
             "confidence": "structured",
             "contextWindow": 4194304,
@@ -11267,7 +11272,7 @@
     "modelscope:Qwen/Qwen2.5-7B-Instruct": {
       "evidence": {
         "github": {
-          "missedRuns": 2,
+          "missedRuns": 3,
           "observation": {
             "confidence": "news",
             "expiresAt": null,
@@ -11493,9 +11498,10 @@
       }
     },
     "modelscope:modelscope": {
+      "endedAt": "2026-12-07T08:55:12.004Z",
       "evidence": {
         "github": {
-          "missedRuns": 5,
+          "missedRuns": 6,
           "observation": {
             "confidence": "news",
             "expiresAt": null,
@@ -11562,7 +11568,7 @@
     "nous:stepfun/step-3.7-flash:free": {
       "evidence": {
         "nous": {
-          "missedRuns": 1,
+          "missedRuns": 2,
           "observation": {
             "confidence": "structured",
             "contextWindow": 256000,
@@ -11577,9 +11583,10 @@
       }
     },
     "nous:tencent/hy4-flash:free": {
+      "endedAt": "2026-12-07T08:55:12.004Z",
       "evidence": {
         "nous": {
-          "missedRuns": 5,
+          "missedRuns": 6,
           "observation": {
             "confidence": "structured",
             "contextWindow": 1048576,
@@ -11614,7 +11621,7 @@
       "endedAt": "2026-12-03T00:00:00.000Z",
       "evidence": {
         "nous": {
-          "missedRuns": 3,
+          "missedRuns": 4,
           "observation": {
             "confidence": "structured",
             "contextWindow": 524288,
@@ -11821,7 +11828,7 @@
     "nvidia-nim:meta/llama-3.1-8b-instruct": {
       "evidence": {
         "github": {
-          "missedRuns": 2,
+          "missedRuns": 3,
           "observation": {
             "confidence": "news",
             "expiresAt": null,
@@ -11855,9 +11862,10 @@
       }
     },
     "nvidia-nim:nvidia-nim": {
+      "endedAt": "2026-12-07T08:55:12.004Z",
       "evidence": {
         "github": {
-          "missedRuns": 5,
+          "missedRuns": 6,
           "observation": {
             "confidence": "news",
             "expiresAt": null,
@@ -11913,7 +11921,7 @@
     "openrouter:baidu/ernie-5.5-flash-preview:free": {
       "evidence": {
         "openrouter": {
-          "missedRuns": 1,
+          "missedRuns": 2,
           "observation": {
             "confidence": "structured",
             "contextWindow": 1024000,
@@ -12234,7 +12242,7 @@
       "endedAt": "2026-12-05T10:27:59.749Z",
       "evidence": {
         "github": {
-          "missedRuns": 2,
+          "missedRuns": 3,
           "observation": {
             "confidence": "news",
             "contextWindow": 262000,
@@ -12574,7 +12582,7 @@
     "runcrate:open-models": {
       "evidence": {
         "github": {
-          "missedRuns": 2,
+          "missedRuns": 3,
           "observation": {
             "confidence": "news",
             "expiresAt": null,
@@ -12623,9 +12631,10 @@
       }
     },
     "runcrate:runcrate": {
+      "endedAt": "2026-12-07T08:55:12.004Z",
       "evidence": {
         "github": {
-          "missedRuns": 5,
+          "missedRuns": 6,
           "observation": {
             "confidence": "news",
             "expiresAt": null,
@@ -13043,7 +13052,7 @@
     "vercel:recursive/flint-v1.0": {
       "evidence": {
         "vercel": {
-          "missedRuns": 3,
+          "missedRuns": 4,
           "observation": {
             "confidence": "structured",
             "contextWindow": 262144,
@@ -13077,7 +13086,7 @@
     "vercel:reflection/beam": {
       "evidence": {
         "vercel": {
-          "missedRuns": 4,
+          "missedRuns": 5,
           "observation": {
             "confidence": "structured",
             "contextWindow": 1048576,
@@ -13111,7 +13120,7 @@
     "vercel:reflection/beam-free": {
       "evidence": {
         "vercel": {
-          "missedRuns": 4,
+          "missedRuns": 5,
           "observation": {
             "confidence": "structured",
             "contextWindow": 1048576,
@@ -13170,6 +13179,23 @@
             "name": "Tinsel Alpha",
             "providerId": "vercel",
             "providerModelId": "stealth/tinsel-alpha",
+            "source": "https://ai-gateway.vercel.sh/v1/models",
+            "supportsTools": true
+          }
+        }
+      }
+    },
+    "vercel:subquadratic/subq-savant-1.4": {
+      "evidence": {
+        "vercel": {
+          "missedRuns": 0,
+          "observation": {
+            "confidence": "structured",
+            "contextWindow": 4194304,
+            "documentedRoute": true,
+            "name": "SubQ Savant 1.4",
+            "providerId": "vercel",
+            "providerModelId": "subquadratic/subq-savant-1.4",
             "source": "https://ai-gateway.vercel.sh/v1/models",
             "supportsTools": true
           }
@@ -13247,7 +13273,7 @@
     "zai:glm-4-flash": {
       "evidence": {
         "github": {
-          "missedRuns": 2,
+          "missedRuns": 3,
           "observation": {
             "confidence": "news",
             "expiresAt": null,
@@ -13308,9 +13334,10 @@
       }
     },
     "zai:zai": {
+      "endedAt": "2026-12-07T08:55:12.004Z",
       "evidence": {
         "github": {
-          "missedRuns": 5,
+          "missedRuns": 6,
           "observation": {
             "confidence": "news",
             "expiresAt": null,
