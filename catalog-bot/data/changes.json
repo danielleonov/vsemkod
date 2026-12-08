@@ -1,5 +1,42 @@
 [
   {
+    "date": "2026-12-08T20:50:13.926Z",
+    "modelId": "muse-ember-1.1",
+    "providerId": "kilo",
+    "providerModelId": "meta/muse-ember-1.1:free",
+    "text": "Новая модель: Meta: Muse Ember 1.1 (free) бесплатно у Kilo Gateway",
+    "type": "offer_added"
+  },
+  {
+    "date": "2026-12-08T20:50:13.926Z",
+    "modelId": "muse-ember-1.1",
+    "providerId": "openrouter",
+    "providerModelId": "meta/muse-ember-1.1:free",
+    "text": "Новая модель: Meta: Muse Ember 1.1 (free) бесплатно у OpenRouter",
+    "type": "offer_added"
+  },
+  {
+    "date": "2026-12-08T20:50:13.926Z",
+    "modelId": "beam-free",
+    "providerModelId": "beam-free",
+    "text": "Раздача Beam 1.0 у BazaarLink закончилась",
+    "type": "offer_ended"
+  },
+  {
+    "date": "2026-12-08T20:50:13.926Z",
+    "modelId": "beam-free",
+    "providerModelId": "reflection/beam-free:free",
+    "text": "Раздача Beam 1.0 у BazaarLink закончилась",
+    "type": "offer_ended"
+  },
+  {
+    "date": "2026-12-08T20:50:13.926Z",
+    "modelId": "longcat-2.5",
+    "providerModelId": "longcat-2.5:free",
+    "text": "Раздача Longcat 2.5 у CrowLLM закончилась",
+    "type": "offer_ended"
+  },
+  {
     "date": "2026-12-08T08:09:13.681Z",
     "modelId": "gpt-oss-120b",
     "providerId": "groq",
@@ -1516,46 +1553,6 @@
     "providerId": "kilo",
     "providerModelId": "google/lyria-3-clip-preview",
     "text": "Проверяем сведения о бесплатной модели google/lyria-3-clip-preview у Kilo Gateway",
-    "type": "candidate_added"
-  },
-  {
-    "date": "2026-11-24T14:58:16.109Z",
-    "modelId": "lyria-3-clip-preview",
-    "providerId": "openrouter",
-    "providerModelId": "google/lyria-3-clip-preview",
-    "text": "Проверяем сведения о бесплатной модели google/lyria-3-clip-preview у OpenRouter",
-    "type": "candidate_added"
-  },
-  {
-    "date": "2026-11-24T14:58:16.109Z",
-    "modelId": "lyria-3-pro-preview",
-    "providerId": "kilo",
-    "providerModelId": "google/lyria-3-pro-preview",
-    "text": "Проверяем сведения о бесплатной модели google/lyria-3-pro-preview у Kilo Gateway",
-    "type": "candidate_added"
-  },
-  {
-    "date": "2026-11-24T14:58:16.109Z",
-    "modelId": "lyria-3-pro-preview",
-    "providerId": "openrouter",
-    "providerModelId": "google/lyria-3-pro-preview",
-    "text": "Проверяем сведения о бесплатной модели google/lyria-3-pro-preview у OpenRouter",
-    "type": "candidate_added"
-  },
-  {
-    "date": "2026-11-24T14:58:16.109Z",
-    "modelId": "nemotron-3-nano-omni-30b-a3b-reasoning",
-    "providerId": "kilo",
-    "providerModelId": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
-    "text": "Проверяем сведения о бесплатной модели nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free у Kilo Gateway",
-    "type": "candidate_added"
-  },
-  {
-    "date": "2026-11-24T14:58:16.109Z",
-    "modelId": "nemotron-3-nano-omni-30b-a3b-reasoning",
-    "providerId": "openrouter",
-    "providerModelId": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
-    "text": "Проверяем сведения о бесплатной модели nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free у OpenRouter",
     "type": "candidate_added"
   }
 ]
