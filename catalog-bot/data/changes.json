@@ -1,5 +1,29 @@
 [
   {
+    "date": "2026-12-08T08:09:13.681Z",
+    "modelId": "gpt-oss-120b",
+    "providerId": "groq",
+    "providerModelId": "openai/gpt-oss-120b",
+    "text": "Раздача gpt-oss-120b у Groq требует перепроверки",
+    "type": "offer_changed"
+  },
+  {
+    "date": "2026-12-08T08:09:13.681Z",
+    "modelId": "gpt-oss-20b",
+    "providerId": "groq",
+    "providerModelId": "openai/gpt-oss-20b",
+    "text": "Раздача gpt-oss-20b у Groq требует перепроверки",
+    "type": "offer_changed"
+  },
+  {
+    "date": "2026-12-08T08:09:13.681Z",
+    "modelId": "qwen3.8-27b",
+    "providerId": "groq",
+    "providerModelId": "qwen/qwen3.8-27b",
+    "text": "Раздача Qwen3.8-27B у Groq требует перепроверки",
+    "type": "offer_changed"
+  },
+  {
     "date": "2026-12-07T22:46:54.933Z",
     "modelId": "gemma-4-31b-it",
     "providerId": "kilo",
@@ -1532,30 +1556,6 @@
     "providerId": "openrouter",
     "providerModelId": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
     "text": "Проверяем сведения о бесплатной модели nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free у OpenRouter",
-    "type": "candidate_added"
-  },
-  {
-    "date": "2026-11-24T14:58:16.109Z",
-    "modelId": "nemotron-3.5-lightning",
-    "providerId": "kilo",
-    "providerModelId": "nvidia/nemotron-3.5-lightning:free",
-    "text": "Проверяем сведения о бесплатной модели nvidia/nemotron-3.5-lightning:free у Kilo Gateway",
-    "type": "candidate_added"
-  },
-  {
-    "date": "2026-11-24T14:58:16.109Z",
-    "modelId": "nemotron-3.5-lightning",
-    "providerId": "openrouter",
-    "providerModelId": "nvidia/nemotron-3.5-lightning:free",
-    "text": "Проверяем сведения о бесплатной модели nvidia/nemotron-3.5-lightning:free у OpenRouter",
-    "type": "candidate_added"
-  },
-  {
-    "date": "2026-11-24T14:58:16.109Z",
-    "modelId": "particle-1",
-    "providerId": "kilo",
-    "providerModelId": "particle-ai/particle-1:free",
-    "text": "Проверяем сведения о бесплатной модели particle-ai/particle-1:free у Kilo Gateway",
     "type": "candidate_added"
   }
 ]
