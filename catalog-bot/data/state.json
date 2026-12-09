@@ -1737,6 +1737,10 @@
       "observations": [],
       "savedAt": "2026-12-02T17:25:25.046Z"
     },
+    "72cdf4df8e78facc273bf9142ff46522053ddc370e084396ab6daecd9db5276c": {
+      "observations": [],
+      "savedAt": "2026-12-09T13:34:34.834Z"
+    },
     "7315d0ff9b733c9a63afccc1a5e62c380f8420dc5735b74f9597090834e300e6": {
       "observations": [],
       "savedAt": "2026-11-27T11:16:31.091Z"
@@ -3465,6 +3469,10 @@
     "acf3c06de6d1f74ebcd3ea4ff523b56c04d9b4b55010ac0ccfdf1ecfcbd3ae96": {
       "observations": [],
       "savedAt": "2026-11-25T12:06:35.747Z"
+    },
+    "add79a85603d3ff97c126aea8107eba1bb9f7252f0a4972ea327ce8c2b0c3aba": {
+      "observations": [],
+      "savedAt": "2026-12-09T13:34:34.834Z"
     },
     "af4fc6265c66e87892c5071d4a6ff9c9b3d8620fe87ae5e40653fd2098bab778": {
       "observations": [],
@@ -9679,7 +9687,7 @@
     },
     "hn:50805240": {
       "observations": [],
-      "savedAt": "2026-12-08T08:09:13.681Z"
+      "savedAt": "2026-12-09T13:34:34.834Z"
     },
     "hn:50805363": {
       "observations": [],
@@ -9784,12 +9792,20 @@
     "hn:50818566": {
       "observations": [],
       "savedAt": "2026-12-09T05:38:36.580Z"
+    },
+    "hn:50821990": {
+      "observations": [],
+      "savedAt": "2026-12-09T13:34:34.834Z"
+    },
+    "hn:50822036": {
+      "observations": [],
+      "savedAt": "2026-12-09T13:34:34.834Z"
     }
   },
   "telegramLastPost": {
     "freemodelradar": 46,
-    "neuro_channel": 3307,
-    "rubiconzone": 168
+    "neuro_channel": 3312,
+    "rubiconzone": 170
   },
   "trackerCheckedAt": {
     "claw": "2026-12-08T20:50:13.926Z",
@@ -11911,7 +11927,7 @@
     "kilo:stealth/tinsel-alpha": {
       "evidence": {
         "kilo": {
-          "missedRuns": 2,
+          "missedRuns": 3,
           "observation": {
             "confidence": "structured",
             "contextWindow": 1048576,
@@ -13077,7 +13093,7 @@
     "openrouter:stealth/tinsel-alpha": {
       "evidence": {
         "openrouter": {
-          "missedRuns": 2,
+          "missedRuns": 3,
           "observation": {
             "confidence": "structured",
             "contextWindow": 1048576,
