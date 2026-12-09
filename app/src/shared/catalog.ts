@@ -21,6 +21,19 @@ export function visibleFreeModel(catalog: Catalog, model: Model): boolean {
     uncensoredModel(catalog, model);
 }
 
+/** Реальная квота раздачи: keyless-провайдер или числовой лимит. «Только note» квотой не считаем. */
+function realQuota(catalog: Catalog, modelId: string, now: number): boolean {
+  return activeOffers(catalog, modelId, now).some(({ offer, provider }) =>
+    offer.supportsTools && (provider.auth.type === "none" || offer.limits.rpm || offer.limits.rph || offer.limits.rpd));
+}
+
+/** Топ-N бесплатных моделей с реальной квотой по рангу — только их показываем в пикере. */
+export function topFreeModels(catalog: Catalog, now = Date.now(), limit = 10): Model[] {
+  return rankedModels(catalog)
+    .filter(model => visibleFreeModel(catalog, model) && !uncensoredModel(catalog, model) && realQuota(catalog, model.id, now))
+    .slice(0, limit);
+}
+
 function anonymous(catalog: Catalog, model: Model, now: number) {
   return activeOffers(catalog, model.id, now).some(({ offer, provider }) => offer.supportsTools && provider.auth.type === "none");
 }

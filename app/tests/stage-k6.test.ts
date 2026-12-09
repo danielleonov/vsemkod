@@ -10,7 +10,7 @@ import { ConnectService } from "../src/main/connect-service";
 import type { KeyStore } from "../src/main/key-store";
 import { Router } from "../src/main/router";
 import { ProviderHealth } from "../src/main/router/health";
-import { automaticModels, defaultModel } from "../src/shared/catalog";
+import { automaticModels, defaultModel, topFreeModels } from "../src/shared/catalog";
 import { catalogSchema, type Catalog } from "../src/shared/catalog-schema";
 import type { Benchmarks } from "../src/shared/benchmarks";
 import { modelOptions } from "../src/renderer/models";
@@ -41,6 +41,29 @@ test("показывает найденные и basic модели только
   expect(options[0].available.map(item => item.provider.id)).toEqual(["kilo"]);
   expect(options[0].locked.map(item => item.provider.id)).toEqual(["openrouter"]);
   expect(automaticModels(catalog)).toEqual([]);
+});
+
+test("пикер оставляет топ-10 с реальной квотой, note-only прячет", () => {
+  const base = catalogSchema.parse(bundled);
+  const keyless = base.providers.find(provider => provider.auth.type === "none")!;
+  const keyed = base.providers.find(provider => provider.auth.type === "manual_key" && provider.api === "openai")!;
+  const sample = base.models[0];
+  const template = base.offers.find(offer => offer.providerId === keyless.id)!;
+  const ids = Array.from({ length: 12 }, (_, i) => "model-" + (i + 1));
+  const catalog: Catalog = {
+    ...base,
+    providers: [keyless, keyed],
+    models: ids.map((id, i) => ({ ...sample, id, name: "Model " + (i + 1), rank: i + 1, tier: "good", origin: undefined })),
+    offers: ids.flatMap((id, i) => [{
+      ...template, modelId: id, providerId: i < 5 ? keyless.id : keyed.id, providerModelId: id,
+      supportsTools: true, expiresAt: null, status: "active",
+      limits: i < 5 ? template.limits : i < 10 ? { rph: 100 } : { note: "у поставщика" },
+    }]),
+  };
+  // 1–5 keyless, 6–10 с числовым лимитом — реальная квота; 11–12 только с note — прячем.
+  expect(topFreeModels(catalog).map(model => model.id)).toEqual(ids.slice(0, 10));
+  const options = modelOptions({ catalog, connected: [keyless.id], personal: [], subscriptions: [], personalModels: [], zenModels: [] });
+  expect(options.map(item => item.model.id)).toEqual(ids.slice(0, 10));
 });
 
 test("ставит анонимные быстрые модели перед рейтингом, Ultra оставляет последним", () => {

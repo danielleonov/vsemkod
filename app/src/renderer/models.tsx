@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent } from "react";
-import { activeOffers, rankedModels, uncensoredModel, visibleFreeModel } from "../shared/catalog";
+import { activeOffers, rankedModels, topFreeModels, uncensoredModel, visibleFreeModel } from "../shared/catalog";
 import { compareByBenchmark, type Benchmarks } from "../shared/benchmarks";
 import type { CatalogState, ModelLatency, ModelSpeed } from "../shared/api";
 import type { Model, Provider } from "../shared/catalog-schema";
@@ -31,7 +31,10 @@ const kindOrder: PersonalKind[] = ["subscription", "plan", "api", "custom"];
 const shortList = 7;
 
 export function modelOptions(state: CatalogState) {
-  return rankedModels(state.catalog).filter(model => visibleFreeModel(state.catalog, model)).flatMap(model => {
+  // Топ-10 с реальной квотой; модели «без цензуры» идут своим списком и под фильтр не попадают.
+  const top = new Set(topFreeModels(state.catalog).map(model => model.id));
+  return rankedModels(state.catalog).filter(model =>
+    visibleFreeModel(state.catalog, model) && (top.has(model.id) || uncensoredModel(state.catalog, model))).flatMap(model => {
     const offers = activeOffers(state.catalog, model.id).filter(({ offer }) => offer.supportsTools);
     const available = offers.filter(({ provider }) => state.connected.includes(provider.id));
     const locked = offers.filter(({ provider }) => !state.connected.includes(provider.id));
