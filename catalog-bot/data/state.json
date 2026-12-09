@@ -3903,6 +3903,10 @@
       "observations": [],
       "savedAt": "2026-12-05T01:45:07.445Z"
     },
+    "c037bfbc359c7d42850877af463ec4e1b0a7d409cc41c08b7de5e42539a2defd": {
+      "observations": [],
+      "savedAt": "2026-12-09T20:43:28.139Z"
+    },
     "c0808eadc40b90d51fc0d7d594987f0272c7d66d507ccfd34b4805620d8fda88": {
       "observations": [],
       "savedAt": "2026-11-26T12:19:22.119Z"
@@ -9896,6 +9900,10 @@
     "hn:50826535": {
       "observations": [],
       "savedAt": "2026-12-09T19:02:31.399Z"
+    },
+    "hn:50827568": {
+      "observations": [],
+      "savedAt": "2026-12-09T20:43:28.139Z"
     }
   },
   "telegramLastPost": {
@@ -12167,7 +12175,7 @@
     "kilo:stealth/tinsel-alpha": {
       "evidence": {
         "kilo": {
-          "missedRuns": 4,
+          "missedRuns": 5,
           "observation": {
             "confidence": "structured",
             "contextWindow": 1048576,
@@ -13333,7 +13341,7 @@
     "openrouter:stealth/tinsel-alpha": {
       "evidence": {
         "openrouter": {
-          "missedRuns": 4,
+          "missedRuns": 5,
           "observation": {
             "confidence": "structured",
             "contextWindow": 1048576,
