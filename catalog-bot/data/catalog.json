@@ -785,6 +785,18 @@
     },
     {
       "capabilities": [
+        "tools"
+      ],
+      "contextWindow": 32768,
+      "description": "Новая бесплатная модель. Мало проверена — может работать нестабильно.",
+      "id": "openai-fast",
+      "name": "Openai Fast",
+      "rank": 211,
+      "tier": "basic",
+      "vendor": "Неизвестно"
+    },
+    {
+      "capabilities": [
         "reasoning",
         "tools",
         "vision"
@@ -1702,6 +1714,27 @@
     },
     {
       "confidence": "structured",
+      "contextWindow": 32768,
+      "expiresAt": null,
+      "firstSeen": "2026-11-27T13:36:02.639Z",
+      "free": true,
+      "lastSeen": "2026-12-08T20:50:13.926Z",
+      "lastVerified": null,
+      "limits": {
+        "note": "Анонимный текстовый API. Числовой лимит старого маршрута не опубликован."
+      },
+      "modelId": "openai-fast",
+      "promo": false,
+      "providerId": "pollinations",
+      "providerModelId": "openai-fast",
+      "sources": [
+        "https://text.pollinations.ai/openai/models"
+      ],
+      "status": "active",
+      "supportsTools": true
+    },
+    {
+      "confidence": "structured",
       "contextWindow": 1048576,
       "expiresAt": null,
       "firstSeen": "2026-11-24T14:58:16.109Z",
@@ -2006,6 +2039,26 @@
       "notes": "OAuth PKCE для сторонних приложений.",
       "signupUrl": "https://openrouter.ai/",
       "termsUrl": "https://openrouter.ai/terms"
+    },
+    {
+      "api": "openai",
+      "auth": {
+        "type": "none"
+      },
+      "baseUrl": "https://text.pollinations.ai/openai",
+      "clicksToConnect": 0,
+      "dataPolicy": "Запросы проходят через Pollinations и поставщика модели.",
+      "freeLimits": {
+        "note": "Анонимный текстовый API. Числовой лимит старого маршрута не опубликован."
+      },
+      "id": "pollinations",
+      "keyPageUrl": null,
+      "keyPattern": null,
+      "loginMethods": [],
+      "name": "Pollinations",
+      "notes": "Анонимный openai-fast. Состав модели за этим псевдонимом может меняться.",
+      "signupUrl": "https://pollinations.ai",
+      "termsUrl": "https://pollinations.ai/terms"
     },
     {
       "api": "openai",
