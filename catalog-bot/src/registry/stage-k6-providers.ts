@@ -20,6 +20,10 @@ export const additionalProviders = {
   "pollinations": provider("pollinations", "Pollinations", "https://text.pollinations.ai/openai",
     "https://pollinations.ai", null, "https://pollinations.ai/terms",
     "Анонимный текстовый API. Числовой лимит старого маршрута не опубликован.", "Запросы проходят через Pollinations и поставщика модели.", "Анонимный openai-fast. Состав модели за этим псевдонимом может меняться.", "none"),
+  // https://blockrun.ai/free
+  "blockrun": provider("blockrun", "BlockRun", "https://blockrun.ai/api/v1",
+    "https://blockrun.ai/free", null, "https://blockrun.ai/terms",
+    "Бесплатный пул моделей на IP-адрес. Числовой лимит не опубликован.", "Условия бесплатного тарифа могут позволять хосту использовать промпты. Данные не продаются.", "Без ключа, регистрации и кошелька. Занятая модель заменяется другой бесплатной; поле model в ответе называет ответившую.", "none"),
   // https://docs.aihubmix.com/en/blogs/free-ai-models
   "aihubmix": provider("aihubmix", "AIHubMix", "https://aihubmix.com/v1",
     "https://aihubmix.com", "https://aihubmix.com/token", "https://aihubmix.com/terms",

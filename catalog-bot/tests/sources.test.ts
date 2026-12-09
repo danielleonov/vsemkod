@@ -15,7 +15,9 @@ describe("реестр моделей", () => {
     ["zai/GLM_5_3_FLASH", "glm-5.3-flash"],
     ["deepseek-ai/DeepSeek-V4.1-Flash-1017", "deepseek-v4.1-flash"],
     ["nvidia/nemotron-3-ultra-550b-a55b:free", "nemotron-3-ultra"],
+    ["nvidia/nemotron-3-ultra-550b", "nemotron-3-ultra"],
     ["nvidia/nemotron-3.5-super-vl:free", "nemotron-3.5-super"],
+    ["nvidia/nemotron-3-super-120b", "nemotron-3.5-super"],
     ["Qwen/Qwen3.8-2.4T-A95B", "qwen3.8"],
     ["Qwen/Qwen3.8-Flash", "qwen3.8-flash"],
     ["qwen/Qwen3.8-27B", "qwen3.8-27b"],
@@ -66,6 +68,22 @@ it("не берёт у Kilo модели с нулевой ценой, кото�
     { id: "stealth/tinsel-alpha", pricing: zero, isFree: true },
     { id: "example/old-entry", pricing: zero },
   ] }, "kilo").map(row => row.providerModelId)).toEqual(["recursive/flint-v1.1:free", "stealth/tinsel-alpha", "example/old-entry"]);
+});
+
+it("читает бесплатные модели BlockRun по billing_mode и считает tools поддержанным, если не заявлено иное", async () => {
+  const { parseBlockrun } = await import("../src/sources/blockrun.js");
+  const rows = parseBlockrun({ data: [
+    { id: "nvidia/nemotron-3.5-bolt", name: "Nemotron 3.5 Bolt (Free)", billing_mode: "free", context_window: 131072, capabilities: { tools: true } },
+    { id: "stepfun/step-5-preview", name: "Step 5 Preview (Free)", billing_mode: "free", context_window: 1048576, capabilities: { tools: null } },
+    { id: "openai/gpt-6.2-astra", name: "GPT-6.2 Astra", billing_mode: "paid", context_window: 1050000, capabilities: { tools: true } },
+    { id: "example/no-tools", billing_mode: "free", context_window: 131072, capabilities: { tools: false } },
+  ] });
+  expect(rows.map(({ providerModelId, supportsTools, contextWindow }) => [providerModelId, supportsTools, contextWindow])).toEqual([
+    ["nvidia/nemotron-3.5-bolt", true, 131072],
+    ["stepfun/step-5-preview", true, 1048576],
+    ["example/no-tools", false, 131072],
+  ]);
+  expect(rows[0]).toMatchObject({ confidence: "structured", source: "blockrun:/api/v1/models", name: "Nemotron 3.5 Bolt (Free)" });
 });
 
 it("читает все страницы публичного каталога Numes и использует совместимый ID", async () => {

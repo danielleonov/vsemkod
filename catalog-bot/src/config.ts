@@ -16,7 +16,7 @@ export const qualityOverrides = new Map<string, { tier: "top" | "good" | "basic"
 ] as const);
 
 export const feedIds = ["hn", "reddit", "github"] as const;
-export const structuredIds = ["openrouter", "kilo", "numes"] as const;
+export const structuredIds = ["openrouter", "kilo", "numes", "blockrun"] as const;
 export const sourceSelectors = [
   ...structuredIds, "opencode-zen", "benchmarks", "free-list", "free-llm", "watchPages", "feeds", "telegram", "freeinference", "trackers", "public-models", ...feedIds, ...Object.keys(publicModelProviders),
   ...watchedPages.map(({ providerId }) => "page:" + providerId),

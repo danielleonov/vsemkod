@@ -11,7 +11,8 @@ const vendors = new Map(Object.entries({
   google: "Google", humansand: "Humans&", inclusionai: "inclusionAI", liquid: "Liquid AI",
   meta: "Meta", "meta-llama": "Meta", minimax: "MiniMax", mistralai: "Mistral AI",
   moonshotai: "Moonshot AI", nvidia: "NVIDIA", openai: "OpenAI", "particle-ai": "Particle AI",
-  qwen: "Alibaba", recursive: "Recursive", reflection: "Reflection AI", xiaomi: "Xiaomi",
+  poolside: "Poolside", qwen: "Alibaba", recursive: "Recursive", reflection: "Reflection AI",
+  stepfun: "StepFun", thinkingmachines: "Thinking Machines", xiaomi: "Xiaomi",
   "z-ai": "Z.ai", zai: "Z.ai", "zai-org": "Z.ai",
 }));
 

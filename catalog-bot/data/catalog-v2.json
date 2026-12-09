@@ -350,7 +350,7 @@
       "supportsTools": false
     }
   ],
-  "generatedAt": "2026-12-09T05:38:36.580Z",
+  "generatedAt": "2026-12-09T18:57:32.545Z",
   "models": [
     {
       "capabilities": [
@@ -1124,6 +1124,18 @@
       "capabilities": [
         "tools"
       ],
+      "contextWindow": 1048576,
+      "description": "Новая бесплатная модель. Мало проверена — может работать нестабильно.",
+      "id": "inkling-2-small",
+      "name": "Inkling 2 Small (Free)",
+      "rank": 211,
+      "tier": "basic",
+      "vendor": "Thinking Machines"
+    },
+    {
+      "capabilities": [
+        "tools"
+      ],
       "contextWindow": 262144,
       "description": "Новая бесплатная модель. Мало проверена — может работать нестабильно.",
       "id": "k2.6-code-preview",
@@ -1164,6 +1176,18 @@
       ],
       "contextWindow": 131072,
       "description": "Новая бесплатная модель. Мало проверена — может работать нестабильно.",
+      "id": "laguna-xs-2.1",
+      "name": "Poolside Laguna XS 2.1 (Free)",
+      "rank": 211,
+      "tier": "basic",
+      "vendor": "Poolside"
+    },
+    {
+      "capabilities": [
+        "tools"
+      ],
+      "contextWindow": 131072,
+      "description": "Новая бесплатная модель. Мало проверена — может работать нестабильно.",
       "id": "lfm-2.5-2.6b",
       "name": "Lfm 2.5 2.6b (free)",
       "rank": 211,
@@ -1184,6 +1208,18 @@
     },
     {
       "capabilities": [
+        "tools"
+      ],
+      "contextWindow": 1048576,
+      "description": "Новая бесплатная модель. Мало проверена — может работать нестабильно.",
+      "id": "minimax-m3.1-flash",
+      "name": "MiniMax M3.1 Flash (Free)",
+      "rank": 211,
+      "tier": "basic",
+      "vendor": "NVIDIA"
+    },
+    {
+      "capabilities": [
         "reasoning",
         "tools",
         "vision"
@@ -1195,6 +1231,18 @@
       "rank": 211,
       "tier": "top",
       "vendor": "Meta"
+    },
+    {
+      "capabilities": [
+        "tools"
+      ],
+      "contextWindow": 131072,
+      "description": "Новая бесплатная модель. Мало проверена — может работать нестабильно.",
+      "id": "nemotron-3.5-bolt",
+      "name": "Nemotron 3.5 Bolt (Free)",
+      "rank": 211,
+      "tier": "basic",
+      "vendor": "NVIDIA"
     },
     {
       "capabilities": [
@@ -1250,13 +1298,13 @@
       "capabilities": [
         "tools"
       ],
-      "contextWindow": 32768,
+      "contextWindow": 1048576,
       "description": "Новая бесплатная модель. Мало проверена — может работать нестабильно.",
       "id": "step-5-preview",
-      "name": "Step 5 Preview",
+      "name": "Step 5 Preview (Free)",
       "rank": 211,
       "tier": "top",
-      "vendor": "Неизвестно"
+      "vendor": "StepFun"
     },
     {
       "capabilities": [
@@ -2693,6 +2741,27 @@
       "supportsTools": true
     },
     {
+      "confidence": "structured",
+      "contextWindow": 1048576,
+      "expiresAt": null,
+      "firstSeen": "2026-12-09T18:57:32.545Z",
+      "free": true,
+      "lastSeen": "2026-12-09T18:57:32.545Z",
+      "lastVerified": null,
+      "limits": {
+        "note": "Бесплатный пул моделей на IP-адрес. Числовой лимит не опубликован."
+      },
+      "modelId": "inkling-2-small",
+      "promo": false,
+      "providerId": "blockrun",
+      "providerModelId": "thinkingmachines/inkling-2-small",
+      "sources": [
+        "blockrun:/api/v1/models"
+      ],
+      "status": "active",
+      "supportsTools": true
+    },
+    {
       "confidence": "page",
       "contextWindow": 524288,
       "expiresAt": null,
@@ -2868,6 +2937,27 @@
         "https://numes.ai/api/public-catalogue/models"
       ],
       "status": "ended",
+      "supportsTools": true
+    },
+    {
+      "confidence": "structured",
+      "contextWindow": 131072,
+      "expiresAt": null,
+      "firstSeen": "2026-12-09T18:57:32.545Z",
+      "free": true,
+      "lastSeen": "2026-12-09T18:57:32.545Z",
+      "lastVerified": null,
+      "limits": {
+        "note": "Бесплатный пул моделей на IP-адрес. Числовой лимит не опубликован."
+      },
+      "modelId": "laguna-xs-2.1",
+      "promo": false,
+      "providerId": "blockrun",
+      "providerModelId": "poolside/laguna-xs-2.1",
+      "sources": [
+        "blockrun:/api/v1/models"
+      ],
+      "status": "active",
       "supportsTools": true
     },
     {
@@ -3069,6 +3159,27 @@
       "confidence": "structured",
       "contextWindow": 1048576,
       "expiresAt": null,
+      "firstSeen": "2026-12-09T18:57:32.545Z",
+      "free": true,
+      "lastSeen": "2026-12-09T18:57:32.545Z",
+      "lastVerified": null,
+      "limits": {
+        "note": "Бесплатный пул моделей на IP-адрес. Числовой лимит не опубликован."
+      },
+      "modelId": "minimax-m3.1-flash",
+      "promo": false,
+      "providerId": "blockrun",
+      "providerModelId": "nvidia/minimax-m3.1-flash",
+      "sources": [
+        "blockrun:/api/v1/models"
+      ],
+      "status": "active",
+      "supportsTools": true
+    },
+    {
+      "confidence": "structured",
+      "contextWindow": 1048576,
+      "expiresAt": null,
       "firstSeen": "2026-12-08T20:50:13.926Z",
       "free": true,
       "lastSeen": "2026-12-09T05:38:36.580Z",
@@ -3151,6 +3262,27 @@
       "providerModelId": "nemotron-3-nano-omni-30b-a3b-reasoning-free",
       "sources": [
         "https://aihubmix.com/v1/models"
+      ],
+      "status": "active",
+      "supportsTools": true
+    },
+    {
+      "confidence": "structured",
+      "contextWindow": 256000,
+      "expiresAt": null,
+      "firstSeen": "2026-12-09T18:57:32.545Z",
+      "free": true,
+      "lastSeen": "2026-12-09T18:57:32.545Z",
+      "lastVerified": null,
+      "limits": {
+        "note": "Бесплатный пул моделей на IP-адрес. Числовой лимит не опубликован."
+      },
+      "modelId": "nemotron-3-nano-omni-30b-a3b-reasoning",
+      "promo": false,
+      "providerId": "blockrun",
+      "providerModelId": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+      "sources": [
+        "blockrun:/api/v1/models"
       ],
       "status": "active",
       "supportsTools": true
@@ -3270,6 +3402,27 @@
     },
     {
       "confidence": "structured",
+      "contextWindow": 1000000,
+      "expiresAt": null,
+      "firstSeen": "2026-12-09T18:57:32.545Z",
+      "free": true,
+      "lastSeen": "2026-12-09T18:57:32.545Z",
+      "lastVerified": null,
+      "limits": {
+        "note": "Бесплатный пул моделей на IP-адрес. Числовой лимит не опубликован."
+      },
+      "modelId": "nemotron-3-ultra",
+      "promo": false,
+      "providerId": "blockrun",
+      "providerModelId": "nvidia/nemotron-3-ultra-550b",
+      "sources": [
+        "blockrun:/api/v1/models"
+      ],
+      "status": "active",
+      "supportsTools": true
+    },
+    {
+      "confidence": "structured",
       "contextWindow": 262144,
       "expiresAt": null,
       "firstSeen": "2026-11-27T13:36:02.639Z",
@@ -3383,6 +3536,27 @@
     },
     {
       "confidence": "structured",
+      "contextWindow": 131072,
+      "expiresAt": null,
+      "firstSeen": "2026-12-09T18:57:32.545Z",
+      "free": true,
+      "lastSeen": "2026-12-09T18:57:32.545Z",
+      "lastVerified": null,
+      "limits": {
+        "note": "Бесплатный пул моделей на IP-адрес. Числовой лимит не опубликован."
+      },
+      "modelId": "nemotron-3.5-bolt",
+      "promo": false,
+      "providerId": "blockrun",
+      "providerModelId": "nvidia/nemotron-3.5-bolt",
+      "sources": [
+        "blockrun:/api/v1/models"
+      ],
+      "status": "active",
+      "supportsTools": true
+    },
+    {
+      "confidence": "structured",
       "contextWindow": 1048576,
       "expiresAt": null,
       "firstSeen": "2026-11-27T13:36:02.639Z",
@@ -3444,6 +3618,27 @@
       "providerModelId": "nvidia/nemotron-3.5-lightning-free:free",
       "sources": [
         "https://api.bazaarlink.ai/v1/models"
+      ],
+      "status": "active",
+      "supportsTools": true
+    },
+    {
+      "confidence": "structured",
+      "contextWindow": 1000000,
+      "expiresAt": null,
+      "firstSeen": "2026-12-09T18:57:32.545Z",
+      "free": true,
+      "lastSeen": "2026-12-09T18:57:32.545Z",
+      "lastVerified": null,
+      "limits": {
+        "note": "Бесплатный пул моделей на IP-адрес. Числовой лимит не опубликован."
+      },
+      "modelId": "nemotron-3.5-lightning",
+      "promo": false,
+      "providerId": "blockrun",
+      "providerModelId": "nvidia/nemotron-3.5-lightning",
+      "sources": [
+        "blockrun:/api/v1/models"
       ],
       "status": "active",
       "supportsTools": true
@@ -3518,6 +3713,27 @@
       "status": "active",
       "supportsTools": true,
       "verifiedAt": "2026-11-27T00:00:00Z"
+    },
+    {
+      "confidence": "structured",
+      "contextWindow": 131072,
+      "expiresAt": null,
+      "firstSeen": "2026-12-09T18:57:32.545Z",
+      "free": true,
+      "lastSeen": "2026-12-09T18:57:32.545Z",
+      "lastVerified": null,
+      "limits": {
+        "note": "Бесплатный пул моделей на IP-адрес. Числовой лимит не опубликован."
+      },
+      "modelId": "nemotron-3.5-super",
+      "promo": false,
+      "providerId": "blockrun",
+      "providerModelId": "nvidia/nemotron-3-super-120b",
+      "sources": [
+        "blockrun:/api/v1/models"
+      ],
+      "status": "active",
+      "supportsTools": true
     },
     {
       "confidence": "structured",
@@ -3722,6 +3938,27 @@
       "status": "unverified",
       "supportsTools": true,
       "verifiedAt": "2026-11-24T00:00:00Z"
+    },
+    {
+      "confidence": "structured",
+      "contextWindow": 1048576,
+      "expiresAt": null,
+      "firstSeen": "2026-12-09T18:57:32.545Z",
+      "free": true,
+      "lastSeen": "2026-12-09T18:57:32.545Z",
+      "lastVerified": null,
+      "limits": {
+        "note": "Бесплатный пул моделей на IP-адрес. Числовой лимит не опубликован."
+      },
+      "modelId": "step-5-preview",
+      "promo": false,
+      "providerId": "blockrun",
+      "providerModelId": "stepfun/step-5-preview",
+      "sources": [
+        "blockrun:/api/v1/models"
+      ],
+      "status": "active",
+      "supportsTools": true
     },
     {
       "confidence": "structured",
@@ -3966,6 +4203,26 @@
       "signupUrl": "https://console.berget.ai/",
       "termsUrl": "https://berget.ai/en/terms",
       "trust": "community"
+    },
+    {
+      "api": "openai",
+      "auth": {
+        "type": "none"
+      },
+      "baseUrl": "https://blockrun.ai/api/v1",
+      "clicksToConnect": 0,
+      "dataPolicy": "Условия бесплатного тарифа могут позволять хосту использовать промпты. Данные не продаются.",
+      "freeLimits": {
+        "note": "Бесплатный пул моделей на IP-адрес. Числовой лимит не опубликован."
+      },
+      "id": "blockrun",
+      "keyPageUrl": null,
+      "keyPattern": null,
+      "loginMethods": [],
+      "name": "BlockRun",
+      "notes": "Без ключа, регистрации и кошелька. Занятая модель заменяется другой бесплатной; поле model в ответе называет ответившую.",
+      "signupUrl": "https://blockrun.ai/free",
+      "termsUrl": "https://blockrun.ai/terms"
     },
     {
       "api": "openai",

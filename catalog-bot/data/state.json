@@ -10570,6 +10570,150 @@
         }
       }
     },
+    "blockrun:nvidia/minimax-m3.1-flash": {
+      "evidence": {
+        "blockrun": {
+          "missedRuns": 0,
+          "observation": {
+            "confidence": "structured",
+            "contextWindow": 1048576,
+            "name": "MiniMax M3.1 Flash (Free)",
+            "providerId": "blockrun",
+            "providerModelId": "nvidia/minimax-m3.1-flash",
+            "source": "blockrun:/api/v1/models",
+            "supportsTools": true
+          }
+        }
+      }
+    },
+    "blockrun:nvidia/nemotron-3-nano-omni-30b-a3b-reasoning": {
+      "evidence": {
+        "blockrun": {
+          "missedRuns": 0,
+          "observation": {
+            "confidence": "structured",
+            "contextWindow": 256000,
+            "name": "Nemotron 3 Nano Omni (Free)",
+            "providerId": "blockrun",
+            "providerModelId": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+            "source": "blockrun:/api/v1/models",
+            "supportsTools": true
+          }
+        }
+      }
+    },
+    "blockrun:nvidia/nemotron-3-super-120b": {
+      "evidence": {
+        "blockrun": {
+          "missedRuns": 0,
+          "observation": {
+            "confidence": "structured",
+            "contextWindow": 131072,
+            "name": "Nemotron 3.5 Super 120B (Free)",
+            "providerId": "blockrun",
+            "providerModelId": "nvidia/nemotron-3-super-120b",
+            "source": "blockrun:/api/v1/models",
+            "supportsTools": true
+          }
+        }
+      }
+    },
+    "blockrun:nvidia/nemotron-3-ultra-550b": {
+      "evidence": {
+        "blockrun": {
+          "missedRuns": 0,
+          "observation": {
+            "confidence": "structured",
+            "contextWindow": 1000000,
+            "name": "Nemotron 3 Ultra 550B (Free)",
+            "providerId": "blockrun",
+            "providerModelId": "nvidia/nemotron-3-ultra-550b",
+            "source": "blockrun:/api/v1/models",
+            "supportsTools": true
+          }
+        }
+      }
+    },
+    "blockrun:nvidia/nemotron-3.5-bolt": {
+      "evidence": {
+        "blockrun": {
+          "missedRuns": 0,
+          "observation": {
+            "confidence": "structured",
+            "contextWindow": 131072,
+            "name": "Nemotron 3.5 Bolt (Free)",
+            "providerId": "blockrun",
+            "providerModelId": "nvidia/nemotron-3.5-bolt",
+            "source": "blockrun:/api/v1/models",
+            "supportsTools": true
+          }
+        }
+      }
+    },
+    "blockrun:nvidia/nemotron-3.5-lightning": {
+      "evidence": {
+        "blockrun": {
+          "missedRuns": 0,
+          "observation": {
+            "confidence": "structured",
+            "contextWindow": 1000000,
+            "name": "Nemotron 3.5 Lightning (Free)",
+            "providerId": "blockrun",
+            "providerModelId": "nvidia/nemotron-3.5-lightning",
+            "source": "blockrun:/api/v1/models",
+            "supportsTools": true
+          }
+        }
+      }
+    },
+    "blockrun:poolside/laguna-xs-2.1": {
+      "evidence": {
+        "blockrun": {
+          "missedRuns": 0,
+          "observation": {
+            "confidence": "structured",
+            "contextWindow": 131072,
+            "name": "Poolside Laguna XS 2.1 (Free)",
+            "providerId": "blockrun",
+            "providerModelId": "poolside/laguna-xs-2.1",
+            "source": "blockrun:/api/v1/models",
+            "supportsTools": true
+          }
+        }
+      }
+    },
+    "blockrun:stepfun/step-5-preview": {
+      "evidence": {
+        "blockrun": {
+          "missedRuns": 0,
+          "observation": {
+            "confidence": "structured",
+            "contextWindow": 1048576,
+            "name": "Step 5 Preview (Free)",
+            "providerId": "blockrun",
+            "providerModelId": "stepfun/step-5-preview",
+            "source": "blockrun:/api/v1/models",
+            "supportsTools": true
+          }
+        }
+      }
+    },
+    "blockrun:thinkingmachines/inkling-2-small": {
+      "evidence": {
+        "blockrun": {
+          "missedRuns": 0,
+          "observation": {
+            "confidence": "structured",
+            "contextWindow": 1048576,
+            "name": "Inkling 2 Small (Free)",
+            "providerId": "blockrun",
+            "providerModelId": "thinkingmachines/inkling-2-small",
+            "source": "blockrun:/api/v1/models",
+            "supportsTools": true
+          }
+        }
+      }
+    },
     "cheapllm:deepseek-v4.1-flash-1017": {
       "evidence": {
         "cheapllm": {

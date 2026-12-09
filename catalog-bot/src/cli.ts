@@ -18,6 +18,7 @@ import type { SourceResult } from "./sources/common.js";
 import { fetchFeed, processFeed } from "./sources/feeds.js";
 import { fetchFreeListProviders, shouldCheckFreeList } from "./sources/freeList.js";
 import { fetchFreeLlm, freeLlmModelMatcher, matchFreeLlm, shouldCheckFreeLlm } from "./sources/freeLlm.js";
+import { fetchBlockrun } from "./sources/blockrun.js";
 import { fetchKilo } from "./sources/kilo.js";
 import { fetchNumes } from "./sources/numes.js";
 import { fetchOpenCodeZen } from "./sources/opencodeZen.js";
@@ -58,7 +59,7 @@ async function update(args: string[]): Promise<void> {
   const errors: string[] = [];
   const failure = (id: string, error: unknown) => errors.push(id + " — " + describeError(error));
 
-  const structured = { openrouter: fetchOpenRouter, kilo: fetchKilo, numes: () => fetchNumes(config.numesKey) };
+  const structured = { openrouter: fetchOpenRouter, kilo: fetchKilo, numes: () => fetchNumes(config.numesKey), blockrun: fetchBlockrun };
   const structuredJobs = structuredIds.filter((id) => !only || only === id)
     .map((id) => ({ id, load: structured[id] }));
   const pages = watchedPages.filter(({ providerId }) =>

@@ -1,5 +1,68 @@
 [
   {
+    "date": "2026-12-09T18:57:32.545Z",
+    "modelId": "inkling-2-small",
+    "providerModelId": "thinkingmachines/inkling-2-small",
+    "text": "Новая модель: Inkling 2 Small (Free) бесплатно у BlockRun",
+    "type": "offer_added"
+  },
+  {
+    "date": "2026-12-09T18:57:32.545Z",
+    "modelId": "laguna-xs-2.1",
+    "providerModelId": "poolside/laguna-xs-2.1",
+    "text": "Новая модель: Poolside Laguna XS 2.1 (Free) бесплатно у BlockRun",
+    "type": "offer_added"
+  },
+  {
+    "date": "2026-12-09T18:57:32.545Z",
+    "modelId": "minimax-m3.1-flash",
+    "providerModelId": "nvidia/minimax-m3.1-flash",
+    "text": "Новая модель: MiniMax M3.1 Flash (Free) бесплатно у BlockRun",
+    "type": "offer_added"
+  },
+  {
+    "date": "2026-12-09T18:57:32.545Z",
+    "modelId": "nemotron-3-nano-omni-30b-a3b-reasoning",
+    "providerModelId": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+    "text": "Nemotron 3 Nano Omni теперь бесплатно у BlockRun",
+    "type": "offer_added"
+  },
+  {
+    "date": "2026-12-09T18:57:32.545Z",
+    "modelId": "nemotron-3-ultra",
+    "providerModelId": "nvidia/nemotron-3-ultra-550b",
+    "text": "Nemotron 3 Ultra теперь бесплатно у BlockRun",
+    "type": "offer_added"
+  },
+  {
+    "date": "2026-12-09T18:57:32.545Z",
+    "modelId": "nemotron-3.5-bolt",
+    "providerModelId": "nvidia/nemotron-3.5-bolt",
+    "text": "Новая модель: Nemotron 3.5 Bolt (Free) бесплатно у BlockRun",
+    "type": "offer_added"
+  },
+  {
+    "date": "2026-12-09T18:57:32.545Z",
+    "modelId": "nemotron-3.5-lightning",
+    "providerModelId": "nvidia/nemotron-3.5-lightning",
+    "text": "Nemotron 3.5 Lightning теперь бесплатно у BlockRun",
+    "type": "offer_added"
+  },
+  {
+    "date": "2026-12-09T18:57:32.545Z",
+    "modelId": "nemotron-3.5-super",
+    "providerModelId": "nvidia/nemotron-3-super-120b",
+    "text": "Nemotron 3.5 Super теперь бесплатно у BlockRun",
+    "type": "offer_added"
+  },
+  {
+    "date": "2026-12-09T18:57:32.545Z",
+    "modelId": "step-5-preview",
+    "providerModelId": "stepfun/step-5-preview",
+    "text": "Новая модель: Step 5 Preview (Free) бесплатно у BlockRun",
+    "type": "offer_added"
+  },
+  {
     "date": "2026-12-09T05:38:36.580Z",
     "modelId": "muse-ember-1.1",
     "text": "Уровень Meta: Muse Ember 1.1 (free) изменился на top",
@@ -1479,78 +1542,6 @@
     "providerId": "kilo",
     "providerModelId": "baidu/ernie-5.5-flash-preview:free",
     "text": "Проверяем сведения о бесплатной модели baidu/ernie-5.5-flash-preview:free у Kilo Gateway",
-    "type": "candidate_added"
-  },
-  {
-    "date": "2026-11-24T14:58:16.109Z",
-    "modelId": "ernie-5.5-flash-preview",
-    "providerId": "openrouter",
-    "providerModelId": "baidu/ernie-5.5-flash-preview:free",
-    "text": "Проверяем сведения о бесплатной модели baidu/ernie-5.5-flash-preview:free у OpenRouter",
-    "type": "candidate_added"
-  },
-  {
-    "date": "2026-11-24T14:58:16.109Z",
-    "modelId": "flint-v1.0",
-    "providerId": "kilo",
-    "providerModelId": "recursive/flint-v1.0",
-    "text": "Проверяем сведения о бесплатной модели recursive/flint-v1.0 у Kilo Gateway",
-    "type": "candidate_added"
-  },
-  {
-    "date": "2026-11-24T14:58:16.109Z",
-    "modelId": "flint-v1.0",
-    "providerId": "kilo",
-    "providerModelId": "recursive/flint-v1.0:free",
-    "text": "Проверяем сведения о бесплатной модели recursive/flint-v1.0:free у Kilo Gateway",
-    "type": "candidate_added"
-  },
-  {
-    "date": "2026-11-24T14:58:16.109Z",
-    "modelId": "flint-v1.0",
-    "providerId": "openrouter",
-    "providerModelId": "recursive/flint-v1.0:free",
-    "text": "Проверяем сведения о бесплатной модели recursive/flint-v1.0:free у OpenRouter",
-    "type": "candidate_added"
-  },
-  {
-    "date": "2026-11-24T14:58:16.109Z",
-    "modelId": "gemma-4-26b-a4b-it",
-    "providerId": "openrouter",
-    "providerModelId": "google/gemma-4-26b-a4b-it:free",
-    "text": "Проверяем сведения о бесплатной модели google/gemma-4-26b-a4b-it:free у OpenRouter",
-    "type": "candidate_added"
-  },
-  {
-    "date": "2026-11-24T14:58:16.109Z",
-    "modelId": "gemma-4-31b-it",
-    "providerId": "openrouter",
-    "providerModelId": "google/gemma-4-31b-it:free",
-    "text": "Проверяем сведения о бесплатной модели google/gemma-4-31b-it:free у OpenRouter",
-    "type": "candidate_added"
-  },
-  {
-    "date": "2026-11-24T14:58:16.109Z",
-    "modelId": "glm-5.3-flash-uncensored-fp8",
-    "providerId": "numes",
-    "providerModelId": "dealignai/glm-5.3-flash-uncensored-fp8:free",
-    "text": "Проверяем сведения о бесплатной модели dealignai/glm-5.3-flash-uncensored-fp8:free у Numes",
-    "type": "candidate_added"
-  },
-  {
-    "date": "2026-11-24T14:58:16.109Z",
-    "modelId": "glm-5.3-uncensored-fp8",
-    "providerId": "numes",
-    "providerModelId": "dealignai/glm-5.3-uncensored-fp8:free",
-    "text": "Проверяем сведения о бесплатной модели dealignai/glm-5.3-uncensored-fp8:free у Numes",
-    "type": "candidate_added"
-  },
-  {
-    "date": "2026-11-24T14:58:16.109Z",
-    "modelId": "glyph-cluster",
-    "providerId": "kilo",
-    "providerModelId": "stealth/glyph-cluster",
-    "text": "Проверяем сведения о бесплатной модели stealth/glyph-cluster у Kilo Gateway",
     "type": "candidate_added"
   }
 ]
