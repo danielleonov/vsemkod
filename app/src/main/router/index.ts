@@ -17,7 +17,7 @@ import { estimateTokens, LOCAL_FIRST_TOKEN_MS, LOCAL_HEARTBEAT_MS, LOCAL_PROGRES
 import { parseKeyCredits } from "./quotas";
 import { describeRejection } from "./rejection";
 import { readReplyUsage } from "./reply-usage";
-import { CompletionStream, errorPrefix, providerNotice, replyText, responseChunks, sseFrames, writeChunk } from "./response-stream";
+import { CompletionStream, errorPrefix, providerNotice, replyModel, replyText, responseChunks, sseFrames, writeChunk } from "./response-stream";
 import { ProviderSlots } from "./slots";
 
 type Route = Omit<Extract<ChatEvent, { type: "route" }>, "type">;
@@ -30,7 +30,7 @@ type Candidate = {
   limits?: Limits;
   needsKey: boolean;
 };
-type Started = (response: Response, averageMs: number) => void;
+type Started = (response: Response, averageMs: number, answeredModel?: string) => void;
 
 interface RouterOptions {
   catalog: () => Catalog;
@@ -418,14 +418,21 @@ export class Router {
                 paused.set(id, candidate);
                 continue;
               }
-              const markStarted: Started = (response, averageMs) => {
+              const markStarted: Started = (response, averageMs, answeredModel) => {
                 const previous = current ?? (body.model === "auto" && sessionId ? this.lastRoutes.get(sessionId) ?? first : first);
                 const fallback = previous && (previous.modelId !== modelId || previous.provider.id !== provider.id);
+                // Источник может подменить занятую модель другой бесплатной (BlockRun): в ответе приезжает её ID.
+                // Подмена — когда ответившая модель есть в каталоге у этого же источника и отличается от запрошенной;
+                // обычный алиас источника (pollinations называет openai-fast иначе) подменой не считается.
+                const answered = answeredModel && answeredModel !== upstreamId
+                  ? catalog.offers.find(offer => offer.providerId === provider.id && offer.providerModelId === answeredModel)?.modelId
+                  : undefined;
+                const substituted = answered && answered !== modelId ? answered : undefined;
                 // Заголовки уже могли уйти раньше: пока локальная модель читает запрос, роутер подтверждает движку связь.
                 if (!continuation && !res.headersSent) {
                   res.writeHead(response.status, {
                     "content-type": response.headers.get("content-type") ?? (body.stream === true ? "text/event-stream" : "application/json"),
-                    "cache-control": "no-store", "x-vsemkod-model": modelId,
+                    "cache-control": "no-store", "x-vsemkod-model": substituted ?? modelId,
                     ...(fallback && previous.modelId !== modelId ? { "x-vsemkod-fallback-from": previous.modelId } : {})
                   });
                 } else {
@@ -437,10 +444,10 @@ export class Router {
                   this.sticky.set(sessionId + "/" + modelId, provider.id);
                   this.lastRoutes.set(sessionId, candidate);
                   this.options.onRoute?.({
-                    sessionId, modelId, providerId: provider.id, averageMs,
-                    previousModelId: fallback || continuation ? previous?.modelId : undefined,
-                    previousProviderId: fallback || continuation ? previous?.provider.id : undefined,
-                    reason: continuation ? "unavailable" : fallback ? limited.has(routeKey(previous)) ? "quota" : "unavailable" : undefined,
+                    sessionId, modelId: substituted ?? modelId, providerId: provider.id, averageMs,
+                    previousModelId: substituted ? modelId : fallback || continuation ? previous?.modelId : undefined,
+                    previousProviderId: substituted ? provider.id : fallback || continuation ? previous?.provider.id : undefined,
+                    reason: substituted ? "substituted" : continuation ? "unavailable" : fallback ? limited.has(routeKey(previous)) ? "quota" : "unavailable" : undefined,
                     midStream: continuation || undefined
                   });
                 }
@@ -543,6 +550,8 @@ export class Router {
     observe: (isStream: boolean, chunk: Uint8Array) => void, nextStream: () => void, continuation: boolean, personal: boolean,
     failure: Failure, turn: { activity: () => void; sessionId?: string }) {
     const { provider, modelId, upstreamId, needsKey, limits } = candidate;
+    // Поле model читаем на каждую попытку: ответ предыдущей попытки не должен протечь в отчёт об этой.
+    stream.model = undefined;
     const health = this.options.health;
     const currentKey = () => slot.isCurrent() && (!needsKey || this.options.key(provider.id) === key);
     health.request(provider.id, upstreamId);
@@ -700,7 +709,7 @@ export class Router {
             if (verdict === "maybe" && !stream.finished && !stream.done) { held.push(output); continue; }
           }
           if (!opened) {
-            markStarted(response, averageMs);
+            markStarted(response, averageMs, stream.model);
             if (continuation) nextStream();
             if (restart) {
               const delta = { reasoning_content: "\n\n— Источник оборвал ответ, продолжаю через " + provider.name + " —\n\n" };
@@ -725,7 +734,7 @@ export class Router {
         const result = Buffer.concat(buffers);
         if (providerNotice(replyText(result)) === "notice") return notice();
         observe(false, result);
-        markStarted(response, averageMs);
+        markStarted(response, averageMs, replyModel(result));
         if (!res.write(result)) await once(res, "drain", { signal });
       }
       if (currentKey()) health.success(provider.id, upstreamId);

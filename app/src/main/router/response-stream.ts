@@ -21,15 +21,18 @@ export class CompletionStream {
   tools = false;
   finished = false;
   done = false;
+  /** Модель, названная источником в поле model; занятую модель подменяют другой бесплатной. */
+  model?: string;
 
   event(frame: string, continuation: boolean) {
     const data = frame.split(/\r?\n/).filter(line => line.startsWith("data:"))
       .map(line => line.slice(5).trimStart()).join("\n").trim();
     if (data === "[DONE]") this.done = true;
     if (!data || this.done) return frame;
-    let event: { choices?: Choice[]; error?: unknown };
+    let event: { choices?: Choice[]; error?: unknown; model?: unknown };
     try { event = JSON.parse(data); }
     catch { return frame; }
+    if (typeof event.model === "string") this.model = event.model;
     if (event?.error) {
       const error = event.error as { message?: unknown } | string;
       const message = typeof error === "string" ? error : typeof error?.message === "string" ? error.message : "";
@@ -127,4 +130,12 @@ export function replyText(body: Uint8Array) {
     const content = JSON.parse(new TextDecoder().decode(body))?.choices?.[0]?.message?.content;
     return typeof content === "string" ? content : "";
   } catch { return ""; }
+}
+
+/** Модель, ответившая на запрос; в JSON без потока она приезжает в поле model. */
+export function replyModel(body: Uint8Array): string | undefined {
+  try {
+    const model = JSON.parse(new TextDecoder().decode(body))?.model;
+    return typeof model === "string" ? model : undefined;
+  } catch { return undefined; }
 }

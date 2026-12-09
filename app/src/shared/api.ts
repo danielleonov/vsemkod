@@ -55,7 +55,7 @@ export type ChatEvent =
   | { type: "reply-cache"; sessionId: string; cachePercent?: number }
   | { type: "route-exhausted"; sessionId: string; modelId: string; providerId: KeyId }
   | { type: "route"; sessionId: string; modelId: string; previousModelId?: string; previousProviderId?: KeyId;
-    providerId: KeyId; averageMs: number; reason?: "quota" | "unavailable"; midStream?: boolean }
+    providerId: KeyId; averageMs: number; reason?: "quota" | "unavailable" | "substituted"; midStream?: boolean }
   /** Все бесплатные источники на паузе: роутер ждёт до until (мс) и сам повторит. null — ожидание закончилось. */
   | { type: "route-wait"; sessionId: string; until: number | null }
   /**

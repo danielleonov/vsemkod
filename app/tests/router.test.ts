@@ -23,6 +23,11 @@ const provider = (id: Provider["id"], baseUrl: string, anonymous = true): Provid
 const offer = (modelId: string, providerId: Provider["id"], patch: Partial<Offer> = {}): Offer => ({
   ...template, modelId, providerId, providerModelId: providerId + "-" + modelId, ...patch
 });
+// BlockRun ещё нет в собранном каталоге (офлайн-бандл), поэтому в тестах его провайдер собирается вручную.
+const blockrunProvider = (baseUrl: string): Provider => ({
+  ...sample.providers.find(provider => provider.id === "pollinations")!,
+  id: "blockrun", name: "BlockRun", baseUrl, auth: { type: "none" }, clicksToConnect: 0
+});
 const text = (res: ServerResponse, message = "ok") => {
   res.setHeader("Content-Type", "application/json");
   res.end(JSON.stringify({ message }));
@@ -714,5 +719,65 @@ describe("Router", () => {
     expect(ampersand.status).toBe(200);
     expect(kilo.calls[0].auth).toBeUndefined();
     expect(kilo.calls[0].body.model).toBe("humansand/ampersand-v0.1");
+  });
+
+  // BlockRun в keyless-пуле: без ключа и регистрации, занятая модель заменяется другой бесплатной,
+  // а поле model в ответе называет ответившую. Роутер честно репортит её — заголовком и route-событием.
+  it("fails over to the blockrun keyless source when kilo is rate-limited", async () => {
+    const kilo = await upstream(res => res.writeHead(429).end("Too many requests"));
+    const blockrun = await upstream();
+    const { send } = await fixture([provider("kilo", kilo.url), blockrunProvider(blockrun.url)],
+      [offer("first", "kilo"), offer("first", "blockrun")]);
+    const reply = await send("first");
+    expect(reply.status).toBe(200);
+    expect(kilo.calls).toHaveLength(1);
+    expect(blockrun.calls).toHaveLength(1);
+    expect(blockrun.calls[0].auth).toBeUndefined();
+    expect(blockrun.calls[0].body.model).toBe("blockrun-first");
+    expect(reply.headers.get("x-vsemkod-model")).toBe("first");
+  });
+
+  it("reports the model that answered when the source substitutes a busy model", async () => {
+    const blockrun = await upstream(res => {
+      res.setHeader("Content-Type", "application/json");
+      res.end(JSON.stringify({ model: "blockrun-second", choices: [{ message: { content: "ok" } }] }));
+    });
+    const routes: unknown[] = [];
+    const { send } = await fixture([blockrunProvider(blockrun.url)],
+      [offer("first", "blockrun"), offer("second", "blockrun")], { onRoute: event => routes.push(event) });
+    const reply = await send("first");
+    expect(reply.status).toBe(200);
+    expect(reply.headers.get("x-vsemkod-model")).toBe("second");
+    expect(routes[0]).toMatchObject({ modelId: "second", previousModelId: "first", previousProviderId: "blockrun",
+      providerId: "blockrun", reason: "substituted", averageMs: expect.any(Number) });
+  });
+
+  it("reports the substituted model in a streamed reply", async () => {
+    const payload = 'data: {"model":"blockrun-second","choices":[{"delta":{"content":"ok"}}]}\n\ndata: [DONE]\n\n';
+    const blockrun = await upstream(res => res.writeHead(200, { "content-type": "text/event-stream" }).end(payload));
+    const routes: unknown[] = [];
+    const { send } = await fixture([blockrunProvider(blockrun.url)],
+      [offer("first", "blockrun"), offer("second", "blockrun")], { onRoute: event => routes.push(event) });
+    const reply = await send("first", { stream: true });
+    expect(reply.status).toBe(200);
+    expect(reply.headers.get("x-vsemkod-model")).toBe("second");
+    expect(routes[0]).toMatchObject({ modelId: "second", previousModelId: "first", reason: "substituted" });
+  });
+
+  // Свой алиас источника — не подмена: pollinations называет openai-fast иначе (gpt-oss-20b),
+  // но в каталоге такой модели у pollinations нет, и репортить её нечем.
+  it("does not treat a source's own model alias as a substitution", async () => {
+    const pollinations = await upstream(res => {
+      res.setHeader("Content-Type", "application/json");
+      res.end(JSON.stringify({ model: "gpt-oss-20b", choices: [{ message: { content: "ok" } }] }));
+    });
+    const routes: unknown[] = [];
+    const { send } = await fixture([provider("pollinations", pollinations.url)], [offer("first", "pollinations")],
+      { onRoute: event => routes.push(event) });
+    const reply = await send("first");
+    expect(reply.status).toBe(200);
+    expect(reply.headers.get("x-vsemkod-model")).toBe("first");
+    expect(routes[0]).toMatchObject({ modelId: "first" });
+    expect((routes[0] as { reason?: string }).reason).toBeUndefined();
   });
 });

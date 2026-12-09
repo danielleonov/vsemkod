@@ -286,7 +286,7 @@ function App() {
         notify({ text: event.midStream
           ? (sameModel ? prior + " оборвал ответ — продолжаю через " + next : prior + " оборвала ответ — продолжает " + next)
           : sameModel ? "Переключился на " + next + (event.reason === "quota" ? ": у " + prior + " кончилась квота" : ": " + prior + " не отвечает")
-          : "Отвечает " + next + (event.reason === "quota" ? ": у " + prior + " кончилась квота" : ": " + prior + " сейчас недоступна") });
+          : "Отвечает " + next + (event.reason === "quota" ? ": у " + prior + " кончилась квота" : event.reason === "substituted" ? ": " + prior + " сейчас занята" : ": " + prior + " сейчас недоступна") });
       }
       setCatalog(state => state && { ...state,
         latencies: [...(state.latencies ?? []).filter(item => item.modelId !== event.modelId || item.providerId !== event.providerId),
