@@ -6,7 +6,7 @@ import { tmpdir } from "node:os";
 import { fileURLToPath } from "node:url";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import bundled from "../resources/catalog.json";
-import { catalogSchema, type Catalog, type Offer, type Provider } from "../src/shared/catalog-schema";
+import { catalogSchema, type Catalog, type Model, type Offer, type Provider } from "../src/shared/catalog-schema";
 import { FREE_FIRST_BYTE_MS, Router } from "../src/main/router";
 import { ProviderHealth } from "../src/main/router/health";
 import { providerNotice } from "../src/main/router/response-stream";
@@ -56,7 +56,7 @@ async function upstream(handler: (res: ServerResponse, call: Call) => void = res
 
 async function fixture(
   providers: Provider[], offers: Offer[], options: Partial<ConstructorParameters<typeof Router>[0]> = {},
-  models = [model("first", "top", 10), model("second", "top", 20), model("third", "good", 1), model("basic", "basic", 0)]
+  models: Model[] = [model("first", "top", 10), model("second", "top", 20), model("third", "good", 1), model("basic", "basic", 0)]
 ) {
   const catalog: Catalog = { ...sample, providers, offers, models, candidates: [] };
   const router = new Router({ catalog: () => catalog, key: () => undefined, health: new ProviderHealth(), waitBudgetMs: 0, ...options });
@@ -665,5 +665,54 @@ describe("Router", () => {
       { onReplyCache: (id, cache) => readings.push([id, cache]) });
     expect(await (await send("first", { stream: true }, "session-f")).text()).toBe(payload);
     expect(readings).toEqual([["session-f", 87]]);
+  });
+
+  // Единый бесплатный keyless-пул: kilo + pollinations. Оба источника без ключа и без регистрации:
+  // вызов уходит без Authorization-заголовка, даже если в хранилище есть ключ, а отказ одного
+  // источника не закрывает модель — роутер уходит на следующий keyless источник.
+  it("routes the keyless pool without any key and sends no Authorization header", async () => {
+    const kilo = await upstream();
+    const pollinations = await upstream();
+    const { send } = await fixture([provider("kilo", kilo.url), provider("pollinations", pollinations.url)],
+      [offer("first", "kilo"), offer("first", "pollinations")]);
+    const reply = await send("first");
+    expect(reply.status).toBe(200);
+    expect(kilo.calls).toHaveLength(1);
+    expect(kilo.calls[0].path).toBe("/v1/chat/completions");
+    expect(kilo.calls[0].auth).toBeUndefined();
+    expect(kilo.calls[0].body.model).toBe("kilo-first");
+    expect(pollinations.calls).toHaveLength(0);
+  });
+
+  it("fails over between keyless sources when the first is rate-limited", async () => {
+    const kilo = await upstream(res => res.writeHead(429).end("Too many requests"));
+    const pollinations = await upstream();
+    const { send } = await fixture([provider("kilo", kilo.url), provider("pollinations", pollinations.url)],
+      [offer("first", "kilo"), offer("first", "pollinations")], { key: () => "stored-key" });
+    const reply = await send("first");
+    expect(reply.status).toBe(200);
+    expect(reply.headers.get("x-vsemkod-model")).toBe("first");
+    expect(kilo.calls).toHaveLength(1);
+    expect(pollinations.calls).toHaveLength(1);
+    // Ключ в хранилище есть, но оба источника keyless — ни один вызов не получил Authorization.
+    expect(kilo.calls[0].auth).toBeUndefined();
+    expect(pollinations.calls[0].auth).toBeUndefined();
+    expect(pollinations.calls[0].body.model).toBe("pollinations-first");
+  });
+
+  it("ships a working keyless pool in the bundled catalog", async () => {
+    const kilo = await upstream();
+    const pollinations = await upstream();
+    const providers = sample.providers.map(entry => entry.id === "kilo" ? { ...entry, baseUrl: kilo.url }
+      : entry.id === "pollinations" ? { ...entry, baseUrl: pollinations.url } : entry);
+    const { send } = await fixture(providers, sample.offers, {}, sample.models);
+    const fast = await send("openai-fast");
+    expect(fast.status).toBe(200);
+    expect(pollinations.calls[0].auth).toBeUndefined();
+    expect(pollinations.calls[0].body.model).toBe("openai-fast");
+    const ampersand = await send("ampersand-v0.1");
+    expect(ampersand.status).toBe(200);
+    expect(kilo.calls[0].auth).toBeUndefined();
+    expect(kilo.calls[0].body.model).toBe("humansand/ampersand-v0.1");
   });
 });

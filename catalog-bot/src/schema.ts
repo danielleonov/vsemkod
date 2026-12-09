@@ -1,6 +1,7 @@
 import { z } from "zod";
 
-export const legacyProviderIds = ["openrouter", "kilo", "numes", "runcrate", "zai", "modelscope", "groq"] as const;
+// pollinations — keyless-источник в offline-каталоге: единый бесплатный пул вместе с kilo.
+export const legacyProviderIds = ["openrouter", "kilo", "numes", "runcrate", "zai", "modelscope", "groq", "pollinations"] as const;
 export const providerIdSchema = z.string().regex(/^[a-z0-9][a-z0-9-]{1,40}$/);
 export const tierSchema = z.enum(["top", "good", "new", "basic"]);
 export const confidenceSchema = z.enum(["structured", "page", "news"]);
