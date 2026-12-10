@@ -1,5 +1,47 @@
 [
   {
+    "date": "2026-12-10T09:29:44.023Z",
+    "modelId": "inkling-2-small",
+    "text": "Уровень Inkling 2 Small (Free) изменился на top",
+    "type": "model_tier_changed"
+  },
+  {
+    "date": "2026-12-10T09:29:44.023Z",
+    "modelId": "minimax-m3.1-flash",
+    "text": "Уровень MiniMax M3.1 Flash (Free) изменился на top",
+    "type": "model_tier_changed"
+  },
+  {
+    "date": "2026-12-10T09:29:44.023Z",
+    "modelId": "muse-ember-1.1",
+    "providerModelId": "muse-ember-1.1-free",
+    "text": "Новая модель: Muse Ember 1.1 (free) бесплатно у AIHubMix",
+    "type": "offer_added"
+  },
+  {
+    "date": "2026-12-10T09:29:44.023Z",
+    "modelId": "deepseek-v4.1-flash",
+    "providerModelId": "deepseek-v4.1-flash-1017",
+    "text": "Условия раздачи DeepSeek V4.1 Flash у CheapLLM изменились",
+    "type": "offer_changed"
+  },
+  {
+    "date": "2026-12-10T09:29:44.023Z",
+    "modelId": "tinsel-alpha",
+    "providerId": "kilo",
+    "providerModelId": "stealth/tinsel-alpha",
+    "text": "Раздача Tinsel Alpha у Kilo Gateway закончилась",
+    "type": "offer_ended"
+  },
+  {
+    "date": "2026-12-10T09:29:44.023Z",
+    "modelId": "tinsel-alpha",
+    "providerId": "openrouter",
+    "providerModelId": "stealth/tinsel-alpha",
+    "text": "Раздача Tinsel Alpha у OpenRouter закончилась",
+    "type": "offer_ended"
+  },
+  {
     "date": "2026-12-09T18:57:32.545Z",
     "modelId": "inkling-2-small",
     "providerModelId": "thinkingmachines/inkling-2-small",
@@ -1495,53 +1537,5 @@
     "providerModelId": "Qwen/Qwen3.8-Flash",
     "text": "Qwen3.8 Flash теперь бесплатно у Runcrate",
     "type": "offer_added"
-  },
-  {
-    "date": "2026-11-24T14:58:16.109Z",
-    "modelId": "ampersand-v0.1",
-    "providerId": "kilo",
-    "providerModelId": "humansand/ampersand-v0.1",
-    "text": "Проверяем сведения о бесплатной модели humansand/ampersand-v0.1 у Kilo Gateway",
-    "type": "candidate_added"
-  },
-  {
-    "date": "2026-11-24T14:58:16.109Z",
-    "modelId": "beam-free",
-    "providerId": "kilo",
-    "providerModelId": "reflection/beam-free",
-    "text": "Проверяем сведения о бесплатной модели reflection/beam-free у Kilo Gateway",
-    "type": "candidate_added"
-  },
-  {
-    "date": "2026-11-24T14:58:16.109Z",
-    "modelId": "deepseek-v4.1-flash-uncensored-fp8",
-    "providerId": "numes",
-    "providerModelId": "dealignai/deepseek-v4.1-flash-uncensored-fp8:free",
-    "text": "Проверяем сведения о бесплатной модели dealignai/deepseek-v4.1-flash-uncensored-fp8:free у Numes",
-    "type": "candidate_added"
-  },
-  {
-    "date": "2026-11-24T14:58:16.109Z",
-    "modelId": "dots-3-note-preview",
-    "providerId": "kilo",
-    "providerModelId": "dots-studio/dots-3-note-preview:free",
-    "text": "Проверяем сведения о бесплатной модели dots-studio/dots-3-note-preview:free у Kilo Gateway",
-    "type": "candidate_added"
-  },
-  {
-    "date": "2026-11-24T14:58:16.109Z",
-    "modelId": "dots-3-note-preview",
-    "providerId": "openrouter",
-    "providerModelId": "dots-studio/dots-3-note-preview:free",
-    "text": "Проверяем сведения о бесплатной модели dots-studio/dots-3-note-preview:free у OpenRouter",
-    "type": "candidate_added"
-  },
-  {
-    "date": "2026-11-24T14:58:16.109Z",
-    "modelId": "ernie-5.5-flash-preview",
-    "providerId": "kilo",
-    "providerModelId": "baidu/ernie-5.5-flash-preview:free",
-    "text": "Проверяем сведения о бесплатной модели baidu/ernie-5.5-flash-preview:free у Kilo Gateway",
-    "type": "candidate_added"
   }
 ]
