@@ -1,5 +1,110 @@
 [
   {
+    "date": "2026-12-11T02:52:52.751Z",
+    "modelId": "deepseek-v4-flash",
+    "providerModelId": "deepseek-ai/DeepSeek-V4-Flash-0731",
+    "text": "Раздача DeepSeek V4 Flash у Dahl Inference требует перепроверки",
+    "type": "offer_changed"
+  },
+  {
+    "date": "2026-12-11T02:52:52.751Z",
+    "modelId": "deepseek-v4-flash",
+    "providerModelId": "deepseek-ai/DeepSeek-V4-Flash-0731",
+    "text": "Раздача DeepSeek V4 Flash у GonkaRouter требует перепроверки",
+    "type": "offer_changed"
+  },
+  {
+    "date": "2026-12-11T02:52:52.751Z",
+    "modelId": "gemma-4-31b-it",
+    "providerModelId": "google/gemma-4-31b-it",
+    "text": "Раздача Gemma 4 31B у Requesty требует перепроверки",
+    "type": "offer_changed"
+  },
+  {
+    "date": "2026-12-11T02:52:52.751Z",
+    "modelId": "glm-5.3-flash",
+    "providerModelId": "zai-org/GLM-5.3-Flash",
+    "text": "Раздача GLM 5.3 Flash у Berget AI требует перепроверки",
+    "type": "offer_changed"
+  },
+  {
+    "date": "2026-12-11T02:52:52.751Z",
+    "modelId": "glm-5.3-flash",
+    "providerModelId": "zai-org/GLM-5.3-Flash",
+    "text": "Раздача GLM 5.3 Flash у GonkaRouter требует перепроверки",
+    "type": "offer_changed"
+  },
+  {
+    "date": "2026-12-11T02:52:52.751Z",
+    "modelId": "jais-3",
+    "providerModelId": "IFM/Jais-3-MoVA-36B-A4B",
+    "text": "Раздача Jais 3 MoVA у IFM требует перепроверки",
+    "type": "offer_changed"
+  },
+  {
+    "date": "2026-12-11T02:52:52.751Z",
+    "modelId": "k2-horizon",
+    "providerModelId": "IFM/K2-Horizon-375B-A23B",
+    "text": "Раздача K2 Horizon 375B у IFM требует перепроверки",
+    "type": "offer_changed"
+  },
+  {
+    "date": "2026-12-11T02:52:52.751Z",
+    "modelId": "kimi-k3.1-pro",
+    "providerModelId": "moonshotai/Kimi-K3.1-Pro",
+    "text": "Раздача Kimi K3.1 Pro у Berget AI требует перепроверки",
+    "type": "offer_changed"
+  },
+  {
+    "date": "2026-12-11T02:52:52.751Z",
+    "modelId": "mimo-v2.5",
+    "providerModelId": "mimo-v2.5:free",
+    "text": "Раздача MiMo V2.5 у WusRouter требует перепроверки",
+    "type": "offer_changed"
+  },
+  {
+    "date": "2026-12-11T02:52:52.751Z",
+    "modelId": "minimax-m2.7",
+    "providerModelId": "MiniMaxAI/MiniMax-M2.7",
+    "text": "Раздача MiniMax M2.7 у Dahl Inference требует перепроверки",
+    "type": "offer_changed"
+  },
+  {
+    "date": "2026-12-11T02:52:52.751Z",
+    "modelId": "minimax-m2.7",
+    "providerModelId": "MiniMaxAI/MiniMax-M2.7",
+    "text": "Раздача MiniMax M2.7 у GonkaRouter требует перепроверки",
+    "type": "offer_changed"
+  },
+  {
+    "date": "2026-12-11T02:52:52.751Z",
+    "modelId": "muse-glimmer-30b",
+    "providerModelId": "nvidia/muse-glimmer-30b",
+    "text": "Раздача Muse Glimmer 30B у Requesty требует перепроверки",
+    "type": "offer_changed"
+  },
+  {
+    "date": "2026-12-11T02:52:52.751Z",
+    "modelId": "nemotron-3-nano-omni-30b-a3b-reasoning",
+    "providerModelId": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+    "text": "Раздача Nemotron 3 Nano Omni у Requesty требует перепроверки",
+    "type": "offer_changed"
+  },
+  {
+    "date": "2026-12-11T02:52:52.751Z",
+    "modelId": "nemotron-3-ultra",
+    "providerModelId": "nvidia/nemotron-3-ultra-550b-a55b",
+    "text": "Раздача Nemotron 3 Ultra у Requesty требует перепроверки",
+    "type": "offer_changed"
+  },
+  {
+    "date": "2026-12-11T02:52:52.751Z",
+    "modelId": "nemotron-3.5-lightning",
+    "providerModelId": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "text": "Раздача Nemotron 3.5 Lightning у Requesty требует перепроверки",
+    "type": "offer_changed"
+  },
+  {
     "date": "2026-12-10T09:29:44.023Z",
     "modelId": "inkling-2-small",
     "text": "Уровень Inkling 2 Small (Free) изменился на top",
@@ -1417,125 +1522,5 @@
     "providerModelId": "MiniMax/MiniMax-M3",
     "text": "Условия раздачи MiniMax M3 у ModelScope изменились",
     "type": "offer_changed"
-  },
-  {
-    "date": "2026-11-25T12:06:35.747Z",
-    "modelId": "nemotron-3-ultra",
-    "providerId": "numes",
-    "providerModelId": "nvidia/nemotron-3-ultra-550b-a55b:free",
-    "text": "Условия раздачи Nemotron 3 Ultra у Numes изменились",
-    "type": "offer_changed"
-  },
-  {
-    "date": "2026-11-25T12:06:35.747Z",
-    "modelId": "qwen3.8-flash",
-    "providerId": "runcrate",
-    "providerModelId": "Qwen/Qwen3.8-Flash",
-    "text": "Условия раздачи Qwen3.8 Flash у Runcrate изменились",
-    "type": "offer_changed"
-  },
-  {
-    "date": "2026-11-24T15:12:29.146Z",
-    "modelId": "deepseek-v4.1-flash",
-    "providerId": "modelscope",
-    "providerModelId": "deepseek-ai/DeepSeek-V4.1-Flash",
-    "text": "DeepSeek V4.1 Flash теперь бесплатно у ModelScope",
-    "type": "offer_added"
-  },
-  {
-    "date": "2026-11-24T15:12:29.146Z",
-    "modelId": "deepseek-v4.1-flash",
-    "providerId": "runcrate",
-    "providerModelId": "deepseek-ai/DeepSeek-V4.1-Flash",
-    "text": "DeepSeek V4.1 Flash теперь бесплатно у Runcrate",
-    "type": "offer_added"
-  },
-  {
-    "date": "2026-11-24T15:12:29.146Z",
-    "modelId": "glm-4.7-flash",
-    "providerId": "zai",
-    "providerModelId": "glm-4.7-flash",
-    "text": "GLM-4.7-Flash теперь бесплатно у Z.ai",
-    "type": "offer_added"
-  },
-  {
-    "date": "2026-11-24T15:12:29.146Z",
-    "modelId": "glm-5.2",
-    "providerId": "modelscope",
-    "providerModelId": "ZhipuAI/GLM-5.2",
-    "text": "GLM 5.2 теперь бесплатно у ModelScope",
-    "type": "offer_added"
-  },
-  {
-    "date": "2026-11-24T15:12:29.146Z",
-    "modelId": "glm-5.3",
-    "providerId": "runcrate",
-    "providerModelId": "zai-org/GLM-5.3",
-    "text": "GLM 5.3 теперь бесплатно у Runcrate",
-    "type": "offer_added"
-  },
-  {
-    "date": "2026-11-24T15:12:29.146Z",
-    "modelId": "glm-5.3-flash",
-    "providerId": "runcrate",
-    "providerModelId": "zai-org/GLM-5.3-Flash",
-    "text": "GLM 5.3 Flash теперь бесплатно у Runcrate",
-    "type": "offer_added"
-  },
-  {
-    "date": "2026-11-24T15:12:29.146Z",
-    "modelId": "gpt-oss-120b",
-    "providerId": "groq",
-    "providerModelId": "openai/gpt-oss-120b",
-    "text": "gpt-oss-120b теперь бесплатно у Groq",
-    "type": "offer_added"
-  },
-  {
-    "date": "2026-11-24T15:12:29.146Z",
-    "modelId": "gpt-oss-120b",
-    "providerId": "runcrate",
-    "providerModelId": "openai/gpt-oss-120b",
-    "text": "gpt-oss-120b теперь бесплатно у Runcrate",
-    "type": "offer_added"
-  },
-  {
-    "date": "2026-11-24T15:12:29.146Z",
-    "modelId": "gpt-oss-20b",
-    "providerId": "groq",
-    "providerModelId": "openai/gpt-oss-20b",
-    "text": "gpt-oss-20b теперь бесплатно у Groq",
-    "type": "offer_added"
-  },
-  {
-    "date": "2026-11-24T15:12:29.146Z",
-    "modelId": "kimi-k3.1-pro",
-    "providerId": "modelscope",
-    "providerModelId": "moonshotai/Kimi-K3.1-Pro",
-    "text": "Kimi K3.1 Pro теперь бесплатно у ModelScope",
-    "type": "offer_added"
-  },
-  {
-    "date": "2026-11-24T15:12:29.146Z",
-    "modelId": "minimax-m3",
-    "providerId": "modelscope",
-    "providerModelId": "MiniMax/MiniMax-M3",
-    "text": "MiniMax M3 теперь бесплатно у ModelScope",
-    "type": "offer_added"
-  },
-  {
-    "date": "2026-11-24T15:12:29.146Z",
-    "modelId": "qwen3.8-27b",
-    "providerId": "groq",
-    "providerModelId": "qwen/qwen3.8-27b",
-    "text": "Qwen3.8-27B теперь бесплатно у Groq",
-    "type": "offer_added"
-  },
-  {
-    "date": "2026-11-24T15:12:29.146Z",
-    "modelId": "qwen3.8-flash",
-    "providerId": "runcrate",
-    "providerModelId": "Qwen/Qwen3.8-Flash",
-    "text": "Qwen3.8 Flash теперь бесплатно у Runcrate",
-    "type": "offer_added"
   }
 ]
