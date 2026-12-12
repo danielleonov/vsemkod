@@ -1,5 +1,13 @@
 [
   {
+    "date": "2026-12-12T10:18:00.734Z",
+    "modelId": "free",
+    "providerId": "kilo",
+    "providerModelId": "openrouter/free",
+    "text": "Проверяем сведения о бесплатной модели openrouter/free у Kilo Gateway",
+    "type": "candidate_added"
+  },
+  {
     "date": "2026-12-11T02:52:52.751Z",
     "modelId": "deepseek-v4-flash",
     "providerModelId": "deepseek-ai/DeepSeek-V4-Flash-0731",
@@ -1513,14 +1521,6 @@
     "providerId": "modelscope",
     "providerModelId": "moonshotai/Kimi-K3.1-Pro",
     "text": "Условия раздачи Kimi K3.1 Pro у ModelScope изменились",
-    "type": "offer_changed"
-  },
-  {
-    "date": "2026-11-25T12:06:35.747Z",
-    "modelId": "minimax-m3",
-    "providerId": "modelscope",
-    "providerModelId": "MiniMax/MiniMax-M3",
-    "text": "Условия раздачи MiniMax M3 у ModelScope изменились",
     "type": "offer_changed"
   }
 ]

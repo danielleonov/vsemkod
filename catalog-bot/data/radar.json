@@ -2683,7 +2683,7 @@
       ],
       "name": "SubQ",
       "probe": {
-        "at": "2026-12-11T02:52:52.751Z",
+        "at": "2026-12-12T10:18:00.734Z",
         "status": "key-required",
         "tools": null
       },
@@ -3095,7 +3095,7 @@
       "slug": "llm-kiwi"
     }
   ],
-  "generatedAt": "2026-12-11T19:22:05.404Z",
+  "generatedAt": "2026-12-12T10:18:00.734Z",
   "models": [
     {
       "active": false,
@@ -3116,7 +3116,7 @@
       "firstSeen": "2026-11-25T14:01:23.871Z",
       "free": true,
       "id": "big-pickle",
-      "lastSeen": "2026-12-11T19:22:05.404Z",
+      "lastSeen": "2026-12-12T10:18:00.734Z",
       "name": "Big Pickle",
       "source": "opencode-zen",
       "tools": true
@@ -3128,7 +3128,7 @@
       "firstSeen": "2026-11-25T14:01:23.871Z",
       "free": true,
       "id": "deepseek-v4.1-flash-free",
-      "lastSeen": "2026-12-11T19:22:05.404Z",
+      "lastSeen": "2026-12-12T10:18:00.734Z",
       "name": "DeepSeek V4.1 Flash Free",
       "source": "opencode-zen",
       "tools": true
@@ -3152,7 +3152,7 @@
       "firstSeen": "2026-12-10T09:29:44.023Z",
       "free": true,
       "id": "flint-v1.1-free",
-      "lastSeen": "2026-12-11T19:22:05.404Z",
+      "lastSeen": "2026-12-12T10:18:00.734Z",
       "name": "Flint 1.1 Free",
       "source": "opencode-zen",
       "tools": true
@@ -3164,7 +3164,7 @@
       "firstSeen": "2026-11-25T14:01:23.871Z",
       "free": true,
       "id": "hy4-flash-free",
-      "lastSeen": "2026-12-11T19:22:05.404Z",
+      "lastSeen": "2026-12-12T10:18:00.734Z",
       "name": "Hy4 flash Free",
       "source": "opencode-zen",
       "tools": true
@@ -3176,7 +3176,7 @@
       "firstSeen": "2026-11-25T14:01:23.871Z",
       "free": true,
       "id": "iceman-free",
-      "lastSeen": "2026-12-11T19:22:05.404Z",
+      "lastSeen": "2026-12-12T10:18:00.734Z",
       "name": "Iceman Free",
       "source": "opencode-zen",
       "tools": true
@@ -3188,7 +3188,7 @@
       "firstSeen": "2026-11-25T14:01:23.871Z",
       "free": true,
       "id": "jev-1.13-free",
-      "lastSeen": "2026-12-11T19:22:05.404Z",
+      "lastSeen": "2026-12-12T10:18:00.734Z",
       "name": "Jev 1.13 Free",
       "source": "opencode-zen",
       "tools": false
@@ -3200,7 +3200,7 @@
       "firstSeen": "2026-11-25T14:01:23.871Z",
       "free": true,
       "id": "mimo-v2.6-flash-free",
-      "lastSeen": "2026-12-11T19:22:05.404Z",
+      "lastSeen": "2026-12-12T10:18:00.734Z",
       "name": "MiMo-V2.6-Flash Free",
       "source": "opencode-zen",
       "tools": true
@@ -3212,7 +3212,7 @@
       "firstSeen": "2026-12-08T20:50:13.926Z",
       "free": true,
       "id": "muse-ember-1.1-free",
-      "lastSeen": "2026-12-11T19:22:05.404Z",
+      "lastSeen": "2026-12-12T10:18:00.734Z",
       "name": "Muse Ember 1.1 Free",
       "source": "opencode-zen",
       "tools": true
@@ -3224,7 +3224,7 @@
       "firstSeen": "2026-11-25T14:01:23.871Z",
       "free": true,
       "id": "nemotron-3.5-lightning-free",
-      "lastSeen": "2026-12-11T19:22:05.404Z",
+      "lastSeen": "2026-12-12T10:18:00.734Z",
       "name": "Nemotron 3.5 Lightning Free",
       "source": "opencode-zen",
       "tools": true
@@ -3236,13 +3236,13 @@
       "firstSeen": "2026-11-25T14:01:23.871Z",
       "free": true,
       "id": "nemotron-3.5-super-vl-free",
-      "lastSeen": "2026-12-11T19:22:05.404Z",
+      "lastSeen": "2026-12-12T10:18:00.734Z",
       "name": "Nemotron 3.5 Super VL Free",
       "source": "opencode-zen",
       "tools": true
     },
     {
-      "active": true,
+      "active": false,
       "contextWindow": 1048576,
       "description": "Stealth reasoning model, free for a limited time",
       "firstSeen": "2026-11-26T03:04:04.312Z",
@@ -3260,7 +3260,7 @@
       "firstSeen": "2026-12-05T01:45:07.445Z",
       "free": true,
       "id": "subq-savant-1.4-free",
-      "lastSeen": "2026-12-11T19:22:05.404Z",
+      "lastSeen": "2026-12-12T10:18:00.734Z",
       "name": "SubQ Savant 1.4 Free",
       "source": "opencode-zen",
       "tools": true
