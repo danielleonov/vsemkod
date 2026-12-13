@@ -1,5 +1,21 @@
 [
   {
+    "date": "2026-12-13T16:38:26.953Z",
+    "modelId": "particle-1",
+    "providerId": "kilo",
+    "providerModelId": "particle-ai/particle-1:free",
+    "text": "Раздача Particle AI: Particle-1 (free) у Kilo Gateway закончилась",
+    "type": "offer_ended"
+  },
+  {
+    "date": "2026-12-13T16:38:26.953Z",
+    "modelId": "particle-1",
+    "providerId": "openrouter",
+    "providerModelId": "particle-ai/particle-1:free",
+    "text": "Раздача Particle AI: Particle-1 (free) у OpenRouter закончилась",
+    "type": "offer_ended"
+  },
+  {
     "date": "2026-12-12T10:18:00.734Z",
     "modelId": "free",
     "providerId": "kilo",
@@ -1505,22 +1521,6 @@
     "providerId": "runcrate",
     "providerModelId": "zai-org/GLM-5.3-Flash",
     "text": "Условия раздачи GLM 5.3 Flash у Runcrate изменились",
-    "type": "offer_changed"
-  },
-  {
-    "date": "2026-11-25T12:06:35.747Z",
-    "modelId": "gpt-oss-120b",
-    "providerId": "runcrate",
-    "providerModelId": "openai/gpt-oss-120b",
-    "text": "Условия раздачи gpt-oss-120b у Runcrate изменились",
-    "type": "offer_changed"
-  },
-  {
-    "date": "2026-11-25T12:06:35.747Z",
-    "modelId": "kimi-k3.1-pro",
-    "providerId": "modelscope",
-    "providerModelId": "moonshotai/Kimi-K3.1-Pro",
-    "text": "Условия раздачи Kimi K3.1 Pro у ModelScope изменились",
     "type": "offer_changed"
   }
 ]
