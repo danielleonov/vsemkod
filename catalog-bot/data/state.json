@@ -1,33 +1,36 @@
 {
-  "benchmarksAttemptedAt": "2026-12-11T19:22:05.404Z",
+  "benchmarksAttemptedAt": "2026-12-13T02:17:31.782Z",
   "discoveryFailures": {
-    "ai-gateway": 2,
-    "assemblyai": 12,
-    "cloud": 12,
-    "deepgram": 12,
-    "dots": 12,
-    "endpoints": 12,
-    "free": 12,
-    "generativelanguage": 12,
-    "kilo-2": 12,
-    "kilo-3": 2,
-    "miapi": 12,
-    "mixedbread": 12,
-    "nlpcloud": 10,
-    "oai": 12,
-    "oai-2": 12,
-    "onomeo": 1,
-    "opencode": 12,
-    "opencode-2": 12,
-    "opentyphoon": 12,
-    "scnet": 12,
+    "ai-gateway": 3,
+    "ark": 1,
+    "assemblyai": 13,
+    "chat": 1,
+    "cloud": 13,
+    "coarena": 1,
+    "deepgram": 13,
+    "dots": 13,
+    "endpoints": 13,
+    "free": 13,
+    "generativelanguage": 13,
+    "kilo-2": 13,
+    "kiwi": 1,
+    "miapi": 13,
+    "mixedbread": 13,
+    "nlpcloud": 11,
+    "oai": 13,
+    "oai-2": 13,
+    "onomeo": 2,
+    "opencode": 13,
+    "opencode-2": 13,
+    "opentyphoon": 13,
+    "scnet": 13,
     "synap402": 1,
-    "twigpine": 12,
-    "vaaya": 1,
-    "vlm": 12
+    "twigpine": 13,
+    "vaaya": 2,
+    "vlm": 13
   },
-  "freeInferenceCheckedAt": "2026-12-11T19:22:05.404Z",
-  "freeListCheckedAt": "2026-12-11T19:22:05.404Z",
+  "freeInferenceCheckedAt": "2026-12-13T02:17:31.782Z",
+  "freeListCheckedAt": "2026-12-13T02:17:31.782Z",
   "freeListProviders": [
     {
       "name": "Aion Labs",
@@ -717,6 +720,10 @@
       "observations": [],
       "savedAt": "2026-12-04T09:55:51.583Z"
     },
+    "27b549c89c64180c1b909e8d45797d3095edcd7b1eae953887c622c8ecc87b52": {
+      "observations": [],
+      "savedAt": "2026-12-13T02:17:31.782Z"
+    },
     "2805c332c870649e11ffa7cea121a14b42e313dcdc89e9ce670ddc866d341b48": {
       "observations": [],
       "savedAt": "2026-11-26T21:53:59.801Z"
@@ -865,6 +872,10 @@
     "379f3ef47efb75b94b1ac807a38082e03b4aa77ad528d5a51085369611aa7d92": {
       "observations": [],
       "savedAt": "2026-12-06T17:49:34.031Z"
+    },
+    "38220117835b0ef8d45efbecc9635741df7dcf57e7498d1d18f3349cc8f838e8": {
+      "observations": [],
+      "savedAt": "2026-12-13T02:17:31.782Z"
     },
     "38ee2f865cbe065ae5c16012a5cdba9675da484a67270fe1b3d34ba13a521f9e": {
       "observations": [],
@@ -1033,6 +1044,10 @@
     "526b030561f3f01d107a403451f226552e2edf6a9314c18e693f75ce9359f8ee": {
       "observations": [],
       "savedAt": "2026-11-27T11:16:31.091Z"
+    },
+    "529933ac72514d6649fea0ddff8f15afedb61197b9d43627b6e1cc9c2483134a": {
+      "observations": [],
+      "savedAt": "2026-12-13T02:17:31.782Z"
     },
     "53426f805183d69112703bf76c00f5634dcdd002948649544871eddbf3566ded": {
       "observations": [],
@@ -2627,6 +2642,10 @@
       "observations": [],
       "savedAt": "2026-11-25T12:06:35.747Z"
     },
+    "840c4e281b678fa819a506c355feff8fc4fba9167666b7d39cacaeca4a5368ad": {
+      "observations": [],
+      "savedAt": "2026-12-13T02:17:31.782Z"
+    },
     "84aefc3292c238a0ad1802af3e7fc7ac31ac053ae3d74c21504a8757cddb5183": {
       "observations": [],
       "savedAt": "2026-11-26T03:04:04.312Z"
@@ -2959,6 +2978,10 @@
     "8c60ab34f5488ff45262001b595ef0af57dcd146e08c0f2466b92b7909cef15e": {
       "observations": [],
       "savedAt": "2026-12-11T19:22:05.404Z"
+    },
+    "8cf91eca96e6f463e08e148d60dbd485244fbaecf22510b9e13d64160a97910b": {
+      "observations": [],
+      "savedAt": "2026-12-13T02:17:31.782Z"
     },
     "8d76f7f3e77deb6494862bff4399625650cf34d6322400723dffe82fae5945ba": {
       "observations": [],
@@ -4168,6 +4191,10 @@
     "d159b2c396e7507c3f80688c3c6754898ac4a91a53576ffb39a2ff525d064b0a": {
       "observations": [],
       "savedAt": "2026-11-25T12:06:35.747Z"
+    },
+    "d2cc94a07616f0fd06d05226cbc8b2e15f56c3bc12b46754007b081abff9e6b4": {
+      "observations": [],
+      "savedAt": "2026-12-13T02:17:31.782Z"
     },
     "d3cb3035acb8c55e296d2981e0761c47cb02a7030118f81d9b0b6ede444cde09": {
       "observations": [],
@@ -5694,7 +5721,7 @@
   "pageChecks": {
     "page:groq": {
       "changedAt": "2026-11-24T15:12:29.146Z",
-      "checkedAt": "2026-12-12T10:18:00.734Z",
+      "checkedAt": "2026-12-13T02:17:31.782Z",
       "hash": "34dcf2cfab29787fbf6996ff0beb94011ceb1dfe066670b92ed2458f37a2d4ad"
     },
     "page:modelscope": {
@@ -5704,7 +5731,7 @@
     },
     "page:numes": {
       "changedAt": "2026-11-27T11:16:31.091Z",
-      "checkedAt": "2026-12-12T10:18:00.734Z",
+      "checkedAt": "2026-12-13T02:17:31.782Z",
       "hash": "f6a85ef8c4bbf5a451a98a27dadbdecb2413a53179a1f4d958b0e2ff36699646"
     },
     "page:runcrate": {
@@ -5714,7 +5741,7 @@
     },
     "page:zai": {
       "changedAt": "2026-12-02T17:25:25.046Z",
-      "checkedAt": "2026-12-12T10:18:00.734Z",
+      "checkedAt": "2026-12-13T02:17:31.782Z",
       "hash": "0afdfb12e221c0cdc708f031265e07a42f40ce7ddd053f6c3d77319f409aa031"
     }
   },
@@ -5933,18 +5960,18 @@
     }
   },
   "publicModelsCheckedAt": {
-    "aihubmix": "2026-12-11T19:22:05.404Z",
-    "bazaarlink": "2026-12-11T19:22:05.404Z",
-    "beatapi": "2026-12-11T19:22:05.404Z",
-    "cheapllm": "2026-12-11T19:22:05.404Z",
-    "crowllm": "2026-12-11T19:22:05.404Z",
-    "gonkabroker": "2026-12-11T19:22:05.404Z",
-    "llm7": "2026-12-11T19:22:05.404Z",
-    "nous": "2026-12-11T19:22:05.404Z",
-    "pollinations": "2026-12-11T19:22:05.404Z",
-    "synap": "2026-12-11T19:22:05.404Z",
-    "tokenrouter": "2026-12-11T19:22:05.404Z",
-    "vercel": "2026-12-11T19:22:05.404Z"
+    "aihubmix": "2026-12-13T02:17:31.782Z",
+    "bazaarlink": "2026-12-13T02:17:31.782Z",
+    "beatapi": "2026-12-13T02:17:31.782Z",
+    "cheapllm": "2026-12-13T02:17:31.782Z",
+    "crowllm": "2026-12-13T02:17:31.782Z",
+    "gonkabroker": "2026-12-13T02:17:31.782Z",
+    "llm7": "2026-12-13T02:17:31.782Z",
+    "nous": "2026-12-13T02:17:31.782Z",
+    "pollinations": "2026-12-13T02:17:31.782Z",
+    "synap": "2026-12-13T02:17:31.782Z",
+    "tokenrouter": "2026-12-13T02:17:31.782Z",
+    "vercel": "2026-12-13T02:17:31.782Z"
   },
   "radarMissingSince": {
     "beam-free": "2026-12-01T21:55:46.275Z",
@@ -8260,7 +8287,7 @@
           "source": "https://github.com/mnfst/awesome-free-llm-apis"
         }
       ],
-      "savedAt": "2026-12-12T10:18:00.734Z"
+      "savedAt": "2026-12-13T02:17:31.782Z"
     },
     "github:942dd2dc875550f38f459e7d2ef048273b8756d1527216478285688d86b2e7a0": {
       "observations": [
@@ -10683,7 +10710,7 @@
     },
     "hn:50735725": {
       "observations": [],
-      "savedAt": "2026-12-07T00:08:20.947Z"
+      "savedAt": "2026-12-13T02:17:31.782Z"
     },
     "hn:50735827": {
       "observations": [],
@@ -10727,7 +10754,7 @@
     },
     "hn:50742291": {
       "observations": [],
-      "savedAt": "2026-12-08T20:50:13.926Z"
+      "savedAt": "2026-12-13T02:17:31.782Z"
     },
     "hn:50742575": {
       "observations": [],
@@ -10799,7 +10826,7 @@
     },
     "hn:50754944": {
       "observations": [],
-      "savedAt": "2026-12-08T20:50:13.926Z"
+      "savedAt": "2026-12-13T02:17:31.782Z"
     },
     "hn:50755001": {
       "observations": [],
@@ -10831,7 +10858,7 @@
     },
     "hn:50759994": {
       "observations": [],
-      "savedAt": "2026-12-08T20:50:13.926Z"
+      "savedAt": "2026-12-13T02:17:31.782Z"
     },
     "hn:50760218": {
       "observations": [],
@@ -10847,7 +10874,7 @@
     },
     "hn:50760720": {
       "observations": [],
-      "savedAt": "2026-12-08T20:50:13.926Z"
+      "savedAt": "2026-12-13T02:17:31.782Z"
     },
     "hn:50761685": {
       "observations": [],
@@ -10875,7 +10902,7 @@
     },
     "hn:50767278": {
       "observations": [],
-      "savedAt": "2026-12-08T20:50:13.926Z"
+      "savedAt": "2026-12-13T02:17:31.782Z"
     },
     "hn:50768099": {
       "observations": [],
@@ -10895,15 +10922,15 @@
     },
     "hn:50769832": {
       "observations": [],
-      "savedAt": "2026-12-08T20:50:13.926Z"
+      "savedAt": "2026-12-13T02:17:31.782Z"
     },
     "hn:50770393": {
       "observations": [],
-      "savedAt": "2026-12-09T05:38:36.580Z"
+      "savedAt": "2026-12-13T02:17:31.782Z"
     },
     "hn:50771404": {
       "observations": [],
-      "savedAt": "2026-12-09T05:38:36.580Z"
+      "savedAt": "2026-12-13T02:17:31.782Z"
     },
     "hn:50771415": {
       "observations": [],
@@ -10963,7 +10990,7 @@
     },
     "hn:50781361": {
       "observations": [],
-      "savedAt": "2026-12-09T05:38:36.580Z"
+      "savedAt": "2026-12-13T02:17:31.782Z"
     },
     "hn:50781511": {
       "observations": [],
@@ -10971,7 +10998,7 @@
     },
     "hn:50782119": {
       "observations": [],
-      "savedAt": "2026-12-11T02:52:52.751Z"
+      "savedAt": "2026-12-13T02:17:31.782Z"
     },
     "hn:50782768": {
       "observations": [],
@@ -11035,7 +11062,7 @@
     },
     "hn:50794882": {
       "observations": [],
-      "savedAt": "2026-12-11T02:52:52.751Z"
+      "savedAt": "2026-12-13T02:17:31.782Z"
     },
     "hn:50795219": {
       "observations": [],
@@ -11079,7 +11106,7 @@
     },
     "hn:50797394": {
       "observations": [],
-      "savedAt": "2026-12-11T02:52:52.751Z"
+      "savedAt": "2026-12-13T02:17:31.782Z"
     },
     "hn:50797557": {
       "observations": [],
@@ -11099,7 +11126,7 @@
     },
     "hn:50799901": {
       "observations": [],
-      "savedAt": "2026-12-11T02:52:52.751Z"
+      "savedAt": "2026-12-13T02:17:31.782Z"
     },
     "hn:50801015": {
       "observations": [],
@@ -11111,7 +11138,7 @@
     },
     "hn:50802246": {
       "observations": [],
-      "savedAt": "2026-12-11T02:52:52.751Z"
+      "savedAt": "2026-12-13T02:17:31.782Z"
     },
     "hn:50802843": {
       "observations": [],
@@ -11139,7 +11166,7 @@
     },
     "hn:50805363": {
       "observations": [],
-      "savedAt": "2026-12-08T08:09:13.681Z"
+      "savedAt": "2026-12-13T02:17:31.782Z"
     },
     "hn:50805929": {
       "observations": [],
@@ -11147,11 +11174,11 @@
     },
     "hn:50806747": {
       "observations": [],
-      "savedAt": "2026-12-09T05:38:36.580Z"
+      "savedAt": "2026-12-13T02:17:31.782Z"
     },
     "hn:50807502": {
       "observations": [],
-      "savedAt": "2026-12-11T02:52:52.751Z"
+      "savedAt": "2026-12-13T02:17:31.782Z"
     },
     "hn:50807541": {
       "observations": [],
@@ -11159,7 +11186,7 @@
     },
     "hn:50807654": {
       "observations": [],
-      "savedAt": "2026-12-11T02:52:52.751Z"
+      "savedAt": "2026-12-13T02:17:31.782Z"
     },
     "hn:50807748": {
       "observations": [],
@@ -11187,7 +11214,7 @@
     },
     "hn:50810173": {
       "observations": [],
-      "savedAt": "2026-12-11T02:52:52.751Z"
+      "savedAt": "2026-12-13T02:17:31.782Z"
     },
     "hn:50810496": {
       "observations": [],
@@ -11203,7 +11230,7 @@
     },
     "hn:50812444": {
       "observations": [],
-      "savedAt": "2026-12-11T02:52:52.751Z"
+      "savedAt": "2026-12-13T02:17:31.782Z"
     },
     "hn:50813547": {
       "observations": [],
@@ -11215,7 +11242,7 @@
     },
     "hn:50815669": {
       "observations": [],
-      "savedAt": "2026-12-11T02:52:52.751Z"
+      "savedAt": "2026-12-13T02:17:31.782Z"
     },
     "hn:50815784": {
       "observations": [],
@@ -11263,7 +11290,7 @@
     },
     "hn:50823172": {
       "observations": [],
-      "savedAt": "2026-12-11T02:52:52.751Z"
+      "savedAt": "2026-12-13T02:17:31.782Z"
     },
     "hn:50823711": {
       "observations": [],
@@ -11279,7 +11306,7 @@
     },
     "hn:50823913": {
       "observations": [],
-      "savedAt": "2026-12-11T02:52:52.751Z"
+      "savedAt": "2026-12-13T02:17:31.782Z"
     },
     "hn:50824400": {
       "observations": [],
@@ -11291,7 +11318,7 @@
     },
     "hn:50825765": {
       "observations": [],
-      "savedAt": "2026-12-11T02:52:52.751Z"
+      "savedAt": "2026-12-13T02:17:31.782Z"
     },
     "hn:50826157": {
       "observations": [],
@@ -11323,7 +11350,7 @@
     },
     "hn:50832555": {
       "observations": [],
-      "savedAt": "2026-12-11T02:52:52.751Z"
+      "savedAt": "2026-12-13T02:17:31.782Z"
     },
     "hn:50835013": {
       "observations": [],
@@ -11367,11 +11394,11 @@
     },
     "hn:50839453": {
       "observations": [],
-      "savedAt": "2026-12-12T10:18:00.734Z"
+      "savedAt": "2026-12-13T02:17:31.782Z"
     },
     "hn:50839496": {
       "observations": [],
-      "savedAt": "2026-12-12T10:18:00.734Z"
+      "savedAt": "2026-12-13T02:17:31.782Z"
     },
     "hn:50840113": {
       "observations": [],
@@ -11387,7 +11414,7 @@
     },
     "hn:50842487": {
       "observations": [],
-      "savedAt": "2026-12-12T10:18:00.734Z"
+      "savedAt": "2026-12-13T02:17:31.782Z"
     },
     "hn:50843979": {
       "observations": [],
@@ -11403,7 +11430,7 @@
     },
     "hn:50846278": {
       "observations": [],
-      "savedAt": "2026-12-12T10:18:00.734Z"
+      "savedAt": "2026-12-13T02:17:31.782Z"
     },
     "hn:50848354": {
       "observations": [],
@@ -11423,7 +11450,7 @@
     },
     "hn:50850732": {
       "observations": [],
-      "savedAt": "2026-12-12T10:18:00.734Z"
+      "savedAt": "2026-12-13T02:17:31.782Z"
     },
     "hn:50851223": {
       "observations": [],
@@ -11467,11 +11494,11 @@
     },
     "hn:50857172": {
       "observations": [],
-      "savedAt": "2026-12-12T10:18:00.734Z"
+      "savedAt": "2026-12-13T02:17:31.782Z"
     },
     "hn:50857351": {
       "observations": [],
-      "savedAt": "2026-12-12T10:18:00.734Z"
+      "savedAt": "2026-12-13T02:17:31.782Z"
     },
     "hn:50857376": {
       "observations": [],
@@ -11479,7 +11506,7 @@
     },
     "hn:50860033": {
       "observations": [],
-      "savedAt": "2026-12-12T10:18:00.734Z"
+      "savedAt": "2026-12-13T02:17:31.782Z"
     },
     "hn:50862089": {
       "observations": [],
@@ -11488,19 +11515,43 @@
     "hn:50862499": {
       "observations": [],
       "savedAt": "2026-12-12T10:18:00.734Z"
+    },
+    "hn:50865302": {
+      "observations": [],
+      "savedAt": "2026-12-13T02:17:31.782Z"
+    },
+    "hn:50865535": {
+      "observations": [],
+      "savedAt": "2026-12-13T02:17:31.782Z"
+    },
+    "hn:50865741": {
+      "observations": [],
+      "savedAt": "2026-12-13T02:17:31.782Z"
+    },
+    "hn:50869668": {
+      "observations": [],
+      "savedAt": "2026-12-13T02:17:31.782Z"
+    },
+    "hn:50869712": {
+      "observations": [],
+      "savedAt": "2026-12-13T02:17:31.782Z"
+    },
+    "hn:50870160": {
+      "observations": [],
+      "savedAt": "2026-12-13T02:17:31.782Z"
     }
   },
   "telegramLastPost": {
-    "freemodelradar": 49,
-    "neuro_channel": 3323,
-    "rubiconzone": 177
+    "freemodelradar": 50,
+    "neuro_channel": 3328,
+    "rubiconzone": 180
   },
   "trackerCheckedAt": {
-    "claw": "2026-12-11T19:22:05.404Z",
-    "coding": "2026-12-11T19:22:05.404Z",
-    "freeLlm": "2026-12-11T19:22:05.404Z",
-    "markdown": "2026-12-11T19:22:05.404Z",
-    "radar": "2026-12-11T19:22:05.404Z"
+    "claw": "2026-12-13T02:17:31.782Z",
+    "coding": "2026-12-13T02:17:31.782Z",
+    "freeLlm": "2026-12-13T02:17:31.782Z",
+    "markdown": "2026-12-13T02:17:31.782Z",
+    "radar": "2026-12-13T02:17:31.782Z"
   },
   "tracks": {
     "aihubmix:coding-glm-4.6-free": {
@@ -12052,7 +12103,7 @@
     "axforge:axforge-free": {
       "evidence": {
         "github": {
-          "missedRuns": 1,
+          "missedRuns": 2,
           "observation": {
             "confidence": "news",
             "expiresAt": null,
@@ -12434,25 +12485,6 @@
         }
       }
     },
-    "cloudflare:@cf/google/gemma-4-26b-a4b-it": {
-      "endedAt": "2026-12-05T10:36:05.643Z",
-      "evidence": {
-        "hn": {
-          "missedRuns": 6,
-          "observation": {
-            "confidence": "news",
-            "expiresAt": null,
-            "limits": {
-              "note": "10k Neurons/day free tier (~150 pages/day); generations stop when quota is exhausted and reset next day"
-            },
-            "promo": false,
-            "providerId": "cloudflare",
-            "providerModelId": "@cf/google/gemma-4-26b-a4b-it",
-            "source": "https://news.ycombinator.com/item?id=50729495"
-          }
-        }
-      }
-    },
     "cloudflare:@cf/meta/llama-3.1-8b-instruct": {
       "evidence": {
         "github": {
@@ -12582,7 +12614,7 @@
     "cohere:command-a-03-2025": {
       "evidence": {
         "github": {
-          "missedRuns": 2,
+          "missedRuns": 3,
           "observation": {
             "confidence": "news",
             "expiresAt": null,
@@ -12615,7 +12647,7 @@
     "crowllm:deepseek-v4-flash-0731-thinking:free": {
       "evidence": {
         "crowllm": {
-          "missedRuns": 4,
+          "missedRuns": 5,
           "observation": {
             "confidence": "structured",
             "documentedRoute": true,
@@ -12630,7 +12662,7 @@
     "crowllm:deepseek-v4-flash-0731:free": {
       "evidence": {
         "crowllm": {
-          "missedRuns": 4,
+          "missedRuns": 5,
           "observation": {
             "confidence": "structured",
             "documentedRoute": true,
@@ -12660,7 +12692,7 @@
     "crowllm:glm-5.3-flash:free": {
       "evidence": {
         "crowllm": {
-          "missedRuns": 1,
+          "missedRuns": 2,
           "observation": {
             "confidence": "structured",
             "documentedRoute": true,
@@ -12928,7 +12960,7 @@
     "gonkabroker:gonka-auto": {
       "evidence": {
         "github": {
-          "missedRuns": 1,
+          "missedRuns": 2,
           "observation": {
             "confidence": "news",
             "expiresAt": null,
@@ -13303,7 +13335,7 @@
     "kilo:google/gemma-4-31b-it:free": {
       "evidence": {
         "kilo": {
-          "missedRuns": 2,
+          "missedRuns": 3,
           "observation": {
             "confidence": "structured",
             "contextWindow": 262144,
@@ -13379,7 +13411,7 @@
     "kilo:liquid/lfm-3-1.7b:free": {
       "evidence": {
         "kilo": {
-          "missedRuns": 2,
+          "missedRuns": 3,
           "observation": {
             "confidence": "structured",
             "contextWindow": 262144,
@@ -13570,7 +13602,7 @@
     "kilo:particle-ai/particle-1:free": {
       "evidence": {
         "kilo": {
-          "missedRuns": 4,
+          "missedRuns": 5,
           "observation": {
             "confidence": "structured",
             "contextWindow": 1048576,
@@ -13581,44 +13613,6 @@
             "supportsReasoning": true,
             "supportsTools": true,
             "supportsVision": true
-          }
-        }
-      }
-    },
-    "kilo:recursive/flint-v1.0": {
-      "endedAt": "2026-12-05T10:27:59.749Z",
-      "evidence": {
-        "kilo": {
-          "missedRuns": 6,
-          "observation": {
-            "confidence": "structured",
-            "contextWindow": 262144,
-            "name": "Recursive: Flint",
-            "providerId": "kilo",
-            "providerModelId": "recursive/flint-v1.0",
-            "source": "kilo:/api/v1/models",
-            "supportsReasoning": true,
-            "supportsTools": true,
-            "supportsVision": false
-          }
-        }
-      }
-    },
-    "kilo:recursive/flint-v1.0:free": {
-      "endedAt": "2026-12-05T10:27:59.749Z",
-      "evidence": {
-        "kilo": {
-          "missedRuns": 6,
-          "observation": {
-            "confidence": "structured",
-            "contextWindow": 262144,
-            "name": "Recursive: Flint (free)",
-            "providerId": "kilo",
-            "providerModelId": "recursive/flint-v1.0:free",
-            "source": "kilo:/api/v1/models",
-            "supportsReasoning": true,
-            "supportsTools": true,
-            "supportsVision": false
           }
         }
       }
@@ -13857,7 +13851,7 @@
     "modelscope:Qwen/Qwen2.5-7B-Instruct": {
       "evidence": {
         "github": {
-          "missedRuns": 1,
+          "missedRuns": 2,
           "observation": {
             "confidence": "news",
             "expiresAt": null,
@@ -13876,7 +13870,7 @@
     "modelscope:Qwen/Qwen3-235B-A22B-Instruct-2507": {
       "evidence": {
         "github": {
-          "missedRuns": 2,
+          "missedRuns": 3,
           "observation": {
             "confidence": "news",
             "expiresAt": null,
@@ -14135,7 +14129,7 @@
     "nous:stealth/tinsel-alpha": {
       "evidence": {
         "nous": {
-          "missedRuns": 3,
+          "missedRuns": 4,
           "observation": {
             "confidence": "structured",
             "contextWindow": 1048576,
@@ -14150,9 +14144,10 @@
       }
     },
     "nous:stepfun/step-3.7-flash:free": {
+      "endedAt": "2026-12-13T02:17:31.782Z",
       "evidence": {
         "nous": {
-          "missedRuns": 5,
+          "missedRuns": 6,
           "observation": {
             "confidence": "structured",
             "contextWindow": 256000,
@@ -14240,7 +14235,7 @@
     "nvidia-nim:meta/llama-3.1-8b-instruct": {
       "evidence": {
         "github": {
-          "missedRuns": 1,
+          "missedRuns": 2,
           "observation": {
             "confidence": "news",
             "expiresAt": null,
@@ -14258,7 +14253,7 @@
     "nvidia-nim:meta/llama-3.3-70b-instruct": {
       "evidence": {
         "github": {
-          "missedRuns": 2,
+          "missedRuns": 3,
           "observation": {
             "confidence": "news",
             "expiresAt": null,
@@ -14653,7 +14648,7 @@
     "openrouter:particle-ai/particle-1:free": {
       "evidence": {
         "openrouter": {
-          "missedRuns": 4,
+          "missedRuns": 5,
           "observation": {
             "confidence": "structured",
             "contextWindow": 1048576,
@@ -14664,42 +14659,6 @@
             "supportsReasoning": true,
             "supportsTools": true,
             "supportsVision": true
-          }
-        }
-      }
-    },
-    "openrouter:recursive/flint-v1.0:free": {
-      "endedAt": "2026-12-05T10:27:59.749Z",
-      "evidence": {
-        "github": {
-          "missedRuns": 6,
-          "observation": {
-            "confidence": "news",
-            "contextWindow": 262000,
-            "expiresAt": null,
-            "limits": {
-              "note": "Free models may log prompts for training",
-              "rpd": 50,
-              "rpm": 20
-            },
-            "promo": false,
-            "providerId": "openrouter",
-            "providerModelId": "recursive/flint-v1.0:free",
-            "source": "https://github.com/mnfst/awesome-free-llm-apis"
-          }
-        },
-        "openrouter": {
-          "missedRuns": 6,
-          "observation": {
-            "confidence": "structured",
-            "contextWindow": 262144,
-            "name": "Recursive: Flint (free)",
-            "providerId": "openrouter",
-            "providerModelId": "recursive/flint-v1.0:free",
-            "source": "openrouter:/api/v1/models",
-            "supportsReasoning": true,
-            "supportsTools": true,
-            "supportsVision": false
           }
         }
       }
@@ -15083,7 +15042,7 @@
     "runcrate:runcrate-free": {
       "evidence": {
         "github": {
-          "missedRuns": 1,
+          "missedRuns": 2,
           "observation": {
             "confidence": "news",
             "expiresAt": null,
@@ -15604,7 +15563,7 @@
     "vercel:stealth/tinsel-alpha": {
       "evidence": {
         "vercel": {
-          "missedRuns": 3,
+          "missedRuns": 4,
           "observation": {
             "confidence": "structured",
             "contextWindow": 1048576,
@@ -15702,7 +15661,7 @@
     "zai:glm-4.5-flash": {
       "evidence": {
         "github": {
-          "missedRuns": 2,
+          "missedRuns": 3,
           "observation": {
             "confidence": "news",
             "expiresAt": null,
