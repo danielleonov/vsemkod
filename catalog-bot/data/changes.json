@@ -1,5 +1,45 @@
 [
   {
+    "date": "2026-12-15T03:31:37.945Z",
+    "modelId": "glm-5.3",
+    "providerId": "kilo",
+    "providerModelId": "z-ai/glm-5.3:free",
+    "text": "GLM 5.3 теперь бесплатно у Kilo Gateway",
+    "type": "offer_added"
+  },
+  {
+    "date": "2026-12-15T03:31:37.945Z",
+    "modelId": "glm-5.3",
+    "providerId": "openrouter",
+    "providerModelId": "z-ai/glm-5.3:free",
+    "text": "GLM 5.3 теперь бесплатно у OpenRouter",
+    "type": "offer_added"
+  },
+  {
+    "date": "2026-12-15T03:31:37.945Z",
+    "modelId": "glm-latest",
+    "providerId": "openrouter",
+    "providerModelId": "~z-ai/glm-latest:free",
+    "text": "Новая модель: Z.ai: GLM Latest (free) бесплатно у OpenRouter",
+    "type": "offer_added"
+  },
+  {
+    "date": "2026-12-15T03:31:37.945Z",
+    "modelId": "solar-mini-4-5",
+    "providerId": "kilo",
+    "providerModelId": "upstage/solar-mini-4-5-free",
+    "text": "Новая модель: Upstage: Solar Mini 4.5 (free) бесплатно у Kilo Gateway",
+    "type": "offer_added"
+  },
+  {
+    "date": "2026-12-15T03:31:37.945Z",
+    "modelId": "gemma-4-31b-it",
+    "providerId": "kilo",
+    "providerModelId": "google/gemma-4-31b-it:free",
+    "text": "Раздача Gemma 4 31B у Kilo Gateway закончилась",
+    "type": "offer_ended"
+  },
+  {
     "date": "2026-12-14T07:01:44.543Z",
     "modelId": "gemini-3.5-flash-lite",
     "providerModelId": "gemini-3.5-flash-lite",
@@ -1476,45 +1516,5 @@
     "providerModelId": "GLM-4.5-Flash",
     "text": "Проверяем сведения о бесплатной модели GLM-4.5-Flash у Z.ai",
     "type": "candidate_added"
-  },
-  {
-    "date": "2026-11-25T12:06:35.747Z",
-    "modelId": "glm-4.6v-flash",
-    "providerId": "zai",
-    "providerModelId": "GLM-4.6V-Flash",
-    "text": "Проверяем сведения о бесплатной модели GLM-4.6V-Flash у Z.ai",
-    "type": "candidate_added"
-  },
-  {
-    "date": "2026-11-25T12:06:35.747Z",
-    "modelId": "deepseek-v4.1-flash",
-    "providerId": "modelscope",
-    "providerModelId": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
-    "text": "DeepSeek V4.1 Flash теперь бесплатно у ModelScope",
-    "type": "offer_added"
-  },
-  {
-    "date": "2026-11-25T12:06:35.747Z",
-    "modelId": "glm-4.7-flash",
-    "providerId": "modelscope",
-    "providerModelId": "ZhipuAI/GLM-4.7-Flash",
-    "text": "GLM-4.7-Flash теперь бесплатно у ModelScope",
-    "type": "offer_added"
-  },
-  {
-    "date": "2026-11-25T12:06:35.747Z",
-    "modelId": "qwen3.8-27b",
-    "providerId": "modelscope",
-    "providerModelId": "Qwen/Qwen3.8-27B",
-    "text": "Qwen3.8-27B теперь бесплатно у ModelScope",
-    "type": "offer_added"
-  },
-  {
-    "date": "2026-11-25T12:06:35.747Z",
-    "modelId": "deepseek-v4.1-flash",
-    "providerId": "modelscope",
-    "providerModelId": "deepseek-ai/DeepSeek-V4.1-Flash",
-    "text": "Условия раздачи DeepSeek V4.1 Flash у ModelScope изменились",
-    "type": "offer_changed"
   }
 ]
