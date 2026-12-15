@@ -7,7 +7,8 @@ const code=readFileSync(new URL('../.runtime/worker/worker.js',import.meta.url),
 const token='0:test_worker_bot_access_not_a_real_token';
 const secret='only_for_local_smoke_tests_0123456789';
 const sent=[];
-const data={catalog:{checkedAt:new Date().toISOString(),deals:{items:[
+let testBackup=true,scans=0;
+const data={catalog:{checkedAt:new Date(Date.now()-3600000).toISOString(),offers:[],generatedAt:new Date().toISOString(),deals:{items:[
   {id:'demo',title:'Example',service:'Example',url:'https://example.com/',source:'https://example.com/',summary:'Example',checked:'2026-12-15',kind:'promo',until:'2099-01-01'}
 ]}}};
 const mf=new Miniflare(convertV4MiniflareOptions({
@@ -16,6 +17,11 @@ const mf=new Miniflare(convertV4MiniflareOptions({
   durableObjects:{BOT:{className:'DealsBot',useSQLite:true}},
   outboundService:async r=>{
     if(r.url==='https://vsemkod.ru/public-state.json')return Response.json(data);
+    if(testBackup&&!r.url.startsWith('https://api.telegram.org/')){
+      scans++;
+      if(r.url==='https://kiro.dev/pricing/')return new Response('KIRO FREE $0 per month 50 credits Claude Sonnet 4.5 Download now');
+      return new Response('unavailable',{status:503});
+    }
     assert.ok(r.url.startsWith('https://api.telegram.org/bot'+token+'/'));
     if(r.url.endsWith('/getMe'))return Response.json({ok:true,result:{username:'vsemkod_bot',is_bot:true}});
     if(r.url.endsWith('/sendMessage'))sent.push(await r.json());
@@ -32,6 +38,12 @@ try{
   };
   assert.equal((await mf.dispatchFetch('https://local.test/ready')).status,404);
   const check=await mf.dispatchFetch('https://local.test/ready',{headers});assert.equal(check.status,204,(await check.text()).slice(0,450));
+  const backup=await (await mf.dispatchFetch('https://local.test/deals.json')).json();
+  assert.ok(scans>=12);
+  assert.ok(backup.deals.items.some(d=>d.service==='Kiro'&&!d.stale));
+  assert.deepEqual(Object.keys(backup).sort(),['checkedAt','deals']);
+  testBackup=false;
+  data.catalog.checkedAt=new Date(Date.now()+500).toISOString();
   await post(1,'/start alerts');await post(2,'alerts:promo',true);
   await post(2,'alerts:promo',true);
   assert.equal(sent.length,2);

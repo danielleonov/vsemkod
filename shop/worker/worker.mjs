@@ -2,6 +2,7 @@ import {DurableObject} from 'cloudflare:workers';
 import {timingSafeEqual} from 'node:crypto';
 import {notifications} from '../notifications.mjs';
 import {publicReply} from '../bot-menu.mjs';
+import {promotionFeed} from '../deals.mjs';
 
 const feedUrl='https://vsemkod.ru/public-state.json';
 const response=status=>new Response(null,{status});
@@ -16,6 +17,14 @@ function authorized(request,env){
 export default {
   async fetch(request,env){
     const path=new URL(request.url).pathname;
+    if(request.method==='GET'&&path==='/deals.json'){
+      const publicFeed=await stub(env).publicFeed();
+      if(!publicFeed)return response(503);
+      return Response.json(publicFeed,{headers:{
+        'Access-Control-Allow-Origin':'https://vsemkod.ru','Cache-Control':'public, max-age=60',
+        'X-Content-Type-Options':'nosniff'
+      }});
+    }
     if(!authorized(request,env)||!env.TELEGRAM_BOT_TOKEN)return response(404);
     if(request.method==='GET'&&path==='/ready'){
       return await stub(env).ready()?response(204):response(503);
@@ -69,11 +78,27 @@ export class DealsBot extends DurableObject{
     }
   }
 
-  async refresh(){
+  restore(){
     if(!this.data){
       const prev=this.sql.exec('SELECT data,checked FROM snapshot WHERE id=1').toArray()[0];
       if(prev){this.data=JSON.parse(prev.data);this.checked=prev.checked}
     }
+  }
+
+  publicFeed(){
+    this.restore();
+    if(!this.data)return null;
+    return {checkedAt:this.data.checkedAt,deals:this.catalog().deals};
+  }
+
+  save(data){
+    this.sql.exec('INSERT OR REPLACE INTO snapshot VALUES(1,?,?)',JSON.stringify(data),Date.now());
+    this.data=data;
+    this.checked=Date.now();
+  }
+
+  async refresh(){
+    this.restore();
     if(this.data&&Date.now()-this.checked<60000)return;
     if(!this.pending)this.pending=this.download().finally(()=>{this.pending=null});
     await this.pending;
@@ -87,14 +112,41 @@ export class DealsBot extends DurableObject{
       if(!Number.isFinite(Date.parse(catalog?.checkedAt))||!Array.isArray(catalog?.deals?.items)||
          !catalog.deals.items.length||catalog.deals.items.length>1000||
          Date.parse(catalog.checkedAt)<Date.parse(this.data?.checkedAt))throw Error('Invalid snapshot');
-      const data={checkedAt:catalog.checkedAt,deals:catalog.deals};
-      if(this.data?.checkedAt!==data.checkedAt)
-        this.sql.exec('INSERT OR REPLACE INTO snapshot VALUES(1,?,?)',JSON.stringify(data),Date.now());
-      this.data=data;
+      const data={checkedAt:catalog.checkedAt,deals:catalog.deals,offers:catalog.offers,generatedAt:catalog.generatedAt,stale:catalog.stale};
+      if(this.data?.checkedAt!==data.checkedAt||!this.data?.offers)this.save(data);
       this.checked=Date.now();
     }catch{
       if(!this.data)throw Error('Feed unavailable');
     }
+  }
+
+  // Pages builds may sit in the Actions queue. Only the cron and protected
+  // readiness probe can start a scan, never an anonymous visitor.
+  async sweep(){
+    await this.refresh();
+    if(!Array.isArray(this.data?.offers)||Date.now()-Date.parse(this.data.checkedAt)<14*60000)return;
+    if(!this.scanning)this.scanning=this.scanSources().finally(()=>{this.scanning=null});
+    await this.scanning;
+  }
+
+  async scanSources(){
+    const base=this.data;
+    const feed=promotionFeed(false,storageAdapter(this.sql));
+    await feed.refresh();
+    if(base!==this.data)return;
+    const now=Date.now();
+    const stale=!!base.stale||now-Date.parse(base.generatedAt)>86400000;
+    const deals=feed.list({...base,stale},now);
+    if(deals.sources.every(s=>s.failed))return;
+    const ids=new Set(deals.items.map(d=>d.id));
+    const failed=new Set(deals.sources.filter(s=>s.failed).map(s=>s.name));
+    for(const d of this.catalog().deals.items){
+      if(ids.has(d.id)||d.kind==='app')continue;
+      const missing=failed.has(d.service)||failed.has(d.id.replace(/-free$/,''))||
+        (d.kind==='promo'&&['froQ','TLDRadar','AgentsBench'].some(s=>failed.has(s)));
+      if(missing)deals.items.push({...d,stale:true});
+    }
+    this.save({...base,stale,deals,checkedAt:new Date(now).toISOString()});
   }
 
   catalog(){
@@ -107,7 +159,7 @@ export class DealsBot extends DurableObject{
   }
 
   async ready(){
-    await this.refresh();
+    await this.sweep();
     const me=await this.api('getMe',{});
     return me.is_bot&&me.username==='vsemkod_bot'&&!!this.catalog().deals.items.length;
   }
@@ -140,8 +192,8 @@ export class DealsBot extends DurableObject{
 
   async tick(){
     this.sql.exec('DELETE FROM received WHERE at_ms < ?',Date.now()-2*86400000);
+    await this.sweep();
     if(!this.sql.exec('SELECT 1 FROM alert_users LIMIT 1').toArray().length)return;
-    await this.refresh();
     if(Date.now()-Date.parse(this.data.checkedAt)>3600000)return;
     if(await this.alerts.flush())await this.ctx.storage.setAlarm(Date.now()+15000);
   }

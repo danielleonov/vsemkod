@@ -111,7 +111,7 @@ export const feeds=[
 ];
 
 async function readSource(feed){
-  const response=await fetch(feed.url,{signal:AbortSignal.timeout(10000),redirect:'error',headers:{accept:feed.accept||'text/html'}});
+  const response=await fetch(feed.url,{signal:AbortSignal.timeout(10000),redirect:'manual',headers:{accept:feed.accept||'text/html'}});
   if(!response.ok)throw Error('Source unavailable');
   const decoder=new TextDecoder();
   let size=0,text='';

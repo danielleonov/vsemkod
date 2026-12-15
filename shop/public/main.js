@@ -29,9 +29,21 @@ async function api(path,data) {
     if(!response.ok)throw Error('Не удалось загрузить каталог.');
     const snapshot=await response.json();
     const now=Date.now(),day=new Date(now+10800000).toISOString().slice(0,10);
-    const older=now-Date.parse(snapshot.catalog.checkedAt)>3600000;
-    const active=d=>(!d.until||day<=d.until)&&(!d.from||day>=d.from)&&(!d.expiresAt||Date.parse(d.expiresAt)>now);
     const catalog=snapshot.catalog;
+    if(now-Date.parse(catalog.checkedAt)>=15*60000){
+      try{
+        const backup=await fetch('https://vsemkod-deals.vsemkod-bot.workers.dev/deals.json',
+          {credentials:'omit',signal:AbortSignal.timeout(2500),redirect:'error'});
+        const live=backup.ok?await backup.json():null;
+        if(live?.deals?.items?.length&&Date.parse(live.checkedAt)>Date.parse(catalog.checkedAt)){
+          catalog.checkedAt=live.checkedAt;
+          catalog.deals=live.deals;
+        }
+      }catch{} // Keep the Pages snapshot if the backup is unreachable.
+    }
+    const older=now-Date.parse(catalog.checkedAt)>3600000;
+    const active=d=>(!d.until||day<=d.until)&&(!d.from||day>=d.from)&&(!d.expiresAt||Date.parse(d.expiresAt)>now);
+    if(now-Date.parse(catalog.generatedAt)>86400000)catalog.stale=true;
     catalog.deals.items=catalog.deals.items.filter(active);
     catalog.offers=catalog.offers.filter(o=>(o.paths=o.paths.filter(active)).length);
     if(older){
@@ -308,7 +320,7 @@ function checkout(item) {
   } else content.append(node('p','Тестовая ЮKassa сейчас отключена.'));
 }
 $('#bot').onclick=()=>{
-  if(published){
+  if(published||state.bot.cloud){
     show('ВсемКод в Telegram',node('p','Открой бота и выбери, о каких новых раздачах сообщать. Отключить уведомления можно командой /unsubscribe.'),
       link('Настроить уведомления ↗','https://t.me/'+state.bot.handle+'?start=alerts'));
     return;
