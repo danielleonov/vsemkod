@@ -1,5 +1,28 @@
 [
   {
+    "date": "2026-12-15T23:46:48.949Z",
+    "modelId": "toolcall-fast",
+    "providerId": "kilo",
+    "providerModelId": "scaledown/toolcall-fast:free",
+    "text": "Проверяем сведения о бесплатной модели scaledown/toolcall-fast:free у Kilo Gateway",
+    "type": "candidate_added"
+  },
+  {
+    "date": "2026-12-15T23:46:48.949Z",
+    "modelId": "toolcall-fast",
+    "providerId": "openrouter",
+    "providerModelId": "scaledown/toolcall-fast:free",
+    "text": "Проверяем сведения о бесплатной модели scaledown/toolcall-fast:free у OpenRouter",
+    "type": "candidate_added"
+  },
+  {
+    "date": "2026-12-15T23:46:48.949Z",
+    "modelId": "deepseek-v4-flash",
+    "providerModelId": "deepseek-v4-flash-0731:free",
+    "text": "DeepSeek V4 Flash теперь бесплатно у CrowLLM",
+    "type": "offer_added"
+  },
+  {
     "date": "2026-12-15T03:31:37.945Z",
     "modelId": "glm-5.3",
     "providerId": "kilo",
@@ -1491,30 +1514,6 @@
     "providerId": "kilo",
     "providerModelId": "kilo-auto/free",
     "text": "Проверяем сведения о бесплатной модели kilo-auto/free у Kilo Gateway",
-    "type": "candidate_added"
-  },
-  {
-    "date": "2026-11-25T12:06:35.747Z",
-    "modelId": "free",
-    "providerId": "kilo",
-    "providerModelId": "openrouter/free",
-    "text": "Проверяем сведения о бесплатной модели openrouter/free у Kilo Gateway",
-    "type": "candidate_added"
-  },
-  {
-    "date": "2026-11-25T12:06:35.747Z",
-    "modelId": "free-models",
-    "providerId": "zai",
-    "providerModelId": "free models",
-    "text": "Проверяем сведения о бесплатной модели free models у Z.ai",
-    "type": "candidate_added"
-  },
-  {
-    "date": "2026-11-25T12:06:35.747Z",
-    "modelId": "glm-4.5-flash",
-    "providerId": "zai",
-    "providerModelId": "GLM-4.5-Flash",
-    "text": "Проверяем сведения о бесплатной модели GLM-4.5-Flash у Z.ai",
     "type": "candidate_added"
   }
 ]
