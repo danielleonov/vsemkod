@@ -1,0 +1,53 @@
+// Local integration test. All outbound requests are intercepted by Miniflare.
+import {Miniflare,Response,convertV4MiniflareOptions} from '../../demo-worker/node_modules/miniflare/dist/src/index.js';
+import {readFileSync} from 'node:fs';
+import assert from 'node:assert/strict';
+
+const code=readFileSync(new URL('../.runtime/worker/worker.js',import.meta.url),'utf8');
+const token='0:test_worker_bot_access_not_a_real_token';
+const secret='only_for_local_smoke_tests_0123456789';
+const sent=[];
+const data={catalog:{checkedAt:new Date().toISOString(),deals:{items:[
+  {id:'demo',title:'Example',service:'Example',url:'https://example.com/',source:'https://example.com/',summary:'Example',checked:'2026-12-15',kind:'promo',until:'2099-01-01'}
+]}}};
+const mf=new Miniflare(convertV4MiniflareOptions({
+  modules:true,script:code.replace("this.checked < 6e4","this.checked < 0"),compatibilityDate:'2026-06-01',compatibilityFlags:['nodejs_compat'],
+  bindings:{TELEGRAM_BOT_TOKEN:token,WEBHOOK_SECRET:secret},
+  durableObjects:{BOT:{className:'DealsBot',useSQLite:true}},
+  outboundService:async r=>{
+    if(r.url==='https://vsemkod.ru/public-state.json')return Response.json(data);
+    assert.ok(r.url.startsWith('https://api.telegram.org/bot'+token+'/'));
+    if(r.url.endsWith('/getMe'))return Response.json({ok:true,result:{username:'vsemkod_bot',is_bot:true}});
+    if(r.url.endsWith('/sendMessage'))sent.push(await r.json());
+    return Response.json({ok:true,result:true});
+  }
+}));
+try{
+  const headers={'X-Telegram-Bot-Api-Secret-Token':secret};
+  const post=async(update_id,text,press=false)=>{
+    const from={id:157},message={from,chat:{type:'private',id:157},text};
+    const body=JSON.stringify({update_id,...press?{callback_query:{id:'cb',from,message,data:text}}:{message}});
+    const r=await mf.dispatchFetch('https://local.test/telegram',{method:'POST',headers,body});
+    assert.equal(r.status,204);
+  };
+  assert.equal((await mf.dispatchFetch('https://local.test/ready')).status,404);
+  const check=await mf.dispatchFetch('https://local.test/ready',{headers});assert.equal(check.status,204,(await check.text()).slice(0,450));
+  await post(1,'/start alerts');await post(2,'alerts:promo',true);
+  await post(2,'alerts:promo',true);
+  assert.equal(sent.length,2);
+  assert.match(sent[1].text,/включены/);
+  await post(3,'/deals');
+  assert.match(sent[2].text,/Example/);
+  const worker=await mf.getWorker();
+  await worker.scheduled({cron:'*/5 * * * *'});
+  assert.equal(sent.length,3);
+  data.catalog.checkedAt=new Date(Date.now()+1000).toISOString();
+  data.catalog.deals.items.push({...data.catalog.deals.items[0],id:'new',title:'New model'});
+  await worker.scheduled({cron:'*/5 * * * *'});
+  await worker.scheduled({cron:'*/5 * * * *'});
+  assert.equal(sent.length,4);
+  assert.match(sent[3].text,/New model/);
+  await post(4,'/unsubscribe');
+  assert.match(sent[4].text,/отключены/);
+  console.log('Worker ready, authorization, SQLite subscription, repeated update, cron delivery, deals and opt-out OK');
+}finally{await mf.dispose()}

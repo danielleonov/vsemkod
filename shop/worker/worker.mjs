@@ -1,0 +1,149 @@
+import {DurableObject} from 'cloudflare:workers';
+import {timingSafeEqual} from 'node:crypto';
+import {notifications} from '../notifications.mjs';
+import {publicReply} from '../bot-menu.mjs';
+
+const feedUrl='https://vsemkod.ru/public-state.json';
+const response=status=>new Response(null,{status});
+const stub=env=>env.BOT.get(env.BOT.idFromName('vsemkod_bot'));
+function authorized(request,env){
+  const value=request.headers.get('X-Telegram-Bot-Api-Secret-Token');
+  const secret=env.WEBHOOK_SECRET;
+  return !!secret&&secret.length>=32&&!!value&&value.length===secret.length&&
+    /^[A-Za-z0-9_-]+$/.test(value)&&timingSafeEqual(Buffer.from(value),Buffer.from(secret));
+}
+
+export default {
+  async fetch(request,env){
+    const path=new URL(request.url).pathname;
+    if(!authorized(request,env)||!env.TELEGRAM_BOT_TOKEN)return response(404);
+    if(request.method==='GET'&&path==='/ready'){
+      return await stub(env).ready()?response(204):response(503);
+    }
+    if(request.method!=='POST'||path!=='/telegram')return response(404);
+    if(Number(request.headers.get('Content-Length')||0)>64000)return response(413);
+    const data=await request.json().catch(()=>null);
+    if(!Number.isSafeInteger(data?.update_id))return response(400);
+    return response(await stub(env).receive(data));
+  },
+  async scheduled(event,env,ctx){
+    if(env.TELEGRAM_BOT_TOKEN&&env.WEBHOOK_SECRET)ctx.waitUntil(stub(env).tick());
+  }
+};
+
+function storageAdapter(sql){
+  return {
+    exec:q=>sql.exec(q),
+    prepare:q=>({
+      run:(...args)=>sql.exec(q,...args),
+      all:(...args)=>sql.exec(q,...args).toArray(),
+      get:(...args)=>sql.exec(q,...args).toArray()[0],
+    })
+  };
+}
+
+export class DealsBot extends DurableObject{
+  constructor(ctx,env){
+    super(ctx,env);
+    this.sql=ctx.storage.sql;
+    this.sql.exec('CREATE TABLE IF NOT EXISTS received (id INTEGER PRIMARY KEY,at_ms INTEGER NOT NULL)');
+    this.sql.exec('CREATE TABLE IF NOT EXISTS snapshot (id INTEGER PRIMARY KEY,data TEXT NOT NULL,checked INTEGER NOT NULL)');
+    this.alerts=notifications(storageAdapter(this.sql),'vsemkod_bot',()=>this.catalog(),
+      body=>this.api('sendMessage',body),Date.now,20);
+    this.incoming=new Set();
+  }
+
+  async api(method,body){
+    // Never propagate request URLs or Telegram response bodies to the caller.
+    try{
+      const r=await fetch('https://api.telegram.org/bot'+this.env.TELEGRAM_BOT_TOKEN+'/'+method,{
+        method:'POST',redirect:'manual',headers:{'content-type':'application/json'},
+        body:JSON.stringify(body),signal:AbortSignal.timeout(7000)
+      });
+      const result=await r.json();
+      if(!r.ok||!result.ok)throw Object.assign(Error('Telegram unavailable'),{
+        status:r.status,retryAfter:result.parameters?.retry_after});
+      return result.result;
+    }catch(e){
+      throw Object.assign(Error('Telegram unavailable'),{status:e.status,retryAfter:e.retryAfter});
+    }
+  }
+
+  async refresh(){
+    if(!this.data){
+      const prev=this.sql.exec('SELECT data,checked FROM snapshot WHERE id=1').toArray()[0];
+      if(prev){this.data=JSON.parse(prev.data);this.checked=prev.checked}
+    }
+    if(this.data&&Date.now()-this.checked<60000)return;
+    if(!this.pending)this.pending=this.download().finally(()=>{this.pending=null});
+    await this.pending;
+  }
+
+  async download(){
+    try{
+      const r=await fetch(feedUrl,{redirect:'manual',signal:AbortSignal.timeout(6000)});
+      if(!r.ok)throw Error('Feed unavailable');
+      const {catalog}=await r.json();
+      if(!Number.isFinite(Date.parse(catalog?.checkedAt))||!Array.isArray(catalog?.deals?.items)||
+         !catalog.deals.items.length||catalog.deals.items.length>1000||
+         Date.parse(catalog.checkedAt)<Date.parse(this.data?.checkedAt))throw Error('Invalid snapshot');
+      const data={checkedAt:catalog.checkedAt,deals:catalog.deals};
+      if(this.data?.checkedAt!==data.checkedAt)
+        this.sql.exec('INSERT OR REPLACE INTO snapshot VALUES(1,?,?)',JSON.stringify(data),Date.now());
+      this.data=data;
+      this.checked=Date.now();
+    }catch{
+      if(!this.data)throw Error('Feed unavailable');
+    }
+  }
+
+  catalog(){
+    const now=Date.now();
+    const day=new Date(now+10800000).toISOString().slice(0,10);
+    const stale=now-Date.parse(this.data.checkedAt)>3600000;
+    const items=this.data.deals.items.filter(d=>(!d.until||d.until>=day)&&(!d.from||d.from<=day)&&
+      (!d.expiresAt||Date.parse(d.expiresAt)>now)).map(d=>stale?{...d,stale:true}:d);
+    return {deals:{...this.data.deals,items}};
+  }
+
+  async ready(){
+    await this.refresh();
+    const me=await this.api('getMe',{});
+    return me.is_bot&&me.username==='vsemkod_bot'&&!!this.catalog().deals.items.length;
+  }
+
+  async receive(update){
+    const cb=update.callback_query;
+    const message=cb?.message||update.message;
+    const who=cb?.from||message?.from;
+    const text=cb?cb.data:message?.text?.trim();
+    const id=update.update_id;
+    if(!who||who.is_bot||message?.chat?.type!=='private'||who.id!==message.chat.id||
+      typeof text!=='string'||this.incoming.has(id)||this.sql.exec('SELECT 1 FROM received WHERE id=?',id).toArray().length)return 204;
+    this.incoming.add(id);
+    try{
+      if(cb)await this.api('answerCallbackQuery',{callback_query_id:cb.id}).catch(()=>{});
+      if(text==='/unsubscribe'||text==='/stop'||cb&&text==='alerts:off'){
+        this.alerts.select(who.id,'off');
+      }else if(text==='/deals'||cb&&text.startsWith('deals')||cb&&text.startsWith('alerts:')){
+        await this.refresh();
+      }
+      const result=await publicReply(text,cb,who,this.alerts,()=>this.catalog());
+      if(result)await this.api('sendMessage',{chat_id:who.id,...result,link_preview_options:{is_disabled:true}});
+      this.sql.exec('INSERT INTO received VALUES(?,?)',id,Date.now());
+      return 204;
+    }catch(e){
+      if(e.status===403)this.alerts.select(who.id,'off');
+      return [400,403].includes(e.status)?204:503;
+    }finally{this.incoming.delete(id)}
+  }
+
+  async tick(){
+    this.sql.exec('DELETE FROM received WHERE at_ms < ?',Date.now()-2*86400000);
+    if(!this.sql.exec('SELECT 1 FROM alert_users LIMIT 1').toArray().length)return;
+    await this.refresh();
+    if(Date.now()-Date.parse(this.data.checkedAt)>3600000)return;
+    if(await this.alerts.flush())await this.ctx.storage.setAlarm(Date.now()+15000);
+  }
+  async alarm(){await this.tick()}
+}

@@ -6,6 +6,7 @@
 # Зависимости и кэши
 node_modules/
 .npm-cache/
+.wrangler/
 
 # Логи и временное
 *.log
