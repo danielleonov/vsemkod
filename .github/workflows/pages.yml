@@ -1,10 +1,17 @@
 name: Deploy Pages
 
 on:
+  schedule:
+    - cron: '3,18,33,48 * * * *'
   push:
     branches: [main]
     paths:
       - 'site/**'
+      - 'shop/public/**'
+      - 'shop/pages.mjs'
+      - 'shop/catalog.mjs'
+      - 'shop/deals.mjs'
+      - 'shop/discovery.mjs'
       - 'app/src/**'
       - 'app/design/**'
       - 'app/package*.json'
@@ -39,7 +46,14 @@ jobs:
         with:
           node-version: '24'
           package-manager-cache: false
+      - name: Restore browser application
+        id: harness
+        uses: actions/cache@v5
+        with:
+          path: site/harness
+          key: web-v1-${{ hashFiles('app/**') }}
       - name: Build browser harness
+        if: steps.harness.outputs.cache-hit != 'true'
         working-directory: app
         env:
           ELECTRON_SKIP_BINARY_DOWNLOAD: '1'
@@ -61,10 +75,24 @@ jobs:
           fi
           printf '%s\n' 'vsemkod.ru' > _site/CNAME
           touch _site/.nojekyll
+      - name: Restore public source snapshots
+        uses: actions/cache@v5
+        with:
+          path: shop/.runtime/public.sqlite
+          key: feeds-v1-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: |
+            feeds-v1-
+      - name: Collect free offers and build the public homepage
+        run: |
+          node --test shop/test/discovery.test.mjs shop/test/pages.test.mjs
+          node shop/pages.mjs _site
+          test -s _site/harness/index.html
+          test -s _site/catalog-v2.json
+          test -s _site/public-state.json
       - name: Count downloads
         env:
           GITHUB_TOKEN: ${{ github.token }}
-        run: node .github/scripts/downloads.mjs _site/index.html
+        run: node .github/scripts/downloads.mjs _site/classic.html
       - uses: actions/upload-pages-artifact@v5
         with:
           path: _site

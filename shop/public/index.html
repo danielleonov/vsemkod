@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0c0e0f">
+  <title>ВсемКод — бесплатные модели, подписки и API для кода</title>
+  <link rel="icon" href="/logo.svg">
+  <link rel="preload" as="font" type="font/woff2" href="/assets/inter-cyrillic.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="/assets/inter-latin.woff2" crossorigin>
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/rain.js"></script>
+  <script type="module" src="/wave.js"></script>
+  <script type="module" src="/main.js"></script>
+</head>
+<body>
+<canvas id="code-rain" aria-hidden="true"></canvas>
+<header>
+  <div class="wrap top">
+    <a class="brand" href="#home" aria-label="ВсемКод, главная"><img src="/logo.svg" alt=""><span>vsem<b>kod</b></span></a>
+    <nav aria-label="Основная навигация" id="nav">
+      <a href="#catalog">Каталог</a>
+      <a href="#deals">Раздачи</a>
+      <a href="#app">Как начать</a>
+      <a href="#guide">Что выбрать</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <div class="top-actions">
+      <a class="channel pill" href="https://t.me/leonovlabs" target="_blank" rel="noopener noreferrer" aria-label="Канал для вайбкодеров в Telegram"><img src="/assets/telegram.svg" alt=""><span>Канал для вайбкодеров</span></a>
+      <a class="pill glass basket" href="#orders" aria-label="Мои заказы"><svg aria-hidden="true" class="ic"><use href="/assets/ui.svg#shopping-bag"/></svg><span>Мои заказы</span><span id="count" hidden></span></a>
+      <button id="toggle" aria-expanded="false" aria-controls="nav" aria-label="Меню" class="pill glass"><svg aria-hidden="true" class="ic"><use href="/assets/ui.svg#menu-2"/></svg></button>
+    </div>
+  </div>
+</header>
+<main>
+  <p class="wrap notice" id="alert" role="alert" hidden></p>
+  <section id="home">
+    <div class="hero">
+      <canvas id="wave" aria-hidden="true"></canvas>
+      <div class="wrap hero-in">
+        <h1>Пиши код бесплатно<br><span>или почти бесплатно</span></h1>
+        <p><span class="wordmark">vsem<b>kod</b></span> — приложение как Codex или Claude&nbsp;Code. <span class="hero-line">Собираем раздачи ИИ-моделей для твоих проектов.</span></p>
+        <div class="main-actions">
+          <button class="primary pill" id="download"><svg aria-hidden="true" class="ic"><use href="/assets/ui.svg#download"/></svg>Скачать ВсемКод</button>
+          <button class="pill glass" id="bot" disabled><img src="/assets/telegram.svg" alt="">Telegram-бот</button>
+        </div>
+      </div>
+    </div>
+    <section class="wrap shop" id="catalog" aria-labelledby="catalog-title">
+      <div class="catalog-head">
+        <h2 id="catalog-title">Каталог</h2>
+        <div class="filters" role="group" aria-label="Фильтр каталога">
+          <button data-filter="all" aria-pressed="true">Все</button>
+          <button data-filter="free" aria-pressed="false">Бесплатно</button>
+          <button data-filter="sub" aria-pressed="false">Подписки</button>
+          <button data-filter="api" aria-pressed="false">API</button>
+        </div>
+        <div class="find">
+          <label class="search">
+            <svg aria-hidden="true" class="ic"><use href="/assets/ui.svg#search"/></svg><input id="query" type="search" placeholder="Найти модель" aria-label="Найти модель" autocomplete="off"><kbd>/</kbd>
+          </label>
+          <button class="favorite glass" id="saved" aria-label="Только избранное" title="Только избранное" aria-pressed="false"><svg aria-hidden="true" class="ic"><use href="/assets/ui.svg#heart"/></svg></button>
+        </div>
+      </div>
+      <div class="catalog-help">
+        <p id="category-hint">Для первой задачи хватит бесплатной модели.</p>
+        <a href="#guide">Что выбрать? <svg aria-hidden="true" class="ic"><use href="/assets/ui.svg#arrow-down"/></svg></a>
+        <a class="feed-link" href="#deals"><svg aria-hidden="true" class="ic"><use href="/assets/ui.svg#gift"/></svg>Все раздачи <svg aria-hidden="true" class="ic"><use href="/assets/ui.svg#arrow-up-right"/></svg></a>
+      </div>
+      <div class="options" id="free-controls" hidden>
+        <button class="toggle-in" aria-pressed="false" id="quick"><i></i>Только без входа</button>
+      </div>
+      <div class="grid" id="models" aria-live="polite"><p class="muted">Загружаем каталог…</p></div>
+      <div class="catalog-nav" hidden>
+        <button id="more" aria-controls="models" class="pill glass"><span></span><svg aria-hidden="true" class="ic"><use href="/assets/ui.svg#chevron-down"/></svg></button>
+        <button id="less" aria-controls="models" class="bare" hidden>Свернуть <svg aria-hidden="true" class="ic"><use href="/assets/ui.svg#chevron-up"/></svg></button>
+      </div>
+      <div class="caption">
+        <span id="stamp"></span>
+        <span id="demo-note">В демо цены условные, деньги не списываются.</span>
+      </div>
+    </section>
+    <section class="wrap walkthrough" id="app" aria-labelledby="app-title">
+      <h2 id="app-title">Скачай и работай</h2>
+      <p class="intro">Как в Claude Code, только с&nbsp;бесплатными моделями</p>
+      <div class="demo-stage" id="demo" data-step="0">
+        <button class="playback glass" id="playback" aria-label="Остановить показ" aria-controls="demo"><svg aria-hidden="true" class="ic"><use href="/assets/ui.svg#player-pause"/></svg><svg aria-hidden="true" class="ic"><use href="/assets/ui.svg#player-play"/></svg></button>
+        <div class="demo-window">
+          <div class="demo-bar" aria-hidden="true"><i></i><i></i><i></i><span><img src="/logo.svg" alt="">vsem<b>kod</b></span></div>
+          <div class="frame setup">
+            <div class="setup-logo brand" aria-hidden="true"><img src="/logo.svg" alt=""><span>vsem<b>kod</b></span></div>
+            <div class="setup-title">Выбери свою систему</div>
+            <div class="systems">
+              <button data-system="Windows" aria-label="Выбрать загрузку для Windows"><svg aria-hidden="true" class="ic"><use href="/assets/ui.svg#brand-windows"/></svg>Windows<i><svg aria-hidden="true" class="ic"><use href="/assets/ui.svg#download"/></svg></i></button>
+              <button data-system="macOS" aria-label="Выбрать загрузку для macOS"><svg aria-hidden="true" class="ic"><use href="/assets/ui.svg#brand-apple"/></svg>macOS<i><svg aria-hidden="true" class="ic"><use href="/assets/ui.svg#download"/></svg></i></button>
+              <button data-system="Linux" aria-label="Выбрать загрузку для Linux"><svg aria-hidden="true" class="ic"><use href="/assets/ui.svg#terminal-2"/></svg>Linux<i><svg aria-hidden="true" class="ic"><use href="/assets/ui.svg#download"/></svg></i></button>
+            </div>
+            <div class="load-file" aria-hidden="true"><svg aria-hidden="true" class="ic"><use href="/assets/ui.svg#circle-check"/></svg> Установи и открой ВсемКод</div>
+            <svg class="demo-pointer" aria-hidden="true" viewBox="0 0 24 26"><path d="M2 2 22 16 12 17 7 25Z"/></svg>
+          </div>
+          <div class="frame project" aria-hidden="true" hidden>
+            <div class="project-side">
+              <div><svg aria-hidden="true" class="ic"><use href="/assets/ui.svg#message-circle"/></svg> Новый чат</div>
+              <div>Проекты <b><svg aria-hidden="true" class="ic"><use href="/assets/ui.svg#plus"/></svg></b></div>
+              <div><svg aria-hidden="true" class="ic"><use href="/assets/ui.svg#folder"/></svg> telegram-bot</div>
+              <div><svg aria-hidden="true" class="ic"><use href="/assets/ui.svg#folder-open"/></svg> coffee-site</div>
+            </div>
+            <div class="folder-dialog">
+              <strong>Открыть папку</strong>
+              <div><svg aria-hidden="true" class="ic"><use href="/assets/ui.svg#folder"/></svg> Мои проекты <svg aria-hidden="true" class="ic"><use href="/assets/ui.svg#chevron-right"/></svg></div>
+              <div><svg aria-hidden="true" class="ic"><use href="/assets/ui.svg#folder-open"/></svg> coffee-site <svg aria-hidden="true" class="ic"><use href="/assets/ui.svg#check"/></svg></div>
+              <span>Выбрать папку</span>
+              <svg class="demo-pointer" aria-hidden="true" viewBox="0 0 24 26"><path d="M2 2 22 16 12 17 7 25Z"/></svg>
+            </div>
+          </div>
+          <div class="frame request" aria-hidden="true" hidden>
+            <div class="project-name"><svg aria-hidden="true" class="ic"><use href="/assets/ui.svg#folder"/></svg> coffee-site</div>
+            <strong>Чем займёмся?</strong>
+            <div class="prompt">
+              <p><span id="typed">Сделай сайт для кофейни «Зёрна» с меню, ценами и кнопкой заказа.</span><i></i></p>
+              <div><svg aria-hidden="true" class="ic"><use href="/assets/ui.svg#plus"/></svg> <span>Бесплатная модель <svg aria-hidden="true" class="ic"><use href="/assets/ui.svg#chevron-down"/></svg></span><b><svg aria-hidden="true" class="ic"><use href="/assets/ui.svg#arrow-up"/></svg></b></div>
+            </div>
+          </div>
+          <div class="frame result" aria-hidden="true" hidden>
+            <div class="files">
+              <strong><img src="/logo.svg" alt="">ВсемКод</strong>
+              <div><svg aria-hidden="true" class="ic"><use href="/assets/ui.svg#file-code"/></svg> index.html <b>+86</b></div>
+              <div><svg aria-hidden="true" class="ic"><use href="/assets/ui.svg#file-code"/></svg> style.css <b>+142</b></div>
+              <div><svg aria-hidden="true" class="ic"><use href="/assets/ui.svg#circle-check"/></svg> Сайт готов</div>
+            </div>
+            <div class="coffee">
+              <div class="coffee-brand"><svg aria-hidden="true" class="ic"><use href="/assets/ui.svg#coffee"/></svg> Зёрна</div>
+              <div>Капучино <i></i> 190 ₽</div>
+              <div>Флэт уайт <i></i> 220 ₽</div>
+              <div>Латте <i></i> 210 ₽</div>
+              <span>Заказать кофе <svg aria-hidden="true" class="ic"><use href="/assets/ui.svg#arrow-up-right"/></svg></span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <ol class="steps" role="list" aria-label="Шаги работы в приложении">
+        <li><button aria-controls="demo" aria-pressed="true"><b>1</b><span><strong>Скачай</strong><small>Windows, macOS или Linux</small></span></button></li>
+        <li><button aria-controls="demo" aria-pressed="false"><b>2</b><span><strong>Открой папку</strong><small>Нажми «+» и выбери проект</small></span></button></li>
+        <li><button aria-controls="demo" aria-pressed="false"><b>3</b><span><strong>Опиши задачу</strong><small>Попроси ИИ сделать сайт для кофейни</small></span></button></li>
+        <li><button aria-controls="demo" aria-pressed="false"><b>4</b><span><strong>Проверь сайт</strong><small>Посмотри правки в коде и открой страницу</small></span></button></li>
+      </ol>
+      <div class="actions">
+        <button class="pill primary" id="install"><svg aria-hidden="true" class="ic"><use href="/assets/ui.svg#download"/></svg>Скачать ВсемКод</button>
+        <a class="bare" href="https://vsemkod.ru/harness/" target="_blank" rel="noopener">Открыть в браузере <svg aria-hidden="true" class="ic"><use href="/assets/ui.svg#arrow-up-right"/></svg></a>
+      </div>
+    </section>
+    <section class="wrap guide" id="guide" aria-labelledby="guide-title">
+      <h2 id="guide-title">Когда стоит платить?</h2>
+      <p class="intro">ВсемКод можно скачать бесплатно. Платить имеет смысл, если не&nbsp;хватает запросов или нужна конкретная модель.</p>
+      <div class="choices">
+        <article>
+          <div class="pair"><img src="/assets/deepseek.svg" alt=""><img src="/assets/zai.svg" alt=""></div>
+          <h3>Хочу попробовать</h3>
+          <p>Сервисы дают бесплатные запросы, чтобы ты мог попробовать модель. ВсемКод собирает эти предложения. Когда лимит закончится, можно переключиться на другую модель.</p>
+          <a class="bare" data-pick="free" href="#catalog">Бесплатные модели <svg aria-hidden="true" class="ic"><use href="/assets/ui.svg#arrow-right"/></svg></a>
+        </article>
+        <article>
+          <div class="pair"><img src="/assets/openai.svg" alt=""><img src="/assets/claude.svg" alt=""></div>
+          <h3>Работаю в чате</h3>
+          <p>Если часто упираешься в лимит чата, подписка ChatGPT Plus или Claude Pro даст больше запросов на месяц. Доступ по API оплачивается отдельно.</p>
+          <a class="bare" data-pick="sub" href="#catalog">Выбрать подписку <svg aria-hidden="true" class="ic"><use href="/assets/ui.svg#arrow-right"/></svg></a>
+        </article>
+        <article>
+          <div class="pair"><svg aria-hidden="true" class="ic"><use href="/assets/ui.svg#terminal-2"/></svg><svg aria-hidden="true" class="ic"><use href="/assets/ui.svg#code"/></svg></div>
+          <h3>Пишу код в редакторе</h3>
+          <p>Подключи API-ключ к редактору или своему боту. Токены из пакета расходуются на текст задачи, код и ответ модели. Подписка на чат не нужна.</p>
+          <a class="bare" data-pick="api" href="#catalog">Сравнить пакеты API <svg aria-hidden="true" class="ic"><use href="/assets/ui.svg#arrow-right"/></svg></a>
+        </article>
+      </div>
+      <details class="own-access">
+        <summary><svg aria-hidden="true" class="ic"><use href="/assets/ui.svg#key"/></svg>Уже есть подписка или свой ключ?<svg aria-hidden="true" class="ic"><use href="/assets/ui.svg#plus"/></svg></summary>
+        <p>В приложении открой «Настройки» → «Модели и подключения» → «Подписки и ключи». Выбери поддерживаемый сервис и нажми «Подключить». В меню моделей открой вкладку «Мои». ВсемКод не переключается с бесплатной модели на платную без твоего выбора.</p>
+      </details>
+    </section>
+    <section class="wrap social">
+      <img src="/assets/telegram.svg" alt="">
+      <div><h2>Канал для вайбкодеров</h2>
+        <p>Раздачи моделей, промпты и разборы проектов в Telegram.</p></div>
+      <a href="https://t.me/leonovlabs" target="_blank" rel="noopener noreferrer" class="pill glass">Открыть канал <svg aria-hidden="true" class="ic"><use href="/assets/ui.svg#arrow-up-right"/></svg></a>
+    </section>
+    <section id="faq" class="wrap faq">
+      <h2>Вопросы и ответы</h2>
+      <div>
+        <details><summary>Можно начать без регистрации? <svg aria-hidden="true" class="ic"><use href="/assets/ui.svg#plus"/></svg></summary><p>Да. Выбери «Бесплатно» и включи «Только без входа». В карточке модели есть инструкция и лимиты.</p></details>
+        <details><summary>Что будет, если закончатся запросы? <svg aria-hidden="true" class="ic"><use href="/assets/ui.svg#plus"/></svg></summary><p>Выбери другую бесплатную модель или дождись обновления лимита. Деньги автоматически не спишутся.</p></details>
+        <details><summary>Можно уже купить подписку или API? <svg aria-hidden="true" class="ic"><use href="/assets/ui.svg#plus"/></svg></summary><p>Пока магазин работает в деморежиме. Вместо доступа ты получишь тестовый код без списания денег. Бесплатные модели доступны уже сейчас.</p></details>
+      </div>
+    </section>
+  </section>
+  <section class="wrap deals" id="deals" aria-labelledby="deals-title" hidden>
+    <a href="#catalog" class="bare"><svg aria-hidden="true" class="ic"><use href="/assets/ui.svg#arrow-left"/></svg>В каталог</a>
+    <div class="deals-head">
+      <div>
+        <h1 id="deals-title">Бесплатные раздачи</h1>
+        <p>Где писать код бесплатно прямо сейчас — во ВсемКоде и других сервисах.</p>
+        <a class="bare" id="alerts-link" hidden target="_blank" rel="noopener noreferrer"><img src="/assets/telegram.svg" alt="">Узнавать о новых раздачах в Telegram<svg aria-hidden="true" class="ic"><use href="/assets/ui.svg#arrow-up-right"/></svg></a>
+      </div>
+      <button id="reload-deals" class="glass pill"><svg aria-hidden="true" class="ic"><use href="/assets/ui.svg#refresh"/></svg>Обновить</button>
+    </div>
+    <div class="deals-toolbar">
+      <div class="filters" role="group" aria-label="Где работает раздача">
+        <button data-feed="all" aria-pressed="true">Все</button>
+        <button data-feed="app" aria-pressed="false">ВсемКод</button>
+        <button data-feed="outside" aria-pressed="false">Другие сервисы</button>
+        <button data-feed="quick" aria-pressed="false">Без входа</button>
+      </div>
+      <label class="search"><svg aria-hidden="true" class="ic"><use href="/assets/ui.svg#search"/></svg><input id="feed-query" autocomplete="off" type="search" placeholder="Модель или сервис" aria-label="Модель или сервис"><kbd>/</kbd></label>
+    </div>
+    <div class="feed-meta"><span role="status" id="feed-count"></span><span id="feed-time"></span></div>
+    <p id="feed-issue" hidden role="status"></p>
+    <div id="deal-list"></div>
+    <p class="feed-note">Каждые 15 минут проверяем каталоги моделей, тарифы сервисов и анонсы акций. Перед запуском сверь срок, регион и лимиты по ссылке в карточке.</p>
+  </section>
+  <section id="orders" class="wrap orders" hidden>
+    <a href="#catalog" class="bare"><svg aria-hidden="true" class="ic"><use href="/assets/ui.svg#arrow-left"/></svg>В каталог</a>
+    <h1>Мои заказы</h1>
+    <p>Тестовые покупки в этом браузере. Реальных списаний нет.</p>
+    <div id="history" aria-live="polite"></div>
+  </section>
+</main>
+<footer class="wrap">
+  <a class="brand" href="#home"><img src="/logo.svg" alt=""><span>vsem<b>kod</b></span></a>
+  <a href="https://github.com/danielleonov/vsemkod" target="_blank" rel="noopener">GitHub</a>
+  <a href="#deals">Раздачи</a>
+  <a href="https://vsemkod.ru/" target="_blank" rel="noopener">О проекте</a>
+  <a href="https://t.me/leonovlabs" target="_blank" rel="noopener">Telegram-канал</a>
+  <button id="all-downloads">Все загрузки</button>
+</footer>
+<dialog aria-labelledby="heading"><div class="modal">
+  <button id="close" aria-label="Закрыть"><svg aria-hidden="true" class="ic"><use href="/assets/ui.svg#x"/></svg></button>
+  <div id="mark" hidden></div>
+  <h2 id="heading"></h2>
+  <div id="content"></div>
+</div></dialog>
+</body>
+</html>
