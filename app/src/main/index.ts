@@ -308,7 +308,7 @@ async function start() {
       if (!(event.type === "turn-status" && activeSessions.get(event.sessionId)?.scheduled)) broadcast("chat:event", event);
       remote?.onChat(event);
       if (event.type === "permission" || event.type === "question") announce("Агент ждёт ответа", conversations.get(event.sessionId)?.title ?? "vsemkod", event.sessionId);
-    }, personalModels, () => ({ agentSteps: preferences.agentSteps, webSearch: preferences.webSearch, mcp: { servers: connectors.engineConfigs() }, skills: skillsRevision,
+    }, personalModels, () => ({ agentSteps: preferences.agentSteps, webSearch: preferences.webSearch, catalogUpdates: preferences.catalogUpdates, mcp: { servers: connectors.engineConfigs() }, skills: skillsRevision,
       mods: mods && { ...mods.engine(), revision: modsRevision } }));
   const skills = new SkillsCatalog(join(resources, "skills-catalog"), engine.configDirectory);
   mods = new ModsService(join(data, "mods"), join(data, "mods-state.json"), join(engine.configDirectory, "mod-instructions"), (next, engineChanged) => {
@@ -340,13 +340,16 @@ async function start() {
       if (active.length || enableOpenCodeZenFree) {
         for (let retry = 0; retry < 8; retry++) {
           models = await client.nativeModels(preferences.directory, active, enableOpenCodeZenFree);
-          if ((!waitFor || models.some(({ model }) => model.providerId === waitFor)) &&
+          if (active.every(id => models.some(({ model }) => model.providerId === id)) &&
+            (!waitFor || models.some(({ model }) => model.providerId === waitFor)) &&
             (!enableOpenCodeZenFree || models.some(({ model }) => model.providerId === "opencode"))) break;
           await delay(350);
         }
       }
       subscriptions = active;
-      nativeModels = models;
+      // Providers register asynchronously. An empty list during startup is not a sign-out.
+      nativeModels = [...models, ...nativeModels.filter(old => active.some(id => id === old.model.providerId)
+        && !models.some(next => next.model.providerId === old.model.providerId))];
       return publishState();
     }));
     nativeQueue = refresh.then(() => {}, () => {});
@@ -361,9 +364,20 @@ async function start() {
     watching = undefined;
     for (const { controller } of attempts.values()) controller.abort();
   };
-  const refreshProviderModels = () => void connections.refreshCatalogModels(catalog.current, providerRefresh.signal)
-    .then(() => { if (!providerRefresh.signal.aborted) publishState(); });
-  const providerTimer = setInterval(refreshProviderModels, 6 * 60 * 60_000);
+  async function refreshProviderModels(manual = false) {
+    const signal = providerRefresh.signal;
+    if (signal.aborted) return;
+    await Promise.all([
+      connections.refreshCatalogModels(catalog.current, signal, undefined, manual),
+      connections.refreshPersonalModels(signal),
+      refreshNative().catch(() => { /* Local catalog and keys still work while the engine restarts. */ })
+    ]);
+    if (!signal.aborted) publishState();
+  }
+  const updateProviders = () => {
+    if (preferences.catalogUpdates) void refreshProviderModels().catch(() => {});
+  };
+  const providerTimer = setInterval(updateProviders, 30 * 60_000);
   providerTimer.unref();
   async function closeSide(token: string) {
     const entry = sideSessions.get(token);
@@ -547,7 +561,7 @@ async function start() {
       preferences = next;
       nativeTheme.themeSource = next.theme;
       syncPower();
-      if (patch.catalogUpdates === true) catalog.start();
+      if (patch.catalogUpdates === true) { catalog.start(); updateProviders(); }
       if (patch.catalogUpdates === false) catalog.stop();
       if (patch.openAtLogin !== undefined) syncLogin();
       return preferences;
@@ -1050,7 +1064,11 @@ async function start() {
     const failure = await shell.openPath(path);
     if (failure) throw new Error("Не удалось открыть папку.");
   });
-  handle("catalog:refresh", z.tuple([]), async () => { await catalog.refresh(); return state(); });
+  handle("catalog:refresh", z.tuple([]), async () => {
+    await catalog.refresh();
+    await refreshProviderModels(true);
+    return state();
+  });
   handle("app:copy", z.tuple([z.string().max(2_000_000)]), ([text]) => clipboard.writeText(text));
   handle("catalog:clear", z.tuple([]), () => catalog.clearCache());
   handle("terminal:open", z.tuple([localPath, dialogId]), async ([directory, token]) => {
@@ -1160,8 +1178,8 @@ async function start() {
   stopSchedules = schedules.start();
   updates.start();
   if (preferences.catalogUpdates) catalog.start();
-  refreshProviderModels();
-  void refreshNative().catch(() => {});
+  if (preferences.catalogUpdates) updateProviders();
+  else void refreshNative().catch(() => {});
 }
 
 if (!dataOverride && !app.requestSingleInstanceLock()) app.quit();

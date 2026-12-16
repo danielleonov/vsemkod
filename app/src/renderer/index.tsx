@@ -105,7 +105,12 @@ function App() {
     if (chat && isRunning(status)) void api.setAccess(chat.id, access).catch(() => {});
   };
   const setVariant = (variant: string) => editView({ variant });
-  const setModel = (model?: string) => editView({ model, provider: undefined });
+  const setModel = (nextModel?: string) => {
+    if (nextModel) {
+      try { localStorage.setItem("vsemkod.lastModel", nextModel); } catch { /* ignore */ }
+    }
+    editView({ model: nextModel, provider: undefined });
+  };
   const setRouteProvider = (provider?: string) => editView({ provider });
   const [accessMenu, setAccessMenu] = useState(0);
   const [variants, setVariants] = useState<string[]>([]);
@@ -371,10 +376,16 @@ function App() {
   const zen = catalog?.zenModels ?? [];
   const ownModels = [...personal, ...zen];
   const available = options.filter(item => item.available.length);
-  const ownModel = ownModels.find(item => item.id === model);
+  const savedLastModel = (() => {
+    try { return localStorage.getItem("vsemkod.lastModel") || undefined; }
+    catch { return undefined; }
+  })();
+  const effectiveModel = model ?? savedLastModel;
+  const ownModel = ownModels.find(item => item.id === effectiveModel) ??
+    (!effectiveModel ? ownModels.find(item => item.providerId === "vsemkod-cloud") : undefined);
   const preferred = catalog && defaultModel(catalog.catalog, undefined, catalog.benchmarks);
   const candidates = catalog ? automaticModels(catalog.catalog, undefined, catalog.benchmarks) : [];
-  const selected = available.find(item => item.model.id === model) ?? available.find(item => item.model.id === preferred?.id) ??
+  const selected = available.find(item => item.model.id === effectiveModel) ?? available.find(item => item.model.id === preferred?.id) ??
     candidates.map(candidate => available.find(item => item.model.id === candidate.id)).find(Boolean);
   const modelId = ownModel?.id ?? selected?.model.id;
   const currentProviderId = routeProvider ?? ownModel?.providerId ?? selected?.available[0]?.provider.id;
@@ -1062,7 +1073,10 @@ function App() {
       modelControls={<ModelPicker selected={modelId} catalog={catalog?.catalog} options={options} personal={personal} zen={zen} auto={prefs?.auto ?? true} latencies={catalog?.latencies} speeds={catalog?.speeds} benchmarks={catalog?.benchmarks}
           routed={chat ? view.routedModel : undefined}
           variant={variant} variants={variants} onVariant={setVariant}
-          openSignal={modelMenu} onSelect={id => editView({ model: id, variant: "", provider: undefined })}
+          openSignal={modelMenu} onSelect={id => {
+            try { localStorage.setItem("vsemkod.lastModel", id); } catch { /* ignore */ }
+            editView({ model: id, variant: "", provider: undefined });
+          }}
           onAuto={auto => updatePrefs({ auto })} onConnect={setConnection} onSubscriptions={() => setSubscriptions(true)} />} />
     <ComposerStatus key={"stats:" + (chat?.id ?? directory)} state={catalog} providerId={currentProviderId} usage={usage}
       modelId={ownModel ? undefined : selected?.model.id} priority={prefs && {

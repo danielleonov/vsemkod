@@ -304,7 +304,8 @@ export class EngineService {
       // OpenCode 2.4.1 resolves global .agents from Global.home, independently of XDG.
       OPENCODE_TEST_HOME: engineHome,
       OPENCODE_DISABLE_DEFAULT_PLUGINS: "true",
-      OPENCODE_DISABLE_MODELS_FETCH: "true",
+      // Default to the live OpenCode directory. A frozen bundle misses new subscription models.
+      ...(this.settings().catalogUpdates === false && { OPENCODE_DISABLE_MODELS_FETCH: "true" }),
       OPENCODE_DISABLE_LSP_DOWNLOAD: "true",
       OPENCODE_DISABLE_AUTOUPDATE: "true",
       OPENCODE_DISABLE_TELEMETRY: "true",

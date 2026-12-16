@@ -55,6 +55,7 @@ export function ConnectDialog({ connection, clipboard, close, connected, guided 
   const copilot = connection.id === "github-copilot";
   const grok = connection.id === "xai";
   const plan = manual && personalProviders.some(provider => provider.id === connection.id && provider.kind === "plan");
+  const vsemkodCloud = connection.id === "vsemkod-cloud";
   const custom = connection.id === "custom-api";
   const title = "Подключить " + (connection.model?.name ?? connection.name);
   useEffect(() => {
@@ -136,6 +137,7 @@ export function ConnectDialog({ connection, clipboard, close, connected, guided 
       {connection.model && <>Бесплатно через {connection.name}. </>}
       {manual ? custom ? "Укажите адрес API и ключ. Список моделей загрузится с вашего сервера."
         : cloudflare ? "Откройте дашборд Cloudflare → Workers AI → Use REST API и скопируйте Account ID и API-токен."
+        : vsemkodCloud ? "Откройте @vsemkod_bot, подпишитесь на @leonovlabs и скопируйте код VK-XXXX-XXXX — получите 1 000 000 токенов DeepSeek 1214 каждую неделю."
         : plan ? "Возьмите ключ кодинг-плана в личном кабинете " + connection.name + ". Обычный ключ с оплатой за токены сюда не подойдёт."
         : guided ? "Три шага на сайте " + connection.name + ", остальное vsemkod сделает сам."
         : "Возьмите ключ API в личном кабинете провайдера."
@@ -157,7 +159,7 @@ export function ConnectDialog({ connection, clipboard, close, connected, guided 
             onClick={() => { open(connection.keyPageUrl!); if (guided && watchable) {
               setCatchKey(true);
               setClipboardStatus("Жду ключ… скопируйте его, и я подставлю сам");
-            } }}>{guided ? "Открыть страницу ключа" : "Открыть страницу ключей"}</button>}
+            } }}>{vsemkodCloud ? "Открыть @vsemkod_bot" : guided ? "Открыть страницу ключа" : "Открыть страницу ключей"}</button>}
           {guided && clipboardCandidate && <button className="composer-control" type="button" disabled={pending} onClick={() => {
             const value = clipboardCandidate;
             setClipboardCandidate(undefined);
@@ -218,6 +220,7 @@ const subscriptionDetails: Record<SubscriptionId, string> = {
   openai: "Вход через ChatGPT", "github-copilot": "Код подтверждения на GitHub", xai: "SuperGrok или X Premium, вход через x.ai"
 };
 const planDetails: Partial<Record<string, string>> = {
+  "vsemkod-cloud": "1 000 000 токенов DeepSeek 1214 в неделю за подписку на @leonovlabs",
   "zai-coding": "GLM по подписке", "kimi-code": "Kimi по подписке", "alibaba-coding": "Qwen, GLM и Kimi по подписке",
   "opencode-go": "GLM, Kimi, Qwen и DeepSeek по подписке", synthetic: "Открытые модели по подписке", "ollama-cloud": "Облачные модели Ollama"
 };
@@ -499,7 +502,7 @@ export function ModelSettings({ state, prefs, update, subscriptionsPage, connect
       <section className="settings-group"><h2>Поведение приложения</h2>
         <PreferenceSwitch title="Автовыбор модели" detail="Переключаться на другую бесплатную модель при сбое" value={prefs?.auto ?? true} toggle={auto => update({ auto })} />
         <PreferenceSwitch title="Ловить ключ из буфера" detail="Искать ключ только в открытом мастере подключения, до 5 минут" value={prefs?.clipboard ?? false} toggle={clipboard => update({ clipboard })} />
-        <PreferenceSwitch title="Проверять обновления каталога" detail="Проверять новые раздачи каждые 30 минут" value={prefs?.catalogUpdates ?? true} toggle={catalogUpdates => update({ catalogUpdates })} />
+        <PreferenceSwitch title="Проверять обновления каталога" detail="Каждые 30 минут проверять раздачи и модели подключённых подписок и ключей" value={prefs?.catalogUpdates ?? true} toggle={catalogUpdates => update({ catalogUpdates })} />
         <button type="button" className="composer-control" disabled={refreshing} onClick={() => {
           setRefreshing(true);
           void window.vsemkod.refreshCatalog().then(onCatalog).catch(onError).finally(() => setRefreshing(false));

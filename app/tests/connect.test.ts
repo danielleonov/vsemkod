@@ -39,6 +39,37 @@ async function mockServer(handler: RequestListener) {
   return "http://127.0.0.1:" + address.port;
 }
 
+test("personal discovery updates Astra without paid calls and honours changed keys, custom choices and failed refreshes", async () => {
+  const data = await mkdtemp(join(tmpdir(), "vsemkod-personal-"));
+  cleanup.push(() => rm(data, { recursive: true, force: true }));
+  const keys = new KeyStore(join(data, "keys.json"));
+  const service = new ConnectService(keys);
+  const profile = { baseUrl: "https://api.openai.com/v1", models: [{ id: "gpt-6.2", name: "Older" }] };
+  await keys.set("openai-api", "fixture", profile);
+  await keys.set("custom-api", "fixture", profile);
+  const fetchModels = vi.spyOn(globalThis, "fetch").mockResolvedValue(Response.json({ data: [
+    { id: "gpt-6.3-astra" }, { id: "gpt-6.3-astra" }, { id: "gpt-image-1" }
+  ] }));
+  cleanup.push(() => { fetchModels.mockRestore(); });
+  await Promise.all([service.refreshPersonalModels(), service.refreshPersonalModels()]);
+  expect(fetchModels).toHaveBeenCalledTimes(1);
+  expect(fetchModels.mock.calls[0][0]).toBe(profile.baseUrl + "/models");
+  expect(fetchModels.mock.calls[0][1]?.method ?? "GET").toBe("GET");
+  const current = () => keys.profile("openai-api")?.models.map(model => model.id);
+  expect(current()).toEqual(["gpt-6.3-astra"]);
+  expect(keys.profile("custom-api")?.models).toEqual(profile.models);
+  fetchModels.mockResolvedValueOnce(Response.json({ data: [] })).mockRejectedValueOnce(new Error("offline"));
+  await service.refreshPersonalModels();
+  await service.refreshPersonalModels();
+  expect(current()).toEqual(["gpt-6.3-astra"]);
+  fetchModels.mockImplementationOnce(async () => {
+    await keys.remove("openai-api");
+    return Response.json({ data: [{ id: "gpt-7" }] });
+  });
+  await service.refreshPersonalModels();
+  expect(current()).toBeUndefined();
+});
+
 test("catalog discovery caches only free models and maps them to the provider without storing credentials", async () => {
   const data = await mkdtemp(join(tmpdir(), "vsemkod-g-models-"));
   cleanup.push(() => rm(data, { recursive: true, force: true }));
@@ -259,4 +290,41 @@ test("a custom key is validated, its model streams through Router, and disconnec
   expect(restarted.profile(provider.id)).toBeUndefined();
   expect(service.personalRoutes()).toEqual([]);
   expect((await send()).status).toBe(404);
+});
+
+test("vsemkod-cloud exchanges Telegram VK-XXXX-XXXX code for personal API key and verifies model", async () => {
+  const data = await mkdtemp(join(tmpdir(), "vsemkod-cloud-"));
+  cleanup.push(() => rm(data, { recursive: true, force: true }));
+  const issuedKey = "vk_ds_0123456789abcdef0123456789abcdef";
+  const seen: string[] = [];
+  const server = await mockServer((req, res) => {
+    let raw = "";
+    req.on("data", chunk => { raw += chunk; });
+    req.on("end", () => {
+      seen.push(`${req.method} ${req.url}`);
+      if (req.url === "/auth/exchange") {
+        const body = JSON.parse(raw);
+        expect(body.code).toBe("VK-ABCD-2345");
+        expect(body.deviceId).toMatch(/^[a-f0-9]{32}$/);
+        res.setHeader("content-type", "application/json");
+        res.end(JSON.stringify({ apiKey: issuedKey, model: "deepseek-v4.1-flash-1214" }));
+        return;
+      }
+      if (req.url === "/chat/completions") {
+        expect(req.headers.authorization).toBe("Bearer " + issuedKey);
+        res.setHeader("content-type", "application/json");
+        res.end(JSON.stringify({ choices: [{ message: { role: "assistant", content: "OK" } }] }));
+        return;
+      }
+      res.statusCode = 404;
+      res.end();
+    });
+  });
+  const keys = new KeyStore(join(data, "keys.json"));
+  const service = new ConnectService(keys, join(data, "provider-models.json"));
+  const provider = { ...personalProviders.find(p => p.id === "vsemkod-cloud")!, baseUrl: server };
+  await service.manual(provider, "vk-abcd-2345", undefined, new AbortController().signal);
+  expect(seen).toEqual(["POST /auth/exchange", "POST /chat/completions"]);
+  expect(keys.get("vsemkod-cloud")).toBe(issuedKey);
+  expect(service.connectedPersonal()).toEqual(["vsemkod-cloud"]);
 });

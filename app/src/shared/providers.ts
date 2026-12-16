@@ -2,6 +2,7 @@ import { z } from "zod";
 export const providerSlugSchema = z.string().regex(/^[a-z0-9][a-z0-9-]{1,40}$/);
 
 export const personalIdSchema = z.enum([
+  "vsemkod-cloud",
   "openai-api", "anthropic-api", "google-api", "deepseek-api", "zai-api", "zai-coding",
   "moonshot-api", "minimax-api", "dashscope-api", "groq-api", "mistral-api", "custom-api",
   "kimi-code", "alibaba-coding", "opencode-go", "synthetic", "ollama-cloud"
@@ -28,6 +29,13 @@ export type PersonalProvider = {
 };
 
 export const personalProviders: PersonalProvider[] = [
+  {
+    id: "vsemkod-cloud", kind: "plan", name: "vsemkod · 1 млн DeepSeek",
+    baseUrl: "https://vsemkod-deals.vsemkod-bot.workers.dev/api/v1",
+    keyPageUrl: "https://t.me/vsemkod_bot?start=bonus",
+    keyPattern: "^(?:VK-[A-Z0-9]{4}-[A-Z0-9]{4}|vk_ds_[a-f0-9]{32})$",
+    models: [{ id: "deepseek-v4.1-flash-1214", name: "DeepSeek V4.1 Flash 1214 (vsemkod)", context: 131_072 }]
+  },
   { kind: "api", id: "openai-api", name: "OpenAI", baseUrl: "https://api.openai.com/v1", keyPageUrl: "https://platform.openai.com/api-keys", keyPattern: "^sk-(?:(?:proj-|svcacct-)[A-Za-z0-9_-]{32,}|[A-Za-z0-9]{48})$" },
   { kind: "api", id: "anthropic-api", name: "Anthropic", baseUrl: "https://api.anthropic.com/v1", keyPageUrl: "https://platform.claude.com/settings/keys", keyPattern: "^sk-ant-api[0-9]+-[A-Za-z0-9_-]{32,}$" },
   { kind: "api", id: "google-api", name: "Google AI Studio", baseUrl: "https://generativelanguage.googleapis.com/v1beta/openai", keyPageUrl: "https://aistudio.google.com/apikey", keyPattern: "^AIza[A-Za-z0-9_-]{35}$" },

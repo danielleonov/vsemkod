@@ -26,9 +26,9 @@ const tabStorage = "vsemkod.modelTab";
 const kindLabels: Record<PersonalKind, string> = {
   subscription: "подписка", plan: "кодинг-план", api: "ключ API, платно", custom: "свой поставщик", zen: "бесплатно"
 };
-const kindOrder: PersonalKind[] = ["subscription", "plan", "api", "custom"];
+const kindOrder: PersonalKind[] = ["plan", "subscription", "api", "custom"];
 /** Сколько моделей группы «Мои» видно сразу. Остальные — по «Показать все», как в Codex. */
-const shortList = 7;
+const shortList = 5;
 
 export function modelOptions(state: CatalogState) {
   // Топ-10 с реальной квотой; модели «без цензуры» идут своим списком и под фильтр не попадают.
@@ -186,10 +186,15 @@ export function ModelPicker({ selected, catalog, options, personal, zen, auto, l
       { key: "own", title: "Мои", rows: [...own, ...zenEntries].filter(entry => !entry.uncensored && matches(entry)) }
     ];
   } else if (tab === "best") {
-    const best = regularConnected.filter(entry => entry.model?.tier === "top" || entry.model?.tier === "good").slice(0, 6);
+    const ownTop = [
+      ...own.filter(entry => entry.providers[0]?.id === "vsemkod-cloud"),
+      ...own.filter(entry => entry.id === selected && entry.providers[0]?.id !== "vsemkod-cloud"),
+      ...own.filter(entry => entry.providers[0]?.id !== "vsemkod-cloud" && entry.id !== selected && (entry.kind === "custom" || entry.kind === "plan" || entry.kind === "subscription"))
+    ].slice(0, 5);
+    const best = regularConnected.filter(entry => entry.model?.tier === "top" || entry.model?.tier === "good").slice(0, 5);
     sections = [
-      { key: "best", title: "Лучшие бесплатные", rows: best },
-      { key: "locked", title: "Подключить бесплатно", rows: regularLockable.filter(entry => entry.model?.tier === "top" || entry.model?.tier === "good").slice(0, 3) }
+      { key: "own-best", title: "Мои подключённые", rows: ownTop },
+      { key: "best", title: "Бесплатные сейчас", rows: best }
     ];
   } else if (tab === "free") {
     sections = [

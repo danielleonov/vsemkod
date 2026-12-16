@@ -9,7 +9,7 @@ const filePermissions = sessionAccess("ask").permissions;
 
 /** mods — что отдают движку включённые моды: папки навыков, файлы правил и команды. revision меняется при каждой правке модов. */
 export type EngineSettings = {
-  agentSteps: number; webSearch: boolean; mcp: object; skills?: number;
+  agentSteps: number; webSearch: boolean; mcp: object; skills?: number; catalogUpdates?: boolean;
   mods?: { skills: string[]; instructions: string[]; commands: Record<string, { template: string; description?: string }>; revision: number };
 };
 

@@ -5,6 +5,23 @@ import { Icon } from "./icons";
 import { chatStatusLabel, type ChatStatus } from "./turns";
 import { folderName } from "../shared/workspace";
 
+const expandedStorage = "vsemkod.expandedProjects";
+
+function readExpanded(fallback?: string): string[] {
+  try {
+    const raw = localStorage.getItem(expandedStorage);
+    if (raw !== null) {
+      const parsed = JSON.parse(raw);
+      if (Array.isArray(parsed)) return parsed.filter((item): item is string => typeof item === "string");
+    }
+  } catch { /* ignore storage errors */ }
+  return fallback ? [fallback] : [];
+}
+
+function saveExpanded(paths: string[]) {
+  try { localStorage.setItem(expandedStorage, JSON.stringify(paths)); } catch { /* ignore storage errors */ }
+}
+
 export function ChatGroups({ sessions, projects, selectedProject, query, active, running, expand, addProject, selectProject, start,
   openProject, removeProject, reorderProjects, open, perform, tasks }: {
   sessions: Conversation[]; projects: string[]; selectedProject: string; query: string; active?: string;
@@ -20,10 +37,15 @@ export function ChatGroups({ sessions, projects, selectedProject, query, active,
     navigator.platform.startsWith("Linux") ? "Открыть в Files" : "Открыть в проводнике";
   const [renaming, setRenaming] = useState("");
   const [title, setTitle] = useState("");
-  const [collapsed, setCollapsed] = useState<string[]>([]);
+  const [expandedProjects, setExpandedProjects] = useState<string[]>(() => readExpanded(selectedProject));
   const [dragging, setDragging] = useState("");
   const [drop, setDrop] = useState<{ directory: string; after: boolean }>();
   const canReorder = !!reorderProjects && !query.trim() && projects.length > 1;
+  const updateExpanded = (mutate: (paths: string[]) => string[]) => setExpandedProjects(current => {
+    const next = [...new Set(mutate(current))];
+    saveExpanded(next);
+    return next;
+  });
   function move(directory: string, target: string, after: boolean) {
     if (!reorderProjects || directory === target) return;
     const rest = projects.filter(path => path !== directory);
@@ -37,7 +59,7 @@ export function ChatGroups({ sessions, projects, selectedProject, query, active,
     const target = projects[index + step];
     if (target) move(directory, target, step > 0);
   }
-  useEffect(() => { if (expand) setCollapsed(value => value.filter(path => path !== expand.directory)); }, [expand]);
+  useEffect(() => { if (expand) updateExpanded(value => value.includes(expand.directory) ? value : [...value, expand.directory]); }, [expand]);
   const filtered = sessions.filter(item => projects.includes(item.worktree?.origin ?? item.directory) && item.title.toLocaleLowerCase("ru").includes(query.trim().toLocaleLowerCase("ru")));
   const groups = new Map<string, Conversation[]>(query.trim() ? [] : projects.map(path => [path, []]));
   const ordered = (values: Conversation[]) => [...values].sort((a, b) => Number(!!b.pinned) - Number(!!a.pinned) || b.updatedAt - a.updatedAt);
@@ -106,13 +128,13 @@ export function ChatGroups({ sessions, projects, selectedProject, query, active,
     </header>
     <nav className="recent chat-groups" aria-label="Чаты по проектам">
     {[...groups].map(([directory, chats]) => {
-      const expanded = !collapsed.includes(directory);
+      const expanded = query.trim() ? true : expandedProjects.includes(directory);
       const name = folderName(directory);
       const projectMenu = "project:" + directory;
       const blocked = sessions.some(chat => (chat.worktree?.origin ?? chat.directory) === directory && isRunning(running[chat.id]));
       const create = () => {
         setMenu("");
-        setCollapsed(value => value.filter(path => path !== directory));
+        updateExpanded(value => value.includes(directory) ? value : [...value, directory]);
         start(directory);
       };
       const index = projects.indexOf(directory);
@@ -151,7 +173,7 @@ export function ChatGroups({ sessions, projects, selectedProject, query, active,
             } : undefined}
             onClick={() => {
               selectProject(directory);
-              setCollapsed(value => expanded ? [...value, directory] : value.filter(path => path !== directory));
+              updateExpanded(value => expanded ? value.filter(path => path !== directory) : [...value, directory]);
             }}><Icon name="chevron" className="project-chevron" /><Icon name="folder" /><span>{name}</span></button>
           <div className="project-actions">
             <button type="button" className="composer-control attach group-new" aria-label={"Новый чат в " + name}

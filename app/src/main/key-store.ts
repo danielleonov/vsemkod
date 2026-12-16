@@ -51,13 +51,21 @@ export class KeyStore {
     return this.update(id);
   }
 
+  // Compare inside the write queue. Disconnecting or replacing a key wins over a late response.
+  updateModels(id: KeyId, previous: Profile["models"], models: Profile["models"], signal: AbortSignal) {
+    const current = this.keys[id];
+    if (!current || typeof current === "string" || current.models !== previous) return Promise.resolve();
+    return this.update(id, { ...current, models }, () => !signal.aborted && this.keys[id] === current);
+  }
+
   private encryptionAvailable(): boolean {
     return safeStorage.isEncryptionAvailable() &&
       (process.platform !== "linux" || safeStorage.getSelectedStorageBackend() !== "basic_text");
   }
 
-  private update(id: StoredKeyId, entry?: (typeof this.keys)[StoredKeyId]): Promise<void> {
+  private update(id: StoredKeyId, entry?: (typeof this.keys)[StoredKeyId], guard?: () => boolean): Promise<void> {
     const write = this.writes.then(async () => {
+      if (guard && !guard()) return;
       const next = { ...this.keys };
       if (entry) next[id] = entry;
       else delete next[id];

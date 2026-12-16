@@ -4,6 +4,7 @@ import { isFreeRoute, toolSupport, type FreeModelMetadata } from "../shared/free
 import { providerIdSchema } from "../shared/catalog-schema";
 import { readJson, writeJson } from "./storage";
 import { createHash, randomBytes } from "node:crypto";
+import { dirname, join } from "node:path";
 import { catalogModelId, effectiveCatalog, type DiscoveredModels } from "../shared/model-merge";
 import type { CustomProvider } from "../shared/api";
 import type { Catalog, Provider } from "../shared/catalog-schema";
@@ -122,27 +123,85 @@ async function probeCompletion(baseUrl: string, key: string, model: string, sign
   throw new Error("Не удалось проверить модель (HTTP " + response.status + "). Проверьте адрес API и id модели.");
 }
 
+const deviceIdSchema = z.object({ id: z.string().regex(/^[a-f0-9]{32}$/) });
+const connectCodePattern = /^VK-[A-Z0-9]{4}-[A-Z0-9]{4}$/i;
+
+async function exchangeVsemkodCode(baseUrl: string, code: string, deviceId: string, signal: AbortSignal): Promise<string> {
+  let response: Response;
+  try {
+    response = await fetch(baseUrl + "/auth/exchange", {
+      method: "POST", redirect: "error", signal: AbortSignal.any([signal, AbortSignal.timeout(15_000)]),
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ code: code.trim().toUpperCase(), deviceId })
+    });
+  } catch {
+    throw new Error(signal.aborted ? "Подключение отменено." : "Не удалось подключиться к серверу vsemkod. Проверьте интернет.");
+  }
+  const data = await response.json().catch(() => null);
+  if (!response.ok || typeof data?.apiKey !== "string" || !/^vk_ds_[a-f0-9]{32}$/.test(data.apiKey)) {
+    const codeErr = data?.error?.code ?? data?.error;
+    if (codeErr === "expired_or_used_code") throw new Error("Код устарел или уже использован. Получите новый в @vsemkod_bot.");
+    if (codeErr === "invalid_code") throw new Error("Проверьте формат кода (VK-XXXX-XXXX).");
+    throw new Error("Не удалось активировать код в vsemkod.");
+  }
+  return data.apiKey;
+}
+
 export class ConnectService {
   private catalogModels: ProviderModelCache = {};
   private refreshes = new Map<KeyId, Promise<void>>();
   private writes = Promise.resolve();
   private customChanges = Promise.resolve();
   private merged?: { base: Catalog; catalog: Catalog; aliases: Map<string, string> };
+  private deviceId?: string;
 
   constructor(private readonly keys: KeyStore, private readonly cachePath?: string) {}
+
+  private async getDeviceId(): Promise<string> {
+    if (this.deviceId) return this.deviceId;
+    if (this.cachePath) {
+      const file = join(dirname(this.cachePath), "vsemkod-device.json");
+      const saved = await readJson(file, deviceIdSchema);
+      if (saved?.id) return this.deviceId = saved.id;
+      const generated = randomBytes(16).toString("hex");
+      await writeJson(file, { id: generated }).catch(() => {});
+      return this.deviceId = generated;
+    }
+    return this.deviceId = randomBytes(16).toString("hex");
+  }
 
   async loadCatalogModels() {
     if (this.cachePath) this.catalogModels = await readJson(this.cachePath, providerModelsSchema) ?? {};
   }
 
-  async refreshCatalogModels(catalog: Catalog, signal = new AbortController().signal, force?: KeyId) {
+  async refreshPersonalModels(signal = new AbortController().signal) {
+    await Promise.all(personalProviders.map(provider => {
+      // Custom model lists are user selections. Fixed plans have no discovery endpoint.
+      if (!provider.baseUrl || provider.models || signal.aborted) return;
+      const profile = this.keys.profile(provider.id);
+      if (!profile || profile.baseUrl !== endpoint(provider.baseUrl)) return;
+      const active = this.refreshes.get(provider.id);
+      if (active) return active;
+      const key = this.keys.get(provider.id);
+      if (!key) return;
+      const task = modelsFor(provider, profile.baseUrl, key, signal).then(async models => {
+        if (!models.length || signal.aborted || JSON.stringify(models) === JSON.stringify(profile.models)) return;
+        await this.keys.updateModels(provider.id, profile.models, models, signal);
+      }).catch(() => { /* Keep the working profile if discovery is temporarily unavailable. */ })
+        .finally(() => this.refreshes.delete(provider.id));
+      this.refreshes.set(provider.id, task);
+      return task;
+    }));
+  }
+
+  async refreshCatalogModels(catalog: Catalog, signal = new AbortController().signal, force?: KeyId, skipCache = false) {
     await Promise.all(catalog.providers.map(provider => {
       if (force && provider.id !== force) return;
       const key = this.keys.get(provider.id);
       if (provider.api !== "openai" || provider.auth.type === "cloudflare" || (!key && provider.auth.type !== "none") ||
         (!key && provider.id === "kilo" && !provider.freeLimits.allModelsFree)) return;
       const cached = Object.hasOwn(this.catalogModels, provider.id) ? this.catalogModels[provider.id] : undefined;
-      if (!force && cached?.baseUrl === provider.baseUrl && Date.now() - cached.updatedAt < 6 * 60 * 60_000) return;
+      if (!skipCache && !force && cached?.baseUrl === provider.baseUrl && Date.now() - cached.updatedAt < 6 * 60 * 60_000) return;
       const active = this.refreshes.get(provider.id);
       if (active) return force ? active.then(() => this.refreshCatalogModels(catalog, signal, force)) : active;
       const task = modelsFor(provider, endpoint(provider.baseUrl), key, signal, true).then(async models => {
@@ -244,14 +303,18 @@ export class ConnectService {
       return;
     }
     const baseUrl = endpoint(provider.baseUrl ?? customUrl ?? "");
-    const models = !("auth" in provider) && provider.models ? provider.models : await modelsFor(provider, baseUrl, key, signal);
+    let resolvedKey = key;
+    if (provider.id === "vsemkod-cloud" && connectCodePattern.test(key)) {
+      resolvedKey = await exchangeVsemkodCode(baseUrl, key, await this.getDeviceId(), signal);
+    }
+    const models = !("auth" in provider) && provider.models ? provider.models : await modelsFor(provider, baseUrl, resolvedKey, signal);
     if (!("auth" in provider) && provider.kind === "plan" && models.length) {
-      await probeCompletion(baseUrl, key, models[0].id, signal);
+      await probeCompletion(baseUrl, resolvedKey, models[0].id, signal);
     }
     if (signal.aborted) throw new Error("Подключение отменено.");
     if (!("auth" in provider) && !models.length) throw new Error("У этого ключа нет доступных моделей для чата.");
     const chosen = provider.id === "custom-api" && selection ? this.validateSelection(selection, models) : models;
-    const store = () => this.keys.set(provider.id, key, "auth" in provider ? undefined :
+    const store = () => this.keys.set(provider.id, resolvedKey, "auth" in provider ? undefined :
       { baseUrl, models: chosen, name: this.keys.profile(provider.id)?.name });
     if (provider.id === "custom-api") await this.changeCustom(store);
     else await store();
