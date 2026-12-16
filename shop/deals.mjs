@@ -63,8 +63,8 @@ export function buildDeals(catalog,zen,records,now=Date.now()) {
     id:'vk/'+model.id+'/'+p.key,title:model.title,logo:model.logo,service:p.name,kind:'app',
     summary:p.limit,access:p.anonymous?'Без входа':'Нужен ключ',modelId:model.id,model:p.model,
     url:p.url,source:p.url,checked:p.lastSeen||catalog.generatedAt,stale:catalog.stale||p.stale,expiresAt:p.expiresAt,
-    instructions:p.anonymous?'В чате ВсемКода открой «Бесплатные» и выбери модель. Этот провайдер работает без ключа.':
-      'Получи ключ у провайдера. Во ВсемКоде открой «Настройки» → «Модели и подключения» и подключи сервис.'
+    instructions:p.anonymous?'В чате vsemkod открой «Бесплатные» и выбери модель. Этот провайдер работает без ключа.':
+      'Получи ключ у провайдера. В vsemkod открой «Настройки» → «Модели и подключения» и подключи сервис.'
   })));
   const inCatalog=new Set(catalog.offers.map(o=>o.id));
   const other=zen.items.filter(m=>inCatalog.has(m.id.replace(/-free$/,''))||familyIcon(m.id)!=='model').map(m=>({

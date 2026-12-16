@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#0c0e0f">
-  <title>ВсемКод — бесплатные модели, подписки и API для кода</title>
+  <title>vsemkod — бесплатные модели, подписки и API для кода</title>
   <link rel="icon" href="/logo.svg">
   <link rel="preload" as="font" type="font/woff2" href="/assets/inter-cyrillic.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="/assets/inter-latin.woff2" crossorigin>
@@ -17,9 +17,9 @@
 <canvas id="code-rain" aria-hidden="true"></canvas>
 <header>
   <div class="wrap top">
-    <a class="brand" href="#home" aria-label="ВсемКод, главная"><img src="/logo.svg" alt=""><span>vsem<b>kod</b></span></a>
+    <a class="brand" href="#home" aria-label="vsemkod, главная"><img src="/logo.svg" alt=""><span>vsem<b>kod</b></span></a>
     <nav aria-label="Основная навигация" id="nav">
-      <a href="#catalog">Каталог</a>
+      <a href="#catalog">Магазин</a>
       <a href="#deals">Раздачи</a>
       <a href="#app">Как начать</a>
       <a href="#guide">Что выбрать</a>
@@ -41,18 +41,19 @@
         <h1>Пиши код бесплатно<br><span>или почти бесплатно</span></h1>
         <p><span class="wordmark">vsem<b>kod</b></span> — приложение как Codex или Claude&nbsp;Code. <span class="hero-line">Собираем раздачи ИИ-моделей для твоих проектов.</span></p>
         <div class="main-actions">
-          <button class="primary pill" id="download"><svg aria-hidden="true" class="ic"><use href="/assets/ui.svg#download"/></svg>Скачать ВсемКод</button>
+          <button class="primary pill" id="download"><svg aria-hidden="true" class="ic"><use href="/assets/ui.svg#download"/></svg>Скачать vsemkod</button>
           <button class="pill glass" id="bot" disabled><img src="/assets/telegram.svg" alt="">Telegram-бот</button>
         </div>
       </div>
     </div>
     <section class="wrap shop" id="catalog" aria-labelledby="catalog-title">
       <div class="catalog-head">
-        <h2 id="catalog-title">Каталог</h2>
+        <h2 id="catalog-title">Магазин</h2>
         <div class="filters" role="group" aria-label="Фильтр каталога">
           <button data-filter="all" aria-pressed="true">Все</button>
           <button data-filter="free" aria-pressed="false">Бесплатно</button>
           <button data-filter="sub" aria-pressed="false">Подписки</button>
+          <button data-filter="cdk" aria-pressed="false" aria-label="Коды активации CDK">CDK</button>
           <button data-filter="api" aria-pressed="false">API</button>
         </div>
         <div class="find">
@@ -64,7 +65,7 @@
       </div>
       <div class="catalog-help">
         <p id="category-hint">Для первой задачи хватит бесплатной модели.</p>
-        <a href="#guide">Что выбрать? <svg aria-hidden="true" class="ic"><use href="/assets/ui.svg#arrow-down"/></svg></a>
+        <button class="bare" id="how-buy">Как купить? <svg aria-hidden="true" class="ic"><use href="/assets/ui.svg#arrow-up-right"/></svg></button>
         <a class="feed-link" href="#deals"><svg aria-hidden="true" class="ic"><use href="/assets/ui.svg#gift"/></svg>Все раздачи <svg aria-hidden="true" class="ic"><use href="/assets/ui.svg#arrow-up-right"/></svg></a>
       </div>
       <div class="options" id="free-controls" hidden>
@@ -95,7 +96,7 @@
               <button data-system="macOS" aria-label="Выбрать загрузку для macOS"><svg aria-hidden="true" class="ic"><use href="/assets/ui.svg#brand-apple"/></svg>macOS<i><svg aria-hidden="true" class="ic"><use href="/assets/ui.svg#download"/></svg></i></button>
               <button data-system="Linux" aria-label="Выбрать загрузку для Linux"><svg aria-hidden="true" class="ic"><use href="/assets/ui.svg#terminal-2"/></svg>Linux<i><svg aria-hidden="true" class="ic"><use href="/assets/ui.svg#download"/></svg></i></button>
             </div>
-            <div class="load-file" aria-hidden="true"><svg aria-hidden="true" class="ic"><use href="/assets/ui.svg#circle-check"/></svg> Установи и открой ВсемКод</div>
+            <div class="load-file" aria-hidden="true"><svg aria-hidden="true" class="ic"><use href="/assets/ui.svg#circle-check"/></svg> Установи и открой vsemkod</div>
             <svg class="demo-pointer" aria-hidden="true" viewBox="0 0 24 26"><path d="M2 2 22 16 12 17 7 25Z"/></svg>
           </div>
           <div class="frame project" aria-hidden="true" hidden>
@@ -123,7 +124,7 @@
           </div>
           <div class="frame result" aria-hidden="true" hidden>
             <div class="files">
-              <strong><img src="/logo.svg" alt="">ВсемКод</strong>
+              <strong><img src="/logo.svg" alt="">vsemkod</strong>
               <div><svg aria-hidden="true" class="ic"><use href="/assets/ui.svg#file-code"/></svg> index.html <b>+86</b></div>
               <div><svg aria-hidden="true" class="ic"><use href="/assets/ui.svg#file-code"/></svg> style.css <b>+142</b></div>
               <div><svg aria-hidden="true" class="ic"><use href="/assets/ui.svg#circle-check"/></svg> Сайт готов</div>
@@ -145,18 +146,18 @@
         <li><button aria-controls="demo" aria-pressed="false"><b>4</b><span><strong>Проверь сайт</strong><small>Посмотри правки в коде и открой страницу</small></span></button></li>
       </ol>
       <div class="actions">
-        <button class="pill primary" id="install"><svg aria-hidden="true" class="ic"><use href="/assets/ui.svg#download"/></svg>Скачать ВсемКод</button>
+        <button class="pill primary" id="install"><svg aria-hidden="true" class="ic"><use href="/assets/ui.svg#download"/></svg>Скачать vsemkod</button>
         <a class="bare" href="https://vsemkod.ru/harness/" target="_blank" rel="noopener">Открыть в браузере <svg aria-hidden="true" class="ic"><use href="/assets/ui.svg#arrow-up-right"/></svg></a>
       </div>
     </section>
     <section class="wrap guide" id="guide" aria-labelledby="guide-title">
       <h2 id="guide-title">Когда стоит платить?</h2>
-      <p class="intro">ВсемКод можно скачать бесплатно. Платить имеет смысл, если не&nbsp;хватает запросов или нужна конкретная модель.</p>
+      <p class="intro">vsemkod можно скачать бесплатно. Платить имеет смысл, если не&nbsp;хватает запросов или нужна конкретная модель.</p>
       <div class="choices">
         <article>
           <div class="pair"><img src="/assets/deepseek.svg" alt=""><img src="/assets/zai.svg" alt=""></div>
           <h3>Хочу попробовать</h3>
-          <p>Сервисы дают бесплатные запросы, чтобы ты мог попробовать модель. ВсемКод собирает эти предложения. Когда лимит закончится, можно переключиться на другую модель.</p>
+          <p>Сервисы дают бесплатные запросы, чтобы ты мог попробовать модель. vsemkod собирает эти предложения. Когда лимит закончится, можно переключиться на другую модель.</p>
           <a class="bare" data-pick="free" href="#catalog">Бесплатные модели <svg aria-hidden="true" class="ic"><use href="/assets/ui.svg#arrow-right"/></svg></a>
         </article>
         <article>
@@ -174,7 +175,7 @@
       </div>
       <details class="own-access">
         <summary><svg aria-hidden="true" class="ic"><use href="/assets/ui.svg#key"/></svg>Уже есть подписка или свой ключ?<svg aria-hidden="true" class="ic"><use href="/assets/ui.svg#plus"/></svg></summary>
-        <p>В приложении открой «Настройки» → «Модели и подключения» → «Подписки и ключи». Выбери поддерживаемый сервис и нажми «Подключить». В меню моделей открой вкладку «Мои». ВсемКод не переключается с бесплатной модели на платную без твоего выбора.</p>
+        <p>В приложении открой «Настройки» → «Модели и подключения» → «Подписки и ключи». Выбери поддерживаемый сервис и нажми «Подключить». В меню моделей открой вкладку «Мои». vsemkod не переключается с бесплатной модели на платную без твоего выбора.</p>
       </details>
     </section>
     <section class="wrap social">
@@ -197,7 +198,7 @@
     <div class="deals-head">
       <div>
         <h1 id="deals-title">Бесплатные раздачи</h1>
-        <p>Где писать код бесплатно прямо сейчас — во ВсемКоде и других сервисах.</p>
+        <p>Где писать код бесплатно прямо сейчас — в vsemkod и других сервисах.</p>
         <a class="bare" id="alerts-link" hidden target="_blank" rel="noopener noreferrer"><img src="/assets/telegram.svg" alt="">Узнавать о новых раздачах в Telegram<svg aria-hidden="true" class="ic"><use href="/assets/ui.svg#arrow-up-right"/></svg></a>
       </div>
       <button id="reload-deals" class="glass pill"><svg aria-hidden="true" class="ic"><use href="/assets/ui.svg#refresh"/></svg>Обновить</button>
@@ -205,7 +206,7 @@
     <div class="deals-toolbar">
       <div class="filters" role="group" aria-label="Где работает раздача">
         <button data-feed="all" aria-pressed="true">Все</button>
-        <button data-feed="app" aria-pressed="false">ВсемКод</button>
+        <button data-feed="app" aria-pressed="false">vsemkod</button>
         <button data-feed="outside" aria-pressed="false">Другие сервисы</button>
         <button data-feed="quick" aria-pressed="false">Без входа</button>
       </div>

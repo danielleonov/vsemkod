@@ -20,6 +20,10 @@ test('published site keeps deals, browser app and Telegram without private testi
   assert.match(html,/href="#deals"/);
   assert.doesNotMatch(html,/href="#orders"|тестовый код|В демо цены|Мои заказы/);
   const snapshot=publicState({offers:[],deals:{items:[]}});
+  assert.doesNotMatch(html,/всемкод/i);
+  assert.ok(snapshot.showcase.some(p=>p.group==='cdk'&&p.slug==='google-ai-pro-cdk'&&new URL(p.url).hostname==='support.google.com'));
+  assert.ok(snapshot.showcase.some(p=>p.slug==='google-ai-pro'&&p.group==='sub'));
+  assert.ok(snapshot.showcase.some(p=>p.slug==='gemini-api'&&p.group==='api'));
   assert.deepEqual(Object.keys(snapshot).sort(),['bot','catalog','showcase']);
   assert.deepEqual(Object.keys(snapshot.bot),['handle']);
   assert.ok(snapshot.showcase.every(o=>!o.price&&!o.amount&&!o.demo&&o.guide));

@@ -9,6 +9,7 @@ on:
       - 'site/**'
       - 'shop/public/**'
       - 'shop/pages.mjs'
+      - 'shop/products.mjs'
       - 'shop/catalog.mjs'
       - 'shop/deals.mjs'
       - 'shop/discovery.mjs'
@@ -84,7 +85,7 @@ jobs:
             feeds-v1-
       - name: Collect free offers and build the public homepage
         run: |
-          node --test shop/test/discovery.test.mjs shop/test/pages.test.mjs
+          node --test shop/test/discovery.test.mjs shop/test/pages.test.mjs shop/test/bot-menu.test.mjs
           node shop/pages.mjs _site
           test -s _site/harness/index.html
           test -s _site/catalog-v2.json

@@ -93,9 +93,9 @@ function mark(key) {
 function details(item){
   const direct=item.paths.find(p=>p.anonymous);
   const help=direct
-    ? 'В чате ВсемКода открой меню моделей → «Бесплатные» и выбери '+item.title+'. Через '+direct.name+' можно начать без ключа.'
-    : 'Получи бесплатный ключ у одного из сервисов ниже. Во ВсемКоде открой «Настройки» → «Модели и подключения» и подключи сервис.';
-  const start=button('Скачать ВсемКод',()=>downloads('',item),'bare');
+    ? 'В чате vsemkod открой меню моделей → «Бесплатные» и выбери '+item.title+'. Через '+direct.name+' можно начать без ключа.'
+    : 'Получи бесплатный ключ у одного из сервисов ниже. В vsemkod открой «Настройки» → «Модели и подключения» и подключи сервис.';
+  const start=button('Скачать vsemkod',()=>downloads('',item),'bare');
   start.prepend(nodeIcon('download'));
   show(item.title,node('p',help),start,node('p','Перед отправкой кода проверь лимиты и условия обработки данных у провайдера.','note'));
   mark(item.logo);
@@ -140,12 +140,14 @@ function makeCard(item) {
   heart.setAttribute('aria-pressed',String(favorites.has(id)));
   heart.setAttribute('aria-label','В избранное · '+item.title);
   head.append(logo(item.logo),heart);
+  const activation=item.group==='cdk';
   const info=node('p',free?(item.paths[0].anonymous?'Без входа':'Нужен ключ')+' · '+item.paths[0].name:
-     (item.group==='sub'?'Подписка':'Пакет API')+' · '+item.plan);
-  const price=node('strong',free?'Бесплатно':published?'Справка':money(item.price),free?'zero':'');
+     published?item.description:({sub:'Подписка',cdk:'Код активации',api:'Пакет API'})[item.group]+' · '+item.plan);
+  const price=node('strong',free?'Бесплатно':published?(activation?'Нет в продаже':'У провайдера'):money(item.price),free?'zero':published?'provider-label':'');
   const bottom=node('div','','card-bottom');
-  const buy=button(free?'Открыть':published?'Подробнее':'Купить',()=>free?details(item):checkout(item),'choose');
-  buy.setAttribute('aria-label',(free||published?'Открыть ':'Купить в демо ')+item.title);
+  const label=free?'Открыть':published?(activation?'Активация':'Как купить'):'Купить';
+  const buy=button(label,()=>free?details(item):checkout(item),'choose');
+  buy.setAttribute('aria-label',label+' · '+item.title);
   buy.append(nodeIcon('arrow-up-right'));
   if(!free&&!published)head.insertBefore(node('span','Демо','tag'),heart);
   bottom.append(price,buy);
@@ -155,15 +157,16 @@ function makeCard(item) {
 // Keep one of each offer type in reach, independent of the order in the feed.
 function featured(offers,products,slots=4) {
   const first=offers.find(o=>o.paths.some(p=>p.anonymous))||offers[0];
+  const code=products.find(p=>p.group==='cdk');
   const subs=products.filter(p=>p.group==='sub').slice(0,slots-2);
-  const pack=products.find(p=>p.group==='api');
-  return [...new Set([first,...subs,pack,...offers,...products].filter(Boolean))];
+  return [...new Set([first,...subs,code,...products,...offers].filter(Boolean))];
 }
 const categoryHelp={
-  all:'Для первой задачи хватит бесплатной модели.',
+  all:published?'Бесплатные модели доступны сразу. Оплата подписок и API — на сайте сервиса.':'Покупки в демо не требуют денег.',
   free:'Выбери модель и проверь лимит запросов у провайдера.',
   sub:'Доступ к чату на срок подписки. Токены для API оплачиваются отдельно.',
-  api:'Пакеты токенов для своего редактора, приложения или бота.'
+  cdk:'CDK — код для активации подписки на своём аккаунте.',
+  api:'Ключи для редактора, приложения или бота. Сервис списывает деньги за запросы.'
 };
 const compactGrid=matchMedia('(min-width: 861px) and (max-width: 1030px)');
 const rowSize=()=>compactGrid.matches?3:4;
@@ -298,12 +301,42 @@ async function begin(mode,item) {
     if(order.url&&order.status==='pending')location.assign(order.url);
   });
 }
+function steps(lines){
+  const list=node('ol','','buy-steps');
+  for(const line of lines)list.append(node('li',line));
+  return list;
+}
+$('#how-buy').onclick=()=>{
+  const choice=(name,type)=>button(name,()=>{
+    dialog.close();pick(type);$('#catalog').scrollIntoView({block:'start'});
+  },'outline');
+  show('Как купить',published?steps([
+    'Выбери подписку или API и открой карточку.',
+    'Перейди на сайт провайдера. Проверь доступность в своей стране и итоговую цену.',
+    'Оплати у провайдера. Подписка появится в твоём аккаунте, API-ключ можно создать в его кабинете.'
+  ]):node('p','Выбери товар и нажми «Купить». В демо ты получишь только тестовый код.'),
+  choice('Выбрать подписку','sub'),choice('Выбрать API','api'),choice('Как активировать CDK','cdk'));
+  if(published)content.append(node('p','Продажи внутри vsemkod пока закрыты.','note'));
+};
 function checkout(item) {
   if(published){
-    show(item.title,node('p',item.description),node('p',item.guide),link('Бесплатные варианты','#deals','dark button'));
-    const go=content.querySelector('a');
-    go.target='_self';
-    go.onclick=()=>dialog.close();
+    const cdk=item.group==='cdk';
+    const instructions=cdk?[
+      'Получи ссылку с кодом активации у партнёра Google One.',
+      'Открой ссылку и войди в нужный аккаунт на сайте Google.',
+      'Проверь срок, стоимость продления и подтверди активацию.'
+    ]:item.group==='api'?[
+      'Открой кабинет '+item.provider+' и проверь тарифы для своей страны.',
+      'Настрой оплату и лимит расходов у провайдера.',
+      'Создай API-ключ и добавь его в настройки редактора.'
+    ]:[
+      'Войди в свой аккаунт на сайте '+item.provider+'.',
+      'Проверь регион, цену и дату следующего списания.',
+      'Выбери тариф и оплати его на сайте сервиса.'
+    ];
+    const action=link(cdk?'Инструкция Google ↗':'Перейти в '+item.provider+' ↗',item.url);
+    show(item.title,node('p',item.guide),steps(instructions),action,node('p',cdk?
+      'В vsemkod кодов пока нет. Не передавай пароль и данные сессии.':'Стоимость и доступность определяет провайдер. vsemkod не принимает оплату.','note'));
     mark(item.logo);
     return;
   }
@@ -321,8 +354,8 @@ function checkout(item) {
 }
 $('#bot').onclick=()=>{
   if(published||state.bot.cloud){
-    show('ВсемКод в Telegram',node('p','Открой бота и выбери, о каких новых раздачах сообщать. Отключить уведомления можно командой /unsubscribe.'),
-      link('Настроить уведомления ↗','https://t.me/'+state.bot.handle+'?start=alerts'));
+    show('vsemkod в Telegram',node('p','Раздачи, модели и магазин в одном меню. Нажми на колокольчик, чтобы включить или отключить уведомления.'),
+      link('Открыть бота ↗','https://t.me/'+state.bot.handle+'?start=home'));
     return;
   }
   const paired=state.bot.paired;
@@ -337,7 +370,7 @@ $('#bot').onclick=()=>{
 
 function downloads(platform,backTo) {
   const release='https://github.com/danielleonov/vsemkod/releases/latest';
-  show(platform?'ВсемКод для '+platform:'Скачать ВсемКод',node('p','Выбери сборку для своего компьютера. Приложение бесплатное, исходный код открыт.'));
+  show(platform?'vsemkod для '+platform:'Скачать vsemkod',node('p','Выбери сборку для своего компьютера. Приложение бесплатное, исходный код открыт.'));
   for(const [icon,label,path] of [
    ['brand-windows','Windows · x64','windows-x64.exe'],['brand-apple','macOS · Apple Silicon','macos-arm64.dmg'],
    ['brand-apple','macOS · Intel','macos-x64.dmg'],['terminal-2','Linux · AppImage','linux-x86_64.AppImage']]){
@@ -453,7 +486,7 @@ function presentDeal(d){
   if(d.kind==='app'){
     const model=state.catalog.offers.find(o=>o.id===d.modelId);
     if(model)actions.append(button('Все провайдеры модели',()=>details(model),'bare'));
-    actions.append(button('Скачать ВсемКод',()=>downloads(),'bare'));
+    actions.append(button('Скачать vsemkod',()=>downloads(),'bare'));
   }else{
     if(d.source!==d.url)actions.append(link(d.kind==='promo'?'Источник акции':'Условия у сервиса',d.source,'bare'));
     if(d.evidence)actions.append(link('Копия анонса',d.evidence,'bare'));
@@ -465,7 +498,7 @@ function makeDeal(d){
   const name=node('span','','deal-name');
   name.append(logo(d.logo),node('strong',d.title));
   const place=node('span','','deal-service');
-  place.append(node('span',d.service),node('small',d.kind==='app'?'Во ВсемКоде':'В другом сервисе'));
+  place.append(node('span',d.service),node('small',d.kind==='app'?'В vsemkod':'В другом сервисе'));
   const terms=node('span','','deal-terms');
   terms.append(node('span',d.access),node('small',d.stale?'Уточни доступность':endLabel(d)||
     (d.trial?'Пробный доступ':d.kind==='plan'?'Бесплатный тариф':'Бесплатная квота'),d.stale?'feed-warning':endLabel(d)?'date-end':''));
@@ -499,7 +532,7 @@ function renderDeals(){
   $('#feed-time').textContent=(checkedAt?'Ленту проверили ': 'Данные от ')+feedDate(checkedAt||generatedAt,
     {day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})+' МСК';
   const missing=deals.sources?.filter(s=>s.failed).map(s=>s.name)??[];
-  const warnings=[stale?'Каталог ВсемКода мог устареть.':'',missing.length?'Не удалось проверить '+missing.join(', ')+'.':''].filter(Boolean);
+  const warnings=[stale?'Каталог vsemkod мог устареть.':'',missing.length?'Не удалось проверить '+missing.join(', ')+'.':''].filter(Boolean);
   $('#feed-issue').hidden=!warnings.length;
   $('#feed-issue').textContent=warnings.join(' ');
 }
@@ -542,7 +575,19 @@ function route() {
   const deals=location.hash==='#deals';
   $('#home').hidden=orders||deals;$('#orders').hidden=!orders;$('#deals').hidden=!deals;
   if(deals)renderDeals();
-  const target=['#catalog','#app','#guide','#faq'].includes(location.hash)?$(location.hash):null;
+  const deep=/^#(product|model)\/([a-z0-9._-]+)$/i.exec(location.hash);
+  const target=deep?$('#catalog'):['#catalog','#app','#guide','#faq'].includes(location.hash)?$(location.hash):null;
+  if(state&&deep){
+    const model=deep[1]==='model';
+    const item=model?state.catalog.offers.find(o=>o.id===deep[2]):state.showcase.find(o=>o.slug===deep[2]);
+    if(item){
+      pick(model?'free':item.group);
+      if(model)details(item);else checkout(item);
+    }else show('Предложение недоступно',node('p','Открой магазин и выбери другой вариант.'));
+    dialog.addEventListener('close',()=>{
+      if(location.hash===deep[0])history.replaceState(null,'','#catalog');
+    },{once:true});
+  }
   for(const a of document.querySelectorAll('nav a')){
     if(a.hash===location.hash&&a.hash)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current');
   }
@@ -569,4 +614,4 @@ async function load(){
 }
 window.addEventListener('hashchange',()=>{route();if(!busy)action(load)});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!busy&&!dialog.open)action(load)});
-route();action(async()=>{await load();if(['#app','#guide','#faq'].includes(location.hash))route()});
+route();action(async()=>{await load();if(['#app','#guide','#faq'].includes(location.hash)||/^#(model|product)\//.test(location.hash))route()});

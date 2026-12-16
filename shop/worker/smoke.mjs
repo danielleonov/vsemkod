@@ -24,14 +24,18 @@ const mf=new Miniflare(convertV4MiniflareOptions({
     }
     assert.ok(r.url.startsWith('https://api.telegram.org/bot'+token+'/'));
     if(r.url.endsWith('/getMe'))return Response.json({ok:true,result:{username:'vsemkod_bot',is_bot:true}});
-    if(r.url.endsWith('/sendMessage'))sent.push(await r.json());
+    const method=r.url.split('/').at(-1);
+    if(['sendPhoto','editMessageCaption','editMessageText','sendMessage'].includes(method)){
+      const body=await r.json();
+      sent.push({...body,method,text:body.caption??body.text});
+    }
     return Response.json({ok:true,result:true});
   }
 }));
 try{
   const headers={'X-Telegram-Bot-Api-Secret-Token':secret};
   const post=async(update_id,text,press=false)=>{
-    const from={id:157},message={from,chat:{type:'private',id:157},text};
+    const from={id:157},message={from,chat:{type:'private',id:157},text,message_id:52,photo:press==='old'?undefined:[{file_id:'photo'}]};
     const body=JSON.stringify({update_id,...press?{callback_query:{id:'cb',from,message,data:text}}:{message}});
     const r=await mf.dispatchFetch('https://local.test/telegram',{method:'POST',headers,body});
     assert.equal(r.status,204);
@@ -44,13 +48,14 @@ try{
   assert.deepEqual(Object.keys(backup).sort(),['checkedAt','deals']);
   testBackup=false;
   data.catalog.checkedAt=new Date(Date.now()+500).toISOString();
+  const worker=await mf.getWorker();
+  await worker.scheduled({cron:'*/5 * * * *'});
   await post(1,'/start alerts');await post(2,'alerts:promo',true);
   await post(2,'alerts:promo',true);
   assert.equal(sent.length,2);
   assert.match(sent[1].text,/включены/);
   await post(3,'/deals');
   assert.match(sent[2].text,/Example/);
-  const worker=await mf.getWorker();
   await worker.scheduled({cron:'*/5 * * * *'});
   assert.equal(sent.length,3);
   data.catalog.checkedAt=new Date(Date.now()+1000).toISOString();
@@ -65,5 +70,21 @@ try{
   assert.ok(sent[5].text.includes('leonovlabs.support@gmail.com'));
   await post(6,'/start');
   assert.ok(sent[6].text.includes('leonovlabs.support@gmail.com'));
+  assert.equal(sent[6].method,'sendPhoto');
+  assert.match(sent[6].photo,/telegram-menu.jpg$/);
+  const toggle=()=>sent.at(-1).reply_markup.inline_keyboard.flat().find(b=>b.callback_data?.startsWith('bell:')).callback_data;
+  assert.equal(toggle(),'bell:on:home');
+  await post(7,toggle(),true);
+  assert.equal(toggle(),'bell:off:home');
+  await post(8,toggle(),true);
+  assert.equal(toggle(),'bell:on:home');
+  await post(9,'deals',true);
+  assert.match(sent.at(-1).text,/href="https:\/\/example.com\//);
+  await post(10,'store:cdk',true);
+  assert.ok(sent.at(-1).reply_markup.inline_keyboard.flat().some(b=>b.url?.endsWith('#product/google-ai-pro-cdk')));
+  assert.ok(sent.slice(7).every(s=>s.message_id===52&&s.method==='editMessageCaption'));
+  await post(11,'home','old');
+  assert.equal(sent.at(-1).method,'editMessageText');
+  assert.equal(sent.at(-1).message_id,52);
   console.log('Worker ready, authorization, SQLite subscription, repeated update, cron delivery, deals and opt-out OK');
 }finally{await mf.dispose()}

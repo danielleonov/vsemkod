@@ -1,7 +1,7 @@
 import {DurableObject} from 'cloudflare:workers';
 import {timingSafeEqual} from 'node:crypto';
 import {notifications} from '../notifications.mjs';
-import {publicReply} from '../bot-menu.mjs';
+import {publicReply,present} from '../bot-menu.mjs';
 import {promotionFeed} from '../deals.mjs';
 
 const feedUrl='https://vsemkod.ru/public-state.json';
@@ -60,6 +60,7 @@ export class DealsBot extends DurableObject{
     this.alerts=notifications(storageAdapter(this.sql),'vsemkod_bot',()=>this.catalog(),
       body=>this.api('sendMessage',body),Date.now,20);
     this.incoming=new Set();
+    this.menus=new Map();
   }
 
   async api(method,body){
@@ -70,6 +71,7 @@ export class DealsBot extends DurableObject{
         body:JSON.stringify(body),signal:AbortSignal.timeout(7000)
       });
       const result=await r.json();
+      if(r.status===400&&method.startsWith('editMessage')&&/message is not modified/i.test(result.description))return true;
       if(!r.ok||!result.ok)throw Object.assign(Error('Telegram unavailable'),{
         status:r.status,retryAfter:result.parameters?.retry_after});
       return result.result;
@@ -174,14 +176,16 @@ export class DealsBot extends DurableObject{
       typeof text!=='string'||this.incoming.has(id)||this.sql.exec('SELECT 1 FROM received WHERE id=?',id).toArray().length)return 204;
     this.incoming.add(id);
     try{
-      if(cb)await this.api('answerCallbackQuery',{callback_query_id:cb.id}).catch(()=>{});
-      if(text==='/unsubscribe'||text==='/stop'||cb&&text==='alerts:off'){
-        this.alerts.select(who.id,'off');
-      }else if(text==='/deals'||cb&&text.startsWith('deals')||cb&&text.startsWith('alerts:')){
-        await this.refresh();
-      }
-      const result=await publicReply(text,cb,who,this.alerts,()=>this.catalog());
-      if(result)await this.api('sendMessage',{chat_id:who.id,...result,link_preview_options:{is_disabled:true}});
+      if(cb)this.ctx.waitUntil(this.api('answerCallbackQuery',{callback_query_id:cb.id}).catch(()=>{}));
+      const key=who.id;
+      const job=(this.menus.get(key)||Promise.resolve()).catch(()=>{}).then(async()=>{
+        this.restore();
+        if(!this.data&&!['/start','/help','/unsubscribe','/stop','/support','/shop','/paysupport','home','alerts:off'].includes(text))await this.refresh();
+        const result=await publicReply(text,cb,who,this.alerts,()=>this.catalog());
+        if(result)await present(this.api.bind(this),who.id,cb,result,true);
+      });
+      this.menus.set(key,job);
+      try{await job}finally{if(this.menus.get(key)===job)this.menus.delete(key)}
       this.sql.exec('INSERT INTO received VALUES(?,?)',id,Date.now());
       return 204;
     }catch(e){

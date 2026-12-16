@@ -3,32 +3,43 @@ import {setTimeout as delay} from 'node:timers/promises';
 
 export const dealKey=d=>createHash('sha256').update(d.id).digest('hex').slice(0,16);
 export const filters={
-  all:'Все раздачи',promo:'Только временные акции',app:'Во ВсемКоде',out:'В других сервисах',quick:'Без входа'
+  all:'Все раздачи',promo:'Только временные акции',app:'В vsemkod',out:'В других сервисах',quick:'Без входа'
 };
 export const matches=(d,filter)=>filter==='all'||filter==='app'&&d.kind==='app'||filter==='out'&&d.kind!=='app'||
   filter==='quick'&&d.access==='Без входа'||filter==='promo'&&!!(d.until||d.expiresAt);
 export function keyboard(rows){
-  return {inline_keyboard:rows.map(row=>row.map(([text,value])=>
-    value.startsWith('https:')?{text,url:value}:{text,callback_data:value}))};
+  return {inline_keyboard:rows.map(row=>row.map(([text,value,style])=>({
+    text,...(style?{style}:{}),...(value.startsWith('https:')?{url:value}:{callback_data:value})
+  })))};
+}
+export const escapeHtml=value=>String(value??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+export function offerLink(d,app=false){
+  const compact=value=>Array.from(String(value||'').replace(/\s+/g,' ').trim()).slice(0,72).join('');
+  const label=compact(d.title);
+  const service=compact(d.service);
+  const route=app&&/^[a-z0-9._-]{1,100}$/i.test(d.modelId||'')?'https://vsemkod.ru/#model/'+d.modelId:d.url;
+  let href;
+  try{href=new URL(route)}catch{return null}
+  if(href.protocol!=='https:'||href.username||href.password||!label)return null;
+  const tail=(!app&&service&&!label.toLowerCase().startsWith(service.toLowerCase())?' · '+service:'')+(d.stale?' · не проверено':'');
+  return {html:'<a href="'+escapeHtml(href.href)+'">'+escapeHtml(label)+' ↗</a>'+escapeHtml(tail),length:label.length+tail.length+3};
 }
 export const deadline=d=>d.until?'по '+d.until.split('-').reverse().join('.'):d.expiresAt?
   'до '+new Date(d.expiresAt).toLocaleString('ru-RU',{timeZone:'Europe/Moscow',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})+' МСК':'';
 
 export function preferences(filter,changed=false){
   const status=filter?'Уведомления включены · '+filters[filter]:'Уведомления отключены';
-  const tip=changed&&filter?'Буду присылать только новые раздачи. Отключить можно командой /unsubscribe.':
-    'Выбери, какие новые раздачи присылать. Уже опубликованные останутся в списке /deals.';
   const rows=Object.entries(filters).map(([value,label])=>[[(value===filter?'✓ ':'')+label,'alerts:'+value]]);
   if(filter)rows.push([['Отключить уведомления','alerts:off']]);
   rows.push([['Смотреть раздачи','deals'],['В меню','home']]);
-  return {text:status+'\n\n'+tip,reply_markup:keyboard(rows)};
+  return {text:status,reply_markup:keyboard(rows)};
 }
 function digest(items){
   const title=items.length===1?'Новая бесплатная раздача':'Новые бесплатные раздачи';
-  const lines=items.map(d=>[d.title+' · '+d.service,[deadline(d),d.access].filter(Boolean).join(' · '),d.summary].filter(Boolean).join('\n'));
+  const lines=items.map(d=>(offerLink(d,d.kind==='app')?.html||escapeHtml(d.title))+(deadline(d)?' · '+escapeHtml(deadline(d)):''));
   const rows=items.map(d=>[[('Подробнее · '+d.title+' · '+d.service).slice(0,64),'deals:all:0:'+dealKey(d)]]);
-  rows.push([['Все раздачи','deals'],['Уведомления','alerts']]);
-  return {text:title+'\n\n'+lines.join('\n\n'),reply_markup:keyboard(rows)};
+  rows.push([['Раздачи','deals'],['🔕 Отключить','alerts:off']]);
+  return {text:'🎁 <b>'+title+'</b>\n\n'+lines.join('\n'),parse_mode:'HTML',reply_markup:keyboard(rows)};
 }
 
 // A durable sequence per bot. Poll times, ranking and the source that reported

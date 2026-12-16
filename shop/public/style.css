@@ -196,6 +196,11 @@ code{display:flex;gap:10px;align-items:center;overflow-wrap:anywhere;background:
 .catalog-help{margin:-7px 0 19px;color:#b0b8ba;font-size:14px;letter-spacing:-.01em;gap:5px 12px;flex-wrap:wrap}
 .catalog-help a{color:var(--accent);font-weight:540;gap:4px}
 .catalog-help .ic{width:15px;height:15px}
+.catalog-help #how-buy{display:inline-flex;min-height:28px;align-items:center;gap:4px;padding:0}
+.card .provider-label{color:#aab5b2;font-size:13px;line-height:1.3;letter-spacing:0;font-weight:500}
+.buy-steps{counter-reset:buy;list-style:none;margin:15px 0;padding:0;display:grid;gap:13px}
+.buy-steps li{display:grid;align-items:start;grid-template-columns:24px 1fr;gap:12px;color:#e5ebe9;line-height:1.45;font-size:15px}
+.buy-steps li::before{counter-increment:buy;content:counter(buy);display:grid;place-items:center;height:24px;border-radius:50%;font-size:13px;font-weight:600;color:var(--accent);background:#3ddc971a}
 .catalog-nav{margin:22px auto 0;justify-content:center;gap:20px}
 .catalog-nav .pill{min-height:42px;font-size:14px}
 .catalog-nav .ic{height:16px;width:16px}
@@ -691,6 +696,13 @@ nav a[href="#deals"]{white-space:nowrap}
 }
 @media(prefers-reduced-motion:reduce){
   .playback,.setup .systems button:first-child:after,.prompt i{display:none}
+}
+@media(max-width:1030px){
+  .catalog-head .filters button{min-width:0;padding-inline:10px}
+}
+@media(max-width:580px){
+  .catalog-head .filters button{font-size:clamp(12px,3.55vw,14px);padding-inline:4px}
+  .card .provider-label{font-size:13px;line-height:21px}
 }
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}

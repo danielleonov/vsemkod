@@ -2,9 +2,10 @@
 // settings, order history, pairing links, payment code or credentials.
 import {readFile,writeFile,mkdir,copyFile,readdir,access} from 'node:fs/promises';
 import {fileURLToPath} from 'node:url';
+import {products} from './products.mjs';
 import {join,resolve} from 'node:path';
 import {DatabaseSync} from 'node:sqlite';
-import {selectCatalog,showcase} from './catalog.mjs';
+import {selectCatalog} from './catalog.mjs';
 import {promotionFeed} from './deals.mjs';
 
 const here=fileURLToPath(new URL('.',import.meta.url));
@@ -18,20 +19,14 @@ export function publicHTML(html){
       '<a class="pill glass basket" href="https://t.me/vsemkod_bot?start=alerts" target="_blank" rel="noopener noreferrer" aria-label="Уведомления о раздачах"><svg aria-hidden="true" class="ic"><use href="/assets/ui.svg#gift"/></svg><span>Уведомления</span></a>')
     .replace(/<section id="orders"[^]*?<\/section>/,'<section id="orders" hidden></section>')
     .replace(/<span id="demo-note">[^<]*<\/span>/,'<span id="demo-note" hidden></span>')
-    .replace(/Пока магазин работает[^<]+/,'На сайте можно сравнить варианты доступа. Продажи пока закрыты. Бесплатные модели доступны уже сейчас.')
-    .replace('Выбрать подписку','О подписках').replace('Сравнить пакеты API','Об API')
+    .replace(/Пока магазин работает[^<]+/,'Открой товар и перейди на сайт провайдера. Там можно проверить цену и оплатить, если тариф доступен в твоей стране. В vsemkod оплата пока закрыта.')
     .replace('href="https://vsemkod.ru/" target="_blank" rel="noopener">О проекте','href="/classic.html">О проекте')
     .replace('Каждые 15 минут проверяем','Примерно раз в 15 минут проверяем')
-    .replace('<title>', '<meta name="description" content="ВсемКод — открытое приложение для работы с кодом и каталог бесплатных ИИ-моделей. Смотри активные раздачи и получай уведомления в Telegram.">\n  <title>');
+    .replace('<title>', '<meta name="description" content="vsemkod — открытое приложение для работы с кодом и каталог бесплатных ИИ-моделей. Смотри активные раздачи и получай уведомления в Telegram.">\n  <title>');
 }
 
 export function publicState(catalog){
-  const guides=showcase.map(({sku,title,group,logo,description})=>({
-    sku,title,group,logo,description,plan:group==='sub'?'для чата':'для кода',
-    guide:group==='sub'?'Подписка расширяет лимиты чата в приложении провайдера. Доступ по API оплачивается отдельно. Условия зависят от региона.':
-      'Ключ для API подключается в настройках редактора. Провайдер учитывает объём запросов и ответов. Перед запуском проверь цену модели и задай лимит расходов.'
-  }));
-  return {catalog,showcase:guides,bot:{handle:'vsemkod_bot'}};
+  return {catalog,showcase:products,bot:{handle:'vsemkod_bot'}};
 }
 
 export async function build(directory){
@@ -55,7 +50,7 @@ export async function build(directory){
   await copyFile(filename('index.html'),join(directory,'classic.html'));
   for(const name of ['style.css','main.js','wave.js'])await copyFile(join(published,name),join(directory,name));
   for(const name of await readdir(join(published,'assets'))){
-    if(!/^[\w.-]+\.(svg|woff2|txt|md)$/i.test(name))continue;
+    if(name!=='telegram-menu.jpg'&&!/^[\w.-]+\.(svg|woff2|txt|md)$/i.test(name))continue;
     await copyFile(join(published,'assets',name),join(directory,'assets',name));
   }
   await copyFile(filename('assets/logo.svg'),join(directory,'logo.svg'));
