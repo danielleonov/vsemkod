@@ -61,5 +61,9 @@ try{
   assert.match(sent[3].text,/New model/);
   await post(4,'/unsubscribe');
   assert.match(sent[4].text,/отключены/);
+  await post(5,'/help');
+  assert.ok(sent[5].text.includes('leonovlabs.support@gmail.com'));
+  await post(6,'/start');
+  assert.ok(sent[6].text.includes('leonovlabs.support@gmail.com'));
   console.log('Worker ready, authorization, SQLite subscription, repeated update, cron delivery, deals and opt-out OK');
 }finally{await mf.dispose()}

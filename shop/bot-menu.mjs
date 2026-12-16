@@ -1,4 +1,5 @@
 import {dealKey,deadline,keyboard,preferences,matches} from './notifications.mjs';
+export const supportEmail='leonovlabs.support@gmail.com';
 export const isDeals=input=>input==='deals'||input==='/deals'||/^deals:(all|app|out|quick):\d{1,5}(?::(?:[a-f0-9]{16}|refresh))?$/.test(input);
 const pageSize=5;
 export function dealsMenu(input,catalog,kb=keyboard) {
@@ -35,7 +36,11 @@ export function dealsMenu(input,catalog,kb=keyboard) {
 
 
 export async function publicReply(text,callback,user,alerts,catalog,privatePreview=false){
-  const freeHome={text:'ВсемКод · бесплатные раздачи\n\nСмотри, где можно писать код бесплатно, и выбери, о каких раздачах сообщать.',
+  if(['/help','/support','/paysupport'].includes(text) && !callback) {
+    return {text:'Поддержка ВсемКода\n'+supportEmail+'\n\nНе отправляй пароли, ключи API и данные карты.',
+      reply_markup:keyboard([[['В меню','home']]])};
+  }
+  const freeHome={text:'ВсемКод · бесплатные раздачи\n\nСмотри, где можно писать код бесплатно, и выбери, о каких раздачах сообщать.\n\nПоддержка · '+supportEmail,
       reply_markup:keyboard([[['Все раздачи','deals']],[['Уведомления о раздачах','alerts']],
         [['Канал для вайбкодеров','https://t.me/leonovlabs']]])};
   const pref=['/subscribe','/notifications','/start deals','/start alerts'].includes(text)||callback&&text==='alerts';

@@ -152,7 +152,8 @@ summary::-webkit-details-marker{display:none}
 summary .ic{color:var(--muted);transition:transform .23s var(--pop)}
 details[open] summary .ic{transform:rotate(45deg)}
 details p{margin:0;padding:0 22px 22px;font-size:15px;animation:in .25s var(--curve)}
-footer{border-top:1px solid var(--line);padding:28px 0 38px;color:var(--muted);font-size:14px;gap:26px}
+footer{flex-wrap:wrap;border-top:1px solid var(--line);padding:28px 0 38px;color:var(--muted);font-size:14px;gap:18px 26px}
+footer .support{overflow-wrap:anywhere}
 footer .brand{margin-right:auto;color:white;font-size:21px}
 .orders{max-width:810px;padding:46px 0 100px;min-height:70vh}
 .orders h1{font-size:40px;letter-spacing:-.04em;margin:20px 0 10px}

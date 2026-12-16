@@ -2,6 +2,16 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {publicHTML,publicState} from '../pages.mjs';
+import {publicReply,supportEmail} from '../bot-menu.mjs';
+test('the published site and bot list the same support mailbox without requiring a subscription',async()=>{
+  const html=publicHTML(readFileSync(new URL('../public/index.html',import.meta.url),'utf8'));
+  assert.equal(supportEmail,'leonovlabs.support@gmail.com');
+  assert.deepEqual([...html.matchAll(/href="mailto:([^"]+)"/g)].map(m=>m[1]),[supportEmail]);
+  for(const command of ['/start','/help','/support','/paysupport']){
+    const reply=await publicReply(command,false,{id:7});
+    assert.ok(reply.text.includes(supportEmail));
+  }
+});
 test('published site keeps deals, browser app and Telegram without private testing actions',()=>{
   const html=publicHTML(readFileSync(new URL('../public/index.html',import.meta.url),'utf8'));
   assert.match(html,/data-pages/);
