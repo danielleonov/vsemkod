@@ -206,6 +206,7 @@ code{display:flex;gap:10px;align-items:center;overflow-wrap:anywhere;background:
 .catalog-nav .ic{height:16px;width:16px}
 .card{display:flex;flex-direction:column}
 .card h3,.card p{overflow-wrap:anywhere}
+.card h3 .term{white-space:nowrap;color:#bcc6c4;font-size:.87em;font-weight:510}
 .card-bottom{flex:1;align-items:end}
 .card-bottom strong{line-height:36px}
 

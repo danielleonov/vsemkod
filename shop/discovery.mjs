@@ -60,7 +60,11 @@ function campaign({text,source,evidence,from,until,publisher},checked){
   const original=handle&&source&&new RegExp('^https://x\\.com/'+handle+'/status/[0-9]{8,24}$','i').test(source)?source:null;
   const id='promo/'+service.toLowerCase().replaceAll(' ','-')+'/'+title.toLowerCase().replace(/[^a-z0-9.]/g,'');
   const place=service==='WorkBuddy'&&/国际版|international/i.test(text)?'WorkBuddy International':service;
+  const daily=text.match(/\b(\d{1,7})\s+(?:free\s+)?(requests|tokens|credits)\s+(?:per day|daily|a day)\b/i);
+  const quota=daily&&!/paid plan|after (?:paying|purchase)|only for pro/i.test(text)?
+    daily[1]+' '+({requests:'запр.',tokens:'токенов',credits:'кредитов'})[daily[2].toLowerCase()]+'/день':null;
   return {id,title,service,kind:'promo',from,until,checked,url,source:original||evidence,
+    ...(quota?{quota}:{}),
     ...(original?{evidence}:{}),...(indirect?{indirect:true}:{}),access:indirect?'Проверь условия':'Нужен вход',
     summary:'Бесплатный доступ к '+title+' в '+place+' на время акции.',
     instructions:indirect?'Открой публикацию и проверь первоисточник, доступность в своём регионе и бесплатный лимит.':

@@ -140,32 +140,33 @@ function makeCard(item) {
   heart.setAttribute('aria-pressed',String(favorites.has(id)));
   heart.setAttribute('aria-label','В избранное · '+item.title);
   head.append(logo(item.logo),heart);
-  const activation=item.group==='cdk';
+  const name=free||!published?item.title:item.title+' ('+item.plan+')';
   const info=node('p',free?(item.paths[0].anonymous?'Без входа':'Нужен ключ')+' · '+item.paths[0].name:
-     published?item.description:({sub:'Подписка',cdk:'Код активации',api:'Пакет API'})[item.group]+' · '+item.plan);
-  const price=node('strong',free?'Бесплатно':published?(activation?'Нет в продаже':'У провайдера'):money(item.price),free?'zero':published?'provider-label':'');
+     published?item.description:({sub:'Подписка',api:'Пакет API'})[item.group]+' · '+item.plan);
+  const price=node('strong',free?'Бесплатно':published?'Нет в продаже':money(item.price),free?'zero':published?'provider-label':'');
   const bottom=node('div','','card-bottom');
-  const label=free?'Открыть':published?(activation?'Активация':'Как купить'):'Купить';
+  const label=free?'Открыть':published?'Подробнее':'Купить';
   const buy=button(label,()=>free?details(item):checkout(item),'choose');
-  buy.setAttribute('aria-label',label+' · '+item.title);
+  buy.setAttribute('aria-label',label+' · '+name);
   buy.append(nodeIcon('arrow-up-right'));
   if(!free&&!published)head.insertBefore(node('span','Демо','tag'),heart);
   bottom.append(price,buy);
-  card.append(head,node('h3',item.title),info,bottom);
+  const title=node('h3',item.title);
+  if(!free&&published)title.append(' ',node('span','('+item.plan+')','term'));
+  card.append(head,title,info,bottom);
   return card;
 }
 // Keep one of each offer type in reach, independent of the order in the feed.
 function featured(offers,products,slots=4) {
   const first=offers.find(o=>o.paths.some(p=>p.anonymous))||offers[0];
-  const code=products.find(p=>p.group==='cdk');
+  const code=products.find(p=>p.activation);
   const subs=products.filter(p=>p.group==='sub').slice(0,slots-2);
   return [...new Set([first,...subs,code,...products,...offers].filter(Boolean))];
 }
 const categoryHelp={
-  all:published?'Бесплатные модели доступны сразу. Оплата подписок и API — на сайте сервиса.':'Покупки в демо не требуют денег.',
+  all:published?'Модели доступны бесплатно. Подписки и API готовим к запуску.':'Покупки в демо не требуют денег.',
   free:'Выбери модель и проверь лимит запросов у провайдера.',
-  sub:'Доступ к чату на срок подписки. Токены для API оплачиваются отдельно.',
-  cdk:'CDK — код для активации подписки на своём аккаунте.',
+  sub:'CDK — код для активации подписки на своём аккаунте. Токены API оплачиваются отдельно.',
   api:'Ключи для редактора, приложения или бота. Сервис списывает деньги за запросы.'
 };
 const compactGrid=matchMedia('(min-width: 861px) and (max-width: 1030px)');
@@ -201,7 +202,7 @@ $('#less').onclick=()=>{
 function renderCatalog(animate=false) {
   if(!state)return;
   const free=state.catalog.offers.map(o=>({...o,group:'free',paths:o.paths.filter(p=>filter!=='free'||!anonymous||p.anonymous)})).filter(o=>o.paths.length);
-  const all=featured(free,state.showcase,rowSize());
+  const all=filter==='all'?featured(free,state.showcase,rowSize()):[...free,...state.showcase];
   const q=$('#query').value.trim().toLowerCase();
   const visible=all.filter(o=>(filter==='all'||filter===o.group)&&(!favoritesOnly||favorites.has(o.id||o.sku))&&
     [o.title,o.description,o.plan,o.group==='api'?'токены':null,o.group==='sub'?'подписка':null,...(o.paths||[]).map(p=>p.name)].join(' ').toLowerCase().includes(q));
@@ -312,31 +313,23 @@ $('#how-buy').onclick=()=>{
   },'outline');
   show('Как купить',published?steps([
     'Выбери подписку или API и открой карточку.',
-    'Перейди на сайт провайдера. Проверь доступность в своей стране и итоговую цену.',
-    'Оплати у провайдера. Подписка появится в твоём аккаунте, API-ключ можно создать в его кабинете.'
+    'После запуска продаж проверь срок и цену в карточке товара.',
+    'Оформи заказ на сайте. Результат появится в твоих заказах.'
   ]):node('p','Выбери товар и нажми «Купить». В демо ты получишь только тестовый код.'),
-  choice('Выбрать подписку','sub'),choice('Выбрать API','api'),choice('Как активировать CDK','cdk'));
+  choice('Подписки и коды CDK','sub'),choice('Выбрать API','api'));
   if(published)content.append(node('p','Продажи внутри vsemkod пока закрыты.','note'));
 };
 function checkout(item) {
   if(published){
-    const cdk=item.group==='cdk';
-    const instructions=cdk?[
-      'Получи ссылку с кодом активации у партнёра Google One.',
+    const instructions=item.activation?[
+      'Для активации понадобится персональная ссылка с кодом Google One.',
       'Открой ссылку и войди в нужный аккаунт на сайте Google.',
       'Проверь срок, стоимость продления и подтверди активацию.'
-    ]:item.group==='api'?[
-      'Открой кабинет '+item.provider+' и проверь тарифы для своей страны.',
-      'Настрой оплату и лимит расходов у провайдера.',
-      'Создай API-ключ и добавь его в настройки редактора.'
-    ]:[
-      'Войди в свой аккаунт на сайте '+item.provider+'.',
-      'Проверь регион, цену и дату следующего списания.',
-      'Выбери тариф и оплати его на сайте сервиса.'
-    ];
-    const action=link(cdk?'Инструкция Google ↗':'Перейти в '+item.provider+' ↗',item.url);
-    show(item.title,node('p',item.guide),steps(instructions),action,node('p',cdk?
-      'В vsemkod кодов пока нет. Не передавай пароль и данные сессии.':'Стоимость и доступность определяет провайдер. vsemkod не принимает оплату.','note'));
+    ]:null;
+    const status=node('div','','orderline');
+    status.append(node('span',item.description),node('span','Нет в продаже'));
+    show(item.title+' ('+item.plan+')',node('p',item.guide),...(instructions?[steps(instructions)]:[]),status,
+      button('Вернуться в магазин',()=>dialog.close(),'outline'));
     mark(item.logo);
     return;
   }
@@ -354,7 +347,7 @@ function checkout(item) {
 }
 $('#bot').onclick=()=>{
   if(published||state.bot.cloud){
-    show('vsemkod в Telegram',node('p','Раздачи, модели и магазин в одном меню. Нажми на колокольчик, чтобы включить или отключить уведомления.'),
+    show('vsemkod в Telegram',node('p','Раздачи, модели и магазин в одном меню. Уведомления можно включить или выключить одним нажатием.'),
       link('Открыть бота ↗','https://t.me/'+state.bot.handle+'?start=home'));
     return;
   }

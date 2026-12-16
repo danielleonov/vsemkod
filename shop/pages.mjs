@@ -19,7 +19,7 @@ export function publicHTML(html){
       '<a class="pill glass basket" href="https://t.me/vsemkod_bot?start=alerts" target="_blank" rel="noopener noreferrer" aria-label="Уведомления о раздачах"><svg aria-hidden="true" class="ic"><use href="/assets/ui.svg#gift"/></svg><span>Уведомления</span></a>')
     .replace(/<section id="orders"[^]*?<\/section>/,'<section id="orders" hidden></section>')
     .replace(/<span id="demo-note">[^<]*<\/span>/,'<span id="demo-note" hidden></span>')
-    .replace(/Пока магазин работает[^<]+/,'Открой товар и перейди на сайт провайдера. Там можно проверить цену и оплатить, если тариф доступен в твоей стране. В vsemkod оплата пока закрыта.')
+    .replace(/Пока магазин работает[^<]+/,'Пока открыта витрина. Когда начнутся продажи, заказ можно будет оформить прямо здесь. Бесплатные модели доступны уже сейчас.')
     .replace('href="https://vsemkod.ru/" target="_blank" rel="noopener">О проекте','href="/classic.html">О проекте')
     .replace('Каждые 15 минут проверяем','Примерно раз в 15 минут проверяем')
     .replace('<title>', '<meta name="description" content="vsemkod — открытое приложение для работы с кодом и каталог бесплатных ИИ-моделей. Смотри активные раздачи и получай уведомления в Telegram.">\n  <title>');
@@ -47,6 +47,11 @@ export async function build(directory){
   console.log('Offers:',result.catalog.deals.items.length,'Unavailable sources:',failures.join(', ')||'none');
   if(failures.length===result.catalog.deals.sources.length)throw Error('All sources unavailable');
   await mkdir(join(directory,'assets'),{recursive:true});
+  await mkdir(join(directory,'assets','hippo'),{recursive:true});
+  for(const file of await readdir(join(published,'assets','hippo'))){
+    if(/^(emoji|sticker)-[a-z]+\.png$/.test(file))
+      await copyFile(join(published,'assets','hippo',file),join(directory,'assets','hippo',file));
+  }
   await copyFile(filename('index.html'),join(directory,'classic.html'));
   for(const name of ['style.css','main.js','wave.js'])await copyFile(join(published,name),join(directory,name));
   for(const name of await readdir(join(published,'assets'))){

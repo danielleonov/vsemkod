@@ -7,7 +7,7 @@ test('the published site and bot list the same support mailbox without requiring
   const html=publicHTML(readFileSync(new URL('../public/index.html',import.meta.url),'utf8'));
   assert.equal(supportEmail,'leonovlabs.support@gmail.com');
   assert.deepEqual([...html.matchAll(/href="mailto:([^"]+)"/g)].map(m=>m[1]),[supportEmail]);
-  for(const command of ['/start','/help','/support','/paysupport']){
+  for(const command of ['/help','/support','/paysupport']){
     const reply=await publicReply(command,false,{id:7});
     assert.ok(reply.text.includes(supportEmail));
   }
@@ -21,7 +21,8 @@ test('published site keeps deals, browser app and Telegram without private testi
   assert.doesNotMatch(html,/href="#orders"|тестовый код|В демо цены|Мои заказы/);
   const snapshot=publicState({offers:[],deals:{items:[]}});
   assert.doesNotMatch(html,/всемкод/i);
-  assert.ok(snapshot.showcase.some(p=>p.group==='cdk'&&p.slug==='google-ai-pro-cdk'&&new URL(p.url).hostname==='support.google.com'));
+  assert.ok(snapshot.showcase.some(p=>p.group==='sub'&&p.activation&&p.slug==='google-ai-pro-cdk'&&new URL(p.url).hostname==='support.google.com'));
+  assert.doesNotMatch(html,/data-filter="cdk"/);
   assert.ok(snapshot.showcase.some(p=>p.slug==='google-ai-pro'&&p.group==='sub'));
   assert.ok(snapshot.showcase.some(p=>p.slug==='gemini-api'&&p.group==='api'));
   assert.deepEqual(Object.keys(snapshot).sort(),['bot','catalog','showcase']);

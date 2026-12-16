@@ -1,6 +1,48 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {dealsMenu,publicReply,present} from '../bot-menu.mjs';
+import {invitation,signInvite} from '../worker/packs.mjs';
+import {allowance} from '../notifications.mjs';
+test('pack creation requires the signed, current invite and separate private confirmation',()=>{
+  const secret='test_only';
+  const expiry=Math.floor(Date.now()/1000)+1200;
+  const key=expiry+'_'+signInvite(secret,expiry);
+  const action='publish:'+key;
+  assert.equal(invitation(action,false,secret,1),null);
+  assert.ok(invitation('/start hippo_'+key,false,secret,1).reply);
+  assert.ok(invitation(action,true,secret,1).claim);
+  assert.ok(!invitation(action,true,secret,1,2).claim);
+  assert.ok(!invitation(action,true,'wrong',1).claim);
+  assert.ok(!invitation(action,true,secret,1,null,expiry*1000+10).claim);
+});
+test('no implied unlimited access and no campaign-specific quota on a different source',()=>{
+  const promo={kind:'promo',source:'https://x.com/WorkBuddy_AI/status/2132550219271479469',until:'2026-12-31'};
+  assert.match(allowance(promo),/31\.12\.2026/);
+  assert.doesNotMatch(allowance({...promo,source:'https://example.org/'}),/кредит|безлимит/);
+  assert.match(allowance({kind:'app',service:'Kilo Gateway',summary:'200 запросов в час на IP'}),/200.*на IP/);
+  assert.match(allowance({kind:'plan',service:'Kiro',summary:'75 кредитов в месяц'}),/75/);
+});
+test('subscriptions and API are Telegram callbacks, no storefront redirect',async()=>{
+  const click=key=>publicReply(key,true,{id:1},null,view);
+  const home=await click('home');
+  assert.doesNotMatch(home.text,/gmail|поддержка/i);
+  assert.match(home.text,/t\.me\/leonovlabs/);
+  for(const group of ['sub','api']){
+    const shop=await click('store:'+group);
+    const buttons=shop.reply_markup.inline_keyboard.flat();
+    assert.ok(buttons.every(b=>!b.url));
+    const items=buttons.filter(b=>b.callback_data.startsWith('item:'));
+    assert.equal(items.length,group==='sub'?4:3);
+    for(const b of items){
+      assert.ok(b.text.includes(group==='sub'?'(1 месяц)':'(по расходу)'));
+      const detail=await click(b.callback_data);
+      assert.ok(detail.text.includes(b.text));
+      assert.ok(detail.reply_markup.inline_keyboard.flat().every(b=>!b.url));
+    }
+  }
+  const dl=await click('download');
+  assert.equal(dl.reply_markup.inline_keyboard.flat().filter(b=>b.url?.startsWith('https://github.com/danielleonov/vsemkod/releases/latest/download/')).length,4);
+});
 const listing=[
   {kind:'promo',title:'Demo <&> "Lab"',service:'WorkBuddy',url:'https://workbuddy.ai/?a=1&b=2'},
   {kind:'app',title:'Unique Flash',service:'One',modelId:'flash',url:'https://example.org/'},
@@ -15,7 +57,8 @@ test('external links open directly, model links group all routes, labels cannot 
   assert.ok(!external.reply_markup.inline_keyboard.flat().some(b=>b.text.includes('Lab')));
   const internal=dealsMenu('deals:app:0',view());
   assert.equal(internal.text.match(/Unique Flash/g).length,1);
-  assert.match(internal.text,/https:\/\/vsemkod.ru\/#model\/flash/);
+  assert.match(internal.text,/https:\/\/example.org\//);
+  assert.doesNotMatch(internal.text,/vsemkod\.ru/);
   assert.doesNotMatch(internal.text,/WorkBuddy/);
 });
 test('all links fit in captions and every item stays reachable',()=>{

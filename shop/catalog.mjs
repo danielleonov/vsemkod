@@ -25,7 +25,7 @@ export const showcase=Object.freeze([
   demo('chatgpt-plus-demo-1','ChatGPT Plus',1490,'openai','sub','1 месяц','Подписка OpenAI'),
   demo('claude-pro-demo-1','Claude Pro',1590,'claude','sub','1 месяц','Подписка Anthropic'),
   demo('google-ai-pro-demo-1','Google AI Pro',1490,'gemini','sub','1 месяц','Подписка Google One для Gemini'),
-  demo('google-ai-pro-cdk-demo-1','Google AI Pro · CDK',990,'gemini','cdk','Google One','Код активации Gemini'),
+  demo('google-ai-pro-cdk-demo-1','Google AI Pro CDK',990,'gemini','sub','1 месяц','Код активации Gemini'),
   demo('gemini-api-demo-1','Gemini API',100,'gemini','api','1 млн токенов','Доступ через Google AI Studio'),
   demo('deepseek-api-demo-1','DeepSeek API',49,'deepseek','api','1 млн токенов','Доступ по API'),
   demo('gpt-api-demo-1','GPT API',100,'openai','api','1 млн токенов','Доступ по API'),

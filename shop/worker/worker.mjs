@@ -3,6 +3,7 @@ import {timingSafeEqual} from 'node:crypto';
 import {notifications} from '../notifications.mjs';
 import {publicReply,present} from '../bot-menu.mjs';
 import {promotionFeed} from '../deals.mjs';
+import {decorate,invitation,publishPacks,packLinks} from './packs.mjs';
 
 const feedUrl='https://vsemkod.ru/public-state.json';
 const response=status=>new Response(null,{status});
@@ -57,6 +58,10 @@ export class DealsBot extends DurableObject{
     this.sql=ctx.storage.sql;
     this.sql.exec('CREATE TABLE IF NOT EXISTS received (id INTEGER PRIMARY KEY,at_ms INTEGER NOT NULL)');
     this.sql.exec('CREATE TABLE IF NOT EXISTS snapshot (id INTEGER PRIMARY KEY,data TEXT NOT NULL,checked INTEGER NOT NULL)');
+    this.sql.exec('CREATE TABLE IF NOT EXISTS hippo (id INTEGER PRIMARY KEY,owner INTEGER NOT NULL,icons TEXT)');
+    const saved=this.sql.exec('SELECT owner,icons FROM hippo WHERE id=1').toArray()[0];
+    this.packOwner=saved?.owner;
+    this.icons=saved?.icons?JSON.parse(saved.icons):null;
     this.alerts=notifications(storageAdapter(this.sql),'vsemkod_bot',()=>this.catalog(),
       body=>this.api('sendMessage',body),Date.now,20);
     this.incoming=new Set();
@@ -66,12 +71,17 @@ export class DealsBot extends DurableObject{
   async api(method,body){
     // Never propagate request URLs or Telegram response bodies to the caller.
     try{
+      const upload=body instanceof FormData;
       const r=await fetch('https://api.telegram.org/bot'+this.env.TELEGRAM_BOT_TOKEN+'/'+method,{
-        method:'POST',redirect:'manual',headers:{'content-type':'application/json'},
-        body:JSON.stringify(body),signal:AbortSignal.timeout(7000)
+        method:'POST',redirect:'manual',headers:upload?{}:{'content-type':'application/json'},
+        body:upload?body:JSON.stringify(body),signal:AbortSignal.timeout(upload?18000:7000)
       });
       const result=await r.json();
       if(r.status===400&&method.startsWith('editMessage')&&/message is not modified/i.test(result.description))return true;
+      if(r.status===400&&body.reply_markup?.inline_keyboard?.flat().some(b=>b.icon_custom_emoji_id)){
+        const rows=body.reply_markup.inline_keyboard.map(row=>row.map(({icon_custom_emoji_id,...b})=>b));
+        return this.api(method,{...body,reply_markup:{inline_keyboard:rows}});
+      }
       if(!r.ok||!result.ok)throw Object.assign(Error('Telegram unavailable'),{
         status:r.status,retryAfter:result.parameters?.retry_after});
       return result.result;
@@ -166,6 +176,24 @@ export class DealsBot extends DurableObject{
     return me.is_bot&&me.username==='vsemkod_bot'&&!!this.catalog().deals.items.length;
   }
 
+  async publishFor(uid,cb){
+    if(this.icons)return packLinks();
+    if(this.publishing)return null;
+    this.sql.exec('INSERT OR IGNORE INTO hippo(id,owner) VALUES(1,?)',uid);
+    this.packOwner=this.sql.exec('SELECT owner FROM hippo WHERE id=1').toArray()[0].owner;
+    if(this.packOwner!==uid)return null;
+    this.publishing=true;
+    try{
+      const icons=await publishPacks(this.api.bind(this),uid);
+      this.sql.exec('UPDATE hippo SET icons=? WHERE id=1 AND owner=?',JSON.stringify(icons),uid);
+      this.icons=icons;
+      return packLinks();
+    }catch{
+      return {text:'Не удалось завершить публикацию. Уже созданные наборы сохранятся при повторе.',
+        reply_markup:{inline_keyboard:[[{text:'Повторить',callback_data:cb.data}],[{text:'В меню',callback_data:'home'}]]}};
+    }finally{this.publishing=false}
+  }
+
   async receive(update){
     const cb=update.callback_query;
     const message=cb?.message||update.message;
@@ -181,8 +209,10 @@ export class DealsBot extends DurableObject{
       const job=(this.menus.get(key)||Promise.resolve()).catch(()=>{}).then(async()=>{
         this.restore();
         if(!this.data&&!['/start','/help','/unsubscribe','/stop','/support','/shop','/paysupport','home','alerts:off'].includes(text))await this.refresh();
-        const result=await publicReply(text,cb,who,this.alerts,()=>this.catalog());
-        if(result)await present(this.api.bind(this),who.id,cb,result,true);
+        const invite=invitation(text,cb,this.env.WEBHOOK_SECRET,who.id,this.packOwner);
+        const result=invite?.claim?await this.publishFor(who.id,cb):invite?.reply||
+          await publicReply(text,cb,who,this.alerts,()=>this.catalog());
+        if(result)await present(this.api.bind(this),who.id,cb,decorate(result,this.icons),true);
       });
       this.menus.set(key,job);
       try{await job}finally{if(this.menus.get(key)===job)this.menus.delete(key)}

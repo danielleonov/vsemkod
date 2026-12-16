@@ -8,7 +8,7 @@ export const products=[
   ['gpt-api','GPT API','api','openai','OpenAI','Оплата запросов к моделям OpenAI. Подписка ChatGPT Plus для этого не нужна.','https://platform.openai.com/settings/organization/billing/overview'],
   ['gemini-api','Gemini API','api','gemini','Google AI Studio','Доступ к Gemini для редактора или приложения. Расход учитывается в проекте Google AI Studio отдельно от Google AI Pro.','https://ai.google.dev/gemini-api/docs/billing?hl=ru'],
 ].map(([slug,title,group,logo,provider,guide,url])=>({
-  slug,sku:slug+'-demo-1',title,group,logo,provider,guide,url,
-  plan:{sub:'Личный аккаунт',cdk:'Код активации',api:'По расходу'}[group],
+  slug,sku:slug+'-demo-1',title:title.replace(' · CDK',' CDK'),group:group==='cdk'?'sub':group,logo,provider,guide,url,
+  activation:group==='cdk',plan:group==='api'?'по расходу':'1 месяц',
   description:({sub:'Подписка',cdk:'Активация Gemini',api:'Ключ API'})[group]+' · '+provider
 }));

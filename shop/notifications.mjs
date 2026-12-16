@@ -13,16 +13,48 @@ export function keyboard(rows){
   })))};
 }
 export const escapeHtml=value=>String(value??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
-export function offerLink(d,app=false){
+// Only promote a measured allowance or a verified deadline. A free price
+// alone never implies unlimited use. Keep snapshot-derived amounts dynamic.
+export function allowance(d){
+  const summary=d.summary||'';
+  const end=deadline(d);
+  if(d.kind==='promo'){
+    if(d.source==='https://x.com/WorkBuddy_AI/status/2132550219271479469'&&d.until==='2026-12-31')
+      return 'Без списания кредитов по 31.12.2026';
+    return [d.quota||'Бесплатно',end].filter(Boolean).join(' ');
+  }
+  let label;
+  if(d.service==='OpenRouter')label='50 запросов/день без пополнения';
+  if(d.service==='OpenCode')label='квота не указана';
+  if(d.service==='Google AI Studio')label='квота проекта';
+  if(d.kind==='plan'){
+    if(d.service==='Google'&&/недел/.test(summary))label='квота на неделю';
+    if(d.service==='GitHub')label=summary.match(/до [\d\s]+ в месяц/)?.[0]?.replace(' в месяц',' подсказок/мес.');
+    if(d.service==='Kiro')label=summary.match(/[\d\s]+ кредитов в месяц/)?.[0]?.replace(' в месяц','/мес.');
+    if(d.service==='Zed')label=summary.match(/\$\d+ на \d+ дн\./)?.[0];
+    if(d.service==='Devin'&&/автодополнение без лимита/.test(summary))label='автодополнение без лимита';
+  }
+  if(d.kind==='app'){
+    const rate=summary.match(/^(\d+) (?:успешный )?запрос[а-я]* в (час|минуту)/);
+    if(rate)label=rate[1]+' запр./'+(rate[2]==='час'?'ч':'мин')+(/на IP/.test(summary)?' на IP':'');
+    if(/обычно 5 запросов в минуту/.test(summary))label='обычно 5 запр./мин';
+    if(/Бесплатная бета/.test(summary))label='на время беты';
+    if(!label&&/в кабинете/.test(summary))label='квота в кабинете';
+  }
+  return [label||(!end?'квота не указана':''),end].filter(Boolean).join(' · ');
+}
+export function offerLink(d){
   const compact=value=>Array.from(String(value||'').replace(/\s+/g,' ').trim()).slice(0,72).join('');
   const label=compact(d.title);
   const service=compact(d.service);
-  const route=app&&/^[a-z0-9._-]{1,100}$/i.test(d.modelId||'')?'https://vsemkod.ru/#model/'+d.modelId:d.url;
+  const route=d.url;
   let href;
   try{href=new URL(route)}catch{return null}
   if(href.protocol!=='https:'||href.username||href.password||!label)return null;
-  const tail=(!app&&service&&!label.toLowerCase().startsWith(service.toLowerCase())?' · '+service:'')+(d.stale?' · не проверено':'');
-  return {html:'<a href="'+escapeHtml(href.href)+'">'+escapeHtml(label)+' ↗</a>'+escapeHtml(tail),length:label.length+tail.length+3};
+  const tail=service&&!label.toLowerCase().startsWith(service.toLowerCase())?' · '+service:'';
+  const detail=allowance(d)+(d.stale?' · уточнить':'');
+  return {html:'<a href="'+escapeHtml(href.href)+'">'+escapeHtml(label)+' ↗</a>'+escapeHtml(tail)+'\n<i>'+escapeHtml(detail)+'</i>',
+    length:label.length+tail.length+detail.length+5};
 }
 export const deadline=d=>d.until?'по '+d.until.split('-').reverse().join('.'):d.expiresAt?
   'до '+new Date(d.expiresAt).toLocaleString('ru-RU',{timeZone:'Europe/Moscow',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})+' МСК':'';
@@ -36,10 +68,10 @@ export function preferences(filter,changed=false){
 }
 function digest(items){
   const title=items.length===1?'Новая бесплатная раздача':'Новые бесплатные раздачи';
-  const lines=items.map(d=>(offerLink(d,d.kind==='app')?.html||escapeHtml(d.title))+(deadline(d)?' · '+escapeHtml(deadline(d)):''));
+  const lines=items.map(d=>offerLink(d)?.html||escapeHtml(d.title));
   const rows=items.map(d=>[[('Подробнее · '+d.title+' · '+d.service).slice(0,64),'deals:all:0:'+dealKey(d)]]);
-  rows.push([['Раздачи','deals'],['🔕 Отключить','alerts:off']]);
-  return {text:'🎁 <b>'+title+'</b>\n\n'+lines.join('\n'),parse_mode:'HTML',reply_markup:keyboard(rows)};
+  rows.push([['Раздачи','deals'],['Отключить','alerts:off']]);
+  return {text:'<b>'+title+'</b>\n\n'+lines.join('\n\n'),parse_mode:'HTML',reply_markup:keyboard(rows)};
 }
 
 // A durable sequence per bot. Poll times, ranking and the source that reported
