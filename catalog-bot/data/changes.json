@@ -1,5 +1,29 @@
 [
   {
+    "date": "2026-12-17T15:21:29.081Z",
+    "modelId": "flint-latest",
+    "providerId": "kilo",
+    "providerModelId": "~recursive/flint-latest:free",
+    "text": "Новая модель: Recursive: Flint Latest (free) бесплатно у Kilo Gateway",
+    "type": "offer_added"
+  },
+  {
+    "date": "2026-12-17T15:21:29.081Z",
+    "modelId": "glm-latest",
+    "providerId": "kilo",
+    "providerModelId": "~z-ai/glm-latest:free",
+    "text": "Новая модель: Z.ai: GLM Latest (free) бесплатно у Kilo Gateway",
+    "type": "offer_added"
+  },
+  {
+    "date": "2026-12-17T15:21:29.081Z",
+    "modelId": "beam-contributor",
+    "providerId": "kilo",
+    "providerModelId": "reflection/beam-contributor",
+    "text": "Раздача Reflection: Beam 1.0 Contributor у Kilo Gateway закончилась",
+    "type": "offer_ended"
+  },
+  {
     "date": "2026-12-17T08:21:00.110Z",
     "modelId": "ergo-1.0",
     "providerId": "numes",
@@ -1491,29 +1515,5 @@
     "providerModelId": "nvidia/nemotron-3.5-lightning:free",
     "text": "Новая модель: NVIDIA: Nemotron 3.5 Lightning (free) бесплатно у OpenRouter",
     "type": "offer_added"
-  },
-  {
-    "date": "2026-11-25T14:01:23.871Z",
-    "modelId": "particle-1",
-    "providerId": "kilo",
-    "providerModelId": "particle-ai/particle-1:free",
-    "text": "Новая модель: Particle AI: Particle-1 (free) бесплатно у Kilo Gateway",
-    "type": "offer_added"
-  },
-  {
-    "date": "2026-11-25T14:01:23.871Z",
-    "modelId": "particle-1",
-    "providerId": "openrouter",
-    "providerModelId": "particle-ai/particle-1:free",
-    "text": "Новая модель: Particle AI: Particle-1 (free) бесплатно у OpenRouter",
-    "type": "offer_added"
-  },
-  {
-    "date": "2026-11-25T12:06:35.747Z",
-    "modelId": "api-inference",
-    "providerId": "modelscope",
-    "providerModelId": "API-Inference",
-    "text": "Проверяем сведения о бесплатной модели API-Inference у ModelScope",
-    "type": "candidate_added"
   }
 ]

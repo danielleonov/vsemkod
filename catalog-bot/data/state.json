@@ -145,6 +145,10 @@
       "observations": [],
       "savedAt": "2026-11-26T12:19:22.119Z"
     },
+    "010c4805d8d78c831a5c65ee0de3e75c23a89feeafc335707da464e3835fd951": {
+      "observations": [],
+      "savedAt": "2026-12-17T15:21:29.081Z"
+    },
     "0200e5714dc22e8addab1fe8a0204ac5ab6435b0b25512e674c18091c6d4a9fe": {
       "observations": [],
       "savedAt": "2026-12-11T02:52:52.751Z"
@@ -430,6 +434,10 @@
     "08bc1de4338e5144b35c97735ad553bbdce0d6a3c927c71147fbc4c8027456b2": {
       "observations": [],
       "savedAt": "2026-12-16T20:59:36.844Z"
+    },
+    "08d3c365e2511c159ce6d85097ad64ebbca4da7e7beda688da4e57a1c6ed7416": {
+      "observations": [],
+      "savedAt": "2026-12-17T15:21:29.081Z"
     },
     "08f1fb388a3c5d979408fed6543875ee0f3b33550d809200a738458a6eea40f2": {
       "observations": [],
@@ -730,6 +738,10 @@
       "observations": [],
       "savedAt": "2026-12-07T22:46:54.933Z"
     },
+    "226f136a497dc7933c5bbbb7c5d80663fbe7866cb9ab6d3fc589170bc4553e6e": {
+      "observations": [],
+      "savedAt": "2026-12-17T15:21:29.081Z"
+    },
     "229d15ca56817e6fdbdd565fdfb72f2606f9488dd31e86744cd46c76d0acef3e": {
       "observations": [],
       "savedAt": "2026-11-26T12:19:22.119Z"
@@ -742,9 +754,17 @@
       "observations": [],
       "savedAt": "2026-12-04T18:59:41.007Z"
     },
+    "2356328c2e336c141f80b4c25f2aa58dd88997a49bebb4a77fa70c37dedfe1b2": {
+      "observations": [],
+      "savedAt": "2026-12-17T15:21:29.081Z"
+    },
     "263a5f2206b56bd41a99b43eb29aab4b654bd50d2d8d6cd3f7bbf946f6f3e49b": {
       "observations": [],
       "savedAt": "2026-12-03T07:23:51.895Z"
+    },
+    "2668d3f26b6dd04315620b90e9e43493eba43dc85bf99a1154038063dff3dc8b": {
+      "observations": [],
+      "savedAt": "2026-12-17T15:21:29.081Z"
     },
     "2676c6bac483b4e3651f85c6550b75c2be88a21b7d3cae0ed0255d27ab3f7e03": {
       "observations": [],
@@ -773,6 +793,10 @@
     "2823b3507ccca50242c69fe299b62cf5b34aeba94a4965f3a37343ee0e23e606": {
       "observations": [],
       "savedAt": "2026-12-11T19:22:05.404Z"
+    },
+    "29d0b219368514e6eba2d4eecff847839afe7c9850157188efb1f1f6c631fd38": {
+      "observations": [],
+      "savedAt": "2026-12-17T15:21:29.081Z"
     },
     "29ffee3b21ff0a354f389b0e80a433743852d28563a48900ecf95cf3e0f10a44": {
       "observations": [],
@@ -861,6 +885,10 @@
     "31001359f16f2e0275175d19cc1c1dfa8151ee368585b6525b9f47c54392ebde": {
       "observations": [],
       "savedAt": "2026-12-08T08:09:13.681Z"
+    },
+    "312bb58f901ae1b381eb4b58150c32ec77ac2e67e58a37b4d9878144a0c57622": {
+      "observations": [],
+      "savedAt": "2026-12-17T15:21:29.081Z"
     },
     "319602025645ffb679bc729517bbf91ef2756da7278ca0072d152f0ea447ff31": {
       "observations": [],
@@ -1083,6 +1111,10 @@
       "observations": [],
       "savedAt": "2026-12-13T16:38:26.953Z"
     },
+    "4b3f3975d8b1ba0f5da4209026fef9d2aab9c5465c0c482f037718ff09840d6c": {
+      "observations": [],
+      "savedAt": "2026-12-17T15:21:29.081Z"
+    },
     "4bd89e3084954a564c4d2e311cabb37b32fbccf10d48016343600591bcc9cd92": {
       "observations": [],
       "savedAt": "2026-11-25T20:09:57.184Z"
@@ -1190,6 +1222,14 @@
     "5b5850dd903b329f5e19ffcec901c376e90ac66527f72fc4524e42c98de026f9": {
       "observations": [],
       "savedAt": "2026-12-15T23:46:48.949Z"
+    },
+    "5e1d3ea91fd5d412ac997b7e3038eb9c132941faa319220eb83ad84deb4ed1dd": {
+      "observations": [],
+      "savedAt": "2026-12-17T15:21:29.081Z"
+    },
+    "5e65766cb6659e58381fe779d2dd49e5a666ccb0a24ae54793971d3808e0b626": {
+      "observations": [],
+      "savedAt": "2026-12-17T15:21:29.081Z"
     },
     "5e68afa22c9aff306fbd89f34cef3398b1d289805f486f46091ebacb5b55e3e6": {
       "observations": [],
@@ -1539,6 +1579,10 @@
     "60d756a8a13c5b78484c0b537de86c14130d92e8f7a13130c9aa71a152e2f411": {
       "observations": [],
       "savedAt": "2026-11-28T04:42:18.415Z"
+    },
+    "610d9f0799126c99375e5c0682ee04114537ebcd79fde613a59f6cfc5a76ad36": {
+      "observations": [],
+      "savedAt": "2026-12-17T15:21:29.081Z"
     },
     "6132fdb3306289f04af4302b085817082059e81aff3b165931413f50e6a2f8ac": {
       "observations": [],
@@ -2035,6 +2079,10 @@
     "7cd81ce0869d8c455ccd4eb570e699d7bf16d41c8a57061e0121f24b8ccb5acf": {
       "observations": [],
       "savedAt": "2026-12-07T08:44:49.661Z"
+    },
+    "7d9b83c7d56f13749f9e0077f514fd04900379b73fd43e9ac2c3a0d83c6e0f4e": {
+      "observations": [],
+      "savedAt": "2026-12-17T15:21:29.081Z"
     },
     "7dbb324f2120c2aa50fb7059bb12fc32a00dd1ed9ecfaab98a82344f11c47c2b": {
       "observations": [],
@@ -2803,6 +2851,10 @@
     "86dc63a48e789ea4da9461e7a16115ffd2b0ffa0e898c4329b3bf32ca4b07b71": {
       "observations": [],
       "savedAt": "2026-12-01T21:55:46.275Z"
+    },
+    "87b35a5afb0e012710b8d23f66da9c227ed8df0e46b0c5ea627f6c2e5d27e422": {
+      "observations": [],
+      "savedAt": "2026-12-17T15:21:29.081Z"
     },
     "883d7b99531142e1fd79769eef7d06d49168f15eff6d5ecbb03fa5ac67f42fd5": {
       "observations": [
@@ -3594,6 +3646,10 @@
       "observations": [],
       "savedAt": "2026-11-30T13:19:47.338Z"
     },
+    "a75c1860f579aa8e2b2d82196f9b901b6ca5ad9fd40627cf703313575df2d62d": {
+      "observations": [],
+      "savedAt": "2026-12-17T15:21:29.081Z"
+    },
     "a76af2aef81b2f16d15121c53893809d0d96ab198a1c6b02154f77a27769e755": {
       "observations": [],
       "savedAt": "2026-12-15T03:31:37.945Z"
@@ -4290,6 +4346,10 @@
       "observations": [],
       "savedAt": "2026-11-25T12:06:35.747Z"
     },
+    "c18e4a82f16a082d968dcf81f1752c0c96f2e0d7c6ce66e03a4ec0352972c163": {
+      "observations": [],
+      "savedAt": "2026-12-17T15:21:29.081Z"
+    },
     "c277f50f22fc3c1ea1992b8bfa233f37be1b74d2cd7ccd21dd1f6a69a80b5c67": {
       "observations": [],
       "savedAt": "2026-11-25T14:01:23.871Z"
@@ -4402,6 +4462,10 @@
       "observations": [],
       "savedAt": "2026-12-01T03:07:52.439Z"
     },
+    "ced841db0a6a57ec8bdb88653b9cfa8b15319c0cdb86d306ed8da0a1a96e4b10": {
+      "observations": [],
+      "savedAt": "2026-12-17T15:21:29.081Z"
+    },
     "cf00e1699091f71b273f5949431b66e601ff7440632f360c0741af6516dabe34": {
       "observations": [],
       "savedAt": "2026-12-15T23:46:48.949Z"
@@ -4433,6 +4497,10 @@
     "d2cc94a07616f0fd06d05226cbc8b2e15f56c3bc12b46754007b081abff9e6b4": {
       "observations": [],
       "savedAt": "2026-12-13T02:17:31.782Z"
+    },
+    "d2dd7534178a47de07c598173c1da531840db45b72e75b947462f40e56cc56d8": {
+      "observations": [],
+      "savedAt": "2026-12-17T15:21:29.081Z"
     },
     "d3cb3035acb8c55e296d2981e0761c47cb02a7030118f81d9b0b6ede444cde09": {
       "observations": [],
@@ -5504,6 +5572,10 @@
     "f588b77882f2bddb43cb89c54a67779c38d93e2803af84d98f6c3631a9258aa6": {
       "observations": [],
       "savedAt": "2026-12-05T10:27:59.749Z"
+    },
+    "f5a0b1f003487e3bb7cfbfc76e11c4a2eabf7b11d85679af7f49d7e9427c1ddb": {
+      "observations": [],
+      "savedAt": "2026-12-17T15:21:29.081Z"
     },
     "f68c05001422e2a13010bfe08dda5c35875f026acf535ba21431e492a1447eef": {
       "observations": [],
@@ -12221,12 +12293,88 @@
     "hn:50932282": {
       "observations": [],
       "savedAt": "2026-12-17T08:21:00.110Z"
+    },
+    "hn:50933380": {
+      "observations": [],
+      "savedAt": "2026-12-17T15:21:29.081Z"
+    },
+    "hn:50933468": {
+      "observations": [],
+      "savedAt": "2026-12-17T15:21:29.081Z"
+    },
+    "hn:50933779": {
+      "observations": [],
+      "savedAt": "2026-12-17T15:21:29.081Z"
+    },
+    "hn:50934156": {
+      "observations": [],
+      "savedAt": "2026-12-17T15:21:29.081Z"
+    },
+    "hn:50934336": {
+      "observations": [],
+      "savedAt": "2026-12-17T15:21:29.081Z"
+    },
+    "hn:50934456": {
+      "observations": [],
+      "savedAt": "2026-12-17T15:21:29.081Z"
+    },
+    "hn:50934502": {
+      "observations": [],
+      "savedAt": "2026-12-17T15:21:29.081Z"
+    },
+    "hn:50935015": {
+      "observations": [],
+      "savedAt": "2026-12-17T15:21:29.081Z"
+    },
+    "hn:50935665": {
+      "observations": [],
+      "savedAt": "2026-12-17T15:21:29.081Z"
+    },
+    "hn:50935733": {
+      "observations": [],
+      "savedAt": "2026-12-17T15:21:29.081Z"
+    },
+    "hn:50935747": {
+      "observations": [],
+      "savedAt": "2026-12-17T15:21:29.081Z"
+    },
+    "hn:50935862": {
+      "observations": [],
+      "savedAt": "2026-12-17T15:21:29.081Z"
+    },
+    "hn:50935889": {
+      "observations": [],
+      "savedAt": "2026-12-17T15:21:29.081Z"
+    },
+    "hn:50936068": {
+      "observations": [],
+      "savedAt": "2026-12-17T15:21:29.081Z"
+    },
+    "hn:50936229": {
+      "observations": [],
+      "savedAt": "2026-12-17T15:21:29.081Z"
+    },
+    "hn:50936289": {
+      "observations": [],
+      "savedAt": "2026-12-17T15:21:29.081Z"
+    },
+    "hn:50936654": {
+      "observations": [],
+      "savedAt": "2026-12-17T15:21:29.081Z"
+    },
+    "hn:50936750": {
+      "observations": [],
+      "savedAt": "2026-12-17T15:21:29.081Z"
+    },
+    "hn:50936869": {
+      "observations": [],
+      "savedAt": "2026-12-17T15:21:29.081Z"
     }
   },
   "telegramLastPost": {
     "freemodelradar": 55,
-    "neuro_channel": 3341,
-    "rubiconzone": 193
+    "neuro_channel": 3343,
+    "rubiconzone": 194
   },
   "trackerCheckedAt": {
     "claw": "2026-12-17T01:46:16.305Z",
@@ -13948,7 +14096,7 @@
     "kilo:meta/muse-ember-1.1:free": {
       "evidence": {
         "kilo": {
-          "missedRuns": 4,
+          "missedRuns": 5,
           "observation": {
             "confidence": "structured",
             "contextWindow": 1048576,
@@ -14156,9 +14304,10 @@
       }
     },
     "kilo:reflection/beam-contributor": {
+      "endedAt": "2026-12-17T15:21:29.081Z",
       "evidence": {
         "kilo": {
-          "missedRuns": 5,
+          "missedRuns": 6,
           "observation": {
             "confidence": "structured",
             "contextWindow": 1048576,
@@ -14243,25 +14392,6 @@
         }
       }
     },
-    "kilo:stealth/tinsel-alpha": {
-      "endedAt": "2026-12-10T09:29:44.023Z",
-      "evidence": {
-        "kilo": {
-          "missedRuns": 6,
-          "observation": {
-            "confidence": "structured",
-            "contextWindow": 1048576,
-            "name": "Tinsel Alpha",
-            "providerId": "kilo",
-            "providerModelId": "stealth/tinsel-alpha",
-            "source": "kilo:/api/v1/models",
-            "supportsReasoning": true,
-            "supportsTools": true,
-            "supportsVision": true
-          }
-        }
-      }
-    },
     "kilo:upstage/solar-mini-4-5-free": {
       "evidence": {
         "kilo": {
@@ -14290,6 +14420,42 @@
             "name": "Z.ai: GLM 5.3 (free)",
             "providerId": "kilo",
             "providerModelId": "z-ai/glm-5.3:free",
+            "source": "kilo:/api/v1/models",
+            "supportsReasoning": true,
+            "supportsTools": true,
+            "supportsVision": false
+          }
+        }
+      }
+    },
+    "kilo:~recursive/flint-latest:free": {
+      "evidence": {
+        "kilo": {
+          "missedRuns": 0,
+          "observation": {
+            "confidence": "structured",
+            "contextWindow": 262144,
+            "name": "Recursive: Flint Latest (free)",
+            "providerId": "kilo",
+            "providerModelId": "~recursive/flint-latest:free",
+            "source": "kilo:/api/v1/models",
+            "supportsReasoning": true,
+            "supportsTools": true,
+            "supportsVision": false
+          }
+        }
+      }
+    },
+    "kilo:~z-ai/glm-latest:free": {
+      "evidence": {
+        "kilo": {
+          "missedRuns": 0,
+          "observation": {
+            "confidence": "structured",
+            "contextWindow": 1048576,
+            "name": "Z.ai: GLM Latest (free)",
+            "providerId": "kilo",
+            "providerModelId": "~z-ai/glm-latest:free",
             "source": "kilo:/api/v1/models",
             "supportsReasoning": true,
             "supportsTools": true,
@@ -14952,7 +15118,7 @@
     "openrouter:meta/muse-ember-1.1:free": {
       "evidence": {
         "openrouter": {
-          "missedRuns": 4,
+          "missedRuns": 5,
           "observation": {
             "confidence": "structured",
             "contextWindow": 1048576,
@@ -15176,25 +15342,6 @@
             "supportsReasoning": false,
             "supportsTools": true,
             "supportsVision": false
-          }
-        }
-      }
-    },
-    "openrouter:stealth/tinsel-alpha": {
-      "endedAt": "2026-12-10T09:29:44.023Z",
-      "evidence": {
-        "openrouter": {
-          "missedRuns": 6,
-          "observation": {
-            "confidence": "structured",
-            "contextWindow": 1048576,
-            "name": "Tinsel Alpha",
-            "providerId": "openrouter",
-            "providerModelId": "stealth/tinsel-alpha",
-            "source": "openrouter:/api/v1/models",
-            "supportsReasoning": true,
-            "supportsTools": true,
-            "supportsVision": true
           }
         }
       }
@@ -15947,24 +16094,6 @@
             "name": "Arrow 2.5",
             "providerId": "vercel",
             "providerModelId": "quiverai/arrow-2.5",
-            "source": "https://ai-gateway.vercel.sh/v1/models",
-            "supportsTools": true
-          }
-        }
-      }
-    },
-    "vercel:recursive/flint-v1.0": {
-      "endedAt": "2026-12-10T09:29:44.023Z",
-      "evidence": {
-        "vercel": {
-          "missedRuns": 6,
-          "observation": {
-            "confidence": "structured",
-            "contextWindow": 262144,
-            "documentedRoute": true,
-            "name": "Flint",
-            "providerId": "vercel",
-            "providerModelId": "recursive/flint-v1.0",
             "source": "https://ai-gateway.vercel.sh/v1/models",
             "supportsTools": true
           }
