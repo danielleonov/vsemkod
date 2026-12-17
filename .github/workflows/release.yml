@@ -2,7 +2,7 @@ name: Build desktop release
 
 on:
   push:
-    tags: ['v*']
+    tags: ['v*', 'publish-v*']
   workflow_dispatch:
 
 permissions:
@@ -18,7 +18,7 @@ defaults:
 
 jobs:
   draft:
-    if: github.repository == 'danielleonov/vsemkod'
+    if: github.repository == 'danielleonov/vsemkod' && startsWith(github.ref, 'refs/tags/v')
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -124,17 +124,26 @@ jobs:
 
   publish:
     needs: [build, build-cli]
+    if: ${{ always() && github.repository == 'danielleonov/vsemkod' && !contains(needs.*.result, 'failure') && !contains(needs.*.result, 'cancelled') }}
     runs-on: ubuntu-latest
     steps:
       - name: Publish draft release as latest
+        working-directory: .
         shell: bash
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          rel_id=$(gh api --paginate "repos/$GITHUB_REPOSITORY/releases" \
-            --jq ".[] | select(.tag_name == \"$GITHUB_REF_NAME\" and .draft == true) | .id" | head -n 1)
+          tag="${GITHUB_REF_NAME#publish-}"
+          info=$(gh api --paginate "repos/$GITHUB_REPOSITORY/releases" \
+            --jq ".[] | select(.tag_name == \"$tag\" and .draft == true) | [.id, (.assets | length)] | @tsv" | head -n 1)
+          rel_id=$(printf '%s' "$info" | awk '{print $1}')
+          assets=$(printf '%s' "$info" | awk '{print $2}')
           if [ -z "$rel_id" ]; then
-            echo "Draft release for $GITHUB_REF_NAME not found" >&2
+            echo "Draft release for $tag not found" >&2
+            exit 1
+          fi
+          if [ "${assets:-0}" -lt 15 ]; then
+            echo "Refusing to publish $tag with only ${assets:-0} assets" >&2
             exit 1
           fi
           gh api -X PATCH "repos/$GITHUB_REPOSITORY/releases/$rel_id" \
