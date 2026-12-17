@@ -1,5 +1,13 @@
 [
   {
+    "date": "2026-12-17T08:21:00.110Z",
+    "modelId": "ergo-1.0",
+    "providerId": "numes",
+    "providerModelId": "amazon/ergo-1.0:free",
+    "text": "Раздача Ergo (free) у Numes закончилась",
+    "type": "offer_ended"
+  },
+  {
     "date": "2026-12-16T11:41:44.699Z",
     "modelId": "lyria-4",
     "providerId": "openrouter",
@@ -1506,14 +1514,6 @@
     "providerId": "modelscope",
     "providerModelId": "API-Inference",
     "text": "Проверяем сведения о бесплатной модели API-Inference у ModelScope",
-    "type": "candidate_added"
-  },
-  {
-    "date": "2026-11-25T12:06:35.747Z",
-    "modelId": "five-open-models",
-    "providerId": "runcrate",
-    "providerModelId": "five open models",
-    "text": "Проверяем сведения о бесплатной модели five open models у Runcrate",
     "type": "candidate_added"
   }
 ]
