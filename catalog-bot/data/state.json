@@ -1,5 +1,5 @@
 {
-  "benchmarksAttemptedAt": "2026-12-16T20:59:36.844Z",
+  "benchmarksAttemptedAt": "2026-12-17T19:56:42.912Z",
   "discoveryFailures": {
     "ark": 1,
     "assemblyai": 16,
@@ -120,7 +120,7 @@
       "url": "https://vaaya.ai/free-llm-api/key"
     }
   ],
-  "freeLlmCheckedAt": "2026-12-16T20:59:36.844Z",
+  "freeLlmCheckedAt": "2026-12-17T19:56:42.912Z",
   "freeLlmFirstSeen": {
     "aethercomputee": "2026-12-07T22:46:54.933Z",
     "amd-radeon-cloud-china": "2026-11-30T02:12:03.428Z",
@@ -1904,6 +1904,10 @@
       "observations": [],
       "savedAt": "2026-11-28T21:52:22.242Z"
     },
+    "66898fab7758f1b441a68da51ad5062c26e70053c0a794163aef28e06507f9cf": {
+      "observations": [],
+      "savedAt": "2026-12-17T19:56:42.912Z"
+    },
     "66ab0746e95bb6b13e64c96154b9afe2f2aebbac9f633aeead528095b553a4c7": {
       "observations": [],
       "savedAt": "2026-11-25T12:06:35.747Z"
@@ -2111,6 +2115,10 @@
     "80f9a38c126297a9bfe73dff62146ddb623ce71c33540b24c4a15b8137a9b698": {
       "observations": [],
       "savedAt": "2026-12-09T19:02:31.399Z"
+    },
+    "810b577c642b2038f6d89bb5cbc4315d75b3a9c2e680bacbfe24aa6c4c4a56fe": {
+      "observations": [],
+      "savedAt": "2026-12-17T19:56:42.912Z"
     },
     "815c7c1e6fd93e14f5a6fd664d6b5fd4d5189f563be184c8ab1bd9ec3f74518e": {
       "observations": [
@@ -3558,6 +3566,10 @@
       ],
       "savedAt": "2026-12-05T18:58:00.498Z"
     },
+    "9739566c3a814a3473c4777560a15a972176a1425b4269865df9a3f29d278c6b": {
+      "observations": [],
+      "savedAt": "2026-12-17T19:56:42.912Z"
+    },
     "97f3ae8ef994e7bc510f5a07a343c4ab0d8e692eb2b632a5feaf4e58d97d91f7": {
       "observations": [],
       "savedAt": "2026-12-11T19:22:05.404Z"
@@ -3589,6 +3601,10 @@
     "9dd3ac8905cde351f4aa777bb9235fca4aafd9332ccb7d3050071a4a3023bf89": {
       "observations": [],
       "savedAt": "2026-11-26T12:19:22.119Z"
+    },
+    "9e4cff3e27b6c0b09f89103fb4bd8b53fd13f3b6fb29453c4a4a66ccc97af791": {
+      "observations": [],
+      "savedAt": "2026-12-17T19:56:42.912Z"
     },
     "9eb087a59b628ac125e875fe14b9c2117454b4633876cf6ac8a2bf2e484e3c4e": {
       "observations": [],
@@ -4350,6 +4366,10 @@
       "observations": [],
       "savedAt": "2026-12-17T15:21:29.081Z"
     },
+    "c1a7ffeec78d29a3955210f9843400c1dd21359307fb4c4c9e94c2bf9fd8a455": {
+      "observations": [],
+      "savedAt": "2026-12-17T19:56:42.912Z"
+    },
     "c277f50f22fc3c1ea1992b8bfa233f37be1b74d2cd7ccd21dd1f6a69a80b5c67": {
       "observations": [],
       "savedAt": "2026-11-25T14:01:23.871Z"
@@ -4489,6 +4509,10 @@
     "d0ce6e69cc0987ca9f25e939321cb63e9c010f4f62e0c6d5426adca78b63152a": {
       "observations": [],
       "savedAt": "2026-12-13T16:38:26.953Z"
+    },
+    "d149e6bb62743a26976cd5a99fe7bacf964102e75d3a0df4ab3bd02b80b0bd99": {
+      "observations": [],
+      "savedAt": "2026-12-17T19:56:42.912Z"
     },
     "d159b2c396e7507c3f80688c3c6754898ac4a91a53576ffb39a2ff525d064b0a": {
       "observations": [],
@@ -12369,12 +12393,40 @@
     "hn:50936869": {
       "observations": [],
       "savedAt": "2026-12-17T15:21:29.081Z"
+    },
+    "hn:50937514": {
+      "observations": [],
+      "savedAt": "2026-12-17T19:56:42.912Z"
+    },
+    "hn:50937712": {
+      "observations": [],
+      "savedAt": "2026-12-17T19:56:42.912Z"
+    },
+    "hn:50937787": {
+      "observations": [],
+      "savedAt": "2026-12-17T19:56:42.912Z"
+    },
+    "hn:50939633": {
+      "observations": [],
+      "savedAt": "2026-12-17T19:56:42.912Z"
+    },
+    "hn:50940588": {
+      "observations": [],
+      "savedAt": "2026-12-17T19:56:42.912Z"
+    },
+    "hn:50940680": {
+      "observations": [],
+      "savedAt": "2026-12-17T19:56:42.912Z"
+    },
+    "hn:50940824": {
+      "observations": [],
+      "savedAt": "2026-12-17T19:56:42.912Z"
     }
   },
   "telegramLastPost": {
     "freemodelradar": 55,
-    "neuro_channel": 3343,
-    "rubiconzone": 194
+    "neuro_channel": 3345,
+    "rubiconzone": 195
   },
   "trackerCheckedAt": {
     "claw": "2026-12-17T01:46:16.305Z",
@@ -14094,9 +14146,10 @@
       }
     },
     "kilo:meta/muse-ember-1.1:free": {
+      "endedAt": "2026-12-17T19:56:42.912Z",
       "evidence": {
         "kilo": {
-          "missedRuns": 5,
+          "missedRuns": 6,
           "observation": {
             "confidence": "structured",
             "contextWindow": 1048576,
@@ -15116,9 +15169,10 @@
       }
     },
     "openrouter:meta/muse-ember-1.1:free": {
+      "endedAt": "2026-12-17T19:56:42.912Z",
       "evidence": {
         "openrouter": {
-          "missedRuns": 5,
+          "missedRuns": 6,
           "observation": {
             "confidence": "structured",
             "contextWindow": 1048576,
