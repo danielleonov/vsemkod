@@ -121,3 +121,22 @@ jobs:
             out/cli/vsemkod-cli-linux-x64 out/cli/vsemkod-cli-linux-arm64 \
             out/cli/vsemkod-cli-macos-arm64 out/cli/vsemkod-cli-macos-x64 \
             out/cli/vsemkod-cli-windows-x64.exe out/cli/vsemkod-cli-checksums.txt
+
+  publish:
+    needs: [build, build-cli]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Publish draft release as latest
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          rel_id=$(gh api --paginate "repos/$GITHUB_REPOSITORY/releases" \
+            --jq ".[] | select(.tag_name == \"$GITHUB_REF_NAME\" and .draft == true) | .id" | head -n 1)
+          if [ -z "$rel_id" ]; then
+            echo "Draft release for $GITHUB_REF_NAME not found" >&2
+            exit 1
+          fi
+          gh api -X PATCH "repos/$GITHUB_REPOSITORY/releases/$rel_id" \
+            -F draft=false \
+            -f make_latest=true
