@@ -1,0 +1,483 @@
+<!doctype html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Код 2FA по ключу онлайн — vsemkod</title>
+  <meta name="description" content="Получите текущий 6-значный код 2FA (TOTP) для входа в ChatGPT, Google, GitHub и другие сервисы. Работает локально в браузере, ключ никуда не отправляется.">
+  <meta name="theme-color" content="#0F1112">
+  <link rel="canonical" href="https://vsemkod.ru/2fa/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:site_name" content="vsemkod">
+  <meta property="og:title" content="Код 2FA по ключу онлайн — vsemkod">
+  <meta property="og:description" content="Вставьте секретный 2FA-ключ и получите текущий шестизначный код для входа в ChatGPT и другие сервисы.">
+  <meta property="og:url" content="https://vsemkod.ru/2fa/">
+  <meta property="og:image" content="https://vsemkod.ru/assets/og-image.png">
+  <script>
+    (() => {
+      let theme;
+      try { theme = localStorage.getItem("vsemkod-theme"); } catch {}
+      if (theme !== "light") theme = "dark";
+      document.documentElement.dataset.theme = theme;
+      document.querySelector('meta[name="theme-color"]').content = theme === "light" ? "#F5F4F0" : "#0F1112";
+    })();
+  </script>
+  <link rel="stylesheet" href="/styles.css">
+  <style>
+    .totp-main {
+      padding: clamp(32px, 6vw, 72px) 0 88px;
+    }
+    .totp-shell {
+      max-width: 680px;
+      margin: 0 auto;
+      display: grid;
+      gap: 20px;
+    }
+    .totp-hero {
+      display: grid;
+      gap: 10px;
+    }
+    .totp-hero h1 {
+      font-size: clamp(28px, 4.2vw, 40px);
+      line-height: 1.12;
+      letter-spacing: -0.025em;
+    }
+    .totp-hero p {
+      color: var(--muted);
+      font-size: 15px;
+    }
+    .totp-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: clamp(18px, 3.2vw, 28px);
+      display: grid;
+      gap: 18px;
+    }
+    .totp-field {
+      display: grid;
+      gap: 8px;
+    }
+    .totp-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .totp-input-row {
+      display: flex;
+      gap: 8px;
+      align-items: stretch;
+    }
+    .totp-input {
+      flex: 1;
+      min-width: 0;
+      background: var(--raised);
+      border: 1px solid var(--strong-line);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font: 500 15px/1.3 var(--mono);
+      color: var(--text);
+      outline: none;
+      transition: border-color 140ms ease;
+    }
+    .totp-input:focus {
+      border-color: var(--accent);
+    }
+    .totp-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 0 16px;
+      min-height: 44px;
+      border-radius: 10px;
+      border: 1px solid var(--strong-line);
+      background: var(--raised);
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 600;
+      transition: border-color 140ms ease, background 140ms ease, transform 100ms ease;
+    }
+    .totp-btn:hover {
+      border-color: var(--accent);
+    }
+    .totp-btn:active {
+      transform: translateY(1px);
+    }
+    .totp-btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--on-accent);
+    }
+    .totp-btn-primary:hover {
+      filter: brightness(1.06);
+    }
+    .totp-output {
+      background: var(--raised);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 20px;
+      display: grid;
+      gap: 14px;
+    }
+    .totp-code-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .totp-code {
+      font: 700 clamp(34px, 7vw, 48px)/1 var(--mono);
+      letter-spacing: 0.12em;
+      color: var(--accent-text);
+      user-select: all;
+    }
+    .totp-code.is-empty {
+      color: var(--faint);
+      letter-spacing: 0.08em;
+    }
+    .totp-timer-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .totp-bar {
+      height: 6px;
+      border-radius: 999px;
+      background: var(--line);
+      overflow: hidden;
+    }
+    .totp-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--accent);
+      border-radius: 999px;
+      transition: width 250ms linear, background-color 200ms ease;
+    }
+    .totp-bar-fill.is-low {
+      background: #f59e0b;
+    }
+    .totp-status {
+      font-size: 13px;
+      color: var(--muted);
+      min-height: 18px;
+    }
+    .totp-status.is-error {
+      color: #f87171;
+    }
+    .totp-guide {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: clamp(18px, 3vw, 24px);
+      display: grid;
+      gap: 12px;
+    }
+    .totp-guide h2 {
+      font-size: 16px;
+      font-weight: 650;
+    }
+    .totp-steps {
+      padding-left: 20px;
+      display: grid;
+      gap: 8px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .totp-steps strong {
+      color: var(--text);
+    }
+    .totp-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: var(--accent-text);
+      background: var(--tint);
+      padding: 4px 10px;
+      border-radius: 999px;
+      width: fit-content;
+    }
+    @media (max-width: 520px) {
+      .totp-input-row {
+        flex-direction: column;
+      }
+      .totp-code-row {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/" aria-label="vsemkod, главная">
+        <img src="/assets/logo.svg" width="29" height="29" alt="">
+        <span>vsem<span class="brand-accent">kod</span></span>
+      </a>
+      <div class="header-actions">
+        <a class="button button-small community-link" href="https://t.me/leonovlabs" target="_blank" rel="noopener">Канал @leonovlabs</a>
+        <a class="button button-small header-download" href="https://t.me/vsemkod_bot" target="_blank" rel="noopener">Открыть бота</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="totp-main">
+    <div class="wrap">
+      <div class="totp-shell">
+        <div class="totp-hero">
+          <span class="totp-badge">Локально в браузере · ключ никуда не отправляется</span>
+          <h1>Код 2FA по ключу онлайн</h1>
+          <p>Вставьте секретный 2FA-ключ (или целиком строку вида <code>почта | пароль | ключ</code>) — 6-значный код обновляется автоматически каждые 30 секунд.</p>
+        </div>
+
+        <section class="totp-card" aria-label="Генератор 2FA">
+          <div class="totp-field">
+            <label class="totp-label" for="secret-input">
+              <span>Секретный 2FA-ключ (Base32)</span>
+              <span id="detected-hint"></span>
+            </label>
+            <div class="totp-input-row">
+              <input
+                id="secret-input"
+                class="totp-input"
+                type="text"
+                autocomplete="off"
+                autocapitalize="characters"
+                spellcheck="false"
+                placeholder="Например: UQ73KOJGYBGN7RLEN7TE6TM3Z5VKUEDO"
+              >
+              <button class="totp-btn" id="paste-btn" type="button">Вставить</button>
+              <button class="totp-btn" id="clear-btn" type="button">Очистить</button>
+            </div>
+          </div>
+
+          <div class="totp-output">
+            <div class="totp-code-row">
+              <div class="totp-code is-empty" id="code-value">--- ---</div>
+              <button class="totp-btn totp-btn-primary" id="copy-btn" type="button" disabled>Скопировать код</button>
+            </div>
+            <div class="totp-timer-meta">
+              <span id="timer-label">Введите 2FA-ключ выше</span>
+              <span id="timer-sec"></span>
+            </div>
+            <div class="totp-bar" aria-hidden="true">
+              <div class="totp-bar-fill" id="timer-fill"></div>
+            </div>
+            <div class="totp-status" id="status-line" role="status" aria-live="polite"></div>
+          </div>
+        </section>
+
+        <section class="totp-guide">
+          <h2>Как войти в ChatGPT с 2FA</h2>
+          <ol class="totp-steps">
+            <li>Откройте <strong>chatgpt.com</strong> → нажмите <strong>«Войти»</strong> и введите почту из выдачи.</li>
+            <li>Если сайт попросит код из письма, нажмите внизу <strong>«Продолжить с паролем»</strong> — доступ к почте не нужен.</li>
+            <li>Введите пароль от ChatGPT, затем вставьте <strong>6 цифр</strong> с этой страницы (или прямо по кнопке 2FA в <a href="https://t.me/vsemkod_bot" target="_blank" rel="noopener" style="color:var(--accent-text)">@vsemkod_bot</a>).</li>
+          </ol>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    (() => {
+      const ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZ234567";
+      const input = document.getElementById("secret-input");
+      const codeEl = document.getElementById("code-value");
+      const copyBtn = document.getElementById("copy-btn");
+      const pasteBtn = document.getElementById("paste-btn");
+      const clearBtn = document.getElementById("clear-btn");
+      const timerLabel = document.getElementById("timer-label");
+      const timerSec = document.getElementById("timer-sec");
+      const timerFill = document.getElementById("timer-fill");
+      const statusLine = document.getElementById("status-line");
+      const detectedHint = document.getElementById("detected-hint");
+
+      let currentCode = "";
+      let activeKey = null;
+      let lastCounter = -1;
+
+      function extractSecret(raw) {
+        const text = String(raw || "").trim();
+        if (!text) return { secret: "", extracted: false };
+        if (text.includes("|")) {
+          const parts = text.split("|").map(s => s.trim()).filter(Boolean);
+          if (parts.length >= 3) return { secret: parts[2], extracted: true };
+        }
+        if (text.includes("----")) {
+          const parts = text.split("----").map(s => s.trim()).filter(Boolean);
+          if (parts.length >= 3) return { secret: parts[2], extracted: true };
+        }
+        if (text.includes(":") && text.includes("@")) {
+          const parts = text.split(":").map(s => s.trim()).filter(Boolean);
+          if (parts.length >= 3) return { secret: parts[2], extracted: true };
+        }
+        return { secret: text, extracted: false };
+      }
+
+      function decodeBase32(str) {
+        const clean = str.trim().toUpperCase().replace(/[\s-]+/g, "").replace(/=+$/, "");
+        if (!clean || clean.length < 8 || !/^[A-Z2-7]+$/.test(clean)) return null;
+        let bits = 0, value = 0;
+        const out = [];
+        for (let i = 0; i < clean.length; i++) {
+          const idx = ALPHABET.indexOf(clean[i]);
+          if (idx === -1) return null;
+          value = (value << 5) | idx;
+          bits += 5;
+          if (bits >= 8) {
+            bits -= 8;
+            out.push((value >>> bits) & 0xff);
+          }
+        }
+        return out.length ? new Uint8Array(out) : null;
+      }
+
+      async function computeTotp(keyBytes, counter) {
+        const msg = new Uint8Array(8);
+        const hi = Math.floor(counter / 0x100000000);
+        const lo = counter >>> 0;
+        msg[0] = (hi >>> 24) & 0xff;
+        msg[1] = (hi >>> 16) & 0xff;
+        msg[2] = (hi >>> 8) & 0xff;
+        msg[3] = hi & 0xff;
+        msg[4] = (lo >>> 24) & 0xff;
+        msg[5] = (lo >>> 16) & 0xff;
+        msg[6] = (lo >>> 8) & 0xff;
+        msg[7] = lo & 0xff;
+
+        const cryptoKey = await crypto.subtle.importKey(
+          "raw",
+          keyBytes,
+          { name: "HMAC", hash: "SHA-1" },
+          false,
+          ["sign"]
+        );
+        const sig = new Uint8Array(await crypto.subtle.sign("HMAC", cryptoKey, msg));
+        const offset = sig[sig.length - 1] & 0x0f;
+        const bin =
+          ((sig[offset] & 0x7f) << 24) |
+          ((sig[offset + 1] & 0xff) << 16) |
+          ((sig[offset + 2] & 0xff) << 8) |
+          (sig[offset + 3] & 0xff);
+        return String(bin % 1000000).padStart(6, "0");
+      }
+
+      function resetOutput(msg = "", isError = false) {
+        currentCode = "";
+        activeKey = null;
+        lastCounter = -1;
+        codeEl.textContent = "--- ---";
+        codeEl.classList.add("is-empty");
+        copyBtn.disabled = true;
+        timerLabel.textContent = "Введите 2FA-ключ выше";
+        timerSec.textContent = "";
+        timerFill.style.width = "0%";
+        timerFill.classList.remove("is-low");
+        statusLine.textContent = msg;
+        statusLine.classList.toggle("is-error", isError);
+      }
+
+      async function refresh(force = false) {
+        if (!activeKey) return;
+        const nowSec = Math.floor(Date.now() / 1000);
+        const counter = Math.floor(nowSec / 30);
+        const remaining = 30 - (nowSec % 30);
+
+        timerLabel.textContent = "Действует ещё " + remaining + " сек";
+        timerSec.textContent = remaining + " / 30s";
+        timerFill.style.width = ((remaining / 30) * 100).toFixed(1) + "%";
+        timerFill.classList.toggle("is-low", remaining <= 6);
+
+        if (!force && counter === lastCounter) return;
+        lastCounter = counter;
+        try {
+          const code = await computeTotp(activeKey, counter);
+          currentCode = code;
+          codeEl.textContent = code.slice(0, 3) + " " + code.slice(3);
+          codeEl.classList.remove("is-empty");
+          copyBtn.disabled = false;
+        } catch {
+          resetOutput("Браузер не поддерживает Web Crypto HMAC-SHA1.", true);
+        }
+      }
+
+      function onInput() {
+        const raw = input.value;
+        if (!raw.trim()) {
+          detectedHint.textContent = "";
+          resetOutput("");
+          return;
+        }
+        const { secret, extracted } = extractSecret(raw);
+        detectedHint.textContent = extracted ? "Ключ извлечён из строки выдачи" : "";
+        const bytes = decodeBase32(secret);
+        if (!bytes) {
+          resetOutput("Неверный формат ключа. Нужен Base32 (буквы A–Z и цифры 2–7).", true);
+          return;
+        }
+        activeKey = bytes;
+        lastCounter = -1;
+        statusLine.textContent = "";
+        statusLine.classList.remove("is-error");
+        refresh(true);
+      }
+
+      input.addEventListener("input", onInput);
+
+      copyBtn.addEventListener("click", async () => {
+        if (!currentCode) return;
+        try {
+          await navigator.clipboard.writeText(currentCode);
+          statusLine.textContent = "Код " + currentCode + " скопирован в буфер обмена ✓";
+          statusLine.classList.remove("is-error");
+        } catch {
+          statusLine.textContent = "Выделите код вручную и нажмите Ctrl+C.";
+        }
+      });
+
+      pasteBtn.addEventListener("click", async () => {
+        try {
+          const text = await navigator.clipboard.readText();
+          if (text) {
+            input.value = text.trim();
+            onInput();
+          }
+        } catch {
+          input.focus();
+          statusLine.textContent = "Нажмите Ctrl+V в поле ввода.";
+        }
+      });
+
+      clearBtn.addEventListener("click", () => {
+        input.value = "";
+        detectedHint.textContent = "";
+        resetOutput("");
+        input.focus();
+      });
+
+      // Allow prefill via URL hash (#SECRET) without leaking secrets in server logs.
+      if (location.hash && location.hash.length > 8) {
+        const fromHash = decodeURIComponent(location.hash.slice(1)).replace(/^secret=/i, "");
+        if (fromHash) {
+          input.value = fromHash;
+          onInput();
+        }
+      }
+
+      setInterval(() => refresh(false), 500);
+    })();
+  </script>
+</body>
+</html>

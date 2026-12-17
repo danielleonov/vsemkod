@@ -2,6 +2,7 @@
 .env
 .env.*
 !.env.example
+GRIZZLY_KEY.txt
 
 # Зависимости и кэши
 node_modules/
