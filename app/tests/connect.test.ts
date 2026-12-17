@@ -328,3 +328,41 @@ test("vsemkod-cloud exchanges Telegram VK-XXXX-XXXX code for personal API key an
   expect(keys.get("vsemkod-cloud")).toBe(issuedKey);
   expect(service.connectedPersonal()).toEqual(["vsemkod-cloud"]);
 });
+
+test("vsemkodTelegramLogin opens deep link, polls until ready, stores key and fetches balance", async () => {
+  const data = await mkdtemp(join(tmpdir(), "vsemkod-tg-login-"));
+  cleanup.push(() => rm(data, { recursive: true, force: true }));
+  const issuedKey = "vk_ds_abcdef0123456789abcdef0123456789";
+  let polls = 0;
+  let openedUrl = "";
+  const server = await mockServer((req, res) => {
+    const parsed = new URL(req.url ?? "/", "http://127.0.0.1");
+    res.setHeader("content-type", "application/json");
+    if (req.method === "POST" && parsed.pathname === "/auth/start") {
+      res.end(JSON.stringify({ token: "0123456789abcdef0123456789abcdef", url: "https://t.me/vsemkod_bot?start=login_0123456789abcdef0123456789abcdef" }));
+      return;
+    }
+    if (req.method === "GET" && parsed.pathname === "/auth/poll") {
+      polls++;
+      if (polls === 1) { res.end(JSON.stringify({ status: "pending" })); return; }
+      res.end(JSON.stringify({ status: "ready", apiKey: issuedKey, wallet: { freeTokens: 1_000_000, paidTokens: 0, totalTokens: 1_000_000, usedTokens: 0, weeklyLimit: 1_000_000, resetAt: Date.now() + 86400000, channelOk: true } }));
+      return;
+    }
+    if (req.method === "GET" && parsed.pathname === "/balance") {
+      expect(req.headers.authorization).toBe("Bearer " + issuedKey);
+      res.end(JSON.stringify({ freeTokens: 999_000, paidTokens: 0, totalTokens: 999_000, usedTokens: 1000, weeklyLimit: 1_000_000, resetAt: Date.now() + 86400000, channelOk: true }));
+      return;
+    }
+    res.statusCode = 404;
+    res.end();
+  });
+  const keys = new KeyStore(join(data, "keys.json"));
+  const service = new ConnectService(keys, join(data, "provider-models.json"));
+  const result = await service.vsemkodTelegramLogin(async url => { openedUrl = url; }, new AbortController().signal, server, 10);
+  expect(openedUrl).toBe("https://t.me/vsemkod_bot?start=login_0123456789abcdef0123456789abcdef");
+  expect(polls).toBe(2);
+  expect(keys.get("vsemkod-cloud")).toBe(issuedKey);
+  expect(result.wallet?.totalTokens).toBe(1_000_000);
+  const balance = await service.vsemkodBalance();
+  expect(balance?.totalTokens).toBe(999_000);
+});

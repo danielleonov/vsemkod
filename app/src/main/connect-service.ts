@@ -6,7 +6,7 @@ import { readJson, writeJson } from "./storage";
 import { createHash, randomBytes } from "node:crypto";
 import { dirname, join } from "node:path";
 import { catalogModelId, effectiveCatalog, type DiscoveredModels } from "../shared/model-merge";
-import type { CustomProvider } from "../shared/api";
+import type { CustomProvider, VsemkodWalletStatus } from "../shared/api";
 import type { Catalog, Provider } from "../shared/catalog-schema";
 import { customIdSchema, personalProviders, remoteModelsSchema, type KeyId, type PersonalId, type PersonalKind, type PersonalProvider, type RemoteModel } from "../shared/providers";
 import type { KeyStore } from "./key-store";
@@ -393,6 +393,74 @@ export class ConnectService {
       if (!key || !profile) throw new Error("Сначала подключите сервер.");
       await this.keys.set("custom-api", key, { ...profile, models: this.validateSelection(selection, await this.customModels()) });
     });
+  }
+
+  async vsemkodTelegramLogin(open: (url: string) => Promise<void>, signal: AbortSignal,
+    overrideBaseUrl?: string, pollIntervalMs = 1800): Promise<{ modelId: string; wallet?: VsemkodWalletStatus }> {
+    const provider = personalProviders.find(item => item.id === "vsemkod-cloud");
+    if (!provider?.baseUrl || !provider.models?.length) throw new Error("Провайдер vsemkod недоступен.");
+    const baseUrl = endpoint(overrideBaseUrl ?? provider.baseUrl);
+    const deviceId = await this.getDeviceId();
+    let startRes: Response;
+    try {
+      startRes = await fetch(baseUrl + "/auth/start", {
+        method: "POST", redirect: "error", signal: AbortSignal.any([signal, AbortSignal.timeout(15_000)]),
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ deviceId })
+      });
+    } catch {
+      throw new Error(signal.aborted ? "Вход отменён." : "Не удалось подключиться к серверу vsemkod. Проверьте интернет.");
+    }
+    const started = await startRes.json().catch(() => null);
+    if (!startRes.ok || typeof started?.token !== "string" || typeof started?.url !== "string") {
+      throw new Error("Сервер входа vsemkod временно недоступен.");
+    }
+    await open(started.url);
+    const deadline = Date.now() + 5 * 60_000;
+    while (!signal.aborted && Date.now() < deadline) {
+      await new Promise<void>(resolve => {
+        const timer = setTimeout(resolve, pollIntervalMs);
+        signal.addEventListener("abort", () => { clearTimeout(timer); resolve(); }, { once: true });
+      });
+      if (signal.aborted) break;
+      let pollRes: Response;
+      try {
+        const query = new URLSearchParams({ token: started.token, deviceId }).toString();
+        pollRes = await fetch(baseUrl + "/auth/poll?" + query, {
+          method: "GET", redirect: "error", signal: AbortSignal.any([signal, AbortSignal.timeout(12_000)])
+        });
+      } catch {
+        continue;
+      }
+      const polled = await pollRes.json().catch(() => null);
+      if (polled?.status === "ready" && typeof polled.apiKey === "string" && /^vk_ds_[a-f0-9]{32}$/.test(polled.apiKey)) {
+        await this.keys.set(provider.id, polled.apiKey, { baseUrl, models: provider.models, name: provider.name });
+        this.merged = undefined;
+        return { modelId: modelReference(provider.id, provider.models[0].id), wallet: polled.wallet };
+      }
+      if (polled?.status === "expired") {
+        throw new Error("Ссылка входа истекла. Нажмите «Войти через Telegram» ещё раз.");
+      }
+    }
+    throw new Error(signal.aborted ? "Вход отменён." : "Время ожидания входа истекло. Попробуйте ещё раз.");
+  }
+
+  async vsemkodBalance(): Promise<VsemkodWalletStatus | null> {
+    const key = this.keys.get("vsemkod-cloud");
+    const profile = this.keys.profile("vsemkod-cloud");
+    if (!key || !profile?.baseUrl) return null;
+    try {
+      const response = await fetch(profile.baseUrl + "/balance", {
+        method: "GET", redirect: "error", signal: AbortSignal.timeout(10_000),
+        headers: { authorization: "Bearer " + key }
+      });
+      if (!response.ok) return null;
+      const data = await response.json().catch(() => null);
+      if (!data || typeof data.totalTokens !== "number") return null;
+      return data as VsemkodWalletStatus;
+    } catch {
+      return null;
+    }
   }
 
   async oauth(provider: Provider, open: (url: string) => Promise<void>, signal: AbortSignal) {

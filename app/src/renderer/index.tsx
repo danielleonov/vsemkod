@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 import type { BackgroundTask, Attachment, ChatAction, ChatPart, CatalogState, ChatEvent, ConnectionId, Conversation, DesktopApi, InitialState, Notice, Preferences, ProjectTools, UpdateProgress, UpdateReady, Worktree } from "../shared/api";
-import type { RouterStats } from "../shared/api";
+import type { RouterStats, VsemkodWalletStatus } from "../shared/api";
 import { Chat } from "./chat";
 import { catalogConnection, ConnectDialog, ConnectionsPage, readableError, type Connection } from "./connections";
 import { accessModes, slashCommand, type AccessMode } from "../shared/workspace";
@@ -113,6 +113,46 @@ function App() {
   };
   const setRouteProvider = (provider?: string) => editView({ provider });
   const [accessMenu, setAccessMenu] = useState(0);
+  const [vsemkodWallet, setVsemkodWallet] = useState<VsemkodWalletStatus | null>(null);
+  const [vsemkodLoggingIn, setVsemkodLoggingIn] = useState(false);
+  const vsemkodConnected = Boolean(catalog?.personal.includes("vsemkod-cloud"));
+
+  useEffect(() => {
+    const onShortcut = (event: KeyboardEvent) => {
+      if ((event.ctrlKey || event.metaKey) && event.shiftKey && event.code === "KeyM") {
+        event.preventDefault();
+        setModelMenu(value => value + 1);
+      }
+    };
+    window.addEventListener("keydown", onShortcut);
+    return () => window.removeEventListener("keydown", onShortcut);
+  }, []);
+
+  useEffect(() => {
+    if (!vsemkodConnected || !api.vsemkodBalance) { setVsemkodWallet(null); return; }
+    let current = true;
+    const refresh = () => { void api.vsemkodBalance!().then(value => { if (current && value) setVsemkodWallet(value); }).catch(() => {}); };
+    refresh();
+    window.addEventListener("focus", refresh);
+    return () => { current = false; window.removeEventListener("focus", refresh); };
+  }, [api, vsemkodConnected, busy]);
+
+  async function startVsemkodLogin() {
+    if (!api.vsemkodLogin || vsemkodLoggingIn) return;
+    setVsemkodLoggingIn(true);
+    try {
+      const result = await api.vsemkodLogin();
+      setCatalog(result.state);
+      if (result.wallet) setVsemkodWallet(result.wallet);
+      setModel(result.modelId);
+      notify({ text: "Подключён DeepSeek 1214 · 1 000 000 токенов в неделю" });
+    } catch (error) {
+      const message = readableError(error);
+      if (!/отменён/i.test(message)) showError(message);
+    } finally {
+      setVsemkodLoggingIn(false);
+    }
+  }
   const [variants, setVariants] = useState<string[]>([]);
   const [tools, setTools] = useState<ProjectTools>();
   // Правка модов перезапускает движок (пара секунд): команды и навыки перечитываем сразу и ещё раз чуть позже.
@@ -1077,6 +1117,8 @@ function App() {
             try { localStorage.setItem("vsemkod.lastModel", id); } catch { /* ignore */ }
             editView({ model: id, variant: "", provider: undefined });
           }}
+          vsemkodWallet={vsemkodWallet} vsemkodLoggingIn={vsemkodLoggingIn}
+          onVsemkodLogin={api.vsemkodLogin ? () => void startVsemkodLogin() : undefined}
           onAuto={auto => updatePrefs({ auto })} onConnect={setConnection} onSubscriptions={() => setSubscriptions(true)} />} />
     <ComposerStatus key={"stats:" + (chat?.id ?? directory)} state={catalog} providerId={currentProviderId} usage={usage}
       modelId={ownModel ? undefined : selected?.model.id} priority={prefs && {
@@ -1127,6 +1169,29 @@ function App() {
         <div className="sidebar-end">
           <UpdateRow ready={updateReady} downloading={updateProgress} busy={anyRunning}
             apply={() => void api.applyUpdate().catch(showError)} applyAfterReply={() => setApplyAfterReply(true)} />
+          {api.vsemkodLogin && (vsemkodConnected ? <button type="button" className="sidebar-vsemkod sidebar-vsemkod--connected"
+            title="Открыть @vsemkod_bot для проверки баланса и пополнения"
+            onClick={() => void api.openExternal("https://t.me/vsemkod_bot?start=bonus").catch(showError)}>
+            <Icon name="telegram" />
+            <span className="sidebar-vsemkod-copy">
+              <strong>DeepSeek 1214</strong>
+              <span>{vsemkodWallet ? (vsemkodWallet.channelOk ? new Intl.NumberFormat("ru-RU").format(vsemkodWallet.totalTokens) + " ток." : "На паузе · подпишись на @leonovlabs") : "Подключён"}</span>
+            </span>
+          </button> : vsemkodLoggingIn ? <button type="button" className="sidebar-vsemkod sidebar-vsemkod--waiting"
+            onClick={() => void api.vsemkodCancelLogin?.()}>
+            <span className="action-spinner" aria-hidden="true" />
+            <span className="sidebar-vsemkod-copy">
+              <strong>Ждём Telegram…</strong>
+              <span>Нажмите Start в боте · Отмена</span>
+            </span>
+          </button> : <button type="button" className="sidebar-vsemkod"
+            onClick={() => void startVsemkodLogin()}>
+            <Icon name="telegram" />
+            <span className="sidebar-vsemkod-copy">
+              <strong>1 млн DeepSeek</strong>
+              <span>Войти через Telegram в 1 клик</span>
+            </span>
+          </button>)}
           <button type="button" className="sidebar-row community-row" title="Telegram-канал сообщества: раздачи моделей, промпты и помощь"
             onClick={() => void api.openExternal(COMMUNITY_URL).catch(showError)}><Icon name="telegram" />Сообщество вайб‑кодеров</button>
           <button type="button" className="sidebar-row" aria-current={settings || subscriptions ? "page" : undefined}

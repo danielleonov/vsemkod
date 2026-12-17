@@ -153,6 +153,17 @@ export type UpdateProgress = { version: string; percent?: number };
 export type UpdateCheck = UpdateReady | "disabled" | "current" | "downloading";
 export type InitialState = CatalogState & { projects?: string[]; hiddenProjects?: string[]; preferences: Preferences; version: string; update?: UpdateReady };
 
+export type VsemkodWalletStatus = {
+  exists?: boolean;
+  freeTokens: number;
+  paidTokens: number;
+  totalTokens: number;
+  usedTokens: number;
+  weeklyLimit: number;
+  resetAt: number | null;
+  channelOk: boolean;
+};
+
 export interface DesktopApi {
   voice?: VoiceApi;
   projectBranch?(directory: string): Promise<string | null>;
@@ -165,6 +176,9 @@ export interface DesktopApi {
   testNotification?(): Promise<void>;
   onNotificationSound?(listener: () => void): () => void;
   setVisibleChat?(id?: string): Promise<void>;
+  vsemkodLogin?(): Promise<{ state: CatalogState; modelId: string; wallet?: VsemkodWalletStatus }>;
+  vsemkodCancelLogin?(): Promise<void>;
+  vsemkodBalance?(): Promise<VsemkodWalletStatus | null>;
   clipboardKey?(provider: KeyId): Promise<string | undefined>;
   fileStat?(directory: string, path: string): Promise<FileInfo | null>;
   filePreview?(directory: string, path: string): Promise<FilePreview>;

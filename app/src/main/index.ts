@@ -613,6 +613,28 @@ async function start() {
     }
   });
   const keyInput = z.object({ key: z.string().trim().min(1).max(4096), baseUrl: z.string().trim().max(4096).optional(), models: remoteModelsSchema.optional(), accountId: z.string().trim().max(32).optional() }).strict();
+  let vsemkodLoginAbort: AbortController | undefined;
+  handle("vsemkod:login", z.tuple([]), async () => {
+    vsemkodLoginAbort?.abort();
+    const controller = new AbortController();
+    vsemkodLoginAbort = controller;
+    try {
+      const result = await connections.vsemkodTelegramLogin(async url => {
+        try { await openExternal(url); }
+        catch { throw new Error("Не удалось открыть Telegram."); }
+      }, controller.signal);
+      router.resetProvider("vsemkod-cloud");
+      const state = publishState();
+      return { state, modelId: result.modelId, wallet: result.wallet };
+    } finally {
+      if (vsemkodLoginAbort === controller) vsemkodLoginAbort = undefined;
+    }
+  });
+  handle("vsemkod:login-cancel", z.tuple([]), () => {
+    vsemkodLoginAbort?.abort();
+    vsemkodLoginAbort = undefined;
+  });
+  handle("vsemkod:balance", z.tuple([]), () => connections.vsemkodBalance());
   handle("connect:start", z.tuple([dialogId, connectionId, keyInput.optional()]), ([token, providerId, input]) => {
     if (attempts.has(token) || [...attempts.values()].some(attempt => attempt.provider === providerId && !attempt.controller.signal.aborted)) {
       throw new Error("Подключение уже запущено.");

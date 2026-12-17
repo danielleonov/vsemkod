@@ -27,6 +27,9 @@ const api: DesktopApi & { worktreeInitGit: (origin: string) => Promise<void> } =
   testNotification: () => ipcRenderer.invoke("notification:test"),
   onNotificationSound: listener => subscribe("notification:sound", listener),
   setVisibleChat: id => ipcRenderer.invoke("chat:visible", id),
+  vsemkodLogin: () => ipcRenderer.invoke("vsemkod:login"),
+  vsemkodCancelLogin: () => ipcRenderer.invoke("vsemkod:login-cancel"),
+  vsemkodBalance: () => ipcRenderer.invoke("vsemkod:balance"),
   clipboardKey: provider => ipcRenderer.invoke("connect:clipboard-key", provider),
   voice: {
     status: () => ipcRenderer.invoke("voice:status"),
