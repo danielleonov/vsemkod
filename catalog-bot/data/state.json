@@ -453,6 +453,10 @@
       "observations": [],
       "savedAt": "2026-12-11T19:22:05.404Z"
     },
+    "0a332d93f6ea241b956d05a39c1a05368d98ee36d96b67040fccaf591355151c": {
+      "observations": [],
+      "savedAt": "2026-12-18T09:27:06.948Z"
+    },
     "0b0d405a05255c845dafac562d67f6fe5e6d5aa4478d7913819f28740f224d23": {
       "observations": [],
       "savedAt": "2026-11-26T12:19:22.119Z"
@@ -760,6 +764,10 @@
       "observations": [],
       "savedAt": "2026-12-17T15:21:29.081Z"
     },
+    "23da6f4b9db50c1dc68cc739d4fc2b8ac8cd4f9676cce7aabac8129ec6264c5c": {
+      "observations": [],
+      "savedAt": "2026-12-18T09:27:06.948Z"
+    },
     "263a5f2206b56bd41a99b43eb29aab4b654bd50d2d8d6cd3f7bbf946f6f3e49b": {
       "observations": [],
       "savedAt": "2026-12-03T07:23:51.895Z"
@@ -961,6 +969,10 @@
       "observations": [],
       "savedAt": "2026-12-06T17:49:34.031Z"
     },
+    "37b09738de2a0dfc617ee1603899754b06dcc8d2433dc9613a78e922adafe007": {
+      "observations": [],
+      "savedAt": "2026-12-18T09:27:06.948Z"
+    },
     "38220117835b0ef8d45efbecc9635741df7dcf57e7498d1d18f3349cc8f838e8": {
       "observations": [],
       "savedAt": "2026-12-13T02:17:31.782Z"
@@ -1024,6 +1036,10 @@
     "413e47ca87f5f5023e864a0e6d1b10b7c065143bab6dab656841e5af4370ad72": {
       "observations": [],
       "savedAt": "2026-12-01T21:55:46.275Z"
+    },
+    "41f0941d2faa28cd959d6e5c473c9a14a22e4529f2f1734c37d5574e19c52211": {
+      "observations": [],
+      "savedAt": "2026-12-18T09:27:06.948Z"
     },
     "4389982cceb814d90e152f9685b8c23e55bfaa73e7f66c390066b4a241f76d03": {
       "observations": [],
@@ -1196,6 +1212,10 @@
     "540c68cfde00260d3a6f30911628ffe5b660c73999be7ed06ca5f784d3ffb4c0": {
       "observations": [],
       "savedAt": "2026-11-25T12:06:35.747Z"
+    },
+    "5591b490bde2b466fcb127f504302561188e92dce1984c69273f73d910be7add": {
+      "observations": [],
+      "savedAt": "2026-12-18T09:27:06.948Z"
     },
     "570536be7feeb1b7caf626d2befc03a92d6a069eb3c2515097d3aeda360a5c73": {
       "observations": [],
@@ -1589,6 +1609,10 @@
     "6132fdb3306289f04af4302b085817082059e81aff3b165931413f50e6a2f8ac": {
       "observations": [],
       "savedAt": "2026-12-07T22:46:54.933Z"
+    },
+    "615ba506966dbc2ebdb50fcff5144e646d4494aae4fbeb144a25d5538bb3675d": {
+      "observations": [],
+      "savedAt": "2026-12-18T09:27:06.948Z"
     },
     "6182fcdc5f4f0d67d22e8c9a7a9e1feb6a3c64dad32e3a3034243d52863c9548": {
       "observations": [],
@@ -2826,6 +2850,10 @@
       ],
       "savedAt": "2026-11-25T12:06:35.747Z"
     },
+    "8278fb0d65caa048f1ff968fa4470062f18a4d05fd2c9eacb9e98d8f189cde27": {
+      "observations": [],
+      "savedAt": "2026-12-18T09:27:06.948Z"
+    },
     "82983feed7e47cf9a18dd1688ebc61e66e3e07adce4a327743041f00e4832eb0": {
       "observations": [],
       "savedAt": "2026-11-28T21:52:22.242Z"
@@ -3190,6 +3218,10 @@
     "8b3a025327766c52d53a7194f6652549fa8d4d823a0ef86a14f683ba8cfecd99": {
       "observations": [],
       "savedAt": "2026-12-04T18:59:41.007Z"
+    },
+    "8bb27c3bfbd10ff87e58b5ca321fa524d6448fa981c309d78f4bcacfd3b2298a": {
+      "observations": [],
+      "savedAt": "2026-12-18T09:27:06.948Z"
     },
     "8c60ab34f5488ff45262001b595ef0af57dcd146e08c0f2466b92b7909cef15e": {
       "observations": [],
@@ -4868,6 +4900,10 @@
     "d7e5d0958ef8c4faf1eb57dd9ce5c9b771180951c735805e0b60b9a8b79345e5": {
       "observations": [],
       "savedAt": "2026-12-11T19:22:05.404Z"
+    },
+    "d7fb3153a0e1ed927702de25c148f4689767e8997dc63fc3ad8a7fcfb79ece4f": {
+      "observations": [],
+      "savedAt": "2026-12-18T09:27:06.948Z"
     },
     "d8185841ec18db02c4244027ac665199b36be55ed140e762edb7261f3019e5ce": {
       "observations": [],
@@ -12455,11 +12491,51 @@
     "hn:50946160": {
       "observations": [],
       "savedAt": "2026-12-18T02:43:39.386Z"
+    },
+    "hn:50946743": {
+      "observations": [],
+      "savedAt": "2026-12-18T09:27:06.948Z"
+    },
+    "hn:50946942": {
+      "observations": [],
+      "savedAt": "2026-12-18T09:27:06.948Z"
+    },
+    "hn:50947039": {
+      "observations": [],
+      "savedAt": "2026-12-18T09:27:06.948Z"
+    },
+    "hn:50947108": {
+      "observations": [],
+      "savedAt": "2026-12-18T09:27:06.948Z"
+    },
+    "hn:50947338": {
+      "observations": [],
+      "savedAt": "2026-12-18T09:27:06.948Z"
+    },
+    "hn:50948130": {
+      "observations": [],
+      "savedAt": "2026-12-18T09:27:06.948Z"
+    },
+    "hn:50948164": {
+      "observations": [],
+      "savedAt": "2026-12-18T09:27:06.948Z"
+    },
+    "hn:50948772": {
+      "observations": [],
+      "savedAt": "2026-12-18T09:27:06.948Z"
+    },
+    "hn:50948887": {
+      "observations": [],
+      "savedAt": "2026-12-18T09:27:06.948Z"
+    },
+    "hn:50948957": {
+      "observations": [],
+      "savedAt": "2026-12-18T09:27:06.948Z"
     }
   },
   "telegramLastPost": {
     "freemodelradar": 56,
-    "neuro_channel": 3345,
+    "neuro_channel": 3348,
     "rubiconzone": 195
   },
   "trackerCheckedAt": {
