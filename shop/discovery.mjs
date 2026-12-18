@@ -3,6 +3,8 @@
 const plain=html=>html.replace(/<(script|style)\b[^>]*>[\s\S]*?<\/\1>/gi,' ')
   .replace(/<[^>]*>/g,' ').replace(/&(?:nbsp|#160);/g,' ').replace(/&amp;/g,'&').replace(/\s+/g,' ').trim();
 const services=[
+  ['Arena','https://arena.ai/','arena'],
+  ['LMArena','https://lmarena.ai/','lmarena_ai'],
   ['WorkBuddy','https://www.workbuddy.ai/','WorkBuddy_AI'],
   ['Kiro','https://kiro.dev/','kirodotdev'],
   ['OpenRouter','https://openrouter.ai/','OpenRouterAI'],
@@ -20,6 +22,19 @@ const services=[
   ['Cursor','https://cursor.com/','cursor_ai'],
   ['CodeBuddy','https://www.codebuddy.ai/','CodeBuddyAI'],
   ['Blackbox','https://www.blackbox.ai/','blackboxai'],
+  ['Factory','https://factory.ai/','FactoryAI'],
+  ['Amp','https://ampcode.com/','AmpCode'],
+  ['Augment','https://www.augmentcode.com/','augmentcode'],
+  ['Bolt','https://bolt.new/','boltdotnew'],
+  ['Lovable','https://lovable.dev/','lovable_dev'],
+  ['Replit','https://replit.com/','Replit'],
+  ['Poe','https://poe.com/','poe_platform'],
+  ['Perplexity','https://www.perplexity.ai/','perplexity_ai'],
+  ['Together','https://www.together.ai/','togethercompute'],
+  ['Cerebras','https://cloud.cerebras.ai/','CerebrasSystems'],
+  ['Groq','https://console.groq.com/','GroqInc'],
+  ['Fireworks','https://fireworks.ai/','FireworksAI'],
+  ['Ollama','https://ollama.com/','ollama'],
   ['Vercel','https://vercel.com/','vercel'],
   ['Alibaba Cloud','https://www.alibabacloud.com/','alibaba_cloud'],
   ['Hugging Face','https://huggingface.co/','huggingface'],
@@ -28,15 +43,35 @@ const services=[
   ['ChatGPT','https://chatgpt.com/','OpenAI'],
   ['Claude','https://claude.ai/','AnthropicAI'],
 ];
-const modelPattern=/\b(DeepSeek|GPT|Claude|Gemini|GLM|Qwen|MiniMax|Kimi|Muse|MiMo|Grok|Step|Devstral|Mistral|Codestral|ERNIE|Hy|Gemma)(?:[- ]?(?:V|M|K|H)?\d{1,4}(?:\.\d{1,3}){0,2}|[- ](?:sonnet|opus|haiku|coder|flash|pro|max|plus|turbo|ember|thinking|instruct|preview|code|next|hydrogen|luna)\b){1,6}(?![a-z0-9])/ig;
+const modelPattern=/\b(DeepSeek|GPT|Claude|Gemini|GLM|Qwen|MiniMax|Kimi|Muse|MiMo|Grok|Step|Devstral|Mistral|Codestral|ERNIE|Hy|Gemma|Nemotron|Molmo)(?:[- ]?(?:V|M|K|H)?\d{1,4}(?:\.\d{1,3}){0,2}|[- ](?:sonnet|opus|haiku|coder|flash|pro|max|plus|turbo|ember|thinking|instruct|preview|code|next|hydrogen|luna|astra|neon|sol|mini|nano|instant|medium|high|ultra|zero|air|lite|reasoning|codex|spark|omni)\b){1,6}(?![a-z0-9])/ig;
 const validDate=date=>/^\d{4}-\d{2}-\d{2}$/.test(date)&&Number.isFinite(Date.parse(date))&&new Date(date).toISOString().startsWith(date);
 const localDay=(ms,hours)=>new Date(ms+hours*3600000).toISOString().slice(0,10);
-function deadline(text,from){
+const EN_MONTHS={jan:1,feb:2,mar:3,apr:4,may:5,jun:6,jul:7,aug:8,sep:9,sept:9,oct:10,nov:11,dec:12};
+function addDays(isoDate,days){
+  if(!validDate(isoDate))return;
+  const ms=Date.parse(isoDate+'T00:00:00Z')+days*86400000;
+  return new Date(ms).toISOString().slice(0,10);
+}
+export function deadline(text,from){
   const parts=text.match(/(?:至|到|截至|截止|延长至)\s*(?:(20\d\d)\s*[年./-]\s*)?(\d{1,2})\s*[月./-]\s*(\d{1,2}|底)/);
-  if(!parts)return;
-  const [,y,m,d]=parts;
-  const year=Number(y||from.slice(0,4))+(!y&&from.slice(5,7)==='12'&&Number(m)===1?1:0);
-  return year+'-'+m.padStart(2,'0')+'-'+(d==='底'?new Date(Date.UTC(year,Number(m),0)).getUTCDate():d.padStart(2,'0'));
+  if(parts){
+    const [,y,m,d]=parts;
+    const year=Number(y||from.slice(0,4))+(!y&&from.slice(5,7)==='12'&&Number(m)===1?1:0);
+    return year+'-'+m.padStart(2,'0')+'-'+(d==='底'?new Date(Date.UTC(year,Number(m),0)).getUTCDate():d.padStart(2,'0'));
+  }
+  const en=text.match(/\b(?:until|through|thru|till|ends?(?:\s+on)?)\s+(Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|Jun(?:e)?|Jul(?:y)?|Aug(?:ust)?|Sep(?:t(?:ember)?)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)\.?\s+(\d{1,2})(?:st|nd|rd|th)?(?:,?\s*(20\d\d))?\b/i);
+  if(en){
+    const m=EN_MONTHS[en[1].slice(0,3).toLowerCase()];
+    const day=Number(en[2]);
+    if(m&&day>=1&&day<=31){
+      const y=Number(en[3]||from.slice(0,4))+(!en[3]&&from.slice(5,7)==='12'&&m===1?1:0);
+      return `${y}-${String(m).padStart(2,'0')}-${String(day).padStart(2,'0')}`;
+    }
+  }
+  const hours=text.match(/(?:\bfor\s+)?(24|48|72|96)\s*[- ]?(?:hours?|hrs?|小时)/i);
+  if(hours)return addDays(from,Math.ceil(Number(hours[1])/24));
+  const days=text.match(/(?:\bfor\s+|限时\s*|开放\s*)(\d{1,2})\s*[- ]?(?:days?|天)/i);
+  if(days&&Number(days[1])>=1&&Number(days[1])<=90)return addDays(from,Number(days[1]));
 }
 
 function campaign({text,source,evidence,from,until,publisher},checked){
@@ -128,6 +163,25 @@ function plan(name,service,source,url,logo,parse){
   }};
 }
 const count=n=>Number(n.replaceAll(',','')).toLocaleString('ru-RU');
+export const curatedPromotions=[
+  {
+    id:'promo/arena/gpt6.3astra',
+    title:'GPT-6.3 Astra (Medium)',
+    service:'Arena',
+    logo:'openai',
+    kind:'promo',
+    from:'2026-12-18',
+    until:'2026-12-21',
+    expiresAt:'2026-12-21T18:00:00Z',
+    checked:'2026-12-18T19:00:00Z',
+    access:'Без входа',
+    summary:'Бесплатный доступ к GPT-6.3 Astra (Medium) в режиме Direct Mode на 72 часа (все выходные, до 21 декабря 21:00 МСК).',
+    instructions:'Открой arena.ai, переключись на режим Direct Chat (Direct Mode) и выбери GPT-6.3 Astra (Medium). Акция действует 72 часа с 18 декабря 21:00 МСК.',
+    url:'https://arena.ai/',
+    source:'https://arena.ai/'
+  }
+];
+
 export const discoverySources=[
   {name:'froQ',url:'https://feeds.froq.me/c/ai-deals',parse:froq,rolling:true},
   {name:'TLDRadar',url:'https://news.ppvnx.com/tech/feed.xml',accept:'application/rss+xml, application/xml',parse:tldr,rolling:true},

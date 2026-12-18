@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {DatabaseSync} from 'node:sqlite';
-import {agentsBench,froq,tldr,discoverySources} from '../discovery.mjs';
+import {agentsBench,froq,tldr,discoverySources,deadline} from '../discovery.mjs';
 import {promotionFeed,routerOffers} from '../deals.mjs';
 
 const now='2026-12-15T09:00:00Z';
@@ -87,4 +87,20 @@ test('OpenRouter requires an explicit free route with tools and zero prices',()=
   const data=[m,{...m,id:'z-ai/glm-6'},{...m,supported_parameters:[]},{...m,pricing:{prompt:0}},
     {...m,pricing:{...m.pricing,request:'0.1'}},{...m,id:'bad/../../x:free'}];
   assert.deepEqual(routerOffers({data},now).map(x=>x.title),['GLM 6']);
+});
+
+test('discovery catches Arena GPT-6.3 Astra and English date/duration deadlines',()=>{
+  assert.equal(deadline('GPT-6.3 Astra is free in Arena Direct Mode for 72 hours','2026-12-18'),'2026-12-21');
+  assert.equal(deadline('Free access for 3 days','2026-12-18'),'2026-12-21');
+  assert.equal(deadline('Available free through December 31, 2026','2026-12-18'),'2026-12-31');
+  assert.equal(deadline('Free until Jan 5','2026-12-18'),'2027-01-05');
+  const arenaXml='<rss version="2.0"><item><title><![CDATA[Arena opens GPT-6.3 Astra free in Direct Mode for 72 hours]]></title>'+
+    '<link>https://news.ppvnx.com/tech/items/arena63</link><description><![CDATA[Test GPT-6.3 Astra free on Arena for 3 days.]]></description>'+
+    '<pubDate>Fri, 18 Dec 2026 12:00:00 GMT</pubDate></item></rss>';
+  const [deal]=tldr(arenaXml,'2026-12-18T19:00:00Z');
+  assert.ok(deal,'expected Arena GPT-6.3 Astra deal to be parsed');
+  assert.equal(deal.service,'Arena');
+  assert.equal(deal.title,'GPT 6.3 Astra');
+  assert.equal(deal.until,'2026-12-21');
+  assert.equal(deal.url,'https://arena.ai/');
 });

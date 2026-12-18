@@ -1,4 +1,4 @@
-import {discoverySources} from './discovery.mjs';
+import {discoverySources,curatedPromotions} from './discovery.mjs';
 
 const day = 86_400_000;
 const zenSource = 'https://opencode.ai/zen/v1/models';
@@ -167,6 +167,10 @@ export function promotionFeed(offline=false,db,load=readSource,sources=feeds) {
           (previous.checked<d.checked&&previous.checked?.slice(0,10)!==d.checked?.slice(0,10)||previous.until<d.until))
           merged.set(d.id,d);
       }
+    }
+    const allCurated=sources===feeds?activePromotions(curatedPromotions,now):[];
+    for(const item of allCurated){
+      if(!merged.has(item.id))merged.set(item.id,item);
     }
     const zen=state.find(s=>s.feed.name==='OpenCode')||{items:[],at:null,failed:true};
     return {...buildDeals(catalog,zen,[...merged.values()],now),sources,
