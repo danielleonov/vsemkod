@@ -10,9 +10,10 @@ import { ConnectorCatalog, SkillCatalog } from "./catalog-settings";
 import { AutomationSettings } from "./automations";
 import { RemoteAccessSettings } from "./remote-access";
 import { ModsPage } from "./mods";
+import { CageSettings } from "./cage-settings";
 
 const api = window.vsemkod;
-const sections = ["Общие", "Модели и подключения", "Агент", "Коннекторы", "Навыки", "Моды", "Автоматизации", "Доступ с телефона", "Горячие клавиши", "Данные", "О программе", "Голос"];
+const sections = ["Общие", "Модели и подключения", "Агент", "Коннекторы", "Навыки", "Моды", "Автоматизации", "Доступ с телефона", "Горячие клавиши", "Данные", "О программе", "Голос", "Клетка (Обход)"];
 const hotkeys = [
   ["Ctrl+N", "Новый чат"], ["Ctrl+K", "Поиск чатов"], ["Ctrl+B", "Правая панель"],
   ...panelTabs.flatMap(tab => "key" in tab ? [[(macShortcuts ? "Cmd" : "Ctrl") + "+" + (tab.shift ? "Shift+" : "") + tab.key, tab.title]] : []),
@@ -246,6 +247,7 @@ export function Settings({ prefs, version, directory, projects, choose, update, 
           </div>
         </>}
         {section === 11 && prefs && <VoiceSettings prefs={prefs} update={update} onError={onError} connected={models.state?.personal.includes("groq-api") ?? false} />}
+        {section === 12 && <CageSettings directory={directory} onError={onError} onNotice={onNotice} />}
         {section === 10 && <><Group title="vsemkod"><p className="subtle settings-detail">Версия {version} · лицензия MIT</p>
           <div className="settings-actions">
             <button className="text-link" type="button" onClick={() => open("https://github.com/danielleonov/vsemkod")}>GitHub</button>

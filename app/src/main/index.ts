@@ -1,6 +1,6 @@
 import { voiceChunk, voiceModels } from "../shared/voice";
 import { VoiceService } from "./voice-service";
-import { app, BrowserWindow, clipboard, dialog, ipcMain, nativeTheme, Notification, powerMonitor, powerSaveBlocker, shell, Menu } from "electron";
+import { app, BrowserWindow, clipboard, dialog, ipcMain, nativeTheme, Notification, powerMonitor, powerSaveBlocker, safeStorage, session as electronSession, shell, Menu } from "electron";
 import { execFile } from "node:child_process";
 import { promisify } from "node:util";
 import { BackgroundTasks } from "./background-tasks";
@@ -42,6 +42,8 @@ import { registerRemoteAccess } from "./remote-access";
 import { registerWorktreeIpc, Worktrees } from "./worktrees";
 import { registerHooks } from "./hooks";
 import { registerSchedules } from "./schedules";
+import { CageService } from "./cage";
+import { cageCliSchema, cageSaveSchema, cageTargetSchema } from "../shared/cage";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const devUrl = process.env.ELECTRON_RENDERER_URL;
@@ -396,7 +398,41 @@ async function start() {
     cancelAll();
     for (const token of sideSessions.keys()) void closeSide(token).catch(() => {});
   };
+  const cage = new CageService(
+    data,
+    {
+      encrypt: plain => safeStorage.isEncryptionAvailable() ? safeStorage.encryptString(plain).toString("base64") : null,
+      decrypt: encoded => {
+        if (!safeStorage.isEncryptionAvailable()) return null;
+        try { return safeStorage.decryptString(Buffer.from(encoded, "base64")); }
+        catch { return null; }
+      }
+    },
+    async ({ partition, localProxyUrl, targetUrl, locale }) => {
+      const ses = electronSession.fromPartition(partition);
+      await ses.setProxy({ proxyRules: localProxyUrl, proxyBypassRules: "<local>" });
+      const win = new BrowserWindow({
+        width: 1220, height: 840, title: "vsemkod Cage",
+        webPreferences: {
+          partition,
+          contextIsolation: true,
+          nodeIntegration: false,
+          sandbox: true
+        }
+      });
+      win.webContents.setWebRTCIPHandlingPolicy("disable_non_proxied_udp");
+      const chromeUa = win.webContents.getUserAgent().replace(/\s*Electron\/[^\s]+/g, "").replace(/\s*vsemkod\/[^\s]+/gi, "");
+      win.webContents.setUserAgent(chromeUa);
+      ses.webRequest.onBeforeSendHeaders((details, callback) => {
+        callback({ requestHeaders: { ...details.requestHeaders, "Accept-Language": `${locale || "en-US"},en;q=0.9` } });
+      });
+      await win.loadURL(targetUrl);
+    }
+  );
+  await cage.load().catch(error => console.error("[cage] Не удалось инициализировать:", error));
+
   teardown = async () => {
+    await cage.close().catch(() => {});
     await remote?.close();
     stopSchedules?.();
     for (const turn of activeSessions.values()) turn.cancel.abort();
@@ -959,6 +995,12 @@ async function start() {
     if (error.code !== "ENOENT") throw error;
     return "";
   }));
+  handle("cage:status", z.tuple([]), () => cage.status());
+  handle("cage:save", z.tuple([cageSaveSchema]), ([input]) => cage.save(input));
+  handle("cage:check", z.tuple([]), () => cage.check());
+  handle("cage:browser", z.tuple([cageTargetSchema]), ([target]) => cage.openBrowser(target));
+  handle("cage:cli", z.tuple([cageCliSchema, localPath]), ([tool, directory]) => cage.launchCli(tool, project(directory)));
+  handle("cage:reset", z.tuple([]), () => cage.resetProfile());
   handle("agent:rules-save", z.tuple([z.string().max(200_000)]), ([text]) => {
     const writing = rulesQueue.then(async () => {
       await mkdir(engine.configDirectory, { recursive: true });

@@ -1,6 +1,8 @@
 import type { BrowserApi } from "./browser";
 import type { Benchmarks } from "./benchmarks";
 import type { VoiceApi } from "./voice";
+import type { CageApi, CageStatus } from "./cage";
+export type { CageApi, CageStatus };
 import type { z } from "zod";
 import type { FormInfo } from "@opencode/client";
 import type { preferencesSchema } from "../main/preferences";
@@ -166,6 +168,7 @@ export type VsemkodWalletStatus = {
 
 export interface DesktopApi {
   voice?: VoiceApi;
+  cage?: CageApi;
   projectBranch?(directory: string): Promise<string | null>;
   tasks?(): Promise<BackgroundTask[]>;
   startTask?(directory: string, command: string, sessionId?: string): Promise<void>;
