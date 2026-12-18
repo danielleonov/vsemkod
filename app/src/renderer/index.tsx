@@ -1170,12 +1170,12 @@ function App() {
           <UpdateRow ready={updateReady} downloading={updateProgress} busy={anyRunning}
             apply={() => void api.applyUpdate().catch(showError)} applyAfterReply={() => setApplyAfterReply(true)} />
           {api.vsemkodLogin && (vsemkodConnected ? <button type="button" className="sidebar-vsemkod sidebar-vsemkod--connected"
-            title="Открыть @vsemkod_bot: баланс, пополнение и API-ключ"
+            title="Открыть @vsemkod_bot: баланс токенов, пополнение и API-ключ"
             onClick={() => void api.openExternal("https://t.me/vsemkod_bot?start=bonus").catch(showError)}>
             <Icon name="telegram" />
             <span className="sidebar-vsemkod-copy">
-              <strong>vsemkod Cloud</strong>
-              <span>{vsemkodWallet ? (vsemkodWallet.channelOk || vsemkodWallet.paidTokens > 0 ? new Intl.NumberFormat("ru-RU").format(vsemkodWallet.totalTokens) + " ед. · Пополнить" : "На паузе · подпишись на @leonovlabs") : "Подключён"}</span>
+              <strong>Токены vsemkod</strong>
+              <span>{vsemkodWallet ? (vsemkodWallet.channelOk || vsemkodWallet.paidTokens > 0 ? new Intl.NumberFormat("ru-RU").format(vsemkodWallet.totalTokens) + " ток. · Работает" : "На паузе · подпишись на @leonovlabs") : "Работает · баланс в боте"}</span>
             </span>
           </button> : vsemkodLoggingIn ? <button type="button" className="sidebar-vsemkod sidebar-vsemkod--waiting"
             onClick={() => void api.vsemkodCancelLogin?.()}>

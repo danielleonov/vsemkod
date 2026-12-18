@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import type { CatalogState, ConnectionId, CustomProvider, Preferences, SubscriptionId } from "../shared/api";
 import type { Model, Provider } from "../shared/catalog-schema";
 import { nativeNames, personalProviders, type KeyId, type RemoteModel } from "../shared/providers";
@@ -233,33 +233,75 @@ export function customProvidersOf(state?: CatalogState): CustomProvider[] {
     models: state.personalModels.filter(model => model.providerId === "custom-api").map(model => ({ ...model, id: model.upstreamId ?? model.id })) }];
 }
 
+function readCollapsedGroups(): Record<string, boolean> {
+  try {
+    const raw = localStorage.getItem("vsemkod.connGroups");
+    if (!raw) return {};
+    const parsed = JSON.parse(raw);
+    return parsed && typeof parsed === "object" ? parsed : {};
+  } catch { return {}; }
+}
+
+function CollapsibleGroup({ id, title, badge, defaultOpen = false, children }: {
+  id: string; title: string; badge?: string; defaultOpen?: boolean; children: ReactNode;
+}) {
+  const [open, setOpen] = useState<boolean>(() => {
+    const saved = readCollapsedGroups();
+    return id in saved ? Boolean(saved[id]) : defaultOpen;
+  });
+  function toggle() {
+    setOpen(prev => {
+      const next = !prev;
+      try {
+        const saved = readCollapsedGroups();
+        saved[id] = next;
+        localStorage.setItem("vsemkod.connGroups", JSON.stringify(saved));
+      } catch { /* ignore */ }
+      return next;
+    });
+  }
+  return <section className="settings-group collapsible-group" data-open={open || undefined}>
+    <button type="button" className="collapsible-head" aria-expanded={open} onClick={toggle}>
+      <Icon name="chevron" className="collapsible-chevron" />
+      <span className="collapsible-title">{title}</span>
+      {badge && <span className="collapsible-badge">{badge}</span>}
+    </button>
+    {open && <div className="collapsible-body">{children}</div>}
+  </section>;
+}
+
 export function ConnectionsPage({ state, close, connect, openWizard, onCatalog, onError }: {
   state?: CatalogState; close: () => void; connect: (value: Connection) => void; openWizard?: () => void;
   onCatalog: (state: CatalogState) => void; onError: (error: unknown) => void;
 }) {
   const plans = personalProviders.filter(provider => provider.kind === "plan");
   const keys = personalProviders.filter(provider => provider.kind === "api" && provider.id !== "custom-api");
+  const subCount = subscriptions.filter(id => state?.subscriptions.includes(id)).length + plans.filter(p => state?.personal.includes(p.id)).length;
+  const keyCount = keys.filter(p => state?.personal.includes(p.id)).length;
+  const customCount = customProvidersOf(state).length;
   return <main className="workspace">
     <header className="chat-header"><h1>Подписки и ключи</h1>
       <button className="composer-control" type="button" onClick={close}>Назад</button>
     </header>
     <div className="settings-panel connections-page">
       {openWizard && <button type="button" className="small-button" onClick={openWizard}>Подключить всё за пару минут</button>}
-      <p className="settings-intro">Модели подписок и ключей появятся во вкладке «Мои» в меню моделей. Бесплатные модели никогда не переключаются на платные.</p>
-      <section className="settings-group"><h2>Подписки</h2>
+      <p className="settings-intro">Нажмите на нужную группу, чтобы развернуть список. Подключённые модели сразу появятся в меню выбора моделей.</p>
+      <CollapsibleGroup id="conn-subs" title="Подписки и токены" badge={`${subCount} из ${subscriptions.length + plans.length}`} defaultOpen>
         <p className="settings-hint">Вход в аккаунт или ключ кодинг-плана. Эти сервисы официально разрешают сторонние агенты.</p>
         {subscriptions.map(id => <ConnectionRow key={id} name={nativeNames[id]} detail={subscriptionDetails[id]} active={state?.subscriptions.includes(id)}
           action={() => connect({ id, name: nativeNames[id], kind: "subscription" })} />)}
         {plans.map(provider => <ConnectionRow key={provider.id} name={provider.name} detail={planDetails[provider.id] ?? "Ключ кодинг-плана"}
           active={state?.personal.includes(provider.id)} action={() => connect({ ...provider, kind: "manual" })} />)}
-      </section>
-      <CustomProviders state={state} onCatalog={onCatalog} onError={onError} />
-      <section className="settings-group"><h2>Ключи API</h2>
+      </CollapsibleGroup>
+      <CollapsibleGroup id="conn-custom" title="Свои поставщики" badge={String(customCount)} defaultOpen={customCount > 0}>
+        <CustomProviders state={state} onCatalog={onCatalog} onError={onError} bare />
+      </CollapsibleGroup>
+      <CollapsibleGroup id="conn-keys" title="Ключи API" badge={`${keyCount} из ${keys.length}`} defaultOpen={keyCount > 0}>
         <p className="settings-hint">Оплата за токены у самого провайдера.</p>
         {keys.map(provider => <ConnectionRow key={provider.id} name={provider.name} active={state?.personal.includes(provider.id)}
           detail={provider.id === "google-api" ? "Из России может понадобиться VPN" : undefined}
           action={() => connect({ ...provider, kind: "manual" })} />)}
-      </section>
+      </CollapsibleGroup>
       {state && <FreeSources state={state} connect={connect} />}
     </div>
   </main>;
@@ -268,7 +310,7 @@ export function ConnectionsPage({ state, close, connect, openWizard, onCatalog, 
 function ConnectionRow({ name, detail, active, action }: { name: string; detail?: string; active?: boolean; action: () => void }) {
   return <div className="settings-row provider-row">
     <span className="provider-copy"><span>{name}</span>{detail && <span className="subtle">{detail}</span>}</span>
-    {active ? <span className="connection-label"><span className="status-dot" />Подключён</span> :
+    {active ? <span className="connection-label"><span className="status-dot" />Работает</span> :
       <button className="composer-control connect-label" type="button" aria-label={"Подключить " + name} onClick={action}>Подключить</button>}
   </div>;
 }
@@ -276,8 +318,8 @@ function ConnectionRow({ name, detail, active, action }: { name: string; detail?
 const modelWord = (count: number) => ({ one: "модель", few: "модели" } as Record<string, string>)[new Intl.PluralRules("ru").select(count)] ?? "моделей";
 
 /** «Свои поставщики»: любой OpenAI-совместимый сервер. Список, «Изменить», «Удалить» и «Добавить поставщика». */
-export function CustomProviders({ state, onCatalog, onError }: {
-  state?: CatalogState; onCatalog: (state: CatalogState) => void; onError: (error: unknown) => void;
+export function CustomProviders({ state, onCatalog, onError, bare = false }: {
+  state?: CatalogState; onCatalog: (state: CatalogState) => void; onError: (error: unknown) => void; bare?: boolean;
 }) {
   const api = window.vsemkod;
   const [editing, setEditing] = useState<CustomProvider | "new">();
@@ -290,7 +332,7 @@ export function CustomProviders({ state, onCatalog, onError }: {
     return () => clearTimeout(timer);
   }, [confirm]);
   const host = (url: string) => { try { return new URL(url).host; } catch { return url; } };
-  return <section className="settings-group"><h2>Свои поставщики</h2>
+  const body = <>
     <p className="settings-hint">Любой сервер с OpenAI-совместимым API: адрес, ключ и нужные модели.</p>
     {providers.map(provider => <div className="settings-row provider-row" key={provider.id}>
       <span className="provider-copy"><span>{provider.name}</span>
@@ -309,7 +351,9 @@ export function CustomProviders({ state, onCatalog, onError }: {
     <button type="button" className="add-provider" disabled={!api.saveCustomProvider} onClick={() => setEditing("new")}><Icon name="plus" />Добавить поставщика</button>
     {editing && <CustomProviderDialog provider={editing === "new" ? undefined : editing} close={() => setEditing(undefined)}
       saved={next => { setEditing(undefined); onCatalog(next); }} />}
-  </section>;
+  </>;
+  if (bare) return body;
+  return <CollapsibleGroup id="settings-custom" title="Свои поставщики" badge={String(providers.length)} defaultOpen={providers.length > 0}>{body}</CollapsibleGroup>;
 }
 
 function CustomProviderDialog({ provider, close, saved }: {
@@ -466,33 +510,48 @@ export function ModelSettings({ state, prefs, update, subscriptionsPage, connect
   const [working, setWorking] = useState<ConnectionId>();
   const [refreshing, setRefreshing] = useState(false);
   const openRouter = state?.catalog.providers.find(provider => provider.id === "openrouter" && provider.auth.type === "oauth_pkce");
-  const providers = [
-    ...state?.catalog.providers.filter(provider => state.connected.includes(provider.id)).map(provider =>
-      ({ id: provider.id, name: provider.name, public: provider.auth.type === "none" })) ?? [],
-    ...personalProviders.filter(provider => provider.id !== "custom-api" && state?.personal.includes(provider.id)),
+  const freeConnected = state?.catalog.providers.filter(provider => state.connected.includes(provider.id)).map(provider =>
+    ({ id: provider.id, name: provider.name, public: provider.auth.type === "none" })) ?? [];
+  const subConnected = [
+    ...personalProviders.filter(provider => provider.kind === "plan" && state?.personal.includes(provider.id)),
     ...subscriptions.filter(id => state?.subscriptions.includes(id)).map(id => ({ id, name: nativeNames[id] }))
   ];
+  const apiConnected = personalProviders.filter(provider => provider.kind === "api" && provider.id !== "custom-api" && state?.personal.includes(provider.id));
+  const renderRow = (provider: { id: ConnectionId; name: string; public?: boolean }) => <div className="settings-row provider-row" key={provider.id}>
+    <span>{provider.name}</span>
+    <div className="settings-actions">
+      {provider.public ? <span className="subtle">Работает без ключа</span> : <>
+        <span className="connection-label"><span className="status-dot" />Работает</span>
+        <button className="composer-control" type="button" disabled={working !== undefined}
+          aria-label={"Отключить " + provider.name} onClick={() => {
+            setWorking(provider.id);
+            void disconnect(provider.id).finally(() => setWorking(undefined));
+          }}>Отключить</button>
+      </>}
+    </div>
+  </div>;
   return <>
-      <section className="settings-group"><h2>Провайдеры и подписки</h2>
+      <div className="settings-actions" style={{ marginBottom: 14 }}>
         {openWizard && <button type="button" className="small-button" onClick={openWizard}>Подключить всё за пару минут</button>}
-        {providers.length === 0 && <p className="settings-intro">Нет подключённых провайдеров.</p>}
-        {providers.map(provider => <div className="settings-row provider-row" key={provider.id}>
-          <span>{provider.name}</span>
-          <div className="settings-actions">
-            {"public" in provider && provider.public ? <span className="subtle">Доступен без ключа</span> : <>
-              <span className="connection-label"><span className="status-dot" />Подключён</span>
-              <button className="composer-control" type="button" disabled={working !== undefined}
-                aria-label={"Отключить " + provider.name} onClick={() => {
-                  setWorking(provider.id);
-                  void disconnect(provider.id).finally(() => setWorking(undefined));
-                }}>Отключить</button>
-            </>}
-          </div>
-        </div>)}
+        <button className="composer-control subscription-link" type="button" onClick={subscriptionsPage}><Icon name="plus" />Все подписки и ключи</button>
+      </div>
+      <CollapsibleGroup id="settings-subs" title="Подписки и токены" badge={subConnected.length ? `${subConnected.length} работает` : "не подключены"} defaultOpen>
+        {subConnected.length === 0
+          ? <p className="settings-hint">Нет подключённых подписок. Нажмите «Все подписки и ключи», чтобы войти в ChatGPT, Copilot или Токены vsemkod.</p>
+          : subConnected.map(renderRow)}
+      </CollapsibleGroup>
+      <CollapsibleGroup id="settings-free" title="Бесплатные источники" badge={`${freeConnected.length} работает`} defaultOpen={false}>
+        {freeConnected.length === 0
+          ? <p className="settings-hint">Нет подключённых бесплатных источников.</p>
+          : freeConnected.map(renderRow)}
         {openRouter && !state?.connected.includes(openRouter.id) && <ConnectionRow name={openRouter.name}
           action={() => connect(catalogConnection(openRouter))} />}
-        <button className="composer-control subscription-link" type="button" onClick={subscriptionsPage}><Icon name="plus" />Подписки и ключи</button>
-      </section>
+      </CollapsibleGroup>
+      <CollapsibleGroup id="settings-api" title="Ключи API" badge={apiConnected.length ? `${apiConnected.length} работает` : "0"} defaultOpen={apiConnected.length > 0}>
+        {apiConnected.length === 0
+          ? <p className="settings-hint">Нет подключённых личных ключей API (OpenAI, Anthropic, DeepSeek и др.).</p>
+          : apiConnected.map(renderRow)}
+      </CollapsibleGroup>
       {state && <SourceOrder state={state} order={prefs?.sourceOrder ?? []} update={sourceOrder => update({ sourceOrder })} />}
       {api.saveCustomProvider ? <CustomProviders state={state} onCatalog={onCatalog} onError={onError} />
         : state?.personal.includes("custom-api") && <section className="settings-group"><h2>Свой OpenAI-совместимый</h2>
@@ -605,7 +664,9 @@ export function ProviderValueRow({ value, connected, connect, index }: {
 function FreeSources({ state, connect }: { state: CatalogState; connect: (value: Connection) => void }) {
   const plan = providerPlan(state.catalog, state.benchmarks);
   if (!plan.recommended.length) return null;
-  return <section className="settings-group"><h2>Бесплатные источники моделей</h2>
+  const total = plan.recommended.length + plan.others.length;
+  const active = [...plan.recommended, ...plan.others].filter(v => state.connected.includes(v.provider.id)).length;
+  return <CollapsibleGroup id="conn-free" title="Бесплатные источники моделей" badge={`${active} из ${total}`} defaultOpen={false}>
     <p className="settings-hint">Подключите эти {plan.recommended.length}: этого хватит для всех сильных бесплатных моделей. Остальные только добавляют лимиты.</p>
     <ol className="provider-values">{plan.recommended.map((value, position) => <ProviderValueRow key={value.provider.id} value={value} index={position + 1}
       connected={state.connected.includes(value.provider.id)} connect={connect} />)}</ol>
@@ -614,5 +675,5 @@ function FreeSources({ state, connect }: { state: CatalogState; connect: (value:
       <ul className="provider-values">{plan.others.map(value => <ProviderValueRow key={value.provider.id} value={value}
         connected={state.connected.includes(value.provider.id)} connect={connect} />)}</ul>
     </details>}
-  </section>;
+  </CollapsibleGroup>;
 }

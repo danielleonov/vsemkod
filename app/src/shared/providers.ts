@@ -30,14 +30,14 @@ export type PersonalProvider = {
 
 export const personalProviders: PersonalProvider[] = [
   {
-    id: "vsemkod-cloud", kind: "plan", name: "vsemkod Cloud",
+    id: "vsemkod-cloud", kind: "plan", name: "Токены vsemkod",
     baseUrl: "https://vsemkod-deals.vsemkod-bot.workers.dev/api/v1",
     keyPageUrl: "https://t.me/vsemkod_bot?start=bonus",
     keyPattern: "^(?:VK-[A-Z0-9]{4}-[A-Z0-9]{4}|vk_ds_[a-f0-9]{32})$",
     models: [
       { id: "deepseek-v4.1-flash-1214", name: "DeepSeek V4.1 Flash 1214", context: 131_072 },
       { id: "deepseek-v4.1-flash-1017-abliterated", name: "DeepSeek 1017 Uncensored", context: 131_072 },
-      { id: "claude-sonnet-5.5", name: "Claude Sonnet 5.5 (vsemkod)", context: 200_000 },
+      { id: "claude-sonnet-5.5", name: "Claude Sonnet 5.5 (API)", context: 200_000 },
       { id: "qwen4-35b-uncensored", name: "Qwen 4 35B Uncensored", context: 131_072 },
       { id: "deepseek-v4.1-flash-1214-uncensored", name: "DeepSeek 1214 Uncensored", context: 131_072 }
     ]
