@@ -272,16 +272,17 @@ export class ConnectService {
   }
 
   personalRoutes() {
-    const routes = (id: KeyId, name: string, kind: PersonalKind, profile = this.keys.profile(id)) => {
+    const routes = (id: KeyId, name: string, kind: PersonalKind, profile = this.keys.profile(id), builtInModels?: RemoteModel[]) => {
       if (!profile || !this.keys.get(id)) return [];
-      return profile.models.map(model => ({
+      const list = id === "vsemkod-cloud" && builtInModels?.length ? builtInModels : profile.models;
+      return list.map(model => ({
         model: { ...model, id: modelReference(id, model.id), providerId: id, providerName: name, upstreamId: model.id, kind },
         provider: { id, name, baseUrl: profile.baseUrl },
         upstreamId: model.id
       }));
     };
     return [
-      ...personalProviders.filter(provider => provider.id !== "custom-api").flatMap(provider => routes(provider.id, provider.name, provider.kind)),
+      ...personalProviders.filter(provider => provider.id !== "custom-api").flatMap(provider => routes(provider.id, provider.name, provider.kind, undefined, provider.models)),
       ...this.customProviders().flatMap(provider => routes(provider.id, provider.name, "custom", provider))
     ];
   }

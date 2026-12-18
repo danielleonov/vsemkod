@@ -1170,12 +1170,12 @@ function App() {
           <UpdateRow ready={updateReady} downloading={updateProgress} busy={anyRunning}
             apply={() => void api.applyUpdate().catch(showError)} applyAfterReply={() => setApplyAfterReply(true)} />
           {api.vsemkodLogin && (vsemkodConnected ? <button type="button" className="sidebar-vsemkod sidebar-vsemkod--connected"
-            title="Открыть @vsemkod_bot для проверки баланса и пополнения"
+            title="Открыть @vsemkod_bot: баланс, пополнение и API-ключ"
             onClick={() => void api.openExternal("https://t.me/vsemkod_bot?start=bonus").catch(showError)}>
             <Icon name="telegram" />
             <span className="sidebar-vsemkod-copy">
-              <strong>DeepSeek 1214</strong>
-              <span>{vsemkodWallet ? (vsemkodWallet.channelOk ? new Intl.NumberFormat("ru-RU").format(vsemkodWallet.totalTokens) + " ток." : "На паузе · подпишись на @leonovlabs") : "Подключён"}</span>
+              <strong>vsemkod Cloud</strong>
+              <span>{vsemkodWallet ? (vsemkodWallet.channelOk || vsemkodWallet.paidTokens > 0 ? new Intl.NumberFormat("ru-RU").format(vsemkodWallet.totalTokens) + " ед. · Пополнить" : "На паузе · подпишись на @leonovlabs") : "Подключён"}</span>
             </span>
           </button> : vsemkodLoggingIn ? <button type="button" className="sidebar-vsemkod sidebar-vsemkod--waiting"
             onClick={() => void api.vsemkodCancelLogin?.()}>

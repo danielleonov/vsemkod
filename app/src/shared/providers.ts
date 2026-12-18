@@ -30,11 +30,17 @@ export type PersonalProvider = {
 
 export const personalProviders: PersonalProvider[] = [
   {
-    id: "vsemkod-cloud", kind: "plan", name: "vsemkod · 1 млн DeepSeek",
+    id: "vsemkod-cloud", kind: "plan", name: "vsemkod Cloud",
     baseUrl: "https://vsemkod-deals.vsemkod-bot.workers.dev/api/v1",
     keyPageUrl: "https://t.me/vsemkod_bot?start=bonus",
     keyPattern: "^(?:VK-[A-Z0-9]{4}-[A-Z0-9]{4}|vk_ds_[a-f0-9]{32})$",
-    models: [{ id: "deepseek-v4.1-flash-1214", name: "DeepSeek V4.1 Flash 1214 (vsemkod)", context: 131_072 }]
+    models: [
+      { id: "deepseek-v4.1-flash-1214", name: "DeepSeek V4.1 Flash 1214", context: 131_072 },
+      { id: "deepseek-v4.1-flash-1017-abliterated", name: "DeepSeek 1017 Uncensored", context: 131_072 },
+      { id: "claude-sonnet-5.5", name: "Claude Sonnet 5.5 (vsemkod)", context: 200_000 },
+      { id: "qwen4-35b-uncensored", name: "Qwen 4 35B Uncensored", context: 131_072 },
+      { id: "deepseek-v4.1-flash-1214-uncensored", name: "DeepSeek 1214 Uncensored", context: 131_072 }
+    ]
   },
   { kind: "api", id: "openai-api", name: "OpenAI", baseUrl: "https://api.openai.com/v1", keyPageUrl: "https://platform.openai.com/api-keys", keyPattern: "^sk-(?:(?:proj-|svcacct-)[A-Za-z0-9_-]{32,}|[A-Za-z0-9]{48})$" },
   { kind: "api", id: "anthropic-api", name: "Anthropic", baseUrl: "https://api.anthropic.com/v1", keyPageUrl: "https://platform.claude.com/settings/keys", keyPattern: "^sk-ant-api[0-9]+-[A-Za-z0-9_-]{32,}$" },
