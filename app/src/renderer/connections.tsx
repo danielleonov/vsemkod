@@ -28,9 +28,10 @@ export function readableError(error: unknown) {
 }
 
 /** step и skip — когда мастер ведёт по источникам по очереди: «Шаг 2 из 4» и «Пропустить». */
-export function ConnectDialog({ connection, clipboard, close, connected, guided = false, step, skip }: {
+export function ConnectDialog({ connection, clipboard, close, connected, guided = false, step, skip, onVsemkodLogin, vsemkodLoggingIn }: {
   guided?: boolean; connection: Connection; clipboard: boolean; close: () => void; connected: (state: CatalogState) => void;
   step?: { index: number; total: number }; skip?: () => void;
+  onVsemkodLogin?: () => void; vsemkodLoggingIn?: boolean;
 }) {
   const api = window.vsemkod;
   const dialog = useRef<HTMLDialogElement>(null);
@@ -137,7 +138,7 @@ export function ConnectDialog({ connection, clipboard, close, connected, guided 
       {connection.model && <>Бесплатно через {connection.name}. </>}
       {manual ? custom ? "Укажите адрес API и ключ. Список моделей загрузится с вашего сервера."
         : cloudflare ? "Откройте дашборд Cloudflare → Workers AI → Use REST API и скопируйте Account ID и API-токен."
-        : vsemkodCloud ? "Откройте @vsemkod_bot, подпишитесь на @leonovlabs и скопируйте код VK-XXXX-XXXX — получите 1 000 000 токенов DeepSeek 1214 каждую неделю."
+        : vsemkodCloud ? "Нажмите «Войти через Telegram в 1 клик» — откроется @vsemkod_bot, нажмите Start и приложение подключится само (1 000 000 токенов DeepSeek в неделю бесплатно)."
         : plan ? "Возьмите ключ кодинг-плана в личном кабинете " + connection.name + ". Обычный ключ с оплатой за токены сюда не подойдёт."
         : guided ? "Три шага на сайте " + connection.name + ", остальное vsemkod сделает сам."
         : "Возьмите ключ API в личном кабинете провайдера."
@@ -155,7 +156,11 @@ export function ConnectDialog({ connection, clipboard, close, connected, guided 
     {phase === "done" ? <p className="connect-status" role="status"><Icon name="check" />Подключено</p> :
       <form className="provider-actions" onSubmit={event => { event.preventDefault(); void connect(); }}>
         {manual && <>
-          {connection.keyPageUrl && <button className="google-button" type="button"
+          {vsemkodCloud && onVsemkodLogin && <button className="google-button" type="button" disabled={vsemkodLoggingIn || pending}
+            onClick={() => { close(); onVsemkodLogin(); }}>
+            {vsemkodLoggingIn ? "Ждём подтверждения в Telegram…" : "Войти через Telegram в 1 клик"}
+          </button>}
+          {connection.keyPageUrl && !(vsemkodCloud && onVsemkodLogin) && <button className="google-button" type="button"
             onClick={() => { open(connection.keyPageUrl!); if (guided && watchable) {
               setCatchKey(true);
               setClipboardStatus("Жду ключ… скопируйте его, и я подставлю сам");
@@ -270,9 +275,10 @@ function CollapsibleGroup({ id, title, badge, defaultOpen = false, children }: {
   </section>;
 }
 
-export function ConnectionsPage({ state, close, connect, openWizard, onCatalog, onError }: {
+export function ConnectionsPage({ state, close, connect, openWizard, onCatalog, onError, onVsemkodLogin, vsemkodLoggingIn }: {
   state?: CatalogState; close: () => void; connect: (value: Connection) => void; openWizard?: () => void;
   onCatalog: (state: CatalogState) => void; onError: (error: unknown) => void;
+  onVsemkodLogin?: () => void; vsemkodLoggingIn?: boolean;
 }) {
   const plans = personalProviders.filter(provider => provider.kind === "plan");
   const keys = personalProviders.filter(provider => provider.kind === "api" && provider.id !== "custom-api");
@@ -290,8 +296,13 @@ export function ConnectionsPage({ state, close, connect, openWizard, onCatalog, 
         <p className="settings-hint">Вход в аккаунт или ключ кодинг-плана. Эти сервисы официально разрешают сторонние агенты.</p>
         {subscriptions.map(id => <ConnectionRow key={id} name={nativeNames[id]} detail={subscriptionDetails[id]} active={state?.subscriptions.includes(id)}
           action={() => connect({ id, name: nativeNames[id], kind: "subscription" })} />)}
-        {plans.map(provider => <ConnectionRow key={provider.id} name={provider.name} detail={planDetails[provider.id] ?? "Ключ кодинг-плана"}
-          active={state?.personal.includes(provider.id)} action={() => connect({ ...provider, kind: "manual" })} />)}
+        {plans.map(provider => <ConnectionRow key={provider.id} name={provider.name}
+          detail={provider.id === "vsemkod-cloud" && vsemkodLoggingIn ? "Ждём нажатия Start в @vsemkod_bot…" : (planDetails[provider.id] ?? "Ключ кодинг-плана")}
+          active={state?.personal.includes(provider.id)}
+          action={() => {
+            if (provider.id === "vsemkod-cloud" && onVsemkodLogin) { onVsemkodLogin(); return; }
+            connect({ ...provider, kind: "manual" });
+          }} />)}
       </CollapsibleGroup>
       <CollapsibleGroup id="conn-custom" title="Свои поставщики" badge={String(customCount)} defaultOpen={customCount > 0}>
         <CustomProviders state={state} onCatalog={onCatalog} onError={onError} bare />

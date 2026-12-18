@@ -19,7 +19,7 @@ export function publicHTML(html){
       '<a class="pill glass basket" href="https://t.me/vsemkod_bot?start=alerts" target="_blank" rel="noopener noreferrer" aria-label="Уведомления о раздачах"><svg aria-hidden="true" class="ic"><use href="/assets/ui.svg#gift"/></svg><span>Уведомления</span></a>')
     .replace(/<section id="orders"[^]*?<\/section>/,'<section id="orders" hidden></section>')
     .replace(/<span id="demo-note">[^<]*<\/span>/,'<span id="demo-note" hidden></span>')
-    .replace(/Пока магазин работает[^<]+/,'Пока открыта витрина. Когда начнутся продажи, заказ можно будет оформить прямо здесь. Бесплатные модели доступны уже сейчас.')
+    .replace(/Пока магазин работает[^<]+/,'Да — магазин работает в @vsemkod_bot с оплатой через ЮKassa (СБП и карты РФ) и мгновенной автовыдачей: подписки с 2FA, API-пакеты (DeepSeek, Claude Sonnet 5.5, Qwen 4) и SMS-активации. А 1 000 000 токенов DeepSeek в неделю можно забрать бесплатно за подписку на @leonovlabs.')
     .replace('href="https://vsemkod.ru/" target="_blank" rel="noopener">О проекте','href="/classic.html">О проекте')
     .replace('Каждые 15 минут проверяем','Примерно раз в 15 минут проверяем')
     .replace('<title>', '<meta name="description" content="vsemkod — открытое приложение для работы с кодом и каталог бесплатных ИИ-моделей. Смотри активные раздачи и получай уведомления в Telegram.">\n  <title>');

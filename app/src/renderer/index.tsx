@@ -1200,8 +1200,11 @@ function App() {
         </div>
       </aside>
       <div className="workspace-layout">
-        {subscriptions ? <ConnectionsPage state={catalog} close={() => setSubscriptions(false)} connect={setConnection} openWizard={api.clipboardKey && (() => setWizard(true))} onCatalog={setCatalog} onError={showError} />
+        {subscriptions ? <ConnectionsPage state={catalog} close={() => setSubscriptions(false)} connect={setConnection} openWizard={api.clipboardKey && (() => setWizard(true))} onCatalog={setCatalog} onError={showError}
+            onVsemkodLogin={api.vsemkodLogin ? () => void startVsemkodLogin() : undefined} vsemkodLoggingIn={vsemkodLoggingIn} />
           : settings ? <Settings state={catalog} prefs={prefs} version={initial?.version} directory={directory} projects={projectDirectories} choose={() => void chooseDirectory(true)} initialSection={settingsSection} mods={mods} updateMods={setMods} createMod={createMod}
+            vsemkodConnected={vsemkodConnected} vsemkodLoggingIn={vsemkodLoggingIn}
+            onVsemkodLogin={api.vsemkodLogin ? () => void startVsemkodLogin() : undefined}
             update={updatePrefs} subscriptionsPage={() => setSubscriptions(true)} connect={setConnection} disconnect={disconnect}
             checkUpdates={() => void checkUpdates()} checkingUpdates={checkingUpdates}
             restartUpdate={updateReady?.action === "restart" ? () => void api.applyUpdate().catch(showError) : undefined}
@@ -1260,6 +1263,7 @@ function App() {
       run={queue => { setConnectQueue({ items: queue, index: 0, connected: 0 }); setConnection(queue[0]); }}
       close={() => { setWizard(false); setFirstWizard(false); }} />}
     {connection && <ConnectDialog guided={wizard} key={connection.id + "/" + (connection.model?.id ?? "")} connection={connection}
+      onVsemkodLogin={api.vsemkodLogin ? () => void startVsemkodLogin() : undefined} vsemkodLoggingIn={vsemkodLoggingIn}
       step={connectQueue && { index: connectQueue.index, total: connectQueue.items.length }}
       skip={connectQueue && (() => nextInQueue(0))}
       clipboard={prefs?.clipboard ?? false} close={() => { setConnection(undefined); setConnectQueue(undefined); }} connected={state => {

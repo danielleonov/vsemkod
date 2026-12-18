@@ -22,7 +22,8 @@
       <a href="#catalog">Магазин</a>
       <a href="#deals">Раздачи</a>
       <a href="#app">Как начать</a>
-      <a href="#guide">Что выбрать</a>
+      <a href="#guide">Без VPN</a>
+      <a href="/2fa/">2FA</a>
       <a href="#faq">FAQ</a>
     </nav>
     <div class="top-actions">
@@ -54,6 +55,7 @@
           <button data-filter="free" aria-pressed="false">Бесплатно</button>
           <button data-filter="sub" aria-pressed="false">Подписки</button>
           <button data-filter="api" aria-pressed="false">API</button>
+          <button data-filter="sms" aria-pressed="false">SMS</button>
         </div>
         <div class="find">
           <label class="search">
@@ -173,6 +175,10 @@
         </article>
       </div>
       <details class="own-access">
+        <summary><svg aria-hidden="true" class="ic"><use href="/assets/ui.svg#key"/></svg>Как работать с Claude, ChatGPT и Antigravity без VPN?<svg aria-hidden="true" class="ic"><use href="/assets/ui.svg#plus"/></svg></summary>
+        <p><b>Если нет своего аккаунта:</b> войди в «Токены vsemkod» в 1 клик через @vsemkod_bot — получишь 1 000 000 токенов DeepSeek в неделю бесплатно и API-доступ к Claude Sonnet 5.5 / Qwen 4 прямо в vsemkod без VPN и риска бана аккаунта.<br><br><b>Если уже есть аккаунт (Claude Pro/Max, ChatGPT Plus, Google / Antigravity):</b> открой в приложении «Настройки» → «Клетка (Обход)», вставь личный статический ISP-прокси и запускай изолированный браузер или CLI внутри Клетки — Fail-Closed Kill Switch блокирует любые утечки IP РФ/РБ.</p>
+      </details>
+      <details class="own-access">
         <summary><svg aria-hidden="true" class="ic"><use href="/assets/ui.svg#key"/></svg>Уже есть подписка или свой ключ?<svg aria-hidden="true" class="ic"><use href="/assets/ui.svg#plus"/></svg></summary>
         <p>В приложении открой «Настройки» → «Модели и подключения» → «Подписки и ключи». Выбери поддерживаемый сервис и нажми «Подключить». В меню моделей открой вкладку «Мои». vsemkod не переключается с бесплатной модели на платную без твоего выбора.</p>
       </details>
@@ -189,6 +195,8 @@
         <details><summary>Можно начать без регистрации? <svg aria-hidden="true" class="ic"><use href="/assets/ui.svg#plus"/></svg></summary><p>Да. Выбери «Бесплатно» и включи «Только без входа». В карточке модели есть инструкция и лимиты.</p></details>
         <details><summary>Что будет, если закончатся запросы? <svg aria-hidden="true" class="ic"><use href="/assets/ui.svg#plus"/></svg></summary><p>Выбери другую бесплатную модель или дождись обновления лимита. Деньги автоматически не спишутся.</p></details>
         <details><summary>Можно уже купить подписку или API? <svg aria-hidden="true" class="ic"><use href="/assets/ui.svg#plus"/></svg></summary><p>Пока магазин работает в деморежиме. Вместо доступа ты получишь тестовый код без списания денег. Бесплатные модели доступны уже сейчас.</p></details>
+        <details><summary>Как забрать 1 000 000 токенов DeepSeek бесплатно? <svg aria-hidden="true" class="ic"><use href="/assets/ui.svg#plus"/></svg></summary><p>Подпишись на @leonovlabs и открой @vsemkod_bot — сразу получишь 200 000 токенов, а после входа в приложение vsemkod в 1 клик лимит расширится до 1 000 000 токенов каждую неделю.</p></details>
+        <details><summary>Как работает встроенный 2FA-генератор? <svg aria-hidden="true" class="ic"><use href="/assets/ui.svg#plus"/></svg></summary><p>Для купленных в @vsemkod_bot аккаунтов 6-значный код генерируется по кнопке прямо в боте, а также работает автономная страница <a href="/2fa/">vsemkod.ru/2fa</a> прямо в браузере без отправки ключей на сервер.</p></details>
       </div>
     </section>
   </section>
@@ -227,6 +235,7 @@
   <a class="brand" href="#home"><img src="/logo.svg" alt=""><span>vsem<b>kod</b></span></a>
   <a href="https://github.com/danielleonov/vsemkod" target="_blank" rel="noopener">GitHub</a>
   <a href="#deals">Раздачи</a>
+  <a href="/2fa/">2FA-генератор</a>
   <a href="https://vsemkod.ru/" target="_blank" rel="noopener">О проекте</a>
   <a href="https://t.me/leonovlabs" target="_blank" rel="noopener">Telegram-канал</a>
   <button id="all-downloads">Все загрузки</button>

@@ -2,7 +2,6 @@ const $=s=>document.querySelector(s);
 const published=document.documentElement.hasAttribute('data-pages');
 const dialog=$('dialog'), content=$('#content');
 let state,filter='all',busy=false,timer;
-let checkOnReturn=location.hash==='#orders';
 const time=t=>new Date(t).toLocaleString('ru-RU',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
 const node=(tag,text,cls='')=>Object.assign(document.createElement(tag),{textContent:text,className:cls});
 function button(label,action,cls='outline') {
@@ -22,10 +21,81 @@ function show(title,...parts) {
 }
 $('#close').onclick=()=>dialog.close();
 dialog.onclick=e=>{if(e.target===dialog)dialog.close()};
+const LIVE_CATALOG_URL='https://vsemkod-deals.vsemkod-bot.workers.dev/api/catalog';
+const LIVE_BOT_URL='https://t.me/vsemkod_bot';
+const FALLBACK_LIVE_STORE={
+  freeWeeklyTokens:1_000_000,
+  groups:{
+    sub:[
+      {sku:'gpt-plus-cdk',group:'sub',title:'ChatGPT Plus · CDK на свой аккаунт (30д)',shortTitle:'ChatGPT Plus CDK · 30д',priceRub:1490,warranty:'гарантия 30д',note:'Официальная активация Plus на ваш личный аккаунт, гарантия 30 дней.',available:false,stock:0},
+      {sku:'gpt-plus-30d',group:'sub',title:'ChatGPT Plus · Готовый аккаунт 30 дней',shortTitle:'ChatGPT Plus 30д · гар.',priceRub:1290,warranty:'гарантия 30д',note:'Готовый личный аккаунт с гарантией на 30 дней и 2FA-кодом в 1 клик.',available:false,stock:0},
+      {sku:'gemini-pro-3m',group:'sub',title:'Google AI Pro (Gemini) · 1 мес (гарантия 25д)',shortTitle:'Google AI Pro · 1м (25д)',priceRub:1490,warranty:'гарантия 25д',note:'Готовый активированный аккаунт Google AI Pro (Gemini + 2 ТБ), гарантия 25 дней.',available:false,stock:0},
+      {sku:'claude-pro-cdk',group:'sub',title:'Claude Pro · 1 мес (с KYC, Казахстан)',shortTitle:'Claude Pro · 1м (KYC)',priceRub:3590,warranty:'с KYC · гарантия входа',note:'Готовый аккаунт Claude Pro с пройденным KYC и почтой в комплекте.',available:false,stock:0},
+      {sku:'gemini-pro-promo',group:'sub',title:'Google AI Pro · от 3 мес (эконом, гар. 7д)',shortTitle:'Google AI Pro · от 3м (7д)',priceRub:990,warranty:'гарантия 7д',note:'Дешёвый готовый промо-аккаунт Google AI Pro от 3 мес с 2FA, гарантия 7 дней.',available:false,stock:0},
+      {sku:'gpt-plus-nw',group:'sub',title:'ChatGPT Plus (NW · эконом без гарантии)',shortTitle:'ChatGPT Plus NW',priceRub:89,warranty:'без гарантии · 1ч вход',note:'Дешёвый аккаунт с 2FA (проверка входа 1 час).',available:false,stock:0}
+    ],
+    api:[
+      {sku:'deepseek-100m',group:'api',apiFamily:'deepseek',model:'deepseek-v4.1-flash-1214',title:'DeepSeek V4.1 (1214) · 100 млн токенов',shortTitle:'DeepSeek 1214 · 100M',priceRub:149,note:'Быстрый DeepSeek 1214 для кода. Не сгорают, работают без VPN.',available:true,unlimited:true},
+      {sku:'deepseek-300m',group:'api',apiFamily:'deepseek',model:'deepseek-v4.1-flash-1214',title:'DeepSeek V4.1 (1214) · 300 млн токенов',shortTitle:'DeepSeek 1214 · 300M',priceRub:429,note:'Выгодный пакет DeepSeek 1214 для плотного вайб-кодинга без VPN.',available:true,unlimited:true},
+      {sku:'deepseek-1017-100m',group:'api',apiFamily:'deepseek',model:'deepseek-v4.1-flash-1017-abliterated',title:'DeepSeek 1017 Бесцензурный · 100 млн токенов',shortTitle:'DeepSeek 1017 Unc · 100M',priceRub:149,note:'Самый дешёвый бесцензурный DeepSeek (abliterated). Без VPN.',available:true,unlimited:true},
+      {sku:'deepseek-1214-unc-10m',group:'api',apiFamily:'deepseek',model:'deepseek-v4.1-flash-1214-uncensored',title:'DeepSeek 1214 Бесцензурный · ~10 млн токенов',shortTitle:'DeepSeek 1214 Unc · 10M',priceRub:449,note:'Свежий DeepSeek 1214 Uncensored по API без VPN.',available:true,unlimited:true},
+      {sku:'claude-sonnet-10m',group:'api',apiFamily:'claude',model:'claude-sonnet-5.5',title:'Claude Sonnet 5.5 (API) · ~10 млн токенов',shortTitle:'Claude Sonnet 5.5 · 10M',priceRub:190,note:'API-доступ к Claude Sonnet 5.5 без VPN и банов (не claude.ai).',available:true,unlimited:true},
+      {sku:'claude-sonnet-30m',group:'api',apiFamily:'claude',model:'claude-sonnet-5.5',title:'Claude Sonnet 5.5 (API) · ~30 млн токенов',shortTitle:'Claude Sonnet 5.5 · 30M',priceRub:490,note:'Большой API-пакет Claude Sonnet 5.5 без VPN.',available:true,unlimited:true},
+      {sku:'qwen4-unc-10m',group:'api',apiFamily:'qwen',model:'qwen4-35b-uncensored',title:'Qwen 4 35B Бесцензурный · ~10 млн токенов',shortTitle:'Qwen 4 35B Unc · 10M',priceRub:190,note:'Быстрый бесцензурный Qwen 4 35B по API без VPN.',available:true,unlimited:true},
+      {sku:'qwen4-unc-30m',group:'api',apiFamily:'qwen',model:'qwen4-35b-uncensored',title:'Qwen 4 35B Бесцензурный · ~30 млн токенов',shortTitle:'Qwen 4 35B Unc · 30M',priceRub:490,note:'Большой API-пакет Qwen 4 35B Бесцензурный без VPN.',available:true,unlimited:true}
+    ],
+    sms:[
+      {sku:'sms-openai',group:'sms',title:'SMS для ChatGPT / Codex',shortTitle:'SMS ChatGPT / Codex',priceRub:129,note:'Одноразовый зарубежный номер на 15 мин. Бесплатная замена до 3 раз.',available:true,unlimited:true},
+      {sku:'sms-claude',group:'sms',title:'SMS для Claude / Anthropic',shortTitle:'SMS Claude',priceRub:149,note:'Одноразовый зарубежный номер на 15 мин. Бесплатная замена до 3 раз.',available:true,unlimited:true}
+    ]
+  }
+};
+function logoForSku(sku,apiFamily){
+  if(/claude/i.test(sku)||apiFamily==='claude')return 'claude';
+  if(/gemini|google/i.test(sku))return 'gemini';
+  if(/deepseek/i.test(sku)||apiFamily==='deepseek')return 'deepseek';
+  if(/qwen/i.test(sku)||apiFamily==='qwen')return 'qwen';
+  if(/gpt|openai/i.test(sku))return 'openai';
+  return 'model';
+}
+function mapLiveStoreToShowcase(live){
+  const data=live?.groups?live:FALLBACK_LIVE_STORE;
+  const items=[];
+  items.push({
+    slug:'deepseek-free-1m',sku:'deepseek-free-1m',group:'api',logo:'deepseek',
+    title:'1 млн DeepSeek 1214 бесплатно',plan:'каждую неделю',price:0,freeBonus:true,
+    liveStore:true,available:true,unlimited:true,
+    description:'Бесплатно за подписку на @leonovlabs · вход в 1 клик',
+    guide:'Подпишись на @leonovlabs, открой @vsemkod_bot и подключи vsemkod в 1 клик — получишь 1 000 000 токенов DeepSeek 1214 каждую неделю бесплатно без VPN.',
+    botUrl:LIVE_BOT_URL+'?start=bonus'
+  });
+  for(const grp of ['sub','api','sms']){
+    for(const item of (data.groups?.[grp]||[])){
+      const badge=item.unlimited?'автовыдача':(item.stock>0?item.stock+' шт.':'предзаказ');
+      items.push({
+        slug:item.sku,sku:item.sku,group:grp,logo:logoForSku(item.sku,item.apiFamily),
+        title:item.shortTitle||item.title,fullTitle:item.title,
+        plan:item.warranty||(grp==='api'?'API без VPN':'15 мин · авто'),
+        price:Number(item.priceRub)||0,liveStore:true,
+        available:Boolean(item.available),stock:item.stock,unlimited:Boolean(item.unlimited),
+        stockLabel:badge,warranty:item.warranty||null,model:item.model||null,
+        description:[item.warranty||null,badge,item.note].filter(Boolean).join(' · '),
+        guide:item.note,
+        botUrl:LIVE_BOT_URL+'?start=shop'
+      });
+    }
+  }
+  return items;
+}
 async function api(path,data) {
   if(published){
     if(data||!['state','deals','deals?refresh=1'].includes(path))throw Error('Недоступно в публичной версии.');
-    const response=await fetch('/public-state.json',{cache:'no-store',credentials:'omit'});
+    const [response,liveStore]=await Promise.all([
+      fetch('/public-state.json',{cache:'no-store',credentials:'omit'}),
+      path==='state'
+        ? fetch(LIVE_CATALOG_URL,{credentials:'omit',signal:AbortSignal.timeout(3000)}).then(r=>r.ok?r.json():null).catch(()=>null)
+        : Promise.resolve(null)
+    ]);
     if(!response.ok)throw Error('Не удалось загрузить каталог.');
     const snapshot=await response.json();
     const now=Date.now(),day=new Date(now+10800000).toISOString().slice(0,10);
@@ -50,7 +120,10 @@ async function api(path,data) {
       catalog.stale=true;
       for(const d of catalog.deals.items)d.stale=true;
     }
-    return path==='state'?{...snapshot,orders:[]}:catalog;
+    if(path==='state'){
+      return {...snapshot,showcase:mapLiveStoreToShowcase(liveStore),orders:[]};
+    }
+    return catalog;
   }
   const r=await fetch('/api/'+path,data ? {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)} : {});
   const result=await r.json();
@@ -142,17 +215,20 @@ function makeCard(item) {
   head.append(logo(item.logo),heart);
   const name=free||!published?item.title:item.title+' ('+item.plan+')';
   const info=node('p',free?(item.paths[0].anonymous?'Без входа':'Нужен ключ')+' · '+item.paths[0].name:
-     published?item.description:({sub:'Подписка',api:'Пакет API'})[item.group]+' · '+item.plan);
-  const price=node('strong',free?'Бесплатно':published?'Нет в продаже':money(item.price),free?'zero':published?'provider-label':'');
+     published?item.description:({sub:'Подписка',api:'Пакет API',sms:'SMS-активация'})[item.group]+' · '+item.plan);
+  const isFreeCard=free||Boolean(item.freeBonus);
+  const priceText=isFreeCard?'Бесплатно':(item.price>0?money(item.price):'Нет в продаже');
+  const price=node('strong',priceText,isFreeCard?'zero':(item.price>0?'':'provider-label'));
   const bottom=node('div','','card-bottom');
-  const label=free?'Открыть':published?'Подробнее':'Купить';
+  const label=free?'Открыть':item.freeBonus?'Забрать':published?(item.available?'Купить':'Предзаказ'):'Купить';
   const buy=button(label,()=>free?details(item):checkout(item),'choose');
   buy.setAttribute('aria-label',label+' · '+name);
   buy.append(nodeIcon('arrow-up-right'));
-  if(!free&&!published)head.insertBefore(node('span','Демо','tag'),heart);
+  if(!free&&published&&item.stockLabel)head.insertBefore(node('span',item.stockLabel,'tag'),heart);
+  else if(!free&&!published)head.insertBefore(node('span','Демо','tag'),heart);
   bottom.append(price,buy);
   const title=node('h3',item.title);
-  if(!free&&published)title.append(' ',node('span','('+item.plan+')','term'));
+  if(!free&&published&&item.plan&&!item.title.includes(item.plan))title.append(' ',node('span','('+item.plan+')','term'));
   card.append(head,title,info,bottom);
   return card;
 }
@@ -164,10 +240,11 @@ function featured(offers,products,slots=4) {
   return [...new Set([first,...subs,code,...products,...offers].filter(Boolean))];
 }
 const categoryHelp={
-  all:published?'Модели доступны бесплатно. Подписки и API готовим к запуску.':'Покупки в демо не требуют денег.',
+  all:published?'Бесплатные модели, подписки с гарантией, API без VPN (включая 1 млн DeepSeek бесплатно) и SMS в @vsemkod_bot.':'Покупки в демо не требуют денег.',
   free:'Выбери модель и проверь лимит запросов у провайдера.',
-  sub:'CDK — код для активации подписки на своём аккаунте. Токены API оплачиваются отдельно.',
-  api:'Ключи для редактора, приложения или бота. Сервис списывает деньги за запросы.'
+  sub:'Подписки с гарантией и 2FA-кодом в 1 клик. Оплата через ЮKassa (СБП и карты РФ) в @vsemkod_bot.',
+  api:'1 млн DeepSeek бесплатно каждую неделю + API-пакеты (DeepSeek, Claude Sonnet 5.5, Qwen 4) без VPN. Работают в vsemkod, Cursor, Cline и OpenCode.',
+  sms:'Одноразовые зарубежные номера на 15 минут для ChatGPT / Codex и Claude. Бесплатная замена до 3 раз.'
 };
 const compactGrid=matchMedia('(min-width: 861px) and (max-width: 1030px)');
 const rowSize=()=>compactGrid.matches?3:4;
@@ -205,7 +282,7 @@ function renderCatalog(animate=false) {
   const all=filter==='all'?featured(free,state.showcase,rowSize()):[...free,...state.showcase];
   const q=$('#query').value.trim().toLowerCase();
   const visible=all.filter(o=>(filter==='all'||filter===o.group)&&(!favoritesOnly||favorites.has(o.id||o.sku))&&
-    [o.title,o.description,o.plan,o.group==='api'?'токены':null,o.group==='sub'?'подписка':null,...(o.paths||[]).map(p=>p.name)].join(' ').toLowerCase().includes(q));
+    [o.title,o.fullTitle,o.description,o.plan,o.model,o.group==='api'?'токены api':null,o.group==='sub'?'подписка':null,o.group==='sms'?'sms смс номер':null,...(o.paths||[]).map(p=>p.name)].join(' ').toLowerCase().includes(q));
   const list=$('#models');
   const preview=filter==='all' && !q && !favoritesOnly;
   const initial=rowSize()*(preview?1:2);
@@ -253,11 +330,11 @@ document.addEventListener('keydown',e=>{
   if(e.key==='Escape')closeMenu();
 });
 const statusText={
-  creating:'Запрос отправлен. Проверь статус перед повторной попыткой.',
+  creating:'Запрос отправлен. Ждём подтверждения кассы.',
   pending:'Ожидает тестовой оплаты',issued:'Демонстрационный код выдан',
   paid:'Оплата подтверждена, идёт выдача',canceled:'Платёж отменён',
   refunding:'Возврат в обработке',refunded:'Возврат подтверждён, доступ закрыт',
-  review:'Проверь возврат в кабинете тестового магазина'
+  review:'Касса не подтвердила операцию. Повторное списание заблокировано.'
 };
 function renderOrders() {
   const history=$('#history');
@@ -278,7 +355,7 @@ function renderOrders() {
     if(o.code)article.append(node('code',o.code+' · Только для проверки выдачи'));
     const tools=node('div','','actions');
     if(o.status==='pending' && o.url)tools.append(link('Открыть тестовую кассу ↗',o.url));
-    if(['pending','creating','paid','refunding'].includes(o.status))tools.append(button('Проверить статус',()=>change('refresh',o.id)));
+    if(inProgress(o))tools.append(node('span','Статус обновляется автоматически','note'));
     if(o.status==='issued')tools.append(button('Проверить возврат',()=>show('Вернуть тестовый платёж?',
       node('p','Код из этого заказа станет недоступен. Реальные деньги не используются.'),
       button('Подтвердить возврат',()=>change('refund',o.id),'dark'))));
@@ -312,30 +389,32 @@ $('#how-buy').onclick=()=>{
     dialog.close();pick(type);$('#catalog').scrollIntoView({block:'start'});
   },'outline');
   show('Как купить',published?steps([
-    'Выбери подписку или API и открой карточку.',
-    'После запуска продаж проверь срок и цену в карточке товара.',
-    'Оформи заказ на сайте. Результат появится в твоих заказах.'
-  ]):node('p','Выбери товар и нажми «Купить». В демо ты получишь только тестовый код.'),
-  choice('Подписки и коды CDK','sub'),choice('Выбрать API','api'));
-  if(published)content.append(node('p','Продажи внутри vsemkod пока закрыты.','note'));
+    'Выбери подписку, пакет API или SMS в каталоге и проверь цену и гарантию.',
+    'Перейди в @vsemkod_bot — оплата проходит через ЮKassa (СБП, карты РФ).',
+    'После оплаты бот автоматически выдаст доступ, API-ключ, SMS-номер или 2FA-код в 1 клик.'
+  ]):node('p','Выбери товар и нажми «Купить». Тестовый код появится в заказах автоматически.'),
+  link('Открыть магазин в @vsemkod_bot ↗',LIVE_BOT_URL+'?start=shop'),
+  choice('Подписки','sub'),choice('API-ключи','api'),choice('SMS-активации','sms'));
 };
 function checkout(item) {
   if(published){
-    const instructions=item.activation?[
-      'Для активации понадобится персональная ссылка с кодом Google One.',
-      'Открой ссылку и войди в нужный аккаунт на сайте Google.',
-      'Проверь срок, стоимость продления и подтверди активацию.'
-    ]:null;
     const status=node('div','','orderline');
-    status.append(node('span',item.description),node('span','Нет в продаже'));
-    show(item.title+' ('+item.plan+')',node('p',item.guide),...(instructions?[steps(instructions)]:[]),status,
-      button('Вернуться в магазин',()=>dialog.close(),'outline'));
+    const priceLabel=item.freeBonus?'Бесплатно':(item.price>0?money(item.price):'Уточняется');
+    status.append(node('span',[item.plan,item.stockLabel].filter(Boolean).join(' · ')),node('strong',priceLabel));
+    const parts=[status,node('p',item.guide)];
+    if(item.model)parts.push(node('code','Модель API: '+item.model));
+    parts.push(
+      link(item.freeBonus?'Забрать 1 млн токенов в @vsemkod_bot ↗':(item.available?'Купить в @vsemkod_bot ↗':'Оформить предзаказ в @vsemkod_bot ↗'),item.botUrl||LIVE_BOT_URL+'?start=shop'),
+      node('p','Оплата через ЮKassa (СБП и карты РФ). Автовыдача сразу после оплаты, 2FA-код в 1 клик.','note'),
+      button('Вернуться в каталог',()=>dialog.close(),'outline')
+    );
+    show(item.fullTitle||item.title,...parts);
     mark(item.logo);
     return;
   }
   const summary=node('div','','orderline');
   summary.append(node('span',item.description+' · '+item.plan),node('strong',money(item.price)));
-  show(item.title,summary,node('p','Демонстрация покупки. Цена условная, деньги не списываются. Вместо подписки или API мы выдадим тестовый код.'),
+  show(item.title,summary,node('p','Деньги не списываются. Тестовый код появится в заказах автоматически. Он не даёт доступа к подписке или API.'),
     button('Проверить выдачу',()=>begin('demo',item),'dark'));
   mark(item.logo);
   if(state.yoo){
@@ -587,23 +666,35 @@ function route() {
   if(target)requestAnimationFrame(()=>target.scrollIntoView({block:'start'}));
   else window.scrollTo(0,0);
 }
+const inProgress=o=>['creating','pending','paid','refunding'].includes(o.status);
+function watchOrders(){
+  clearTimeout(timer);
+  if(published||location.hash!=='#orders'||!state.orders.some(inProgress))return;
+  const current=state;
+  timer=setTimeout(async()=>{
+    if(document.hidden||location.hash!=='#orders')return;
+    try {
+      if(busy||dialog.open)return;
+      const orders=await api('orders');
+      if(state===current && !busy && !dialog.open && location.hash==='#orders' &&
+          JSON.stringify(orders)!==JSON.stringify(state.orders)){
+        state.orders=orders;
+        renderOrders();
+      }
+    }catch{
+      // Only the server advances orders. A disconnected tab retries reads.
+    }finally{
+      if(state===current)watchOrders();
+    }
+  },3000);
+}
 async function load(){
   state=await api('state');
   $('#bot').disabled=!state.bot.handle;
   $('#alerts-link').hidden=!state.bot.handle;
   if(state.bot.handle)$('#alerts-link').href='https://t.me/'+state.bot.handle+'?start=alerts';
   renderCatalog(!$('#models').dataset.ready);$('#models').dataset.ready='true';if(!published)renderOrders();renderDeals();
-  clearTimeout(timer);
-  if(location.hash==='#orders'&&state.orders.some(o=>['pending','refunding'].includes(o.status))){
-    const delay=checkOnReturn?350:12000;
-    checkOnReturn=false;
-    timer=setTimeout(async()=>{
-      if(document.hidden||location.hash!=='#orders')return;
-      if(busy||dialog.open){timer=setTimeout(()=>action(load),3000);return}
-      const order=state.orders.find(o=>['pending','refunding'].includes(o.status));
-      if(order)await change('refresh',order.id);
-    },delay);
-  }
+  watchOrders();
 }
 window.addEventListener('hashchange',()=>{route();if(!busy)action(load)});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!busy&&!dialog.open)action(load)});

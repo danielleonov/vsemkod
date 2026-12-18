@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-export const cageTargetSchema = z.enum(["claude", "chatgpt", "gemini", "ip"]);
+export const cageTargetSchema = z.enum(["claude", "chatgpt", "gemini", "antigravity", "ip"]);
 export type CageTarget = z.infer<typeof cageTargetSchema>;
 
 export const cageCliSchema = z.enum(["claude", "codex"]);
@@ -53,5 +53,6 @@ export const CAGE_TARGET_URLS: Record<CageTarget, string> = {
   claude: "https://claude.ai/login",
   chatgpt: "https://chatgpt.com/",
   gemini: "https://gemini.google.com/",
+  antigravity: "https://accounts.google.com/",
   ip: "https://ipinfo.io/json"
 };

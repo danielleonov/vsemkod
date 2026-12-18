@@ -175,13 +175,14 @@ type SettingsProps = Omit<Parameters<typeof ModelSettings>[0], "prefs"> & {
   prefs?: Preferences; version?: string; directory: string; projects: string[]; choose: () => void; open: (url: string) => void;
   checkUpdates: () => void; checkingUpdates: boolean; updateStatus?: string; restartUpdate?: () => void; testNotification?: () => void; exportAll: () => void; state?: CatalogState;
   onError: (error: unknown) => void; onNotice: (text: string) => void;
+  vsemkodConnected?: boolean; vsemkodLoggingIn?: boolean; onVsemkodLogin?: () => void;
   mods?: ModsState; updateMods: (state: ModsState) => void; createMod: (folder: string) => void;
 };
 
 const mac = /Mac/i.test(navigator.platform);
 const windows = /Win/i.test(navigator.platform);
 
-export function Settings({ prefs, version, directory, projects, choose, update, open, checkUpdates, checkingUpdates, exportAll, onError, onNotice, initialSection = 0, updateStatus, restartUpdate, testNotification, mods, updateMods, createMod, ...models }: SettingsProps & { initialSection?: number }) {
+export function Settings({ prefs, version, directory, projects, choose, update, open, checkUpdates, checkingUpdates, exportAll, onError, onNotice, initialSection = 0, updateStatus, restartUpdate, testNotification, mods, updateMods, createMod, vsemkodConnected, vsemkodLoggingIn, onVsemkodLogin, ...models }: SettingsProps & { initialSection?: number }) {
   const [section, setSection] = useState(initialSection);
   return <main className="workspace settings-workspace">
     <header className="chat-header"><h1>Настройки</h1></header>
@@ -247,7 +248,9 @@ export function Settings({ prefs, version, directory, projects, choose, update, 
           </div>
         </>}
         {section === 11 && prefs && <VoiceSettings prefs={prefs} update={update} onError={onError} connected={models.state?.personal.includes("groq-api") ?? false} />}
-        {section === 12 && <CageSettings directory={directory} onError={onError} onNotice={onNotice} />}
+        {section === 12 && <CageSettings directory={directory} onError={onError} onNotice={onNotice}
+          vsemkodConnected={vsemkodConnected} vsemkodLoggingIn={vsemkodLoggingIn}
+          onVsemkodLogin={onVsemkodLogin} openExternal={open} />}
         {section === 10 && <><Group title="vsemkod"><p className="subtle settings-detail">Версия {version} · лицензия MIT</p>
           <div className="settings-actions">
             <button className="text-link" type="button" onClick={() => open("https://github.com/danielleonov/vsemkod")}>GitHub</button>
