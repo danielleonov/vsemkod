@@ -14,7 +14,7 @@ const moscowDate = ms=>new Date(ms+3*3600_000).toISOString().slice(0,10);
 export function activePromotions(records,now) {
   const date=moscowDate(now);
   return records.filter(r=>(!r.from||r.from<=date)&&(!r.until||date<=r.until))
-    .map(r=>({...r,stale:!!r.stale||now-Date.parse(r.checked)>7*day}));
+    .map(r=>({...r,stale:!!r.stale||(!r.standing&&now-Date.parse(r.checked)>7*day)}));
 }
 
 // Only structured, zero-price tool models. Zen access is tied to OpenCode itself.

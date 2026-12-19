@@ -2,7 +2,7 @@ import { z } from "zod";
 export const providerSlugSchema = z.string().regex(/^[a-z0-9][a-z0-9-]{1,40}$/);
 
 export const personalIdSchema = z.enum([
-  "vsemkod-cloud",
+  "vsemkod-cloud", "nvidia-nim", "cerebras-api", "cliproxy-local",
   "openai-api", "anthropic-api", "google-api", "deepseek-api", "zai-api", "zai-coding",
   "moonshot-api", "minimax-api", "dashscope-api", "groq-api", "mistral-api", "custom-api",
   "kimi-code", "alibaba-coding", "opencode-go", "synthetic", "ollama-cloud"
@@ -41,6 +41,23 @@ export const personalProviders: PersonalProvider[] = [
       { id: "qwen4-35b-uncensored", name: "Qwen 4 35B Uncensored", context: 131_072 },
       { id: "deepseek-v4.1-flash-1214-uncensored", name: "DeepSeek 1214 Uncensored", context: 131_072 }
     ]
+  },
+  {
+    id: "nvidia-nim", kind: "plan", name: "NVIDIA NIM (бесплатно)",
+    baseUrl: "https://integrate.api.nvidia.com/v1",
+    keyPageUrl: "https://build.nvidia.com/explore/discover",
+    keyPattern: "^nvapi-[A-Za-z0-9_-]{20,}$"
+  },
+  {
+    id: "cerebras-api", kind: "plan", name: "Cerebras (бесплатно)",
+    baseUrl: "https://api.cerebras.ai/v1",
+    keyPageUrl: "https://cloud.cerebras.ai/",
+    keyPattern: "^csk-[A-Za-z0-9_-]{20,}$"
+  },
+  {
+    id: "cliproxy-local", kind: "plan", name: "CLIProxyAPI / sub2api (локально)",
+    baseUrl: "http://127.0.0.1:8317/v1",
+    keyPageUrl: "https://github.com/router-for-me/CLIProxyAPI"
   },
   { kind: "api", id: "openai-api", name: "OpenAI", baseUrl: "https://api.openai.com/v1", keyPageUrl: "https://platform.openai.com/api-keys", keyPattern: "^sk-(?:(?:proj-|svcacct-)[A-Za-z0-9_-]{32,}|[A-Za-z0-9]{48})$" },
   { kind: "api", id: "anthropic-api", name: "Anthropic", baseUrl: "https://api.anthropic.com/v1", keyPageUrl: "https://platform.claude.com/settings/keys", keyPattern: "^sk-ant-api[0-9]+-[A-Za-z0-9_-]{32,}$" },

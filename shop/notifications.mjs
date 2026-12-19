@@ -28,7 +28,8 @@ export function allowance(d){
   if(d.service==='OpenCode')label='квота внутри OpenCode';
   if(d.service==='Google AI Studio')label='квота проекта';
   if(d.kind==='plan'){
-    if(d.service==='Google'&&/недел/.test(summary))label='квота на неделю';
+    if(d.quota)label=d.quota;
+    if(!label&&d.service==='Google'&&/недел/.test(summary))label='квота на неделю';
     if(d.service==='GitHub')label=summary.match(/до [\d\s]+ в месяц/)?.[0]?.replace(' в месяц',' подсказок/мес.')||'лимит подсказок и агента';
     if(d.service==='Kiro')label=summary.match(/[\d\s]+ кредитов в месяц/)?.[0]?.replace(' в месяц','/мес.')||'50 кредитов/мес.';
     if(d.service==='Zed')label=summary.match(/\$\d+ на \d+ дн\./)?.[0]||'пробный баланс без карты';

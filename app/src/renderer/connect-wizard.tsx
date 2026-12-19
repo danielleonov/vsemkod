@@ -1,6 +1,7 @@
 import { useEffect, useRef } from "react";
 import type { CatalogState } from "../shared/api";
 import { availableStrong, providerPlan } from "../shared/provider-plan";
+import { personalProviders } from "../shared/providers";
 import { catalogConnection, ProviderValueRow, type Connection } from "./connections";
 import { Icon } from "./icons";
 import { WindowControls } from "./window-controls";
@@ -19,14 +20,16 @@ export function ConnectWizard({ state, first, connect, run, close, vsemkodConnec
   const queue = plan.recommended.filter(({ provider }) => !state.connected.includes(provider.id)).map(({ provider }) => catalogConnection(provider));
   const openRouter = state.catalog.providers.find(provider => provider.id === "openrouter" && provider.auth.type === "oauth_pkce");
   const openRouterConnected = Boolean(openRouter && state.connected.includes(openRouter.id));
+  const nvidiaNim = personalProviders.find(provider => provider.id === "nvidia-nim");
+  const nvidiaConnected = Boolean(nvidiaNim && state.personal.includes(nvidiaNim.id));
   return <dialog ref={dialog} className="connect-dialog connect-wizard" aria-labelledby="wizard-title"
     onCancel={event => { event.preventDefault(); close(); }}>
     <WindowControls floating />
     <button className="composer-control attach dialog-close" type="button" aria-label="Закрыть" onClick={close}><Icon name="close" /></button>
-    <h1 id="wizard-title">Бесплатные токены за 15 секунд</h1>
-    <p className="connect-intro">Kilo Gateway (GLM 5.3 · 200 запр./ч) уже работает без входа. Добавьте ещё 2 бесплатных пула в 1 клик — vsemkod сам переключится между ними, если у одного кончится лимит.</p>
-    {(onVsemkodLogin || openRouter) && <div className="wizard-quick">
-      <strong>Вход в 1 клик (без ручных ключей)</strong>
+    <h1 id="wizard-title">Бесплатный стек токенов (0 ₽)</h1>
+    <p className="connect-intro">Kilo Gateway (200 запр./ч) уже работает без входа. Добавьте ещё 2–3 бесплатных пула без карты — vsemkod сам переключится между ними, если у одного кончится лимит.</p>
+    {(onVsemkodLogin || openRouter || nvidiaNim) && <div className="wizard-quick">
+      <strong>Быстрый старт (бесплатно, без карты)</strong>
       <div className="wizard-quick-actions">
         {onVsemkodLogin && (vsemkodConnected
           ? <span className="connection-label"><span className="status-dot" />1 млн DeepSeek подключён</span>
@@ -37,6 +40,11 @@ export function ConnectWizard({ state, first, connect, run, close, vsemkodConnec
           ? <span className="connection-label"><span className="status-dot" />OpenRouter подключён</span>
           : <button type="button" className="composer-control" onClick={() => connect(catalogConnection(openRouter))}>
               Войти в OpenRouter (1 клик)
+            </button>)}
+        {nvidiaNim && (nvidiaConnected
+          ? <span className="connection-label"><span className="status-dot" />NVIDIA NIM подключён</span>
+          : <button type="button" className="composer-control" onClick={() => connect({ ...nvidiaNim, kind: "manual" })}>
+              NVIDIA NIM · 40 RPM (без карты)
             </button>)}
       </div>
     </div>}

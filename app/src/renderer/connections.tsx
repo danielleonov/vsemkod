@@ -225,7 +225,10 @@ const subscriptionDetails: Record<SubscriptionId, string> = {
   openai: "Вход через ChatGPT", "github-copilot": "Код подтверждения на GitHub", xai: "SuperGrok или X Premium, вход через x.ai"
 };
 const planDetails: Partial<Record<string, string>> = {
-  "vsemkod-cloud": "1 000 000 токенов DeepSeek 1214 в неделю за подписку на @leonovlabs",
+  "vsemkod-cloud": "1 000 000 токенов DeepSeek 1214 в неделю за подписку на @leonovlabs (+500K за друга)",
+  "nvidia-nim": "40 запр./мин · 90+ моделей (DeepSeek, GLM, Qwen, Nemotron) бесплатно без карты",
+  "cerebras-api": "До 1 000 000 токенов/день на сверхбыстрых моделях бесплатно без карты",
+  "cliproxy-local": "Локальный мост http://127.0.0.1:8317/v1 для своих OAuth-подписок (Gemini CLI, Codex, Claude, Antigravity)",
   "zai-coding": "GLM по подписке", "kimi-code": "Kimi по подписке", "alibaba-coding": "Qwen, GLM и Kimi по подписке",
   "opencode-go": "GLM, Kimi, Qwen и DeepSeek по подписке", synthetic: "Открытые модели по подписке", "ollama-cloud": "Облачные модели Ollama"
 };
