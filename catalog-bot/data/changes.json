@@ -1,5 +1,21 @@
 [
   {
+    "date": "2026-12-19T19:47:09.919Z",
+    "modelId": "glm-5.3",
+    "providerId": "kilo",
+    "providerModelId": "z-ai/glm-5.3:free",
+    "text": "Раздача GLM 5.3 у Kilo Gateway закончилась",
+    "type": "offer_ended"
+  },
+  {
+    "date": "2026-12-19T19:47:09.919Z",
+    "modelId": "glm-latest",
+    "providerId": "kilo",
+    "providerModelId": "~z-ai/glm-latest:free",
+    "text": "Раздача Z.ai: GLM Latest (free) у Kilo Gateway закончилась",
+    "type": "offer_ended"
+  },
+  {
     "date": "2026-12-19T04:59:33.500Z",
     "modelId": "intellect-4",
     "providerId": "kilo",
@@ -1498,22 +1514,6 @@
     "providerId": "kilo",
     "providerModelId": "stealth/glyph-cluster",
     "text": "Новая модель: Glyph Cluster бесплатно у Kilo Gateway",
-    "type": "offer_added"
-  },
-  {
-    "date": "2026-11-25T14:01:23.871Z",
-    "modelId": "ling-3.2-flash",
-    "providerId": "kilo",
-    "providerModelId": "inclusionai/ling-3.2-flash:free",
-    "text": "Новая модель: inclusionAI: Ling 3.2 Flash (free) бесплатно у Kilo Gateway",
-    "type": "offer_added"
-  },
-  {
-    "date": "2026-11-25T14:01:23.871Z",
-    "modelId": "ling-3.2-flash",
-    "providerId": "openrouter",
-    "providerModelId": "inclusionai/ling-3.2-flash:free",
-    "text": "Новая модель: inclusionAI: Ling 3.2 Flash (free) бесплатно у OpenRouter",
     "type": "offer_added"
   }
 ]

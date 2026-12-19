@@ -1,156 +1,156 @@
 {
-  "generatedAt": "2026-12-18T20:28:42.179Z",
+  "generatedAt": "2026-12-19T19:47:09.919Z",
   "models": {
     "command-a": {
-      "speed": 57,
-      "ttft": 5.38
+      "speed": 62,
+      "ttft": 5.12
     },
     "deepseek-v4-flash": {
-      "speed": 152,
-      "ttft": 1.18
+      "speed": 144,
+      "ttft": 1.82
     },
     "deepseek-v4.1-flash": {
       "index": 38,
       "speed": 233,
-      "ttft": 1
+      "ttft": 0.97
     },
     "ernie-5.5-flash-preview": {
       "index": 29,
-      "speed": 157,
-      "ttft": 4.61
+      "speed": 159,
+      "ttft": 5.81
     },
     "gemini-3.5-flash-lite": {
-      "speed": 325,
-      "ttft": 4.73
+      "speed": 323,
+      "ttft": 4.47
     },
     "gemini-3.6-flash": {
-      "speed": 157,
-      "ttft": 14.52
+      "speed": 156,
+      "ttft": 12.47
     },
     "gemini-3.8-flash": {
       "speed": 126,
-      "ttft": 19.62
+      "ttft": 17.7
     },
     "gemini-4-hydrogen": {
       "index": 50,
-      "speed": 188,
-      "ttft": 39.97
+      "speed": 198,
+      "ttft": 36.9
     },
     "gemma-4-26b-a4b-it": {
       "speed": 121,
-      "ttft": 1.2
+      "ttft": 1.22
     },
     "gemma-4-31b-it": {
-      "speed": 77,
-      "ttft": 3.31
+      "speed": 75,
+      "ttft": 3.23
     },
     "glm-4.7-flash": {
-      "speed": 103,
-      "ttft": 2.36
+      "speed": 114,
+      "ttft": 2.29
     },
     "glm-5.2": {
-      "speed": 150,
-      "ttft": 1.65
+      "speed": 151,
+      "ttft": 1.6
     },
     "glm-5.3": {
       "speed": 93,
-      "ttft": 2.8
+      "ttft": 2.13
     },
     "glm-5.3-flash": {
       "index": 26,
       "speed": 62,
-      "ttft": 2
+      "ttft": 2.02
     },
     "gpt-oss-120b": {
-      "speed": 252,
-      "ttft": 1.09
+      "speed": 244,
+      "ttft": 1.08
     },
     "gpt-oss-20b": {
-      "speed": 211,
+      "speed": 197,
       "ttft": 1.23
     },
     "hy4-flash": {
       "index": 22,
-      "speed": 121,
-      "ttft": 3.91
+      "speed": 118,
+      "ttft": 3.77
     },
     "inkling-2-small": {
       "index": 28,
-      "speed": 139,
-      "ttft": 0.84
+      "speed": 135,
+      "ttft": 0.81
     },
     "k2-horizon": {
-      "speed": 133,
-      "ttft": 2.16
+      "speed": 156,
+      "ttft": 1.77
     },
     "kimi-k2.7-code": {
       "speed": 85,
-      "ttft": 6.13
+      "ttft": 6.14
     },
     "kimi-k3.1-pro": {
       "index": 43,
       "speed": 35,
-      "ttft": 4.04
+      "ttft": 3.88
     },
     "mimo-v2.5": {},
     "mimo-v2.6-flash": {
       "speed": 39,
-      "ttft": 3.64
+      "ttft": 3.54
     },
     "mimo-v2.6-pro": {
       "index": 27,
       "speed": 47,
-      "ttft": 4.21
+      "ttft": 4.27
     },
     "minimax-m2.7": {},
     "minimax-m3": {
-      "speed": 138,
-      "ttft": 1.67
+      "speed": 128,
+      "ttft": 1.85
     },
     "minimax-m3.1-flash": {
-      "speed": 137,
-      "ttft": 1.56
+      "speed": 142,
+      "ttft": 1.58
     },
     "muse-ember-1.1": {
       "index": 37,
-      "speed": 220,
-      "ttft": 17.1
+      "speed": 248,
+      "ttft": 13.63
     },
     "nemotron-3-nano-omni-30b-a3b-reasoning": {},
     "nemotron-3-ultra": {
-      "speed": 162,
-      "ttft": 1.63
+      "speed": 149,
+      "ttft": 1.67
     },
     "nemotron-3.5-lightning": {
-      "speed": 319,
-      "ttft": 0.8
+      "speed": 316,
+      "ttft": 0.79
     },
     "nemotron-3.5-super": {
       "index": 13,
-      "speed": 356,
+      "speed": 362,
       "ttft": 0.8
     },
     "north-mini-code": {
       "index": 3,
-      "speed": 226,
-      "ttft": 2.56
+      "speed": 219,
+      "ttft": 2.55
     },
     "qwen3.8": {
-      "speed": 66,
-      "ttft": 7.1
+      "speed": 64,
+      "ttft": 10.7
     },
     "qwen3.8-27b": {
       "speed": 69,
-      "ttft": 6.07
+      "ttft": 4.53
     },
     "solar-mini-4-5": {
       "index": 23,
-      "speed": 226,
-      "ttft": 1.94
+      "speed": 224,
+      "ttft": 1.88
     },
     "step-5-preview": {
-      "speed": 116,
-      "ttft": 4.96
+      "speed": 131,
+      "ttft": 1.56
     }
   },
   "schemaVersion": 1,
