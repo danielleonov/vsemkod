@@ -1,5 +1,21 @@
 [
   {
+    "date": "2026-12-19T04:59:33.500Z",
+    "modelId": "intellect-4",
+    "providerId": "kilo",
+    "providerModelId": "prime-intellect/intellect-4:free",
+    "text": "Новая модель: Prime Intellect: INTELLECT-4 (free) бесплатно у Kilo Gateway",
+    "type": "offer_added"
+  },
+  {
+    "date": "2026-12-19T04:59:33.500Z",
+    "modelId": "intellect-4",
+    "providerId": "openrouter",
+    "providerModelId": "prime-intellect/intellect-4:free",
+    "text": "Новая модель: Prime Intellect: INTELLECT-4 (free) бесплатно у OpenRouter",
+    "type": "offer_added"
+  },
+  {
     "date": "2026-12-17T19:56:42.912Z",
     "modelId": "muse-ember-1.1",
     "providerId": "kilo",
@@ -1498,22 +1514,6 @@
     "providerId": "openrouter",
     "providerModelId": "inclusionai/ling-3.2-flash:free",
     "text": "Новая модель: inclusionAI: Ling 3.2 Flash (free) бесплатно у OpenRouter",
-    "type": "offer_added"
-  },
-  {
-    "date": "2026-11-25T14:01:23.871Z",
-    "modelId": "nemotron-3-nano-omni-30b-a3b-reasoning",
-    "providerId": "kilo",
-    "providerModelId": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
-    "text": "Новая модель: NVIDIA: Nemotron 3 Nano Omni (free) бесплатно у Kilo Gateway",
-    "type": "offer_added"
-  },
-  {
-    "date": "2026-11-25T14:01:23.871Z",
-    "modelId": "nemotron-3-nano-omni-30b-a3b-reasoning",
-    "providerId": "openrouter",
-    "providerModelId": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
-    "text": "Новая модель: NVIDIA: Nemotron 3 Nano Omni (free) бесплатно у OpenRouter",
     "type": "offer_added"
   }
 ]
