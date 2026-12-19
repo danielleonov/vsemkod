@@ -754,6 +754,10 @@
       "observations": [],
       "savedAt": "2026-12-03T19:03:04.515Z"
     },
+    "2062940d48b2d3190c52d8f31ace90db20b588891022e61ec0f8bda3bc36a1f7": {
+      "observations": [],
+      "savedAt": "2026-12-19T22:58:13.157Z"
+    },
     "20a799762e9ad9d9324c575fe65cdb5dc0062a4a9f554ea68bc2b9bc7fec15f4": {
       "observations": [],
       "savedAt": "2026-12-10T09:29:44.023Z"
@@ -2955,6 +2959,10 @@
     "84aefc3292c238a0ad1802af3e7fc7ac31ac053ae3d74c21504a8757cddb5183": {
       "observations": [],
       "savedAt": "2026-11-26T03:04:04.312Z"
+    },
+    "84c96138030fb1036766d502a8802658e07805942b6441b5398b902a1a728b39": {
+      "observations": [],
+      "savedAt": "2026-12-19T22:58:13.157Z"
     },
     "8651cf311bb6e22cb3545caa3f54acd51daeebca6f09802bf356adf3e3609479": {
       "observations": [],
@@ -5842,6 +5850,10 @@
     "eeee90919b809b3039a1c2bb1b192ac5f7b2affe45ec747cda1f834c06ad86e1": {
       "observations": [],
       "savedAt": "2026-12-11T02:52:52.751Z"
+    },
+    "ef6ec61f058a081ffedad012cac10f2642580afcee02675433bd59133ac63c7e": {
+      "observations": [],
+      "savedAt": "2026-12-19T22:58:13.157Z"
     },
     "f03fe795285b8239c78824f8b27bd55f18287f55a9c7ccd584c0874abf1a70c5": {
       "observations": [],
@@ -13325,6 +13337,18 @@
     "hn:50968272": {
       "observations": [],
       "savedAt": "2026-12-19T19:47:09.919Z"
+    },
+    "hn:50969585": {
+      "observations": [],
+      "savedAt": "2026-12-19T22:58:13.157Z"
+    },
+    "hn:50970619": {
+      "observations": [],
+      "savedAt": "2026-12-19T22:58:13.157Z"
+    },
+    "hn:50971048": {
+      "observations": [],
+      "savedAt": "2026-12-19T22:58:13.157Z"
     }
   },
   "telegramLastPost": {
@@ -13871,7 +13895,7 @@
     "axforge:axforge": {
       "evidence": {
         "github": {
-          "missedRuns": 4,
+          "missedRuns": 5,
           "observation": {
             "confidence": "news",
             "expiresAt": null,
@@ -14714,7 +14738,7 @@
     "gonkabroker:gonkabroker": {
       "evidence": {
         "github": {
-          "missedRuns": 4,
+          "missedRuns": 5,
           "observation": {
             "confidence": "news",
             "expiresAt": null,
@@ -15771,7 +15795,7 @@
     "modelscope:modelscope": {
       "evidence": {
         "github": {
-          "missedRuns": 4,
+          "missedRuns": 5,
           "observation": {
             "confidence": "news",
             "expiresAt": null,
@@ -15967,7 +15991,7 @@
     "nvidia-nim:nvidia-nim": {
       "evidence": {
         "github": {
-          "missedRuns": 4,
+          "missedRuns": 5,
           "observation": {
             "confidence": "news",
             "expiresAt": null,
@@ -16747,7 +16771,7 @@
     "runcrate:runcrate": {
       "evidence": {
         "github": {
-          "missedRuns": 4,
+          "missedRuns": 5,
           "observation": {
             "confidence": "news",
             "expiresAt": null,
