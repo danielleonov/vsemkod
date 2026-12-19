@@ -3,6 +3,8 @@
 .env.*
 !.env.example
 GRIZZLY_KEY.txt
+IPROYAL_KEY.txt
+PROXY_KEY.txt
 
 # Зависимости и кэши
 node_modules/

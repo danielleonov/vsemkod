@@ -6,9 +6,10 @@ import { Icon } from "./icons";
 import { WindowControls } from "./window-controls";
 
 /** run — подключить по очереди: мастер сам откроет следующий источник, как только подключится предыдущий. */
-export function ConnectWizard({ state, first, connect, run, close }: {
+export function ConnectWizard({ state, first, connect, run, close, vsemkodConnected, vsemkodLoggingIn, onVsemkodLogin }: {
   state: CatalogState; first: boolean; connect: (connection: Connection) => void; close: () => void;
   run: (queue: Connection[]) => void;
+  vsemkodConnected?: boolean; vsemkodLoggingIn?: boolean; onVsemkodLogin?: () => void;
 }) {
   const dialog = useRef<HTMLDialogElement>(null);
   useEffect(() => { dialog.current?.showModal(); }, []);
@@ -16,16 +17,33 @@ export function ConnectWizard({ state, first, connect, run, close }: {
   const progress = availableStrong(state.catalog, state.connected);
   const done = plan.recommended.filter(({ provider }) => state.connected.includes(provider.id)).length;
   const queue = plan.recommended.filter(({ provider }) => !state.connected.includes(provider.id)).map(({ provider }) => catalogConnection(provider));
+  const openRouter = state.catalog.providers.find(provider => provider.id === "openrouter" && provider.auth.type === "oauth_pkce");
+  const openRouterConnected = Boolean(openRouter && state.connected.includes(openRouter.id));
   return <dialog ref={dialog} className="connect-dialog connect-wizard" aria-labelledby="wizard-title"
     onCancel={event => { event.preventDefault(); close(); }}>
     <WindowControls floating />
     <button className="composer-control attach dialog-close" type="button" aria-label="Закрыть" onClick={close}><Icon name="close" /></button>
-    <h1 id="wizard-title">Подключите {plan.recommended.length} источников</h1>
-    <p className="connect-intro">Этого хватит, чтобы открыть все сильные бесплатные модели. Остальные источники только добавляют лимиты, их можно не трогать.</p>
+    <h1 id="wizard-title">Бесплатные токены за 15 секунд</h1>
+    <p className="connect-intro">Kilo Gateway (GLM 5.3 · 200 запр./ч) уже работает без входа. Добавьте ещё 2 бесплатных пула в 1 клик — vsemkod сам переключится между ними, если у одного кончится лимит.</p>
+    {(onVsemkodLogin || openRouter) && <div className="wizard-quick">
+      <strong>Вход в 1 клик (без ручных ключей)</strong>
+      <div className="wizard-quick-actions">
+        {onVsemkodLogin && (vsemkodConnected
+          ? <span className="connection-label"><span className="status-dot" />1 млн DeepSeek подключён</span>
+          : <button type="button" className="small-button" autoFocus disabled={vsemkodLoggingIn} onClick={() => { close(); onVsemkodLogin(); }}>
+              {vsemkodLoggingIn ? "Ждём Telegram…" : "1 млн DeepSeek · Telegram (1 клик)"}
+            </button>)}
+        {openRouter && (openRouterConnected
+          ? <span className="connection-label"><span className="status-dot" />OpenRouter подключён</span>
+          : <button type="button" className="composer-control" onClick={() => connect(catalogConnection(openRouter))}>
+              Войти в OpenRouter (1 клик)
+            </button>)}
+      </div>
+    </div>}
     {queue.length > 0 && <div className="wizard-run">
-      <button type="button" className="small-button" autoFocus onClick={() => run(queue)}>
-        {queue.length === plan.recommended.length ? "Подключить по очереди" : "Подключить оставшиеся · " + queue.length}</button>
-      <p className="subtle">На каждом сайте: войти, создать ключ, нажать «Копировать». Ключ подставится сам, и откроется следующий.</p>
+      <button type="button" className="composer-control" onClick={() => run(queue)}>
+        {queue.length === plan.recommended.length ? "Подключить остальные по очереди" : "Подключить ещё источники · " + queue.length}</button>
+      <p className="subtle">Дополнительные пулы по ключам API — увеличивают общий бесплатный лимит.</p>
     </div>}
     <ol className="provider-values">{plan.recommended.map((value, position) => <ProviderValueRow key={value.provider.id} value={value} index={position + 1}
       connected={state.connected.includes(value.provider.id)} connect={connect} />)}</ol>

@@ -44,6 +44,10 @@ const FALLBACK_LIVE_STORE={
       {sku:'qwen4-unc-10m',group:'api',apiFamily:'qwen',model:'qwen4-35b-uncensored',title:'Qwen 4 35B Бесцензурный · ~10 млн токенов',shortTitle:'Qwen 4 35B Unc · 10M',priceRub:190,note:'Быстрый бесцензурный Qwen 4 35B по API без VPN.',available:true,unlimited:true},
       {sku:'qwen4-unc-30m',group:'api',apiFamily:'qwen',model:'qwen4-35b-uncensored',title:'Qwen 4 35B Бесцензурный · ~30 млн токенов',shortTitle:'Qwen 4 35B Unc · 30M',priceRub:490,note:'Большой API-пакет Qwen 4 35B Бесцензурный без VPN.',available:true,unlimited:true}
     ],
+    proxy:[
+      {sku:'proxy-isp-eu',group:'proxy',title:'Личный ISP-прокси (Европа NL/DE) · 30 дней',shortTitle:'ISP-прокси Европа · 30д',priceRub:490,warranty:'30д · 1 IP = 1 юзер',note:'Чистый статический ISP-прокси с безлимитным трафиком для vsemkod Cage без VPN.',available:true,unlimited:true},
+      {sku:'proxy-isp-us',group:'proxy',title:'Личный ISP-прокси (США) · 30 дней',shortTitle:'ISP-прокси США · 30д',priceRub:540,warranty:'30д · 1 IP = 1 юзер',note:'Чистый статический ISP-прокси США с безлимитным трафиком для vsemkod Cage без VPN.',available:true,unlimited:true}
+    ],
     sms:[
       {sku:'sms-openai',group:'sms',title:'SMS для ChatGPT / Codex',shortTitle:'SMS ChatGPT / Codex',priceRub:129,note:'Одноразовый зарубежный номер на 15 мин. Бесплатная замена до 3 раз.',available:true,unlimited:true},
       {sku:'sms-claude',group:'sms',title:'SMS для Claude / Anthropic',shortTitle:'SMS Claude',priceRub:149,note:'Одноразовый зарубежный номер на 15 мин. Бесплатная замена до 3 раз.',available:true,unlimited:true}
@@ -69,7 +73,7 @@ function mapLiveStoreToShowcase(live){
     guide:'Подпишись на @leonovlabs, открой @vsemkod_bot и подключи vsemkod в 1 клик — получишь 1 000 000 токенов DeepSeek 1214 каждую неделю бесплатно без VPN.',
     botUrl:LIVE_BOT_URL+'?start=bonus'
   });
-  for(const grp of ['sub','api','sms']){
+  for(const grp of ['sub','api','proxy','sms']){
     for(const item of (data.groups?.[grp]||[])){
       const badge=item.unlimited?'автовыдача':(item.stock>0?item.stock+' шт.':'предзаказ');
       items.push({
@@ -240,10 +244,11 @@ function featured(offers,products,slots=4) {
   return [...new Set([first,...subs,code,...products,...offers].filter(Boolean))];
 }
 const categoryHelp={
-  all:published?'Бесплатные модели, подписки с гарантией, API без VPN (включая 1 млн DeepSeek бесплатно) и SMS в @vsemkod_bot.':'Покупки в демо не требуют денег.',
+  all:published?'Бесплатные модели, подписки с гарантией, API без VPN (включая 1 млн DeepSeek бесплатно), личные ISP-прокси и SMS в @vsemkod_bot.':'Покупки в демо не требуют денег.',
   free:'Выбери модель и проверь лимит запросов у провайдера.',
   sub:'Подписки с гарантией и 2FA-кодом в 1 клик. Оплата через ЮKassa (СБП и карты РФ) в @vsemkod_bot.',
   api:'1 млн DeepSeek бесплатно каждую неделю + API-пакеты (DeepSeek, Claude Sonnet 5.5, Qwen 4) без VPN. Работают в vsemkod, Cursor, Cline и OpenCode.',
+  proxy:'Выделенные статические ISP-прокси (1 IP = 1 пользователь, безлимит) для работы с Claude, ChatGPT и Antigravity без VPN в vsemkod Cage.',
   sms:'Одноразовые зарубежные номера на 15 минут для ChatGPT / Codex и Claude. Бесплатная замена до 3 раз.'
 };
 const compactGrid=matchMedia('(min-width: 861px) and (max-width: 1030px)');

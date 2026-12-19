@@ -24,24 +24,30 @@ export function allowance(d){
     return [d.quota||'Бесплатно',end].filter(Boolean).join(' ');
   }
   let label;
-  if(d.service==='OpenRouter')label='50 запросов/день без пополнения';
-  if(d.service==='OpenCode')label='квота не указана';
+  if(d.service==='OpenRouter')label='50 запр./день бесплатно';
+  if(d.service==='OpenCode')label='квота внутри OpenCode';
   if(d.service==='Google AI Studio')label='квота проекта';
   if(d.kind==='plan'){
     if(d.service==='Google'&&/недел/.test(summary))label='квота на неделю';
-    if(d.service==='GitHub')label=summary.match(/до [\d\s]+ в месяц/)?.[0]?.replace(' в месяц',' подсказок/мес.');
-    if(d.service==='Kiro')label=summary.match(/[\d\s]+ кредитов в месяц/)?.[0]?.replace(' в месяц','/мес.');
-    if(d.service==='Zed')label=summary.match(/\$\d+ на \d+ дн\./)?.[0];
-    if(d.service==='Devin'&&/автодополнение без лимита/.test(summary))label='автодополнение без лимита';
+    if(d.service==='GitHub')label=summary.match(/до [\d\s]+ в месяц/)?.[0]?.replace(' в месяц',' подсказок/мес.')||'лимит подсказок и агента';
+    if(d.service==='Kiro')label=summary.match(/[\d\s]+ кредитов в месяц/)?.[0]?.replace(' в месяц','/мес.')||'50 кредитов/мес.';
+    if(d.service==='Zed')label=summary.match(/\$\d+ на \d+ дн\./)?.[0]||'пробный баланс без карты';
+    if(d.service==='Devin'&&/автодополнение без лимита/.test(summary))label='автодополнение + квота агента';
+    if(d.service==='Grok')label='бесплатная квота агента';
   }
   if(d.kind==='app'){
     const rate=summary.match(/^(\d+) (?:успешный )?запрос[а-я]* в (час|минуту)/);
     if(rate)label=rate[1]+' запр./'+(rate[2]==='час'?'ч':'мин')+(/на IP/.test(summary)?' на IP':'');
-    if(/обычно 5 запросов в минуту/.test(summary))label='обычно 5 запр./мин';
-    if(/Бесплатная бета/.test(summary))label='на время беты';
-    if(!label&&/в кабинете/.test(summary))label='квота в кабинете';
+    if(!label&&/обычно 5 запросов в минуту/.test(summary))label='~5 запр./мин';
+    if(!label&&/Бесплатная бета/.test(summary))label='бесплатная бета';
+    if(!label&&/Бесплатный пул/.test(summary))label='пул без входа';
+    if(!label&&/Общая квота/.test(summary))label='общая бесплатная квота';
+    if(!label&&/Отдельная квота/.test(summary))label='отдельная квота модели';
+    if(!label&&/Бесплатный тариф/.test(summary))label='бесплатный тариф';
+    if(!label&&/Бесплатные маршруты/.test(summary))label='бесплатный маршрут';
+    if(!label&&/в кабинете/.test(summary))label='лимит в кабинете';
   }
-  return [label||(!end?'квота не указана':''),end].filter(Boolean).join(' · ');
+  return [label||(!end?(d.access==='Без входа'?'без ключа и входа':'лимит у провайдера'):''),end].filter(Boolean).join(' · ');
 }
 export function offerLink(d){
   const compact=value=>Array.from(String(value||'').replace(/\s+/g,' ').trim()).slice(0,72).join('');

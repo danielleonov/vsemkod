@@ -11,7 +11,8 @@ export function CageSettings({
   vsemkodConnected,
   vsemkodLoggingIn,
   onVsemkodLogin,
-  openExternal
+  openExternal,
+  onStatusChange
 }: {
   directory: string;
   onError: (error: unknown) => void;
@@ -20,6 +21,7 @@ export function CageSettings({
   vsemkodLoggingIn?: boolean;
   onVsemkodLogin?: () => void;
   openExternal?: (url: string) => void;
+  onStatusChange?: (status: CageStatus) => void;
 }) {
   const [status, setStatus] = useState<CageStatus | null>(null);
   const [proxyInput, setProxyInput] = useState("");
@@ -31,10 +33,11 @@ export function CageSettings({
     void api.cage?.status().then(next => {
       if (!alive) return;
       setStatus(next);
+      onStatusChange?.(next);
       setTimezone(next.timezone);
     }).catch(onError);
     return () => { alive = false; };
-  }, [onError]);
+  }, [onError, onStatusChange]);
 
   if (!api.cage) {
     return <p className="subtle settings-detail">vsemkod Cage доступен только в десктопном приложении.</p>;
@@ -45,6 +48,7 @@ export function CageSettings({
     try {
       const next = await api.cage!.save(patch);
       setStatus(next);
+      onStatusChange?.(next);
       setTimezone(next.timezone);
       if (patch.proxyUrl !== undefined) setProxyInput("");
       if (note) onNotice(note);
@@ -60,6 +64,7 @@ export function CageSettings({
     try {
       const next = await api.cage!.check();
       setStatus(next);
+      onStatusChange?.(next);
       setTimezone(next.timezone);
       if (next.lastCheck?.ok) {
         onNotice(`Прокси работает: ${next.lastCheck.ip ?? ""} (${next.lastCheck.country ?? ""}) · ${next.lastCheck.latencyMs ?? 0} мс`);
@@ -103,6 +108,7 @@ export function CageSettings({
     try {
       const next = await api.cage!.resetProfile();
       setStatus(next);
+      onStatusChange?.(next);
       onNotice("Создан новый чистый профиль клетки.");
     } catch (error) {
       onError(error);

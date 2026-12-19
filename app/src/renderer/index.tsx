@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
-import type { BackgroundTask, Attachment, ChatAction, ChatPart, CatalogState, ChatEvent, ConnectionId, Conversation, DesktopApi, InitialState, Notice, Preferences, ProjectTools, UpdateProgress, UpdateReady, Worktree } from "../shared/api";
+import type { BackgroundTask, Attachment, CageStatus, ChatAction, ChatPart, CatalogState, ChatEvent, ConnectionId, Conversation, DesktopApi, InitialState, Notice, Preferences, ProjectTools, UpdateProgress, UpdateReady, Worktree } from "../shared/api";
 import type { RouterStats, VsemkodWalletStatus } from "../shared/api";
 import { Chat } from "./chat";
 import { catalogConnection, ConnectDialog, ConnectionsPage, readableError, type Connection } from "./connections";
@@ -116,6 +116,26 @@ function App() {
   const [vsemkodWallet, setVsemkodWallet] = useState<VsemkodWalletStatus | null>(null);
   const [vsemkodLoggingIn, setVsemkodLoggingIn] = useState(false);
   const vsemkodConnected = Boolean(catalog?.personal.includes("vsemkod-cloud"));
+  const [cageStatus, setCageStatus] = useState<CageStatus | null>(null);
+
+  useEffect(() => {
+    if (!api.cage) return;
+    let alive = true;
+    const syncStatus = () => { void api.cage!.status().then(next => { if (alive) setCageStatus(next); }).catch(() => {}); };
+    syncStatus();
+    window.addEventListener("focus", syncStatus);
+    return () => { alive = false; window.removeEventListener("focus", syncStatus); };
+  }, []);
+
+  useEffect(() => {
+    if (!api.cage || !cageStatus?.running) return;
+    let alive = true;
+    const timer = setInterval(() => {
+      if (document.hidden) return;
+      void api.cage!.check().then(next => { if (alive) setCageStatus(next); }).catch(() => {});
+    }, 60_000);
+    return () => { alive = false; clearInterval(timer); };
+  }, [cageStatus?.running]);
 
   useEffect(() => {
     const onShortcut = (event: KeyboardEvent) => {
@@ -1169,6 +1189,27 @@ function App() {
         <div className="sidebar-end">
           <UpdateRow ready={updateReady} downloading={updateProgress} busy={anyRunning}
             apply={() => void api.applyUpdate().catch(showError)} applyAfterReply={() => setApplyAfterReply(true)} />
+          {api.cage && (() => {
+            const running = Boolean(cageStatus?.running);
+            const failed = running && cageStatus?.lastCheck?.ok === false;
+            const check = cageStatus?.lastCheck;
+            const cls = "sidebar-cage" + (failed ? " sidebar-cage--blocked" : running ? " sidebar-cage--safe" : "");
+            const title = failed ? "Клетка: Обрыв · блок" : running ? "Клетка: Защищено" : "Клетка: Выкл";
+            const sub = failed
+              ? "Трафик заблокирован · утечки IP нет"
+              : running
+                ? (check?.ok && check.ip ? `${check.country ?? "OK"} · ${check.ip} · Kill Switch` : "Kill Switch активен · без утечек")
+                : "Claude / Antigravity / GPT без VPN";
+            return <button type="button" className={cls}
+              title="Настройка изолированной Клетки и статического ISP-прокси"
+              onClick={() => { setSettingsSection(12); setSettings(true); setSubscriptions(false); }}>
+              <span className="sidebar-cage-dot" aria-hidden="true" />
+              <span className="sidebar-vsemkod-copy">
+                <strong>{title}</strong>
+                <span>{sub}</span>
+              </span>
+            </button>;
+          })()}
           {api.vsemkodLogin && (vsemkodConnected ? <button type="button" className="sidebar-vsemkod sidebar-vsemkod--connected"
             title="Открыть @vsemkod_bot: баланс токенов, пополнение и API-ключ"
             onClick={() => void api.openExternal("https://t.me/vsemkod_bot?start=bonus").catch(showError)}>
@@ -1205,6 +1246,7 @@ function App() {
           : settings ? <Settings state={catalog} prefs={prefs} version={initial?.version} directory={directory} projects={projectDirectories} choose={() => void chooseDirectory(true)} initialSection={settingsSection} mods={mods} updateMods={setMods} createMod={createMod}
             vsemkodConnected={vsemkodConnected} vsemkodLoggingIn={vsemkodLoggingIn}
             onVsemkodLogin={api.vsemkodLogin ? () => void startVsemkodLogin() : undefined}
+            onCageChange={setCageStatus}
             update={updatePrefs} subscriptionsPage={() => setSubscriptions(true)} connect={setConnection} disconnect={disconnect}
             checkUpdates={() => void checkUpdates()} checkingUpdates={checkingUpdates}
             restartUpdate={updateReady?.action === "restart" ? () => void api.applyUpdate().catch(showError) : undefined}
@@ -1260,6 +1302,8 @@ function App() {
       </div>
     </div>
     {wizard && catalog && <ConnectWizard state={catalog} first={firstWizard} connect={setConnection}
+      vsemkodConnected={vsemkodConnected} vsemkodLoggingIn={vsemkodLoggingIn}
+      onVsemkodLogin={api.vsemkodLogin ? () => void startVsemkodLogin() : undefined}
       run={queue => { setConnectQueue({ items: queue, index: 0, connected: 0 }); setConnection(queue[0]); }}
       close={() => { setWizard(false); setFirstWizard(false); }} />}
     {connection && <ConnectDialog guided={wizard} key={connection.id + "/" + (connection.model?.id ?? "")} connection={connection}

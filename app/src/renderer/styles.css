@@ -908,6 +908,15 @@ fieldset.auto-field { border: 0; margin: 0; padding: 0; }
 .sidebar-vsemkod-copy { display: flex; flex-direction: column; min-width: 0; line-height: 1.25; }
 .sidebar-vsemkod-copy strong { font-size: calc(12.5px * var(--font-scale, 1)); font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .sidebar-vsemkod-copy span { font-size: calc(11px * var(--font-scale, 1)); color: var(--secondary); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sidebar-cage { display: flex; align-items: center; gap: 9px; width: 100%; margin: 0 0 6px; padding: 7px 10px; border: 1px solid var(--line); border-radius: 9px; background: var(--hover); color: var(--text); text-align: left; cursor: pointer; transition: background .15s, border-color .15s; }
+.sidebar-cage:hover { border-color: var(--muted); }
+.sidebar-cage--safe { border-color: color-mix(in srgb, var(--mint) 48%, var(--line)); background: color-mix(in srgb, var(--mint) 12%, transparent); }
+.sidebar-cage--blocked { border-color: color-mix(in srgb, #e5484d 65%, var(--line)); background: color-mix(in srgb, #e5484d 14%, transparent); }
+.sidebar-cage-dot { flex: none; width: 9px; height: 9px; border-radius: 50%; background: var(--muted); }
+.sidebar-cage--safe .sidebar-cage-dot { background: var(--mint); box-shadow: 0 0 8px color-mix(in srgb, var(--mint) 70%, transparent); }
+.sidebar-cage--blocked .sidebar-cage-dot { background: #e5484d; box-shadow: 0 0 8px color-mix(in srgb, #e5484d 75%, transparent); }
+.wizard-quick { display: grid; gap: 8px; margin: 12px 0 14px; padding: 12px; border: 1px solid color-mix(in srgb, var(--mint) 36%, var(--line)); border-radius: 10px; background: color-mix(in srgb, var(--mint) 8%, transparent); }
+.wizard-quick-actions { display: flex; flex-wrap: wrap; gap: 8px; }
 .picker-row-wrap { display: flex; align-items: center; gap: 2px; }
 .picker-row-wrap > .model-option { flex: 1; min-width: 0; }
 .picker-pin { flex: none; width: 26px; height: 26px; border: 0; border-radius: 6px; background: transparent; color: var(--muted); font-size: 13px; cursor: pointer; opacity: 0; transition: opacity .12s, color .12s, background .12s; }
