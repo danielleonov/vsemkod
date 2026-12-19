@@ -2948,6 +2948,10 @@
       "observations": [],
       "savedAt": "2026-12-01T21:55:46.275Z"
     },
+    "8708da998be99966cc47cb96b0734ee7edc516deef7b6b4b0d8418db0fb95fef": {
+      "observations": [],
+      "savedAt": "2026-12-19T10:41:34.296Z"
+    },
     "87b35a5afb0e012710b8d23f66da9c227ed8df0e46b0c5ea627f6c2e5d27e422": {
       "observations": [],
       "savedAt": "2026-12-17T15:21:29.081Z"
@@ -8040,7 +8044,7 @@
           "source": "https://github.com/mnfst/awesome-free-llm-apis"
         }
       ],
-      "savedAt": "2026-12-18T23:53:02.781Z"
+      "savedAt": "2026-12-19T10:41:34.296Z"
     },
     "github:28dbc4fbad1f614f40bf3b036aedbfc6eb186ca3ebbb10849a9004c89b958828": {
       "observations": [
@@ -13172,7 +13176,7 @@
     },
     "hn:50947039": {
       "observations": [],
-      "savedAt": "2026-12-18T09:27:06.948Z"
+      "savedAt": "2026-12-19T10:41:34.296Z"
     },
     "hn:50947108": {
       "observations": [],
@@ -13257,12 +13261,16 @@
     "hn:50959944": {
       "observations": [],
       "savedAt": "2026-12-19T04:59:33.500Z"
+    },
+    "hn:50963291": {
+      "observations": [],
+      "savedAt": "2026-12-19T10:41:34.296Z"
     }
   },
   "telegramLastPost": {
     "freemodelradar": 57,
-    "neuro_channel": 3353,
-    "rubiconzone": 198
+    "neuro_channel": 3354,
+    "rubiconzone": 199
   },
   "trackerCheckedAt": {
     "claw": "2026-12-19T04:59:33.500Z",
@@ -13803,7 +13811,7 @@
     "axforge:axforge": {
       "evidence": {
         "github": {
-          "missedRuns": 1,
+          "missedRuns": 2,
           "observation": {
             "confidence": "news",
             "expiresAt": null,
@@ -14646,7 +14654,7 @@
     "gonkabroker:gonkabroker": {
       "evidence": {
         "github": {
-          "missedRuns": 1,
+          "missedRuns": 2,
           "observation": {
             "confidence": "news",
             "expiresAt": null,
@@ -15351,7 +15359,7 @@
     "kilo:z-ai/glm-5.3:free": {
       "evidence": {
         "kilo": {
-          "missedRuns": 3,
+          "missedRuns": 4,
           "observation": {
             "confidence": "structured",
             "contextWindow": 1048576,
@@ -15387,7 +15395,7 @@
     "kilo:~z-ai/glm-latest:free": {
       "evidence": {
         "kilo": {
-          "missedRuns": 3,
+          "missedRuns": 4,
           "observation": {
             "confidence": "structured",
             "contextWindow": 1048576,
@@ -15701,7 +15709,7 @@
     "modelscope:modelscope": {
       "evidence": {
         "github": {
-          "missedRuns": 1,
+          "missedRuns": 2,
           "observation": {
             "confidence": "news",
             "expiresAt": null,
@@ -15897,7 +15905,7 @@
     "nvidia-nim:nvidia-nim": {
       "evidence": {
         "github": {
-          "missedRuns": 1,
+          "missedRuns": 2,
           "observation": {
             "confidence": "news",
             "expiresAt": null,
@@ -16677,7 +16685,7 @@
     "runcrate:runcrate": {
       "evidence": {
         "github": {
-          "missedRuns": 1,
+          "missedRuns": 2,
           "observation": {
             "confidence": "news",
             "expiresAt": null,
