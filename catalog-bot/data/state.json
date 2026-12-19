@@ -646,6 +646,10 @@
       "observations": [],
       "savedAt": "2026-12-06T00:55:58.677Z"
     },
+    "1151a7d4e5ad8a7087751f8ed69b88854704dd93c613368945da4439e5d52a4b": {
+      "observations": [],
+      "savedAt": "2026-12-19T15:51:20.053Z"
+    },
     "1225f87c6cc5457be3b3268dcabd1e73ea46a2e493b1be38220fbb0e6f6de7da": {
       "observations": [],
       "savedAt": "2026-12-03T19:03:04.515Z"
@@ -1186,6 +1190,10 @@
     "500e845ebed49ef1ceffe4df1d9d5324229cb5b247704e4aefadd72aa351d7de": {
       "observations": [],
       "savedAt": "2026-11-27T22:54:40.133Z"
+    },
+    "504cfd0c13f89ae999e8188b5cc2fe3b048c6f244cbd377038e8010db0dd2d68": {
+      "observations": [],
+      "savedAt": "2026-12-19T15:51:20.053Z"
     },
     "50999722758e485ff7bc467a249e6a58406d15a24ac07ad6d11d9ddf42d7304e": {
       "observations": [],
@@ -13076,7 +13084,7 @@
     },
     "hn:50935015": {
       "observations": [],
-      "savedAt": "2026-12-18T02:43:39.386Z"
+      "savedAt": "2026-12-19T15:51:20.053Z"
     },
     "hn:50935665": {
       "observations": [],
@@ -13265,12 +13273,20 @@
     "hn:50963291": {
       "observations": [],
       "savedAt": "2026-12-19T10:41:34.296Z"
+    },
+    "hn:50965240": {
+      "observations": [],
+      "savedAt": "2026-12-19T15:51:20.053Z"
+    },
+    "hn:50965904": {
+      "observations": [],
+      "savedAt": "2026-12-19T15:51:20.053Z"
     }
   },
   "telegramLastPost": {
     "freemodelradar": 57,
-    "neuro_channel": 3354,
-    "rubiconzone": 199
+    "neuro_channel": 3355,
+    "rubiconzone": 200
   },
   "trackerCheckedAt": {
     "claw": "2026-12-19T04:59:33.500Z",
@@ -13811,7 +13827,7 @@
     "axforge:axforge": {
       "evidence": {
         "github": {
-          "missedRuns": 2,
+          "missedRuns": 3,
           "observation": {
             "confidence": "news",
             "expiresAt": null,
@@ -14654,7 +14670,7 @@
     "gonkabroker:gonkabroker": {
       "evidence": {
         "github": {
-          "missedRuns": 2,
+          "missedRuns": 3,
           "observation": {
             "confidence": "news",
             "expiresAt": null,
@@ -15359,7 +15375,7 @@
     "kilo:z-ai/glm-5.3:free": {
       "evidence": {
         "kilo": {
-          "missedRuns": 4,
+          "missedRuns": 5,
           "observation": {
             "confidence": "structured",
             "contextWindow": 1048576,
@@ -15395,7 +15411,7 @@
     "kilo:~z-ai/glm-latest:free": {
       "evidence": {
         "kilo": {
-          "missedRuns": 4,
+          "missedRuns": 5,
           "observation": {
             "confidence": "structured",
             "contextWindow": 1048576,
@@ -15709,7 +15725,7 @@
     "modelscope:modelscope": {
       "evidence": {
         "github": {
-          "missedRuns": 2,
+          "missedRuns": 3,
           "observation": {
             "confidence": "news",
             "expiresAt": null,
@@ -15905,7 +15921,7 @@
     "nvidia-nim:nvidia-nim": {
       "evidence": {
         "github": {
-          "missedRuns": 2,
+          "missedRuns": 3,
           "observation": {
             "confidence": "news",
             "expiresAt": null,
@@ -16685,7 +16701,7 @@
     "runcrate:runcrate": {
       "evidence": {
         "github": {
-          "missedRuns": 2,
+          "missedRuns": 3,
           "observation": {
             "confidence": "news",
             "expiresAt": null,
