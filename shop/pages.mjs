@@ -52,6 +52,11 @@ export async function build(directory){
     if(/^(emoji|sticker)-[a-z]+\.png$/.test(file))
       await copyFile(join(published,'assets','hippo',file),join(directory,'assets','hippo',file));
   }
+  await mkdir(join(directory,'assets','brands'),{recursive:true});
+  for(const file of await readdir(join(published,'assets','brands')).catch(()=>[])){
+    if(/^brand-[a-z]+\.png$/.test(file))
+      await copyFile(join(published,'assets','brands',file),join(directory,'assets','brands',file));
+  }
   await copyFile(filename('index.html'),join(directory,'classic.html'));
   for(const name of ['style.css','main.js','wave.js'])await copyFile(join(published,name),join(directory,name));
   for(const name of await readdir(join(published,'assets'))){
