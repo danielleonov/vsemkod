@@ -43,6 +43,7 @@ import { registerWorktreeIpc, Worktrees } from "./worktrees";
 import { registerHooks } from "./hooks";
 import { registerSchedules } from "./schedules";
 import { CageService } from "./cage";
+import { SubscriptionLimitsService } from "./subscription-limits";
 import { cageCliSchema, cageSaveSchema, cageTargetSchema } from "../shared/cage";
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -671,6 +672,8 @@ async function start() {
     vsemkodLoginAbort = undefined;
   });
   handle("vsemkod:balance", z.tuple([]), () => connections.vsemkodBalance());
+  const subLimits = new SubscriptionLimitsService(join(data, "opencode"), () => cage.status());
+  handle("subscription:limits", z.tuple([z.boolean().optional()]), ([force]) => subLimits.fetch(Boolean(force)));
   handle("connect:start", z.tuple([dialogId, connectionId, keyInput.optional()]), ([token, providerId, input]) => {
     if (attempts.has(token) || [...attempts.values()].some(attempt => attempt.provider === providerId && !attempt.controller.signal.aborted)) {
       throw new Error("Подключение уже запущено.");

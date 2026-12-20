@@ -7,12 +7,9 @@ import { isUncensored, modelSlug, newestFirst, personalKind, topModels } from ".
 import type { PersonalKind, PersonalModel } from "../shared/providers";
 import { modelDisplayName } from "../shared/usage";
 import { catalogConnection, type Connection } from "./connections";
+import { EffortSlider, effortLabel } from "./effort-slider";
 import { Icon } from "./icons";
 
-const levels: Record<string, [string, string]> = {
-  "": ["По умолчанию", "по умолчанию"], minimal: ["Минимум", "минимум"], low: ["Низкий", "низко"],
-  medium: ["Средний", "средне"], high: ["Высокий", "высоко"], xhigh: ["Очень высокий", "очень высоко"], max: ["Максимум", "максимум"]
-};
 const byName = new Intl.Collator("ru", { sensitivity: "base" });
 const number = new Intl.NumberFormat("ru-RU", { maximumFractionDigits: 1 });
 const intFmt = new Intl.NumberFormat("ru-RU");
@@ -86,12 +83,10 @@ export function ModelPicker({ selected, catalog, options, personal, zen, auto, l
   const trigger = useRef<HTMLButtonElement>(null);
   const wrapper = useRef<HTMLDivElement>(null);
   const search = useRef<HTMLInputElement>(null);
-  const back = useRef<HTMLButtonElement>(null);
   const body = useRef<HTMLDivElement>(null);
   const seenSignal = useRef(openSignal);
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
-  const [reasoning, setReasoning] = useState(false);
   const [showUncensored, setShowUncensored] = useState(false);
   const [expanded, setExpanded] = useState<ReadonlySet<string>>(new Set());
   const [pinned, setPinned] = useState<string[]>(readPinned);
@@ -100,7 +95,6 @@ export function ModelPicker({ selected, catalog, options, personal, zen, auto, l
   function close(focus = true) {
     setOpen(false);
     setQuery("");
-    setReasoning(false);
     if (focus) trigger.current?.focus();
   }
 
@@ -123,8 +117,8 @@ export function ModelPicker({ selected, catalog, options, personal, zen, auto, l
   }, [open]);
 
   useEffect(() => {
-    if (open) (reasoning ? back.current : search.current)?.focus();
-  }, [open, reasoning]);
+    if (open) search.current?.focus();
+  }, [open]);
 
   useEffect(() => {
     if (seenSignal.current !== openSignal) { seenSignal.current = openSignal; setOpen(value => !value); }
@@ -302,73 +296,80 @@ export function ModelPicker({ selected, catalog, options, personal, zen, auto, l
       onClick={event => { event.stopPropagation(); togglePin(entry.id); }}>{isPinned ? "★" : "☆"}</button>}</li>;
   }
 
+  const effortSteps = variants.length > 0 ? ["", ...variants] : [];
+  function cycleEffort() {
+    if (!effortSteps.length) return;
+    const idx = Math.max(0, effortSteps.indexOf(variant));
+    onVariant(effortSteps[(idx + 1) % effortSteps.length] ?? "");
+  }
+
   return <div className="model-picker" ref={wrapper} onKeyDown={event => {
     if (open && event.key === "Escape") { event.preventDefault(); event.stopPropagation(); close(); }
   }}>
-    <button ref={trigger} type="button" className="composer-control model-trigger" aria-label={"Модель · " + label}
-      title={routedName ? "Выбрана " + modelDisplayName(selectedName) + ". Сейчас отвечает " + modelDisplayName(routedName) +
-        ": выбранная была недоступна." : "Выбрать модель (Ctrl+Shift+M)"}
-      aria-expanded={open} onClick={() => open ? close() : setOpen(true)}>
-      {routedName && <span className="model-trigger-auto" aria-hidden="true">авто</span>}
-      <span>{label}</span><Icon name="chevron" className="chevron" />
-    </button>
+    <div className="model-trigger-group">
+      <button ref={trigger} type="button" className="composer-control model-trigger" aria-label={"Модель · " + label}
+        title={routedName ? "Выбрана " + modelDisplayName(selectedName) + ". Сейчас отвечает " + modelDisplayName(routedName) +
+          ": выбранная была недоступна." : "Выбрать модель (Ctrl+Shift+M)"}
+        aria-expanded={open} onClick={() => open ? close() : setOpen(true)}>
+        {routedName && <span className="model-trigger-auto" aria-hidden="true">авто</span>}
+        <span className="model-trigger-name">{label}</span>
+        {variants.length > 0 && <span className="model-trigger-effort" data-active={variant ? "true" : undefined}>{effortLabel(variant, "short")}</span>}
+        <Icon name="chevron" className="chevron" />
+      </button>
+      {variants.length > 0 && <button type="button" className="composer-control effort-quick-btn"
+        title={"Уровень мышления: " + effortLabel(variant, "full") + " (нажмите, чтобы переключить)"}
+        aria-label={"Переключить уровень мышления: " + effortLabel(variant, "full")}
+        data-active={variant ? "true" : undefined}
+        onClick={cycleEffort}>
+        <span className="effort-quick-bars" aria-hidden="true" data-level={Math.max(0, effortSteps.indexOf(variant))}>
+          <i /><i /><i />
+        </span>
+      </button>}
+    </div>
     {open && <div className="model-panel stage-g-models" style={{ maxHeight: height }} role="region"
-      aria-label={reasoning ? "Уровень рассуждений" : "Выбор модели"}>
-      {reasoning ? <>
-        <button ref={back} className="model-option reasoning-option" type="button" onClick={() => setReasoning(false)}>
-          <Icon name="chevron" className="back-chevron" />Рассуждения
-        </button>
-        <ul className="model-list">{["", ...variants].map(id => <li key={id}>
-          <button className="model-option reasoning-option" type="button" aria-pressed={id === variant}
-            onClick={() => { onVariant(id); setReasoning(false); }}>
-            {levels[id]?.[0] ?? id}{id === variant && <Icon name="check" />}
-          </button></li>)}</ul>
-      </> : <>
-        <div className="picker-header">
-          <div className="picker-search">
-            <input className="field-control" ref={search} type="search" placeholder="Поиск модели… (Ctrl+Shift+M)" aria-label="Найти модель"
-              value={query} onChange={event => setQuery(event.target.value)} onKeyDown={event => {
-                if (event.key === "Enter" && first) { event.preventDefault(); select(first); }
-              }} />
-            {variants.length > 0 && <button className="model-option reasoning-option" type="button" onClick={() => setReasoning(true)}>
-              Рассуждения: {levels[variant]?.[1] ?? variant}<Icon name="chevron" className="forward-chevron" />
-            </button>}
-          </div>
+      aria-label="Выбор модели">
+      <div className="picker-header">
+        <div className="picker-search">
+          <input className="field-control" ref={search} type="search" placeholder="Поиск модели… (Ctrl+Shift+M)" aria-label="Найти модель"
+            value={query} onChange={event => setQuery(event.target.value)} onKeyDown={event => {
+              if (event.key === "Enter" && first) { event.preventDefault(); select(first); }
+            }} />
         </div>
-        <div className="picker-body" ref={body}>
-          {!term && !hasVsemkodCloud && onVsemkodLogin && <button type="button" className="picker-telegram-cta" disabled={vsemkodLoggingIn}
-            onClick={() => { close(false); onVsemkodLogin(); }}>
-            <Icon name="telegram" />
-            <span className="model-copy">
-              <span className="model-name">{vsemkodLoggingIn ? "Ждём подтверждения в Telegram…" : "Войти через Telegram · 1 млн DeepSeek"}</span>
-              <span className="model-description">Бесплатно каждую неделю, подключение в 1 клик</span>
-            </span>
+      </div>
+      <div className="picker-body" ref={body}>
+        {!term && !hasVsemkodCloud && onVsemkodLogin && <button type="button" className="picker-telegram-cta" disabled={vsemkodLoggingIn}
+          onClick={() => { close(false); onVsemkodLogin(); }}>
+          <Icon name="telegram" />
+          <span className="model-copy">
+            <span className="model-name">{vsemkodLoggingIn ? "Ждём подтверждения в Telegram…" : "Войти через Telegram · 1 млн DeepSeek"}</span>
+            <span className="model-description">Бесплатно каждую неделю, подключение в 1 клик</span>
+          </span>
+        </button>}
+        {sections.map(section => <section className="model-section" key={section.key} data-group={section.key}>
+          {section.title && <h2 data-open={section.open || undefined}>
+            <span>{section.title}{section.kind && <span className="picker-kind">{section.kind}</span>}</span>
+            {section.open && <button type="button" className="picker-collapse" onClick={() => toggleGroup(section.key)}>Свернуть</button>}
+          </h2>}
+          {section.note && <p className="picker-note">{section.note}</p>}
+          <ul className="model-list">{section.rows.map(entry => row(entry, section.key))}</ul>
+          {section.total !== undefined && <button type="button" className="picker-more" aria-expanded={section.open}
+            onClick={() => toggleGroup(section.key)}>
+            {section.open ? "Свернуть" : "Показать все · " + section.total}<Icon name="chevron" className="chevron" />
           </button>}
-          {sections.map(section => <section className="model-section" key={section.key} data-group={section.key}>
-            {section.title && <h2 data-open={section.open || undefined}>
-              <span>{section.title}{section.kind && <span className="picker-kind">{section.kind}</span>}</span>
-              {section.open && <button type="button" className="picker-collapse" onClick={() => toggleGroup(section.key)}>Свернуть</button>}
-            </h2>}
-            {section.note && <p className="picker-note">{section.note}</p>}
-            <ul className="model-list">{section.rows.map(entry => row(entry, section.key))}</ul>
-            {section.total !== undefined && <button type="button" className="picker-more" aria-expanded={section.open}
-              onClick={() => toggleGroup(section.key)}>
-              {section.open ? "Свернуть" : "Показать все · " + section.total}<Icon name="chevron" className="chevron" />
-            </button>}
-          </section>)}
-          {!first && <p className="model-empty">{term ? "Модели не найдены" : "Нет доступных моделей"}</p>}
-          {!term && uncensoredConnected.length > 0 && <button type="button" className="picker-more"
-            onClick={() => setShowUncensored(v => !v)}>
-            {showUncensored ? "Скрыть модели без цензуры" : "Без цензуры · " + uncensoredConnected.length}
-          </button>}
+        </section>)}
+        {!first && <p className="model-empty">{term ? "Модели не найдены" : "Нет доступных моделей"}</p>}
+        {!term && uncensoredConnected.length > 0 && <button type="button" className="picker-more"
+          onClick={() => setShowUncensored(v => !v)}>
+          {showUncensored ? "Скрыть модели без цензуры" : "Без цензуры · " + uncensoredConnected.length}
+        </button>}
+      </div>
+      <div className="picker-footer">
+        {variants.length > 0 && <EffortSlider value={variant} variants={variants} onChange={onVariant} />}
+        <AutoSwitch auto={auto} onAuto={onAuto} />
+        <div>
+          <button type="button" className="subtle picker-link" onClick={() => { close(); onSubscriptions(); }}>+ Подключить провайдера</button>
         </div>
-        <div className="picker-footer">
-          <AutoSwitch auto={auto} onAuto={onAuto} />
-          <div>
-            <button type="button" className="subtle picker-link" onClick={() => { close(); onSubscriptions(); }}>+ Подключить провайдера</button>
-          </div>
-        </div>
-      </>}
+      </div>
     </div>}
   </div>;
 }

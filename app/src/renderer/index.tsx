@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 import type { BackgroundTask, Attachment, CageStatus, ChatAction, ChatPart, CatalogState, ChatEvent, ConnectionId, Conversation, DesktopApi, InitialState, Notice, Preferences, ProjectTools, UpdateProgress, UpdateReady, Worktree } from "../shared/api";
-import type { RouterStats, VsemkodWalletStatus } from "../shared/api";
+import type { RouterStats, SubscriptionLimitSnapshot, VsemkodWalletStatus } from "../shared/api";
 import { Chat } from "./chat";
 import { catalogConnection, ConnectDialog, ConnectionsPage, readableError, type Connection } from "./connections";
 import { accessModes, slashCommand, type AccessMode } from "../shared/workspace";
@@ -29,6 +29,7 @@ import { PublishMenu } from "./publish";
 import type { ProjectTemplate } from "../shared/templates";
 import { findSecrets, maskSecrets } from "../shared/secrets";
 import { ModelPicker, modelOptions } from "./models";
+import { SidebarLimits } from "./sidebar-limits";
 import { useMods } from "./mods";
 import logo from "./assets/logo.svg";
 
@@ -117,6 +118,33 @@ function App() {
   const [vsemkodLoggingIn, setVsemkodLoggingIn] = useState(false);
   const vsemkodConnected = Boolean(catalog?.personal.includes("vsemkod-cloud"));
   const [cageStatus, setCageStatus] = useState<CageStatus | null>(null);
+  const [subLimits, setSubLimits] = useState<SubscriptionLimitSnapshot[]>([]);
+  const [refreshingLimits, setRefreshingLimits] = useState(false);
+
+  const subKey = (catalog?.subscriptions ?? []).join(",");
+  useEffect(() => {
+    if (!api.subscriptionLimits || !subKey) { setSubLimits([]); return; }
+    let alive = true;
+    const pull = () => {
+      void api.subscriptionLimits!(false).then(next => { if (alive) setSubLimits(next); }).catch(() => {});
+    };
+    pull();
+    const timer = setInterval(() => { if (!document.hidden) pull(); }, 240_000);
+    window.addEventListener("focus", pull);
+    return () => { alive = false; clearInterval(timer); window.removeEventListener("focus", pull); };
+  }, [subKey, busy]);
+
+  function refreshAllLimits() {
+    setRefreshingLimits(true);
+    const jobs: Promise<unknown>[] = [];
+    if (api.subscriptionLimits && subKey) {
+      jobs.push(api.subscriptionLimits(true).then(setSubLimits).catch(() => {}));
+    }
+    if (api.vsemkodBalance && vsemkodConnected) {
+      jobs.push(api.vsemkodBalance().then(value => { if (value) setVsemkodWallet(value); }).catch(() => {}));
+    }
+    void Promise.all(jobs).finally(() => setRefreshingLimits(false));
+  }
 
   useEffect(() => {
     if (!api.cage) return;
@@ -396,7 +424,8 @@ function App() {
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
     document.documentElement.dataset.fontSize = prefs?.fontSize ?? "normal";
-  }, [theme, prefs?.fontSize]);
+    document.documentElement.dataset.ambient = prefs?.ambientBg ?? "calm";
+  }, [theme, prefs?.fontSize, prefs?.ambientBg]);
   useEffect(() => {
     const load = api.worktreeInfo;
     if (!copyPath || !load) return;
@@ -1157,6 +1186,7 @@ function App() {
 
   return <>
     <div className="app">
+      <div className="ambient-backdrop" aria-hidden="true"><i /><i /></div>
       <header className="titlebar" onDoubleClick={() => void api.windowAction("maximize")}>
         <span className="window-name"><img src={logo} width="14" height="14" alt="" />vsemkod</span>
         <WindowControls />
@@ -1233,6 +1263,7 @@ function App() {
               <span>Войти через Telegram в 1 клик</span>
             </span>
           </button>)}
+          <SidebarLimits limits={subLimits} wallet={vsemkodWallet} refreshing={refreshingLimits} onRefresh={refreshAllLimits} />
           <button type="button" className="sidebar-row community-row" title="Telegram-канал сообщества: раздачи моделей, промпты и помощь"
             onClick={() => void api.openExternal(COMMUNITY_URL).catch(showError)}><Icon name="telegram" />Сообщество вайб‑кодеров</button>
           <button type="button" className="sidebar-row" aria-current={settings || subscriptions ? "page" : undefined}

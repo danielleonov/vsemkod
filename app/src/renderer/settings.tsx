@@ -197,6 +197,7 @@ export function Settings({ prefs, version, directory, projects, choose, update, 
           <Group title="Внешний вид">
             <Select title="Тема" value={prefs.theme} choices={{ system: "Как в системе", dark: "Тёмная", light: "Светлая" }} change={theme => update({ theme })} />
             <Select title="Размер шрифта" value={prefs.fontSize} choices={{ small: "Мелкий", normal: "Обычный", large: "Крупный" }} change={fontSize => update({ fontSize })} />
+            <Select title="Фон и сияние" value={prefs.ambientBg ?? "calm"} choices={{ off: "Выкл", calm: "Тихо", normal: "Обычно" }} change={ambientBg => update({ ambientBg })} />
           </Group>
           <Group title="Рабочая папка и доступ">
             <div className="settings-row"><span className="folder-path" title={prefs.directory}>Папка по умолчанию<span className="subtle">{prefs.directory}</span></span>

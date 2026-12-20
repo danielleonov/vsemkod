@@ -166,6 +166,21 @@ export type VsemkodWalletStatus = {
   channelOk: boolean;
 };
 
+export type SubscriptionLimitWindow = {
+  label: string;
+  remainingPercent: number;
+  resetAt?: number;
+};
+
+export type SubscriptionLimitSnapshot = {
+  providerId: string;
+  name: string;
+  plan?: string;
+  windows: SubscriptionLimitWindow[];
+  checkedAt: number;
+  error?: string;
+};
+
 export interface DesktopApi {
   voice?: VoiceApi;
   cage?: CageApi;
@@ -182,6 +197,7 @@ export interface DesktopApi {
   vsemkodLogin?(): Promise<{ state: CatalogState; modelId: string; wallet?: VsemkodWalletStatus }>;
   vsemkodCancelLogin?(): Promise<void>;
   vsemkodBalance?(): Promise<VsemkodWalletStatus | null>;
+  subscriptionLimits?(force?: boolean): Promise<SubscriptionLimitSnapshot[]>;
   clipboardKey?(provider: KeyId): Promise<string | undefined>;
   fileStat?(directory: string, path: string): Promise<FileInfo | null>;
   filePreview?(directory: string, path: string): Promise<FilePreview>;

@@ -30,6 +30,7 @@ const api: DesktopApi & { worktreeInitGit: (origin: string) => Promise<void> } =
   vsemkodLogin: () => ipcRenderer.invoke("vsemkod:login"),
   vsemkodCancelLogin: () => ipcRenderer.invoke("vsemkod:login-cancel"),
   vsemkodBalance: () => ipcRenderer.invoke("vsemkod:balance"),
+  subscriptionLimits: (force = false) => ipcRenderer.invoke("subscription:limits", force),
   cage: {
     status: () => ipcRenderer.invoke("cage:status"),
     save: input => ipcRenderer.invoke("cage:save", input),
