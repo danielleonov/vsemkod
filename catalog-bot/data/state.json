@@ -1,5 +1,5 @@
 {
-  "benchmarksAttemptedAt": "2026-12-19T19:47:09.919Z",
+  "benchmarksAttemptedAt": "2026-12-20T18:48:14.940Z",
   "discoveryFailures": {
     "assemblyai": 19,
     "blockrun": 2,
@@ -129,7 +129,7 @@
       "url": "https://vaaya.ai/free-llm-api/key"
     }
   ],
-  "freeLlmCheckedAt": "2026-12-19T19:47:09.919Z",
+  "freeLlmCheckedAt": "2026-12-20T18:48:14.940Z",
   "freeLlmFirstSeen": {
     "aethercomputee": "2026-12-07T22:46:54.933Z",
     "amd-radeon-cloud-china": "2026-11-30T02:12:03.428Z",
@@ -1276,6 +1276,10 @@
       "observations": [],
       "savedAt": "2026-12-06T08:48:01.526Z"
     },
+    "591dd51183fb2e491fc5487f2560c0259af3a70d4090366b3a96ead477bfcd7b": {
+      "observations": [],
+      "savedAt": "2026-12-20T18:48:14.940Z"
+    },
     "5a1126d38bc04605b68d2e43c1fa563d1e8688e3a4a85ac5ada85d1b9bce79ea": {
       "observations": [],
       "savedAt": "2026-12-09T19:02:31.399Z"
@@ -2036,6 +2040,10 @@
     "68f610d9203a2ce3279fe31e5c363738e6c23535995015b51ead9407b3c52a92": {
       "observations": [],
       "savedAt": "2026-12-18T15:56:32.958Z"
+    },
+    "695b4b5bdf014b09a1303cb3e45259426af0d6f5ae102921a20375de18e2f6b3": {
+      "observations": [],
+      "savedAt": "2026-12-20T18:48:14.940Z"
     },
     "6a7c6f1105339767279fcc172a19267ff1e40b66e339936c276f5bba7235cc13": {
       "observations": [],
@@ -3734,6 +3742,10 @@
     "9eb087a59b628ac125e875fe14b9c2117454b4633876cf6ac8a2bf2e484e3c4e": {
       "observations": [],
       "savedAt": "2026-12-07T22:46:54.933Z"
+    },
+    "9edc19ef7122d84e7866dfb672ad865dc56312c3c3e0c98a0e681e9be0ed92ed": {
+      "observations": [],
+      "savedAt": "2026-12-20T18:48:14.940Z"
     },
     "9f82271c81e4332830684b2459f3621149bfe61e38a01a5f377d5674ab79e8ad": {
       "observations": [],
@@ -8101,7 +8113,7 @@
           "source": "https://github.com/mnfst/awesome-free-llm-apis"
         }
       ],
-      "savedAt": "2026-12-19T10:41:34.296Z"
+      "savedAt": "2026-12-20T18:48:14.940Z"
     },
     "github:28dbc4fbad1f614f40bf3b036aedbfc6eb186ca3ebbb10849a9004c89b958828": {
       "observations": [
@@ -13133,11 +13145,11 @@
     },
     "hn:50935015": {
       "observations": [],
-      "savedAt": "2026-12-19T15:51:20.053Z"
+      "savedAt": "2026-12-20T18:48:14.940Z"
     },
     "hn:50935665": {
       "observations": [],
-      "savedAt": "2026-12-19T04:59:33.500Z"
+      "savedAt": "2026-12-20T18:48:14.940Z"
     },
     "hn:50935733": {
       "observations": [],
@@ -13386,12 +13398,24 @@
     "hn:50976825": {
       "observations": [],
       "savedAt": "2026-12-20T14:25:34.876Z"
+    },
+    "hn:50977707": {
+      "observations": [],
+      "savedAt": "2026-12-20T18:48:14.940Z"
+    },
+    "hn:50978303": {
+      "observations": [],
+      "savedAt": "2026-12-20T18:48:14.940Z"
+    },
+    "hn:50978406": {
+      "observations": [],
+      "savedAt": "2026-12-20T18:48:14.940Z"
     }
   },
   "telegramLastPost": {
     "freemodelradar": 58,
     "neuro_channel": 3356,
-    "rubiconzone": 202
+    "rubiconzone": 203
   },
   "trackerCheckedAt": {
     "claw": "2026-12-20T07:58:20.674Z",
@@ -13930,9 +13954,10 @@
       }
     },
     "axforge:axforge": {
+      "endedAt": "2026-12-20T18:48:14.940Z",
       "evidence": {
         "github": {
-          "missedRuns": 5,
+          "missedRuns": 6,
           "observation": {
             "confidence": "news",
             "expiresAt": null,
@@ -14773,9 +14798,10 @@
       }
     },
     "gonkabroker:gonkabroker": {
+      "endedAt": "2026-12-20T18:48:14.940Z",
       "evidence": {
         "github": {
-          "missedRuns": 5,
+          "missedRuns": 6,
           "observation": {
             "confidence": "news",
             "expiresAt": null,
@@ -15316,25 +15342,6 @@
         }
       }
     },
-    "kilo:particle-ai/particle-1:free": {
-      "endedAt": "2026-12-13T16:38:26.953Z",
-      "evidence": {
-        "kilo": {
-          "missedRuns": 6,
-          "observation": {
-            "confidence": "structured",
-            "contextWindow": 1048576,
-            "name": "Particle AI: Particle-1 (free)",
-            "providerId": "kilo",
-            "providerModelId": "particle-ai/particle-1:free",
-            "source": "kilo:/api/v1/models",
-            "supportsReasoning": true,
-            "supportsTools": true,
-            "supportsVision": true
-          }
-        }
-      }
-    },
     "kilo:prime-intellect/intellect-4:free": {
       "evidence": {
         "kilo": {
@@ -15830,9 +15837,10 @@
       }
     },
     "modelscope:modelscope": {
+      "endedAt": "2026-12-20T18:48:14.940Z",
       "evidence": {
         "github": {
-          "missedRuns": 5,
+          "missedRuns": 6,
           "observation": {
             "confidence": "news",
             "expiresAt": null,
@@ -16008,9 +16016,10 @@
       }
     },
     "nvidia-nim:nvidia-nim": {
+      "endedAt": "2026-12-20T18:48:14.940Z",
       "evidence": {
         "github": {
-          "missedRuns": 5,
+          "missedRuns": 6,
           "observation": {
             "confidence": "news",
             "expiresAt": null,
@@ -16350,25 +16359,6 @@
             "name": "NVIDIA: Nemotron 3.5 Super VL (free)",
             "providerId": "openrouter",
             "providerModelId": "nvidia/nemotron-3.5-super-vl:free",
-            "source": "openrouter:/api/v1/models",
-            "supportsReasoning": true,
-            "supportsTools": true,
-            "supportsVision": true
-          }
-        }
-      }
-    },
-    "openrouter:particle-ai/particle-1:free": {
-      "endedAt": "2026-12-13T16:38:26.953Z",
-      "evidence": {
-        "openrouter": {
-          "missedRuns": 6,
-          "observation": {
-            "confidence": "structured",
-            "contextWindow": 1048576,
-            "name": "Particle AI: Particle-1 (free)",
-            "providerId": "openrouter",
-            "providerModelId": "particle-ai/particle-1:free",
             "source": "openrouter:/api/v1/models",
             "supportsReasoning": true,
             "supportsTools": true,
@@ -16788,9 +16778,10 @@
       }
     },
     "runcrate:runcrate": {
+      "endedAt": "2026-12-20T18:48:14.940Z",
       "evidence": {
         "github": {
-          "missedRuns": 5,
+          "missedRuns": 6,
           "observation": {
             "confidence": "news",
             "expiresAt": null,
