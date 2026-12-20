@@ -1,24 +1,17 @@
-// Fetches live subscription usage windows (ChatGPT 5-hour / weekly, GitHub Copilot monthly)
-// using the user's own local OAuth tokens stored by OpenCode.
+// Fetches live subscription usage windows:
+// - ChatGPT Plus / Pro (5-hour & weekly) via ~/.codex/auth.json -> chatgpt.com/backend-api/wham/usage
+// - Claude Pro / Max (5-hour & weekly) via ~/.claude/.credentials.json -> api.anthropic.com/api/oauth/usage
+// - GitHub Copilot (monthly premium quota) via opencode.db credential -> api.github.com/copilot_internal/user
 // Security: when vsemkod Cage is enabled, all requests are strictly tunnelled through the local
 // fail-closed proxy (127.0.0.1) so the user's home IP never contacts upstream services.
 import http from "node:http";
 import https from "node:https";
 import tls from "node:tls";
 import { readFile } from "node:fs/promises";
+import { homedir } from "node:os";
 import { join } from "node:path";
+import { DatabaseSync } from "node:sqlite";
 import type { CageStatus, SubscriptionLimitSnapshot, SubscriptionLimitWindow } from "../shared/api";
-
-type AuthTokenEntry = {
-  type?: string;
-  access?: string;
-  token?: string;
-  refresh?: string;
-  accountId?: string;
-  account_id?: string;
-};
-
-type AuthFile = Record<string, AuthTokenEntry | undefined>;
 
 function clampPercent(value: number): number {
   if (!Number.isFinite(value)) return 0;
@@ -52,9 +45,10 @@ function windowLabel(seconds: number | undefined, fallback: string): string {
   return "Месяц";
 }
 
-function planLabel(plan: unknown, fallback: string): string {
+function chatGptPlanLabel(plan: unknown, fallback: string): string {
   const raw = String(plan ?? "").trim().toLowerCase();
   if (!raw) return fallback;
+  if (raw === "prolite" || raw === "pro_lite") return "ChatGPT Pro Lite";
   if (raw.includes("pro")) return "ChatGPT Pro";
   if (raw.includes("plus")) return "ChatGPT Plus";
   if (raw.includes("team") || raw.includes("business")) return "ChatGPT Team";
@@ -93,7 +87,42 @@ export function parseChatGptUsage(raw: unknown, now = Date.now()): SubscriptionL
   const plan = typeof data.plan_type === "string" ? data.plan_type : undefined;
   return {
     providerId: "openai",
-    name: planLabel(plan, "ChatGPT"),
+    name: chatGptPlanLabel(plan, "ChatGPT"),
+    ...(plan ? { plan } : {}),
+    windows,
+    checkedAt: now
+  };
+}
+
+export function parseClaudeUsage(raw: unknown, plan?: string, now = Date.now()): SubscriptionLimitSnapshot | null {
+  if (!raw || typeof raw !== "object") return null;
+  const data = raw as Record<string, unknown>;
+  const windows: SubscriptionLimitWindow[] = [];
+
+  const readBucket = (node: unknown, label: string) => {
+    if (!node || typeof node !== "object") return;
+    const obj = node as Record<string, unknown>;
+    const util = Number(obj.utilization);
+    if (!Number.isFinite(util)) return;
+    // Anthropic returns utilization either as 0..100 or 0..1
+    const usedPct = util <= 1 && util > 0 && !Number.isInteger(util) ? util * 100 : util;
+    const resetAt = normalizeResetMs(obj.resets_at ?? obj.resetsAt, undefined, now);
+    windows.push({
+      label,
+      remainingPercent: clampPercent(100 - usedPct),
+      ...(resetAt ? { resetAt } : {})
+    });
+  };
+
+  readBucket(data.five_hour ?? data.fiveHour, "5 часов");
+  readBucket(data.seven_day ?? data.sevenDay, "Неделя");
+  if (!windows.length) return null;
+
+  const p = String(plan ?? "").toLowerCase();
+  const name = p.includes("max") ? "Claude Max" : p.includes("pro") ? "Claude Pro" : "Claude";
+  return {
+    providerId: "claude",
+    name,
     ...(plan ? { plan } : {}),
     windows,
     checkedAt: now
@@ -139,21 +168,6 @@ export function parseCopilotUsage(raw: unknown, now = Date.now()): SubscriptionL
     windows,
     checkedAt: now
   };
-}
-
-function extractToken(entry: AuthTokenEntry | undefined): { token?: string; accountId?: string } {
-  if (!entry || typeof entry !== "object") return {};
-  const token = typeof entry.access === "string" && entry.access.trim()
-    ? entry.access.trim()
-    : typeof entry.token === "string" && entry.token.trim()
-      ? entry.token.trim()
-      : undefined;
-  const accountId = typeof entry.accountId === "string" && entry.accountId.trim()
-    ? entry.accountId.trim()
-    : typeof entry.account_id === "string" && entry.account_id.trim()
-      ? entry.account_id.trim()
-      : undefined;
-  return { token, accountId };
 }
 
 function httpsGetJsonDirect(urlString: string, headers: Record<string, string>, timeoutMs = 9000): Promise<unknown> {
@@ -237,30 +251,103 @@ function httpsGetJsonViaProxy(urlString: string, proxyUrl: string, headers: Reco
   });
 }
 
+type DiscoveredTokens = {
+  codex?: { access: string; accountId?: string };
+  claude?: { access: string; plan?: string };
+  copilot?: { access: string };
+};
+
 export class SubscriptionLimitsService {
   private cache: { at: number; items: SubscriptionLimitSnapshot[] } | null = null;
   private inflight: Promise<SubscriptionLimitSnapshot[]> | null = null;
-  private readonly cacheTtlMs = 180_000;
+  private readonly cacheTtlMs = 120_000;
 
   constructor(
     private readonly engineDataDir: string,
     private readonly getCageStatus: () => CageStatus | null,
-    private readonly getJson?: (url: string, headers: Record<string, string>, proxyUrl?: string) => Promise<unknown>
+    private readonly getJson?: (url: string, headers: Record<string, string>, proxyUrl?: string) => Promise<unknown>,
+    private readonly homeDir = homedir()
   ) {}
 
-  private async readAuthFile(): Promise<AuthFile> {
-    const candidates = [
-      join(this.engineDataDir, "data", "opencode", "auth.json"),
-      join(this.engineDataDir, "auth.json")
-    ];
-    for (const file of candidates) {
-      try {
-        const raw = await readFile(file, "utf8");
-        const parsed = JSON.parse(raw);
-        if (parsed && typeof parsed === "object") return parsed as AuthFile;
-      } catch { /* ignore missing */ }
+  private async readJsonSafe(path: string): Promise<Record<string, unknown> | null> {
+    try {
+      const parsed = JSON.parse(await readFile(path, "utf8"));
+      return parsed && typeof parsed === "object" ? parsed as Record<string, unknown> : null;
+    } catch {
+      return null;
     }
-    return {};
+  }
+
+  private readOpenCodeDbCredentials(): Record<string, Record<string, unknown>> {
+    const out: Record<string, Record<string, unknown>> = {};
+    const dbPath = join(this.engineDataDir, "data", "opencode", "opencode.db");
+    let db: DatabaseSync | null = null;
+    try {
+      db = new DatabaseSync(dbPath, { readOnly: true });
+      const rows = db.prepare(
+        "SELECT integration_id, value FROM credential WHERE active = 1 ORDER BY time_updated DESC"
+      ).all() as { integration_id?: string; value?: string }[];
+      for (const row of rows) {
+        if (!row.integration_id || !row.value || out[row.integration_id]) continue;
+        try {
+          const parsed = JSON.parse(row.value);
+          if (parsed && typeof parsed === "object") out[row.integration_id] = parsed as Record<string, unknown>;
+        } catch { /* ignore */ }
+      }
+    } catch {
+      /* opencode.db may not exist yet */
+    } finally {
+      try { db?.close(); } catch { /* ignore */ }
+    }
+    return out;
+  }
+
+  private async discoverTokens(): Promise<DiscoveredTokens> {
+    const found: DiscoveredTokens = {};
+
+    // 1. Codex CLI (~/.codex/auth.json) — official ChatGPT Plus/Pro wham/usage token
+    const codexFile = await this.readJsonSafe(join(this.homeDir, ".codex", "auth.json"));
+    if (codexFile) {
+      const tokens = (codexFile.tokens && typeof codexFile.tokens === "object" ? codexFile.tokens : codexFile) as Record<string, unknown>;
+      const access = typeof tokens.access_token === "string" ? tokens.access_token.trim()
+        : typeof tokens.access === "string" ? tokens.access.trim() : "";
+      const accountId = typeof tokens.account_id === "string" ? tokens.account_id.trim()
+        : typeof tokens.accountId === "string" ? tokens.accountId.trim() : undefined;
+      if (access) found.codex = { access, ...(accountId ? { accountId } : {}) };
+    }
+
+    // 2. Claude Code (~/.claude/.credentials.json) — official Claude Pro/Max oauth/usage token
+    const claudeFile = await this.readJsonSafe(join(this.homeDir, ".claude", ".credentials.json"));
+    if (claudeFile) {
+      const oauth = (claudeFile.claudeAiOauth && typeof claudeFile.claudeAiOauth === "object"
+        ? claudeFile.claudeAiOauth : claudeFile) as Record<string, unknown>;
+      const access = typeof oauth.accessToken === "string" ? oauth.accessToken.trim()
+        : typeof oauth.access_token === "string" ? oauth.access_token.trim() : "";
+      const plan = typeof oauth.subscriptionType === "string" ? oauth.subscriptionType : undefined;
+      if (access) found.claude = { access, ...(plan ? { plan } : {}) };
+    }
+
+    // 3. OpenCode SQLite credentials (opencode.db) + legacy auth.json fallback
+    const dbCreds = this.readOpenCodeDbCredentials();
+    const legacyAuth = await this.readJsonSafe(join(this.engineDataDir, "data", "opencode", "auth.json"));
+    const copilotCred = (dbCreds["github-copilot"] ?? (legacyAuth?.["github-copilot"] as Record<string, unknown> | undefined));
+    if (copilotCred && typeof copilotCred === "object") {
+      const access = typeof copilotCred.access === "string" ? copilotCred.access.trim()
+        : typeof copilotCred.token === "string" ? copilotCred.token.trim() : "";
+      if (access) found.copilot = { access };
+    }
+    if (!found.codex) {
+      const openaiLegacy = legacyAuth?.["openai"] as Record<string, unknown> | undefined;
+      if (openaiLegacy && typeof openaiLegacy === "object") {
+        const access = typeof openaiLegacy.access === "string" ? openaiLegacy.access.trim()
+          : typeof openaiLegacy.token === "string" ? openaiLegacy.token.trim() : "";
+        const accountId = typeof openaiLegacy.accountId === "string" ? openaiLegacy.accountId.trim()
+          : typeof openaiLegacy.account_id === "string" ? openaiLegacy.account_id.trim() : undefined;
+        if (access) found.codex = { access, ...(accountId ? { accountId } : {}) };
+      }
+    }
+
+    return found;
   }
 
   private async fetchJson(url: string, headers: Record<string, string>, proxyUrl?: string): Promise<unknown> {
@@ -280,7 +367,7 @@ export class SubscriptionLimitsService {
   }
 
   private async poll(now: number): Promise<SubscriptionLimitSnapshot[]> {
-    const auth = await this.readAuthFile();
+    const tokens = await this.discoverTokens();
     const cage = this.getCageStatus();
     const proxyUrl = cage?.running && cage.localProxyUrl ? cage.localProxyUrl : undefined;
     // Fail-closed: if user enabled Cage with a proxy, never bypass it to touch upstream directly.
@@ -288,14 +375,13 @@ export class SubscriptionLimitsService {
 
     const tasks: Promise<SubscriptionLimitSnapshot | null>[] = [];
 
-    const openai = extractToken(auth["openai"]);
-    if (openai.token && !cageBlocked) {
+    if (tokens.codex && !cageBlocked) {
       const headers: Record<string, string> = {
-        Authorization: `Bearer ${openai.token}`,
+        Authorization: `Bearer ${tokens.codex.access}`,
         Accept: "application/json",
-        "User-Agent": "vsemkod/1.0"
+        "User-Agent": "codex-cli/1.0",
+        ...(tokens.codex.accountId ? { "ChatGPT-Account-Id": tokens.codex.accountId } : {})
       };
-      if (openai.accountId) headers["ChatGPT-Account-Id"] = openai.accountId;
       tasks.push(
         this.fetchJson("https://chatgpt.com/backend-api/wham/usage", headers, proxyUrl)
           .then(data => parseChatGptUsage(data, now))
@@ -303,10 +389,23 @@ export class SubscriptionLimitsService {
       );
     }
 
-    const copilot = extractToken(auth["github-copilot"]);
-    if (copilot.token) {
+    if (tokens.claude && !cageBlocked) {
       const headers: Record<string, string> = {
-        Authorization: `token ${copilot.token}`,
+        Authorization: `Bearer ${tokens.claude.access}`,
+        Accept: "application/json",
+        "anthropic-beta": "oauth-2025-04-20",
+        "User-Agent": "claude-code/2.0"
+      };
+      tasks.push(
+        this.fetchJson("https://api.anthropic.com/api/oauth/usage", headers, proxyUrl)
+          .then(data => parseClaudeUsage(data, tokens.claude?.plan, now))
+          .catch(() => null)
+      );
+    }
+
+    if (tokens.copilot) {
+      const headers: Record<string, string> = {
+        Authorization: `token ${tokens.copilot.access}`,
         Accept: "application/json",
         "User-Agent": "vsemkod/1.0"
       };

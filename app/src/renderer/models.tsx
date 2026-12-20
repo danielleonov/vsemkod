@@ -296,36 +296,18 @@ export function ModelPicker({ selected, catalog, options, personal, zen, auto, l
       onClick={event => { event.stopPropagation(); togglePin(entry.id); }}>{isPinned ? "★" : "☆"}</button>}</li>;
   }
 
-  const effortSteps = variants.length > 0 ? ["", ...variants] : [];
-  function cycleEffort() {
-    if (!effortSteps.length) return;
-    const idx = Math.max(0, effortSteps.indexOf(variant));
-    onVariant(effortSteps[(idx + 1) % effortSteps.length] ?? "");
-  }
-
   return <div className="model-picker" ref={wrapper} onKeyDown={event => {
     if (open && event.key === "Escape") { event.preventDefault(); event.stopPropagation(); close(); }
   }}>
-    <div className="model-trigger-group">
-      <button ref={trigger} type="button" className="composer-control model-trigger" aria-label={"Модель · " + label}
-        title={routedName ? "Выбрана " + modelDisplayName(selectedName) + ". Сейчас отвечает " + modelDisplayName(routedName) +
-          ": выбранная была недоступна." : "Выбрать модель (Ctrl+Shift+M)"}
-        aria-expanded={open} onClick={() => open ? close() : setOpen(true)}>
-        {routedName && <span className="model-trigger-auto" aria-hidden="true">авто</span>}
-        <span className="model-trigger-name">{label}</span>
-        {variants.length > 0 && <span className="model-trigger-effort" data-active={variant ? "true" : undefined}>{effortLabel(variant, "short")}</span>}
-        <Icon name="chevron" className="chevron" />
-      </button>
-      {variants.length > 0 && <button type="button" className="composer-control effort-quick-btn"
-        title={"Уровень мышления: " + effortLabel(variant, "full") + " (нажмите, чтобы переключить)"}
-        aria-label={"Переключить уровень мышления: " + effortLabel(variant, "full")}
-        data-active={variant ? "true" : undefined}
-        onClick={cycleEffort}>
-        <span className="effort-quick-bars" aria-hidden="true" data-level={Math.max(0, effortSteps.indexOf(variant))}>
-          <i /><i /><i />
-        </span>
-      </button>}
-    </div>
+    <button ref={trigger} type="button" className="composer-control model-trigger" aria-label={"Модель · " + label}
+      title={routedName ? "Выбрана " + modelDisplayName(selectedName) + ". Сейчас отвечает " + modelDisplayName(routedName) +
+        ": выбранная была недоступна." : "Выбрать модель (Ctrl+Shift+M)"}
+      aria-expanded={open} onClick={() => open ? close() : setOpen(true)}>
+      {routedName && <span className="model-trigger-auto" aria-hidden="true">авто</span>}
+      <span className="model-trigger-name">{label}</span>
+      {variants.length > 0 && <span className="model-trigger-effort" data-active={variant ? "true" : undefined}>{effortLabel(variant, "short")}</span>}
+      <Icon name="chevron" className="chevron" />
+    </button>
     {open && <div className="model-panel stage-g-models" style={{ maxHeight: height }} role="region"
       aria-label="Выбор модели">
       <div className="picker-header">

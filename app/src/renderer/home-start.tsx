@@ -58,17 +58,7 @@ export function HomeStart({ directory, projects, sessions, selectProject, choose
   return <div className="home-start">
     <div className="home-hippo-stage" aria-hidden="true">
       <div className="home-hippo-aura" />
-      <svg className="home-hippo-orbits" viewBox="0 0 160 160" width="144" height="144" fill="none">
-        <g className="orbit-ring orbit-ring--a">
-          <ellipse cx="80" cy="80" rx="68" ry="26" transform="rotate(-24 80 80)" />
-          <circle className="orbit-node" cx="142" cy="52" r="2.2" />
-        </g>
-        <g className="orbit-ring orbit-ring--b">
-          <ellipse cx="80" cy="80" rx="64" ry="24" transform="rotate(34 80 80)" />
-          <circle className="orbit-node" cx="27" cy="44" r="1.9" />
-        </g>
-      </svg>
-      <Hippo className="home-mark" size={64} mood="idle" />
+      <Hippo className="home-mark" size={54} mood="idle" />
     </div>
     <h1>{mods ? "Какой мод сделаем?" : name ? <>Над чем поработаем в проекте «<span className="home-project-anchor" ref={anchor}>
       <button type="button" className="home-project" aria-haspopup="menu" aria-expanded={menu} onClick={() => setMenu(value => !value)}>{name}</button>

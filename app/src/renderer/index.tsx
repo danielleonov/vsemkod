@@ -123,13 +123,13 @@ function App() {
 
   const subKey = (catalog?.subscriptions ?? []).join(",");
   useEffect(() => {
-    if (!api.subscriptionLimits || !subKey) { setSubLimits([]); return; }
+    if (!api.subscriptionLimits) return;
     let alive = true;
     const pull = () => {
       void api.subscriptionLimits!(false).then(next => { if (alive) setSubLimits(next); }).catch(() => {});
     };
     pull();
-    const timer = setInterval(() => { if (!document.hidden) pull(); }, 240_000);
+    const timer = setInterval(() => { if (!document.hidden) pull(); }, 180_000);
     window.addEventListener("focus", pull);
     return () => { alive = false; clearInterval(timer); window.removeEventListener("focus", pull); };
   }, [subKey, busy]);
@@ -137,7 +137,7 @@ function App() {
   function refreshAllLimits() {
     setRefreshingLimits(true);
     const jobs: Promise<unknown>[] = [];
-    if (api.subscriptionLimits && subKey) {
+    if (api.subscriptionLimits) {
       jobs.push(api.subscriptionLimits(true).then(setSubLimits).catch(() => {}));
     }
     if (api.vsemkodBalance && vsemkodConnected) {
@@ -1263,7 +1263,7 @@ function App() {
               <span>Войти через Telegram в 1 клик</span>
             </span>
           </button>)}
-          <SidebarLimits limits={subLimits} wallet={vsemkodWallet} refreshing={refreshingLimits} onRefresh={refreshAllLimits} />
+          <SidebarLimits limits={subLimits} wallet={vsemkodWallet} subscriptions={catalog?.subscriptions} refreshing={refreshingLimits} onRefresh={refreshAllLimits} onOpenExternal={url => void api.openExternal(url).catch(showError)} />
           <button type="button" className="sidebar-row community-row" title="Telegram-канал сообщества: раздачи моделей, промпты и помощь"
             onClick={() => void api.openExternal(COMMUNITY_URL).catch(showError)}><Icon name="telegram" />Сообщество вайб‑кодеров</button>
           <button type="button" className="sidebar-row" aria-current={settings || subscriptions ? "page" : undefined}

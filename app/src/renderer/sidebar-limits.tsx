@@ -1,4 +1,4 @@
-import type { SubscriptionLimitSnapshot, VsemkodWalletStatus } from "../shared/api";
+import type { SubscriptionId, SubscriptionLimitSnapshot, VsemkodWalletStatus } from "../shared/api";
 
 function formatReset(resetAt?: number | null): string {
   if (!resetAt || !Number.isFinite(resetAt)) return "";
@@ -20,11 +20,13 @@ function toneFor(pct: number): "ok" | "warn" | "low" {
   return "ok";
 }
 
-export function SidebarLimits({ limits, wallet, refreshing, onRefresh }: {
+export function SidebarLimits({ limits, wallet, subscriptions, refreshing, onRefresh, onOpenExternal }: {
   limits: SubscriptionLimitSnapshot[];
   wallet?: VsemkodWalletStatus | null;
+  subscriptions?: SubscriptionId[];
   refreshing?: boolean;
   onRefresh?: () => void;
+  onOpenExternal?: (url: string) => void;
 }) {
   const cards: SubscriptionLimitSnapshot[] = [...limits];
 
@@ -42,7 +44,10 @@ export function SidebarLimits({ limits, wallet, refreshing, onRefresh }: {
     });
   }
 
-  if (!cards.length) return null;
+  const hasOpenAiConnected = Boolean(subscriptions?.includes("openai"));
+  const hasOpenAiCard = cards.some(c => c.providerId === "openai");
+
+  if (!cards.length && !hasOpenAiConnected) return null;
 
   return <div className="sidebar-limits" aria-label="Лимиты подписок">
     {cards.map(card => <div key={card.providerId} className="sidebar-limit-card">
@@ -68,5 +73,15 @@ export function SidebarLimits({ limits, wallet, refreshing, onRefresh }: {
         })}
       </div>
     </div>)}
+    {hasOpenAiConnected && !hasOpenAiCard && <div className="sidebar-limit-card">
+      <div className="sidebar-limit-head">
+        <strong>ChatGPT Plus / Pro</strong>
+        {onOpenExternal && <button type="button" className="sidebar-limit-meta"
+          title="Открыть страницу остатков ChatGPT"
+          onClick={() => onOpenExternal("https://chatgpt.com/#settings/Usage")}>
+          лимиты ↗
+        </button>}
+      </div>
+    </div>}
   </div>;
 }
