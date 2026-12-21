@@ -2117,6 +2117,10 @@
       "observations": [],
       "savedAt": "2026-11-27T17:55:20.968Z"
     },
+    "7230deeb5ea1f06c4ac430398f41346cb0c2675b60d6935a4948e704579cccaf": {
+      "observations": [],
+      "savedAt": "2026-12-21T07:50:58.780Z"
+    },
     "72355922dced8884f666ae5c097e621c0258ff879732701cf60a03ea5ec69eca": {
       "observations": [],
       "savedAt": "2026-12-06T17:49:34.031Z"
@@ -6262,6 +6266,10 @@
     "fd019f2ebab8470c24404cd14b0e9646c969283e297dd34daee2877cb20abdca": {
       "observations": [],
       "savedAt": "2026-12-09T19:02:31.399Z"
+    },
+    "fd408b1ee649217ce50ea190add62b9fecd6fbcb15586df410fa7c37222bf773": {
+      "observations": [],
+      "savedAt": "2026-12-21T07:50:58.780Z"
     },
     "fd77d2cb0cde7946a32d3a51f31435a857da527a52649bf70cb474765581f78b": {
       "observations": [],
@@ -13269,7 +13277,7 @@
     },
     "hn:50947108": {
       "observations": [],
-      "savedAt": "2026-12-20T01:51:17.304Z"
+      "savedAt": "2026-12-21T07:50:58.780Z"
     },
     "hn:50947338": {
       "observations": [],
@@ -13454,11 +13462,23 @@
     "hn:50983146": {
       "observations": [],
       "savedAt": "2026-12-21T01:32:07.447Z"
+    },
+    "hn:50984179": {
+      "observations": [],
+      "savedAt": "2026-12-21T07:50:58.780Z"
+    },
+    "hn:50984256": {
+      "observations": [],
+      "savedAt": "2026-12-21T07:50:58.780Z"
+    },
+    "hn:50986078": {
+      "observations": [],
+      "savedAt": "2026-12-21T07:50:58.780Z"
     }
   },
   "telegramLastPost": {
     "freemodelradar": 59,
-    "neuro_channel": 3356,
+    "neuro_channel": 3357,
     "rubiconzone": 203
   },
   "trackerCheckedAt": {
@@ -14520,22 +14540,6 @@
             "source": "registry:cohere",
             "supportsTools": true,
             "verifiedAt": "2026-11-27T00:00:00Z"
-          }
-        }
-      }
-    },
-    "crowllm:deepseek-v4-flash-0731-thinking:free": {
-      "endedAt": "2026-12-14T07:01:44.543Z",
-      "evidence": {
-        "crowllm": {
-          "missedRuns": 6,
-          "observation": {
-            "confidence": "structured",
-            "documentedRoute": true,
-            "providerId": "crowllm",
-            "providerModelId": "deepseek-v4-flash-0731-thinking:free",
-            "source": "https://crowllm.com/v1/models",
-            "supportsTools": true
           }
         }
       }
