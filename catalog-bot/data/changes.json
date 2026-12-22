@@ -1,5 +1,21 @@
 [
   {
+    "date": "2026-12-22T14:56:51.010Z",
+    "modelId": "particle-1",
+    "providerId": "kilo",
+    "providerModelId": "particle-ai/particle-1:free",
+    "text": "Новая модель: Particle AI: Particle-1 (free) бесплатно у Kilo Gateway",
+    "type": "offer_added"
+  },
+  {
+    "date": "2026-12-22T14:56:51.010Z",
+    "modelId": "particle-1",
+    "providerId": "openrouter",
+    "providerModelId": "particle-ai/particle-1:free",
+    "text": "Новая модель: Particle AI: Particle-1 (free) бесплатно у OpenRouter",
+    "type": "offer_added"
+  },
+  {
     "date": "2026-12-21T17:51:39.466Z",
     "modelId": "beam-contributor",
     "providerId": "kilo",
@@ -1497,22 +1513,6 @@
     "providerId": "kilo",
     "providerModelId": "recursive/flint-v1.0:free",
     "text": "Новая модель: Recursive: Flint бесплатно у Kilo Gateway",
-    "type": "offer_added"
-  },
-  {
-    "date": "2026-11-25T14:01:23.871Z",
-    "modelId": "flint-v1.0",
-    "providerId": "openrouter",
-    "providerModelId": "recursive/flint-v1.0:free",
-    "text": "Новая модель: Recursive: Flint бесплатно у OpenRouter",
-    "type": "offer_added"
-  },
-  {
-    "date": "2026-11-25T14:01:23.871Z",
-    "modelId": "gemma-4-26b-a4b-it",
-    "providerId": "openrouter",
-    "providerModelId": "google/gemma-4-26b-a4b-it:free",
-    "text": "Новая модель: Google: Gemma 4 26B A4B  (free) бесплатно у OpenRouter",
     "type": "offer_added"
   }
 ]
