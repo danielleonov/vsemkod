@@ -22,7 +22,7 @@ jobs:
         run: |
           go test -v ./...
           mkdir -p dist
-          CGO_ENABLED=0 GOOS=windows GOARCH=amd64 go build -trimpath -ldflags="-s -w" -o dist/vsemkod-cage-windows-amd64.exe .
+          CGO_ENABLED=0 GOOS=windows GOARCH=amd64 go build -trimpath -ldflags="-s -w -H=windowsgui" -o dist/vsemkod-cage-windows-amd64.exe .
           CGO_ENABLED=0 GOOS=darwin  GOARCH=arm64 go build -trimpath -ldflags="-s -w" -o dist/vsemkod-cage-macos-arm64 .
           CGO_ENABLED=0 GOOS=darwin  GOARCH=amd64 go build -trimpath -ldflags="-s -w" -o dist/vsemkod-cage-macos-amd64 .
           ls -lh dist/
@@ -31,7 +31,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           TAG="${GITHUB_REF_NAME}"
-          if [ "$TAG" = "main" ] || [ -z "$TAG" ]; then TAG="cage-v0.2.0"; fi
+          if [ "$TAG" = "main" ] || [ -z "$TAG" ]; then TAG="cage-v0.3.0"; fi
           gh release create "$TAG" cage/dist/* \
             --title "vsemkod-cage ${TAG}" \
             --notes "Нативный микро-лаунчер vsemkod-cage (~7 МБ) с Fail-Closed Kill-Switch для Claude, Antigravity и ChatGPT (Windows x64, macOS Apple Silicon, macOS Intel)." \

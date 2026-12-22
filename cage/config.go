@@ -16,7 +16,7 @@ import (
 )
 
 const (
-	Version        = "0.2.0"
+	Version        = "0.3.0"
 	DefaultAPIBase = "https://vsemkod-deals.vsemkod-bot.workers.dev"
 	DefaultPort    = 17890
 )

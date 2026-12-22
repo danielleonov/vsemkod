@@ -213,37 +213,39 @@ func LaunchIsolated(targetID, bridgeAddr string, cfg *Config) (*exec.Cmd, error)
 		return launchIsolatedCLI(target, bridgeAddr, baseDir, tz)
 	}
 
-	if target.Kind == "ide" {
-		ideBin, err := FindAntigravityIDE()
-		if err != nil {
+	// Smart Antigravity launch: if native Antigravity IDE is installed, launch it behind Kill-Switch;
+	// otherwise fall back seamlessly to the isolated web window.
+	if target.ID == "antigravity" || target.Kind == "ide" {
+		if ideBin, err := FindAntigravityIDE(); err == nil {
+			profileDir := filepath.Join(baseDir, "profiles", "antigravity-ide")
+			if err := os.MkdirAll(profileDir, 0700); err != nil {
+				return nil, err
+			}
+			args := []string{
+				"--user-data-dir=" + profileDir,
+				"--proxy-server=http://" + bridgeAddr,
+				"--proxy-bypass-list=<-loopback>",
+				"--host-resolver-rules=MAP * ~NOTFOUND , EXCLUDE 127.0.0.1",
+				"--disable-features=AsyncDns",
+			}
+			if runtime.GOOS == "darwin" {
+				args = append(args, "--use-mock-keychain")
+			}
+			cmd := exec.Command(ideBin, args...)
+			cmd.Env = append(os.Environ(),
+				"TZ="+tz,
+				"HTTP_PROXY=http://"+bridgeAddr,
+				"HTTPS_PROXY=http://"+bridgeAddr,
+				"ALL_PROXY=http://"+bridgeAddr,
+				"NO_PROXY=127.0.0.1,localhost",
+			)
+			if err := cmd.Start(); err != nil {
+				return nil, fmt.Errorf("не удалось запустить Antigravity IDE: %w", err)
+			}
+			return cmd, nil
+		} else if target.Kind == "ide" {
 			return nil, err
 		}
-		profileDir := filepath.Join(baseDir, "profiles", "antigravity-ide")
-		if err := os.MkdirAll(profileDir, 0700); err != nil {
-			return nil, err
-		}
-		args := []string{
-			"--user-data-dir=" + profileDir,
-			"--proxy-server=http://" + bridgeAddr,
-			"--proxy-bypass-list=<-loopback>",
-			"--host-resolver-rules=MAP * ~NOTFOUND , EXCLUDE 127.0.0.1",
-			"--disable-features=AsyncDns",
-		}
-		if runtime.GOOS == "darwin" {
-			args = append(args, "--use-mock-keychain")
-		}
-		cmd := exec.Command(ideBin, args...)
-		cmd.Env = append(os.Environ(),
-			"TZ="+tz,
-			"HTTP_PROXY=http://"+bridgeAddr,
-			"HTTPS_PROXY=http://"+bridgeAddr,
-			"ALL_PROXY=http://"+bridgeAddr,
-			"NO_PROXY=127.0.0.1,localhost",
-		)
-		if err := cmd.Start(); err != nil {
-			return nil, fmt.Errorf("не удалось запустить Antigravity IDE: %w", err)
-		}
-		return cmd, nil
 	}
 
 	browserBin, err := FindChromium()

@@ -8,6 +8,7 @@ import (
 	"net"
 	"net/http"
 	"os"
+	"os/exec"
 	"os/signal"
 	"strings"
 	"syscall"
@@ -66,8 +67,37 @@ func probeExistingBridge(port int) (string, bool) {
 	return addr, !h.Locked
 }
 
+func ensureBackgroundDaemon(binPath string, port int) (string, error) {
+	if addr, healthy := probeExistingBridge(port); addr != "" && healthy {
+		return addr, nil
+	}
+	if binPath == "" {
+		binPath, _ = os.Executable()
+	}
+	cmd := exec.Command(binPath, "--daemon")
+	if err := cmd.Start(); err != nil {
+		return "", err
+	}
+	// Release child so the Kill-Switch daemon keeps running cleanly across all launched windows.
+	if cmd.Process != nil {
+		_ = cmd.Process.Release()
+	}
+	deadline := time.Now().Add(8 * time.Second)
+	for time.Now().Before(deadline) {
+		if addr, healthy := probeExistingBridge(port); addr != "" && healthy {
+			return addr, nil
+		}
+		time.Sleep(250 * time.Millisecond)
+	}
+	if addr, _ := probeExistingBridge(port); addr != "" {
+		return addr, nil
+	}
+	return "", fmt.Errorf("не удалось запустить фоновый Kill-Switch мост")
+}
+
 func main() {
 	launchFlag := flag.String("launch", "", "Запустить цель напрямую: claude | antigravity | chatgpt | gemini | claude-cli | codex-cli")
+	daemonFlag := flag.Bool("daemon", false, "Запустить только фоновый Kill-Switch мост на 127.0.0.1")
 	pairFlag := flag.String("pair", "", "Привязать прокси по коду CAGE-XXXX-XXXX")
 	shortcutsFlag := flag.Bool("install-shortcuts", false, "Установить лаунчер и создать ярлыки на рабочем столе")
 	checkFlag := flag.Bool("check", false, "Проверить текущий прокси и вывести JSON")
@@ -111,6 +141,29 @@ func main() {
 		os.Exit(1)
 	}
 
+	// Background Fail-Closed Kill-Switch daemon mode (serves all desktop shortcuts cleanly).
+	if *daemonFlag {
+		if existingAddr, _ := probeExistingBridge(cfg.BridgePort); existingAddr != "" {
+			return
+		}
+		bridge := NewFailClosedBridge()
+		if cfg.ProxyURL != "" {
+			_ = bridge.SetUpstream(cfg.ProxyURL)
+		}
+		if _, err := bridge.Start(cfg.BridgePort); err != nil {
+			os.Exit(1)
+		}
+		defer bridge.Stop()
+		if cfg.ProxyURL != "" {
+			_, _ = bridge.VerifyUpstream()
+			bridge.StartWatchdog(45 * time.Second)
+		}
+		sigCh := make(chan os.Signal, 1)
+		signal.Notify(sigCh, os.Interrupt, syscall.SIGTERM)
+		<-sigCh
+		return
+	}
+
 	bridge := NewFailClosedBridge()
 	if cfg.ProxyURL != "" {
 		_ = bridge.SetUpstream(cfg.ProxyURL)
@@ -134,45 +187,33 @@ func main() {
 	// Headless single-target launch mode (invoked by Desktop shortcuts!).
 	if *launchFlag != "" {
 		if cfg.ProxyURL == "" {
-			// If not configured yet, open the setup panel so user can paste their CAGE code.
 			runControlPanel(cfg, bridge, *apiBase, false)
 			return
 		}
-		// Reuse existing running Kill-Switch daemon if healthy, otherwise run our own bridge for the lifetime of the app.
-		if existingAddr, healthy := probeExistingBridge(cfg.BridgePort); existingAddr != "" && healthy {
-			if _, err := LaunchIsolated(*launchFlag, existingAddr, cfg); err != nil {
+		// Ensure shared background Kill-Switch daemon is running and healthy so closing one window never drops another.
+		exe, _ := os.Executable()
+		if daemonAddr, err := ensureBackgroundDaemon(exe, cfg.BridgePort); err == nil && daemonAddr != "" {
+			if _, err := LaunchIsolated(*launchFlag, daemonAddr, cfg); err != nil {
 				fmt.Fprintf(os.Stderr, "Ошибка запуска %s: %v\n", *launchFlag, err)
 				os.Exit(1)
 			}
 			return
 		}
+		// Fallback: run bridge in-process for the lifetime of this launched app.
 		addr, err := bridge.Start(cfg.BridgePort)
 		if err != nil {
-			fmt.Fprintf(os.Stderr, "Ошибка запуска Kill-Switch моста: %v\n", err)
 			os.Exit(1)
 		}
 		defer bridge.Stop()
-
 		if _, err := bridge.VerifyUpstream(); err != nil {
-			fmt.Fprintf(os.Stderr, "Kill-Switch заблокировал запуск: %v\n", err)
 			os.Exit(1)
 		}
 		bridge.StartWatchdog(45 * time.Second)
-
 		cmd, err := LaunchIsolated(*launchFlag, addr, cfg)
 		if err != nil {
-			fmt.Fprintf(os.Stderr, "Ошибка запуска %s: %v\n", *launchFlag, err)
 			os.Exit(1)
 		}
-		// Keep Fail-Closed bridge alive until the isolated window/process exits or OS sends signal.
-		sigCh := make(chan os.Signal, 1)
-		signal.Notify(sigCh, os.Interrupt, syscall.SIGTERM)
-		doneCh := make(chan error, 1)
-		go func() { doneCh <- cmd.Wait() }()
-		select {
-		case <-doneCh:
-		case <-sigCh:
-		}
+		_ = cmd.Wait()
 		return
 	}
 
@@ -180,8 +221,9 @@ func main() {
 }
 
 func runControlPanel(cfg *Config, bridge *FailClosedBridge, apiBase string, noBrowser bool) {
-	if _, err := bridge.Start(cfg.BridgePort); err != nil {
-		fmt.Fprintf(os.Stderr, "Ошибка запуска моста: %v\n", err)
+	// Keep UI's internal verification bridge on an ephemeral port so the real DefaultPort (17890)
+	// belongs exclusively to the persistent detached Kill-Switch daemon.
+	if _, err := bridge.Start(0); err != nil {
 		os.Exit(1)
 	}
 	defer bridge.Stop()
@@ -201,22 +243,48 @@ func runControlPanel(cfg *Config, bridge *FailClosedBridge, apiBase string, noBr
 	mux.HandleFunc("/api/status", func(w http.ResponseWriter, r *http.Request) {
 		writeJSON(w, http.StatusOK, buildState(cfg, bridge))
 	})
-	mux.HandleFunc("/api/pair", func(w http.ResponseWriter, r *http.Request) {
+	// All-in-one 1-click setup: pair/save proxy -> verify IP & Kill-Switch -> clean old Claude traces -> install shortcuts!
+	mux.HandleFunc("/api/setup", func(w http.ResponseWriter, r *http.Request) {
 		if r.Method != http.MethodPost {
 			writeJSON(w, http.StatusMethodNotAllowed, map[string]any{"ok": false, "error": "method not allowed"})
 			return
 		}
 		var req struct {
-			Code string `json:"code"`
+			Code        string `json:"code"`
+			ProxyURL    string `json:"proxyUrl"`
+			Country     string `json:"country"`
+			CleanTraces bool   `json:"cleanTraces"`
 		}
 		if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
 			writeJSON(w, http.StatusBadRequest, map[string]any{"ok": false, "error": "неверный JSON"})
 			return
 		}
-		newCfg, err := PairWithCode(apiBase, req.Code)
-		if err != nil {
-			writeJSON(w, http.StatusBadRequest, map[string]any{"ok": false, "error": err.Error()})
-			return
+		var newCfg *Config
+		var err error
+		if strings.TrimSpace(req.Code) != "" {
+			newCfg, err = PairWithCode(apiBase, req.Code)
+			if err != nil {
+				writeJSON(w, http.StatusBadRequest, map[string]any{"ok": false, "error": err.Error()})
+				return
+			}
+		} else {
+			norm, nerr := NormalizeProxyURL(req.ProxyURL)
+			if nerr != nil {
+				writeJSON(w, http.StatusBadRequest, map[string]any{"ok": false, "error": nerr.Error()})
+				return
+			}
+			cc := strings.ToUpper(strings.TrimSpace(req.Country))
+			if cc == "" {
+				cc = "NL"
+			}
+			newCfg = &Config{
+				ProxyURL:     norm,
+				Country:      cc,
+				CountryLabel: cc,
+				Timezone:     timezoneForCountry(cc),
+				Locale:       "en-US",
+				BridgePort:   cfg.BridgePort,
+			}
 		}
 		if err := SaveConfig(newCfg); err != nil {
 			writeJSON(w, http.StatusInternalServerError, map[string]any{"ok": false, "error": err.Error()})
@@ -227,50 +295,39 @@ func runControlPanel(cfg *Config, bridge *FailClosedBridge, apiBase string, noBr
 		_, verifyErr := bridge.VerifyUpstream()
 		bridge.StartWatchdog(45 * time.Second)
 		if verifyErr != nil {
-			writeJSON(w, http.StatusBadRequest, map[string]any{"ok": false, "error": verifyErr.Error(), "state": buildState(cfg, bridge)})
+			writeJSON(w, http.StatusBadRequest, map[string]any{"ok": false, "error": "Kill-Switch заблокировал прокси: " + verifyErr.Error(), "state": buildState(cfg, bridge)})
 			return
 		}
-		writeJSON(w, http.StatusOK, map[string]any{"ok": true, "state": buildState(cfg, bridge)})
-	})
-	mux.HandleFunc("/api/manual", func(w http.ResponseWriter, r *http.Request) {
-		if r.Method != http.MethodPost {
-			writeJSON(w, http.StatusMethodNotAllowed, map[string]any{"ok": false, "error": "method not allowed"})
-			return
+
+		var cleanedCount int
+		if req.CleanTraces {
+			rep := CleanClaudeTraces()
+			cleanedCount = len(rep.Removed)
 		}
-		var req struct {
-			ProxyURL string `json:"proxyUrl"`
-			Country  string `json:"country"`
+
+		scRes, scErr := CreateDesktopShortcuts()
+		// Start detached Kill-Switch daemon immediately so desktop shortcuts work even after closing this window.
+		if scRes != nil && scRes.InstalledBinary != "" {
+			_, _ = ensureBackgroundDaemon(scRes.InstalledBinary, cfg.BridgePort)
+		} else if installed, ierr := InstallSelf(); ierr == nil {
+			_, _ = ensureBackgroundDaemon(installed, cfg.BridgePort)
 		}
-		if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
-			writeJSON(w, http.StatusBadRequest, map[string]any{"ok": false, "error": "неверный JSON"})
-			return
+		parts := []string{"Прокси подключён и проверен"}
+		if req.CleanTraces {
+			if cleanedCount > 0 {
+				parts = append(parts, fmt.Sprintf("очищено старых следов Claude: %d", cleanedCount))
+			} else {
+				parts = append(parts, "старых следов Claude не найдено")
+			}
 		}
-		norm, err := NormalizeProxyURL(req.ProxyURL)
-		if err != nil {
-			writeJSON(w, http.StatusBadRequest, map[string]any{"ok": false, "error": err.Error()})
-			return
+		if scErr == nil && scRes != nil {
+			parts = append(parts, "на рабочем столе созданы ярлыки Claude, Antigravity и ChatGPT")
 		}
-		cc := strings.ToUpper(strings.TrimSpace(req.Country))
-		if cc == "" {
-			cc = "NL"
-		}
-		cfg.ProxyURL = norm
-		cfg.Country = cc
-		cfg.CountryLabel = cc
-		cfg.Timezone = timezoneForCountry(cc)
-		cfg.Locale = "en-US"
-		if err := SaveConfig(cfg); err != nil {
-			writeJSON(w, http.StatusInternalServerError, map[string]any{"ok": false, "error": err.Error()})
-			return
-		}
-		_ = bridge.SetUpstream(cfg.ProxyURL)
-		_, verifyErr := bridge.VerifyUpstream()
-		bridge.StartWatchdog(45 * time.Second)
-		warn := ""
-		if verifyErr != nil {
-			warn = "Прокси сохранён, но Kill-Switch заблокировал выход: " + verifyErr.Error()
-		}
-		writeJSON(w, http.StatusOK, map[string]any{"ok": true, "warning": warn, "state": buildState(cfg, bridge)})
+		writeJSON(w, http.StatusOK, map[string]any{
+			"ok":      true,
+			"summary": "Готово! " + strings.Join(parts, " · ") + ".",
+			"state":   buildState(cfg, bridge),
+		})
 	})
 	mux.HandleFunc("/api/verify", func(w http.ResponseWriter, r *http.Request) {
 		if cfg.ProxyURL == "" {
@@ -303,37 +360,25 @@ func runControlPanel(cfg *Config, bridge *FailClosedBridge, apiBase string, noBr
 				return
 			}
 		}
-		if _, err := LaunchIsolated(req.Target, bridge.Addr(), cfg); err != nil {
+		// Start detached Kill-Switch daemon if not already running so user can safely close this setup window!
+		launchAddr := bridge.Addr()
+		if installed, ierr := InstallSelf(); ierr == nil {
+			if dAddr, derr := ensureBackgroundDaemon(installed, cfg.BridgePort); derr == nil && dAddr != "" {
+				launchAddr = dAddr
+			}
+		}
+		if _, err := LaunchIsolated(req.Target, launchAddr, cfg); err != nil {
 			writeJSON(w, http.StatusBadRequest, map[string]any{"ok": false, "error": err.Error()})
 			return
 		}
 		writeJSON(w, http.StatusOK, map[string]any{"ok": true})
 	})
-	mux.HandleFunc("/api/shortcuts", func(w http.ResponseWriter, r *http.Request) {
-		res, err := CreateDesktopShortcuts()
-		if err != nil {
-			writeJSON(w, http.StatusInternalServerError, map[string]any{"ok": false, "error": err.Error()})
-			return
-		}
-		writeJSON(w, http.StatusOK, map[string]any{"ok": true, "result": res})
-	})
-	mux.HandleFunc("/api/traces", func(w http.ResponseWriter, r *http.Request) {
-		if r.Method == http.MethodPost {
-			writeJSON(w, http.StatusOK, map[string]any{"ok": true, "report": CleanClaudeTraces()})
-			return
-		}
-		writeJSON(w, http.StatusOK, map[string]any{"ok": true, "report": ScanClaudeTraces()})
-	})
 
 	uiLn, err := net.Listen("tcp", "127.0.0.1:0")
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Ошибка запуска UI: %v\n", err)
 		os.Exit(1)
 	}
 	uiURL := "http://" + uiLn.Addr().String()
-	fmt.Printf("vsemkod-cage %s запущен!\n", Version)
-	fmt.Printf("Панель управления: %s\n", uiURL)
-	fmt.Printf("Kill-Switch мост:  http://%s\n", bridge.Addr())
 	if !noBrowser {
 		OpenDefaultBrowser(uiURL)
 	}
