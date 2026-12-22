@@ -20,9 +20,9 @@
     <a class="brand" href="#home" aria-label="vsemkod, главная"><img src="/logo.svg" alt=""><span>vsem<b>kod</b></span></a>
     <nav aria-label="Основная навигация" id="nav">
       <a href="#catalog">Магазин</a>
+      <a href="#app">ИИ без бана</a>
       <a href="#deals">Раздачи</a>
-      <a href="#app">Как начать</a>
-      <a href="#guide">Без VPN</a>
+      <a href="#guide">Как выбрать</a>
       <a href="/2fa/">2FA</a>
       <a href="#faq">FAQ</a>
     </nav>
@@ -40,10 +40,10 @@
       <canvas id="wave" aria-hidden="true"></canvas>
       <div class="wrap hero-in">
         <h1>ИИ без бана<br><span>и бесплатно</span></h1>
-        <p><span class="wordmark">vsem<b>kod</b></span> — 1 000 000 токенов DeepSeek каждую неделю, жирные раздачи, проверка IP и микро-лаунчер <b>vsemkod-cage</b> (~6&nbsp;МБ) с Kill-Switch для Claude, Antigravity и ChatGPT.</p>
+        <p><span class="wordmark">vsem<b>kod</b></span> — 1 000 000 токенов DeepSeek каждую неделю, лучшие бесплатные модели, проверка IP и микро-лаунчер <b>vsemkod-cage</b> (~6&nbsp;МБ) с Kill-Switch для Claude, Antigravity и ChatGPT.</p>
         <div class="main-actions">
           <button class="primary pill" id="bot" disabled><img src="/assets/telegram.svg" alt="">Открыть @vsemkod_bot</button>
-          <button class="pill glass" id="download"><svg aria-hidden="true" class="ic"><use href="/assets/ui.svg#download"/></svg>vsemkod-cage (6 МБ)</button>
+          <a class="pill glass" href="#app"><svg aria-hidden="true" class="ic"><use href="/assets/ui.svg#terminal-2"/></svg>ИИ без бана (6 МБ)</a>
         </div>
       </div>
     </div>
@@ -84,94 +84,95 @@
       </div>
     </section>
     <section class="wrap walkthrough" id="app" aria-labelledby="app-title">
-      <h2 id="app-title">Скачай и работай</h2>
-      <p class="intro">Как в Claude Code, только с&nbsp;бесплатными моделями</p>
+      <h2 id="app-title">Поможем работать с Claude, Antigravity, ChatGPT без VPN и без банов</h2>
+      <p class="intro">Мини-лаунчер <b>vsemkod-cage</b> (~6&nbsp;МБ, Windows и&nbsp;macOS): вычищает следы после бана, включает жёсткий Kill-Switch и&nbsp;ставит готовые ярлыки на&nbsp;рабочий стол</p>
       <div class="demo-stage" id="demo" data-step="0">
         <button class="playback glass" id="playback" aria-label="Остановить показ" aria-controls="demo"><svg aria-hidden="true" class="ic"><use href="/assets/ui.svg#player-pause"/></svg><svg aria-hidden="true" class="ic"><use href="/assets/ui.svg#player-play"/></svg></button>
         <div class="demo-window">
-          <div class="demo-bar" aria-hidden="true"><i></i><i></i><i></i><span><img src="/logo.svg" alt="">vsem<b>kod</b></span></div>
+          <div class="demo-bar" aria-hidden="true"><i></i><i></i><i></i><span><img src="/logo.svg" alt="">vsem<b>kod</b>-cage</span></div>
           <div class="frame setup">
-            <div class="setup-logo brand" aria-hidden="true"><img src="/logo.svg" alt=""><span>vsem<b>kod</b></span></div>
-            <div class="setup-title">Выбери свою систему</div>
+            <div class="setup-logo brand" aria-hidden="true"><img src="/logo.svg" alt=""><span>vsem<b>kod</b>-cage</span></div>
+            <div class="setup-title">Установка за 10 секунд · всего ~6 МБ</div>
             <div class="systems">
-              <button data-system="Windows" aria-label="Выбрать загрузку для Windows"><svg aria-hidden="true" class="ic"><use href="/assets/ui.svg#brand-windows"/></svg>Windows<i><svg aria-hidden="true" class="ic"><use href="/assets/ui.svg#download"/></svg></i></button>
-              <button data-system="macOS" aria-label="Выбрать загрузку для macOS"><svg aria-hidden="true" class="ic"><use href="/assets/ui.svg#brand-apple"/></svg>macOS<i><svg aria-hidden="true" class="ic"><use href="/assets/ui.svg#download"/></svg></i></button>
-              <button data-system="Linux" aria-label="Выбрать загрузку для Linux"><svg aria-hidden="true" class="ic"><use href="/assets/ui.svg#terminal-2"/></svg>Linux<i><svg aria-hidden="true" class="ic"><use href="/assets/ui.svg#download"/></svg></i></button>
+              <button data-system="Windows" aria-label="Установить vsemkod-cage для Windows"><svg aria-hidden="true" class="ic"><use href="/assets/ui.svg#brand-windows"/></svg>Windows (.exe)<i><svg aria-hidden="true" class="ic"><use href="/assets/ui.svg#download"/></svg></i></button>
+              <button data-system="macOS" aria-label="Установить vsemkod-cage на macOS"><svg aria-hidden="true" class="ic"><use href="/assets/ui.svg#brand-apple"/></svg>macOS (1 команда)<i><svg aria-hidden="true" class="ic"><use href="/assets/ui.svg#terminal-2"/></svg></i></button>
             </div>
-            <div class="load-file" aria-hidden="true"><svg aria-hidden="true" class="ic"><use href="/assets/ui.svg#circle-check"/></svg> Установи и открой vsemkod</div>
+            <div class="load-file" aria-hidden="true"><svg aria-hidden="true" class="ic"><use href="/assets/ui.svg#circle-check"/></svg> Установлено · без VPN и лишних программ</div>
             <svg class="demo-pointer" aria-hidden="true" viewBox="0 0 24 26"><path d="M2 2 22 16 12 17 7 25Z"/></svg>
           </div>
           <div class="frame project" aria-hidden="true" hidden>
             <div class="project-side">
-              <div><svg aria-hidden="true" class="ic"><use href="/assets/ui.svg#message-circle"/></svg> Новый чат</div>
-              <div>Проекты <b><svg aria-hidden="true" class="ic"><use href="/assets/ui.svg#plus"/></svg></b></div>
-              <div><svg aria-hidden="true" class="ic"><use href="/assets/ui.svg#folder"/></svg> telegram-bot</div>
-              <div><svg aria-hidden="true" class="ic"><use href="/assets/ui.svg#folder-open"/></svg> coffee-site</div>
+              <div><svg aria-hidden="true" class="ic"><use href="/assets/ui.svg#circle-check"/></svg> Почистить следы</div>
+              <div>Очистка до входа <b>✓</b></div>
+              <div><svg aria-hidden="true" class="ic"><use href="/assets/ui.svg#key"/></svg> Keychain очищен</div>
+              <div><svg aria-hidden="true" class="ic"><use href="/assets/ui.svg#circle-check"/></svg> ~/.claude очищен</div>
             </div>
             <div class="folder-dialog">
-              <strong>Открыть папку</strong>
-              <div><svg aria-hidden="true" class="ic"><use href="/assets/ui.svg#folder"/></svg> Мои проекты <svg aria-hidden="true" class="ic"><use href="/assets/ui.svg#chevron-right"/></svg></div>
-              <div><svg aria-hidden="true" class="ic"><use href="/assets/ui.svg#folder-open"/></svg> coffee-site <svg aria-hidden="true" class="ic"><use href="/assets/ui.svg#check"/></svg></div>
-              <span>Выбрать папку</span>
+              <strong>Привязка в 1 клик</strong>
+              <div><svg aria-hidden="true" class="ic"><use href="/assets/ui.svg#key"/></svg> CAGE-7K9P-4MX2 <svg aria-hidden="true" class="ic"><use href="/assets/ui.svg#check"/></svg></div>
+              <div><svg aria-hidden="true" class="ic"><use href="/assets/ui.svg#circle-check"/></svg> NL · Чистый ISP (0/100)</div>
+              <span>Привязать</span>
               <svg class="demo-pointer" aria-hidden="true" viewBox="0 0 24 26"><path d="M2 2 22 16 12 17 7 25Z"/></svg>
             </div>
           </div>
           <div class="frame request" aria-hidden="true" hidden>
-            <div class="project-name"><svg aria-hidden="true" class="ic"><use href="/assets/ui.svg#folder"/></svg> coffee-site</div>
-            <strong>Чем займёмся?</strong>
+            <div class="project-name"><svg aria-hidden="true" class="ic"><use href="/assets/ui.svg#terminal-2"/></svg> Fail-Closed Kill-Switch · 127.0.0.1:17890</div>
+            <strong>Ноль утечек РФ IP и DNS</strong>
             <div class="prompt">
-              <p><span id="typed">Сделай сайт для кофейни «Зёрна» с меню, ценами и кнопкой заказа.</span><i></i></p>
-              <div><svg aria-hidden="true" class="ic"><use href="/assets/ui.svg#plus"/></svg> <span>Бесплатная модель <svg aria-hidden="true" class="ic"><use href="/assets/ui.svg#chevron-down"/></svg></span><b><svg aria-hidden="true" class="ic"><use href="/assets/ui.svg#arrow-up"/></svg></b></div>
+              <p><span id="typed">Весь трафик идёт строго через твой личный NL ISP. Если прокси моргнёт — мост режет всё в 503.</span><i></i></p>
+              <div><svg aria-hidden="true" class="ic"><use href="/assets/ui.svg#circle-check"/></svg> <span>DNS &amp; WebRTC Lock · --use-mock-keychain</span><b>✓</b></div>
             </div>
           </div>
           <div class="frame result" aria-hidden="true" hidden>
             <div class="files">
-              <strong><img src="/logo.svg" alt="">vsemkod</strong>
-              <div><svg aria-hidden="true" class="ic"><use href="/assets/ui.svg#file-code"/></svg> index.html <b>+86</b></div>
-              <div><svg aria-hidden="true" class="ic"><use href="/assets/ui.svg#file-code"/></svg> style.css <b>+142</b></div>
-              <div><svg aria-hidden="true" class="ic"><use href="/assets/ui.svg#circle-check"/></svg> Сайт готов</div>
+              <strong><img src="/logo.svg" alt="">Ярлыки на столе</strong>
+              <div><svg aria-hidden="true" class="ic"><use href="/assets/ui.svg#arrow-up-right"/></svg> Claude <b>NL · ISP</b></div>
+              <div><svg aria-hidden="true" class="ic"><use href="/assets/ui.svg#arrow-up-right"/></svg> Antigravity <b>NL · ISP</b></div>
+              <div><svg aria-hidden="true" class="ic"><use href="/assets/ui.svg#arrow-up-right"/></svg> ChatGPT <b>NL · ISP</b></div>
+              <div><svg aria-hidden="true" class="ic"><use href="/assets/ui.svg#circle-check"/></svg> Работает без VPN</div>
             </div>
-            <div class="coffee">
-              <div class="coffee-brand"><svg aria-hidden="true" class="ic"><use href="/assets/ui.svg#coffee"/></svg> Зёрна</div>
-              <div>Капучино <i></i> 190 ₽</div>
-              <div>Флэт уайт <i></i> 220 ₽</div>
-              <div>Латте <i></i> 210 ₽</div>
-              <span>Заказать кофе <svg aria-hidden="true" class="ic"><use href="/assets/ui.svg#arrow-up-right"/></svg></span>
+            <div class="cage-preview">
+              <div class="cage-brand"><img src="/assets/claude.svg" alt=""> Claude · Защищено</div>
+              <div>Выходной IP <i></i> Нидерланды</div>
+              <div>Тип сети <i></i> Личный ISP</div>
+              <div>Риск бана <i></i> 0 / 100</div>
+              <div>Kill-Switch <i></i> Активен (503)</div>
+              <span>Без VPN и утечек ✓</span>
             </div>
           </div>
         </div>
       </div>
-      <ol class="steps" role="list" aria-label="Шаги работы в приложении">
-        <li><button aria-controls="demo" aria-pressed="true"><b>1</b><span><strong>Скачай</strong><small>Windows, macOS или Linux</small></span></button></li>
-        <li><button aria-controls="demo" aria-pressed="false"><b>2</b><span><strong>Открой папку</strong><small>Нажми «+» и выбери проект</small></span></button></li>
-        <li><button aria-controls="demo" aria-pressed="false"><b>3</b><span><strong>Опиши задачу</strong><small>Попроси ИИ сделать сайт для кофейни</small></span></button></li>
-        <li><button aria-controls="demo" aria-pressed="false"><b>4</b><span><strong>Проверь сайт</strong><small>Посмотри правки в коде и открой страницу</small></span></button></li>
+      <ol class="steps" role="list" aria-label="Шаги настройки ИИ без бана">
+        <li><button aria-controls="demo" aria-pressed="true"><b>1</b><span><strong>Поставь (6 МБ)</strong><small>Windows .exe или 1 команда на Mac</small></span></button></li>
+        <li><button aria-controls="demo" aria-pressed="false"><b>2</b><span><strong>Очисти следы</strong><small>Убирает старый Keychain и ~/.claude</small></span></button></li>
+        <li><button aria-controls="demo" aria-pressed="false"><b>3</b><span><strong>Включи Kill-Switch</strong><small>При обрыве режет в 503 — 0 утечек IP</small></span></button></li>
+        <li><button aria-controls="demo" aria-pressed="false"><b>4</b><span><strong>Открой ярлык</strong><small>Claude, Antigravity и ChatGPT на столе</small></span></button></li>
       </ol>
       <div class="actions">
-        <button class="pill primary" id="install"><svg aria-hidden="true" class="ic"><use href="/assets/ui.svg#download"/></svg>Скачать vsemkod</button>
-        <a class="bare" href="https://vsemkod.ru/harness/" target="_blank" rel="noopener">Открыть в браузере <svg aria-hidden="true" class="ic"><use href="/assets/ui.svg#arrow-up-right"/></svg></a>
+        <button class="pill primary" id="install"><svg aria-hidden="true" class="ic"><use href="/assets/ui.svg#download"/></svg>Установить vsemkod-cage (6 МБ)</button>
+        <a class="bare" data-pick="proxy" href="#catalog">Взять личный ISP-прокси (490 ₽) <svg aria-hidden="true" class="ic"><use href="/assets/ui.svg#arrow-up-right"/></svg></a>
       </div>
     </section>
     <section class="wrap guide" id="guide" aria-labelledby="guide-title">
-      <h2 id="guide-title">Когда стоит платить?</h2>
-      <p class="intro">vsemkod можно скачать бесплатно. Платить имеет смысл, если не&nbsp;хватает запросов или нужна конкретная модель.</p>
+      <h2 id="guide-title">Как выбрать нужный вариант?</h2>
+      <p class="intro">Начни бесплатно с 1 000 000 DeepSeek или подключи личный ISP-прокси и API без VPN прямо в @vsemkod_bot.</p>
       <div class="choices">
         <article>
           <div class="pair"><img src="/assets/deepseek.svg" alt=""><img src="/assets/zai.svg" alt=""></div>
-          <h3>Хочу попробовать</h3>
-          <p>Сервисы дают бесплатные запросы, чтобы ты мог попробовать модель. vsemkod собирает эти предложения. Когда лимит закончится, можно переключиться на другую модель.</p>
+          <h3>Хочу бесплатно</h3>
+          <p>Сразу 1 000 000 токенов DeepSeek 1214 каждую неделю за подписку на @leonovlabs (чат прямо в Telegram + API) и жирные бесплатные раздачи топ-моделей.</p>
           <a class="bare" data-pick="free" href="#catalog">Бесплатные модели <svg aria-hidden="true" class="ic"><use href="/assets/ui.svg#arrow-right"/></svg></a>
         </article>
         <article>
-          <div class="pair"><img src="/assets/openai.svg" alt=""><img src="/assets/claude.svg" alt=""></div>
-          <h3>Работаю в чате</h3>
-          <p>Если часто упираешься в лимит чата, подписка ChatGPT Plus или Claude Pro даст больше запросов на месяц. Доступ по API оплачивается отдельно.</p>
-          <a class="bare" data-pick="sub" href="#catalog">Выбрать подписку <svg aria-hidden="true" class="ic"><use href="/assets/ui.svg#arrow-right"/></svg></a>
+          <div class="pair"><img src="/assets/claude.svg" alt=""><img src="/assets/openai.svg" alt=""></div>
+          <h3>ИИ без бана</h3>
+          <p>Готовые подписки ChatGPT Plus, Google AI Pro и Claude Pro + выделенный статический ISP-прокси (1 IP = 1 человек) и лаунчер vsemkod-cage с Kill-Switch.</p>
+          <a class="bare" data-pick="proxy" href="#catalog">Личные ISP-прокси <svg aria-hidden="true" class="ic"><use href="/assets/ui.svg#arrow-right"/></svg></a>
         </article>
         <article>
           <div class="pair"><svg aria-hidden="true" class="ic"><use href="/assets/ui.svg#terminal-2"/></svg><svg aria-hidden="true" class="ic"><use href="/assets/ui.svg#code"/></svg></div>
-          <h3>Пишу код в редакторе</h3>
-          <p>Подключи API-ключ к редактору или своему боту. Токены из пакета расходуются на текст задачи, код и ответ модели. Подписка на чат не нужна.</p>
+          <h3>API для редактора</h3>
+          <p>Подключи один OpenAI-ключ без VPN в Cursor, Cline, OpenCode, Claude Code или свой код: DeepSeek 1214, Claude Sonnet 5.5 и бесцензурный Qwen 4 35B.</p>
           <a class="bare" data-pick="api" href="#catalog">Сравнить пакеты API <svg aria-hidden="true" class="ic"><use href="/assets/ui.svg#arrow-right"/></svg></a>
         </article>
       </div>
@@ -180,8 +181,8 @@
         <p><b>Вариант 1 — сразу без VPN (0 ₽ и API):</b> подпишись на @leonovlabs и открой @vsemkod_bot — сразу получишь <b>1 000 000 токенов DeepSeek 1214/нед.</b> (чат прямо в Telegram + OpenAI API-ключ для Cursor / Cline / OpenCode / Claude Code) и API-пакеты Claude Sonnet 5.5 / Qwen 4 без VPN.<br><br><b>Вариант 2 — «ИИ без бана» (vsemkod-cage, ~6 МБ под Windows и Mac):</b> возьми личный статический ISP-прокси в @vsemkod_bot, установи мини-лаунчер прямо из бота и вставь 1-клик код — на рабочем столе появятся готовые ярлыки <b>Claude</b>, <b>Antigravity</b> и <b>ChatGPT</b> с жёстким Fail-Closed Kill-Switch (0 утечек РФ IP, DNS, WebRTC и macOS Keychain).</p>
       </details>
       <details class="own-access">
-        <summary><svg aria-hidden="true" class="ic"><use href="/assets/ui.svg#key"/></svg>Уже есть подписка или свой ключ?<svg aria-hidden="true" class="ic"><use href="/assets/ui.svg#plus"/></svg></summary>
-        <p>В приложении открой «Настройки» → «Модели и подключения» → «Подписки и ключи». Выбери поддерживаемый сервис и нажми «Подключить». В меню моделей открой вкладку «Мои». vsemkod не переключается с бесплатной модели на платную без твоего выбора.</p>
+        <summary><svg aria-hidden="true" class="ic"><use href="/assets/ui.svg#key"/></svg>Как проверить, забанит ли Claude мой текущий VPN или прокси?<svg aria-hidden="true" class="ic"><use href="/assets/ui.svg#plus"/></svg></summary>
+        <p>Открой @vsemkod_bot и нажми «Забанит ли Клод?» — пришли свой IP-адрес, и бот бесплатно проверит страну, ASN, тип сети (домашний ISP / датацентр / публичный VPN / Tor) и риск-скор 0–100.</p>
       </details>
     </section>
     <section class="wrap social">
@@ -206,16 +207,16 @@
     <div class="deals-head">
       <div>
         <h1 id="deals-title">Бесплатные раздачи</h1>
-        <p>Где писать код бесплатно прямо сейчас — в vsemkod и других сервисах.</p>
+        <p>Где работать с лучшими ИИ-моделями бесплатно прямо сейчас.</p>
         <a class="bare" id="alerts-link" hidden target="_blank" rel="noopener noreferrer"><img src="/assets/telegram.svg" alt="">Узнавать о новых раздачах в Telegram<svg aria-hidden="true" class="ic"><use href="/assets/ui.svg#arrow-up-right"/></svg></a>
       </div>
       <button id="reload-deals" class="glass pill"><svg aria-hidden="true" class="ic"><use href="/assets/ui.svg#refresh"/></svg>Обновить</button>
     </div>
     <div class="deals-toolbar">
-      <div class="filters" role="group" aria-label="Где работает раздача">
+      <div class="filters" role="group" aria-label="Фильтр раздач">
         <button data-feed="all" aria-pressed="true">Все</button>
-        <button data-feed="app" aria-pressed="false">vsemkod</button>
-        <button data-feed="outside" aria-pressed="false">Другие сервисы</button>
+        <button data-feed="outside" aria-pressed="false">Акции и IDE</button>
+        <button data-feed="app" aria-pressed="false">Бесплатные API</button>
         <button data-feed="quick" aria-pressed="false">Без входа</button>
       </div>
       <label class="search"><svg aria-hidden="true" class="ic"><use href="/assets/ui.svg#search"/></svg><input id="feed-query" autocomplete="off" type="search" placeholder="Модель или сервис" aria-label="Модель или сервис"><kbd>/</kbd></label>
@@ -239,7 +240,7 @@
   <a href="/2fa/">2FA-генератор</a>
   <a href="https://vsemkod.ru/" target="_blank" rel="noopener">О проекте</a>
   <a href="https://t.me/leonovlabs" target="_blank" rel="noopener">Telegram-канал</a>
-  <button id="all-downloads">Все загрузки</button>
+  <button id="all-downloads">vsemkod-cage (6 МБ)</button>
   <a class="support" href="mailto:leonovlabs.support@gmail.com" aria-label="Поддержка по почте leonovlabs.support@gmail.com">leonovlabs.support@gmail.com</a>
 </footer>
 <dialog aria-labelledby="heading"><div class="modal">

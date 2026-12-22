@@ -12,13 +12,14 @@ test('the published site and bot list the same support mailbox without requiring
     assert.ok(reply.text.includes(supportEmail));
   }
 });
-test('published site keeps deals, browser app and Telegram without private testing actions',()=>{
+test('published site keeps deals, vsemkod-cage walkthrough and Telegram without private testing actions',()=>{
   const html=publicHTML(readFileSync(new URL('../public/index.html',import.meta.url),'utf8'));
   assert.match(html,/data-pages/);
   assert.match(html,/t\.me\/vsemkod_bot\?start=alerts/);
-  assert.match(html,/https:\/\/vsemkod.ru\/harness\//);
+  assert.match(html,/vsemkod-cage/);
+  assert.match(html,/Kill-Switch/);
   assert.match(html,/href="#deals"/);
-  assert.doesNotMatch(html,/href="#orders"|тестовый код|В демо цены|Мои заказы/);
+  assert.doesNotMatch(html,/Скачать vsemkod|href="#orders"|тестовый код|В демо цены|Мои заказы/);
   const snapshot=publicState({offers:[],deals:{items:[]}});
   assert.doesNotMatch(html,/всемкод/i);
   assert.ok(snapshot.showcase.some(p=>p.group==='sub'&&p.activation&&p.slug==='google-ai-pro-cdk'&&new URL(p.url).hostname==='support.google.com'));

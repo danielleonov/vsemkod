@@ -301,6 +301,12 @@ code{display:flex;gap:10px;align-items:center;overflow-wrap:anywhere;background:
 .coffee div{font-size:17px;font-weight:510;line-height:1.75}
 .coffee i{flex:1;border-bottom:1px dotted #88522788;align-self:end;margin-bottom:8px}
 .coffee span{display:flex;color:#fff5da;background:#492615;margin:16px auto 0;font-weight:570;animation:none}
+.cage-preview{width:46%;padding:22px 26px;border-radius:16px;background:linear-gradient(140deg,#13221d,#111618);border:1px solid #3ddc9755;color:#eef4f1;box-shadow:0 16px 38px #0007;animation:frame-in .7s 1.2s var(--curve) backwards}
+.cage-preview .cage-brand{display:flex;align-items:center;justify-content:center;gap:10px;font-size:21px;font-weight:680;letter-spacing:-.03em;margin-bottom:14px;color:#fff}
+.cage-brand img{width:26px;height:26px}
+.cage-preview div:not(.cage-brand){display:flex;align-items:center;gap:10px;font-size:15px;font-weight:500;line-height:1.85;color:#cbd6d1}
+.cage-preview i{flex:1;border-bottom:1px dotted #3ddc9744;align-self:end;margin-bottom:7px}
+.cage-preview span{display:flex;align-items:center;justify-content:center;width:fit-content;margin:15px auto 0;padding:8px 18px;border-radius:999px;background:var(--accent);color:#05281c;font-size:14px;font-weight:650}
 
 /* Управление показом */
 .own-access{margin:12px 0 0;text-align:left;background:#141819e8;border-radius:19px}
@@ -497,7 +503,7 @@ code{display:flex;gap:10px;align-items:center;overflow-wrap:anywhere;background:
   .steps button{padding:13px 0 3px;font-size:14px}
   .steps strong{font-size:18px}
   .walkthrough .actions{margin-top:13px}
-  .coffee{padding:18px 25px}
+  .coffee,.cage-preview{padding:18px 25px}
   .catalog-help{margin-bottom:13px}
   .hero-in{padding:32px 0 34px}
   .hero p{margin:14px 0 20px}
@@ -559,11 +565,12 @@ code{display:flex;gap:10px;align-items:center;overflow-wrap:anywhere;background:
   .request strong{font-size:25px;margin-bottom:16px}
   .project-name{font-size:14px}
   .result{flex-direction:column;gap:13px}
-  .coffee{width:min(86%,305px);padding:17px 25px}
-  .coffee div{font-size:15px}
+  .coffee,.cage-preview{width:min(88%,315px);padding:16px 20px}
+  .coffee div,.cage-preview div:not(.cage-brand){font-size:14px}
   .coffee .coffee-brand{font-size:30px;margin-bottom:7px}
+  .cage-preview .cage-brand{font-size:18px;margin-bottom:8px}
   .coffee-brand .ic{width:28px;height:28px}
-  .coffee span{font-size:14px;padding:8px 14px;margin-top:10px}
+  .coffee span,.cage-preview span{font-size:13.5px;padding:7px 14px;margin-top:10px}
   .files{width:100%;display:flex;justify-content:center;gap:6px}
   .files strong,.files div:last-child,.files div .ic{display:none}
   .files div{height:31px;font-size:13.5px;margin:0;gap:6px;padding-inline:9px}

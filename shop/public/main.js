@@ -27,26 +27,26 @@ const FALLBACK_LIVE_STORE={
   freeWeeklyTokens:1_000_000,
   groups:{
     sub:[
-      {sku:'gpt-plus-cdk',group:'sub',title:'ChatGPT Plus · CDK на свой аккаунт (30д)',shortTitle:'ChatGPT Plus CDK · 30д',priceRub:1490,warranty:'гарантия 30д',note:'Официальная активация Plus на ваш личный аккаунт, гарантия 30 дней.',available:false,stock:0},
-      {sku:'gpt-plus-30d',group:'sub',title:'ChatGPT Plus · Готовый аккаунт 30 дней',shortTitle:'ChatGPT Plus 30д · гар.',priceRub:1290,warranty:'гарантия 30д',note:'Готовый личный аккаунт с гарантией на 30 дней и 2FA-кодом в 1 клик.',available:false,stock:0},
+      {sku:'gpt-plus-cdk',group:'sub',title:'ChatGPT Plus · CDK на свой аккаунт (30д)',shortTitle:'ChatGPT Plus CDK · 30д',priceRub:1790,warranty:'гарантия 30д',note:'Официальная активация Plus на ваш личный аккаунт, гарантия подписки 30 дней.',available:false,stock:0},
+      {sku:'gpt-plus-30d',group:'sub',title:'ChatGPT Plus · Готовый аккаунт 30 дней',shortTitle:'ChatGPT Plus 30д · гар.',priceRub:1490,warranty:'гарантия 30д',note:'Готовый личный аккаунт с гарантией на 30 дней и 2FA-кодом в 1 клик.',available:false,stock:0},
       {sku:'gemini-pro-3m',group:'sub',title:'Google AI Pro (Gemini) · 1 мес (гарантия 25д)',shortTitle:'Google AI Pro · 1м (25д)',priceRub:1490,warranty:'гарантия 25д',note:'Готовый активированный аккаунт Google AI Pro (Gemini + 2 ТБ), гарантия 25 дней.',available:false,stock:0},
-      {sku:'claude-pro-cdk',group:'sub',title:'Claude Pro · 1 мес (с KYC, Казахстан)',shortTitle:'Claude Pro · 1м (KYC)',priceRub:3590,warranty:'с KYC · гарантия входа',note:'Готовый аккаунт Claude Pro с пройденным KYC и почтой в комплекте.',available:false,stock:0},
-      {sku:'gemini-pro-promo',group:'sub',title:'Google AI Pro · от 3 мес (эконом, гар. 7д)',shortTitle:'Google AI Pro · от 3м (7д)',priceRub:990,warranty:'гарантия 7д',note:'Дешёвый готовый промо-аккаунт Google AI Pro от 3 мес с 2FA, гарантия 7 дней.',available:false,stock:0},
-      {sku:'gpt-plus-nw',group:'sub',title:'ChatGPT Plus (NW · эконом без гарантии)',shortTitle:'ChatGPT Plus NW',priceRub:89,warranty:'без гарантии · 1ч вход',note:'Дешёвый аккаунт с 2FA (проверка входа 1 час).',available:false,stock:0}
+      {sku:'claude-pro-cdk',group:'sub',title:'Claude Pro · 1 мес (с KYC, Казахстан)',shortTitle:'Claude Pro · 1м (KYC)',priceRub:3690,warranty:'с KYC · гарантия входа',note:'Готовый аккаунт Claude Pro с пройденным KYC и почтой в комплекте.',available:false,stock:0},
+      {sku:'gemini-pro-promo',group:'sub',title:'Google AI Pro · от 3 мес (эконом, гар. 7д)',shortTitle:'Google AI Pro · от 3м (7д)',priceRub:1090,warranty:'гарантия 7д',note:'Дешёвый готовый промо-аккаунт Google AI Pro от 3 мес с 2FA, гарантия 7 дней.',available:false,stock:0},
+      {sku:'gpt-plus-nw',group:'sub',title:'ChatGPT Plus (NW · эконом без гарантии)',shortTitle:'ChatGPT Plus NW',priceRub:129,warranty:'без гарантии · 1ч вход',note:'Дешёвый аккаунт с 2FA (проверка входа 1 час).',available:false,stock:0}
     ],
     api:[
-      {sku:'deepseek-100m',group:'api',apiFamily:'deepseek',model:'deepseek-v4.1-flash-1214',title:'DeepSeek V4.1 (1214) · 100 млн токенов',shortTitle:'DeepSeek 1214 · 100M',priceRub:149,note:'Быстрый DeepSeek 1214 для кода. Не сгорают, работают без VPN.',available:true,unlimited:true},
-      {sku:'deepseek-300m',group:'api',apiFamily:'deepseek',model:'deepseek-v4.1-flash-1214',title:'DeepSeek V4.1 (1214) · 300 млн токенов',shortTitle:'DeepSeek 1214 · 300M',priceRub:429,note:'Выгодный пакет DeepSeek 1214 для плотного вайб-кодинга без VPN.',available:true,unlimited:true},
-      {sku:'deepseek-1017-100m',group:'api',apiFamily:'deepseek',model:'deepseek-v4.1-flash-1017-abliterated',title:'DeepSeek 1017 Бесцензурный · 100 млн токенов',shortTitle:'DeepSeek 1017 Unc · 100M',priceRub:149,note:'Самый дешёвый бесцензурный DeepSeek (abliterated). Без VPN.',available:true,unlimited:true},
-      {sku:'deepseek-1214-unc-10m',group:'api',apiFamily:'deepseek',model:'deepseek-v4.1-flash-1214-uncensored',title:'DeepSeek 1214 Бесцензурный · ~10 млн токенов',shortTitle:'DeepSeek 1214 Unc · 10M',priceRub:449,note:'Свежий DeepSeek 1214 Uncensored по API без VPN.',available:true,unlimited:true},
-      {sku:'claude-sonnet-10m',group:'api',apiFamily:'claude',model:'claude-sonnet-5.5',title:'Claude Sonnet 5.5 (API) · ~10 млн токенов',shortTitle:'Claude Sonnet 5.5 · 10M',priceRub:190,note:'API-доступ к Claude Sonnet 5.5 без VPN и банов (не claude.ai).',available:true,unlimited:true},
+      {sku:'claude-sonnet-10m',group:'api',apiFamily:'claude',model:'claude-sonnet-5.5',title:'Claude Sonnet 5.5 (API) · ~10 млн токенов',shortTitle:'Claude Sonnet 5.5 · 10M',priceRub:190,note:'API-доступ к Claude Sonnet 5.5 без VPN и банов (Cursor / Cline / OpenCode / код).',available:true,unlimited:true},
       {sku:'claude-sonnet-30m',group:'api',apiFamily:'claude',model:'claude-sonnet-5.5',title:'Claude Sonnet 5.5 (API) · ~30 млн токенов',shortTitle:'Claude Sonnet 5.5 · 30M',priceRub:490,note:'Большой API-пакет Claude Sonnet 5.5 без VPN.',available:true,unlimited:true},
+      {sku:'deepseek-100m',group:'api',apiFamily:'deepseek',model:'deepseek-v4.1-flash-1214',title:'DeepSeek V4.1 (1214) · 100 млн токенов',shortTitle:'DeepSeek 1214 · 100M',priceRub:169,note:'Быстрый DeepSeek 1214 для кода. Не сгорают, работают без VPN.',available:true,unlimited:true},
+      {sku:'deepseek-300m',group:'api',apiFamily:'deepseek',model:'deepseek-v4.1-flash-1214',title:'DeepSeek V4.1 (1214) · 300 млн токенов',shortTitle:'DeepSeek 1214 · 300M',priceRub:469,note:'Выгодный пакет DeepSeek 1214 для плотного вайб-кодинга без VPN.',available:true,unlimited:true},
+      {sku:'deepseek-1214-unc-10m',group:'api',apiFamily:'deepseek',model:'deepseek-v4.1-flash-1214-uncensored',title:'DeepSeek 1214 Бесцензурный · ~10 млн токенов',shortTitle:'DeepSeek 1214 Unc · 10M',priceRub:449,note:'Свежий DeepSeek 1214 Uncensored по API без VPN.',available:true,unlimited:true},
       {sku:'qwen4-unc-10m',group:'api',apiFamily:'qwen',model:'qwen4-35b-uncensored',title:'Qwen 4 35B Бесцензурный · ~10 млн токенов',shortTitle:'Qwen 4 35B Unc · 10M',priceRub:190,note:'Быстрый бесцензурный Qwen 4 35B по API без VPN.',available:true,unlimited:true},
-      {sku:'qwen4-unc-30m',group:'api',apiFamily:'qwen',model:'qwen4-35b-uncensored',title:'Qwen 4 35B Бесцензурный · ~30 млн токенов',shortTitle:'Qwen 4 35B Unc · 30M',priceRub:490,note:'Большой API-пакет Qwen 4 35B Бесцензурный без VPN.',available:true,unlimited:true}
+      {sku:'qwen4-unc-30m',group:'api',apiFamily:'qwen',model:'qwen4-35b-uncensored',title:'Qwen 4 35B Бесцензурный · ~30 млн токенов',shortTitle:'Qwen 4 35B Unc · 30M',priceRub:529,note:'Большой API-пакет Qwen 4 35B Бесцензурный без VPN.',available:true,unlimited:true},
+      {sku:'deepseek-1017-100m',group:'api',apiFamily:'deepseek',model:'deepseek-v4.1-flash-1017-abliterated',title:'DeepSeek 1017 Бесцензурный · 100 млн токенов',shortTitle:'DeepSeek 1017 Unc · 100M',priceRub:169,note:'Самый дешёвый бесцензурный DeepSeek (abliterated). Без VPN.',available:true,unlimited:true}
     ],
     proxy:[
-      {sku:'proxy-isp-eu',group:'proxy',title:'Личный ISP-прокси (Европа NL/DE) · 30 дней',shortTitle:'ISP-прокси Европа · 30д',priceRub:490,warranty:'30д · 1 IP = 1 юзер',note:'Чистый статический ISP-прокси с безлимитным трафиком для vsemkod Cage без VPN.',available:true,unlimited:true},
-      {sku:'proxy-isp-us',group:'proxy',title:'Личный ISP-прокси (США) · 30 дней',shortTitle:'ISP-прокси США · 30д',priceRub:540,warranty:'30д · 1 IP = 1 юзер',note:'Чистый статический ISP-прокси США с безлимитным трафиком для vsemkod Cage без VPN.',available:true,unlimited:true}
+      {sku:'proxy-isp-eu',group:'proxy',title:'Личный ISP-прокси (Европа NL/DE) · 30 дней',shortTitle:'ISP-прокси Европа · 30д',priceRub:490,warranty:'30д · 1 IP = 1 юзер',note:'Чистый статический ISP-прокси с безлимитным трафиком для vsemkod-cage без VPN и банов.',available:true,unlimited:true},
+      {sku:'proxy-isp-us',group:'proxy',title:'Личный ISP-прокси (США) · 30 дней',shortTitle:'ISP-прокси США · 30д',priceRub:540,warranty:'30д · 1 IP = 1 юзер',note:'Чистый статический ISP-прокси США с безлимитным трафиком для vsemkod-cage без VPN и банов.',available:true,unlimited:true}
     ],
     sms:[
       {sku:'sms-openai',group:'sms',title:'SMS для ChatGPT / Codex',shortTitle:'SMS ChatGPT / Codex',priceRub:129,note:'Одноразовый зарубежный номер на 15 мин. Бесплатная замена до 3 раз.',available:true,unlimited:true},
@@ -69,8 +69,8 @@ function mapLiveStoreToShowcase(live){
     slug:'deepseek-free-1m',sku:'deepseek-free-1m',group:'api',logo:'deepseek',
     title:'1 млн DeepSeek 1214 бесплатно',plan:'каждую неделю',price:0,freeBonus:true,
     liveStore:true,available:true,unlimited:true,
-    description:'Бесплатно за подписку на @leonovlabs · вход в 1 клик',
-    guide:'Подпишись на @leonovlabs, открой @vsemkod_bot и подключи vsemkod в 1 клик — получишь 1 000 000 токенов DeepSeek 1214 каждую неделю бесплатно без VPN.',
+    description:'Сразу за подписку на @leonovlabs · чат в Telegram + API',
+    guide:'Подпишись на @leonovlabs и открой @vsemkod_bot — сразу получишь 1 000 000 токенов DeepSeek 1214 каждую неделю без скачивания программ. Можно общаться прямо в Telegram или забрать API-ключ для Cursor / Cline / OpenCode / Claude Code.',
     botUrl:LIVE_BOT_URL+'?start=bonus'
   });
   for(const grp of ['sub','api','proxy','sms']){
@@ -170,10 +170,9 @@ function mark(key) {
 function details(item){
   const direct=item.paths.find(p=>p.anonymous);
   const help=direct
-    ? 'В чате vsemkod открой меню моделей → «Бесплатные» и выбери '+item.title+'. Через '+direct.name+' можно начать без ключа.'
-    : 'Получи бесплатный ключ у одного из сервисов ниже. В vsemkod открой «Настройки» → «Модели и подключения» и подключи сервис.';
-  const start=button('Скачать vsemkod',()=>downloads('',item),'bare');
-  start.prepend(nodeIcon('download'));
+    ? 'Бесплатная модель доступна через '+direct.name+' без ключа API. Подключи OpenAI-совместимый провайдер в Cursor, Cline, OpenCode или забери 1M DeepSeek в @vsemkod_bot.'
+    : 'Получи бесплатный ключ у одного из сервисов ниже и вставь в Cursor, Cline, OpenCode, Claude Code или свой скрипт.';
+  const start=link('Открыть @vsemkod_bot (1M DeepSeek + раздачи) ↗',LIVE_BOT_URL+'?start=deals','bare');
   show(item.title,node('p',help),start,node('p','Перед отправкой кода проверь лимиты и условия обработки данных у провайдера.','note'));
   mark(item.logo);
   for(const p of item.paths) {
@@ -236,19 +235,67 @@ function makeCard(item) {
   card.append(head,title,info,bottom);
   return card;
 }
-// Keep one of each offer type in reach, independent of the order in the feed.
-function featured(offers,products,slots=4) {
-  const first=offers.find(o=>o.paths.some(p=>p.anonymous))||offers[0];
-  const code=products.find(p=>p.activation);
-  const subs=products.filter(p=>p.group==='sub').slice(0,slots-2);
-  return [...new Set([first,...subs,code,...products,...offers].filter(Boolean))];
+const SUB_ORDER=['gpt-plus-cdk','gpt-plus-30d','gemini-pro-3m','claude-pro-cdk','gemini-pro-promo','gpt-plus-nw'];
+const API_ORDER=['deepseek-free-1m','claude-sonnet-10m','claude-sonnet-30m','deepseek-100m','deepseek-300m','deepseek-1214-unc-10m','qwen4-unc-10m','qwen4-unc-30m','deepseek-1017-100m'];
+const PROXY_ORDER=['proxy-isp-eu','proxy-isp-us'];
+const SMS_ORDER=['sms-openai','sms-claude'];
+
+function modelQualityScore(item){
+  if(item.freeBonus)return 110;
+  const t=(String(item.fullTitle||item.title||'')+' '+String(item.model||'')).toLowerCase();
+  let score=50;
+  if(/\bclaude\b.*opus/.test(t))score=102;
+  else if(/\bclaude\b.*(sonnet\s*[456]|pro)/.test(t))score=98;
+  else if(/\bgpt[- ]?[65]|chatgpt\s*plus/.test(t))score=96;
+  else if(/\bdeepseek[- ]?(v4|r[12]|1214)/.test(t))score=94;
+  else if(/\bgemini[- ]?[34]|google ai pro/.test(t))score=91;
+  else if(/\bqwen[- ]?(4|3\.5|3[- ]?coder|3[- ]?235)/.test(t))score=88;
+  else if(/\bglm[- ]?(5|4\.[6789])/.test(t))score=85;
+  else if(/\bkimi[- ]?(k3|k2)/.test(t))score=83;
+  else if(/\bminimax/.test(t))score=80;
+  else if(/\bgrok[- ]?[34]/.test(t))score=78;
+  else if(/\b(devstral|codestral|mistral[- ]?large)/.test(t))score=76;
+  else if(/\bnemotron[- ]?ultra/.test(t))score=74;
+  else if(/\bdeepseek/.test(t))score=72;
+  else if(/\bqwen/.test(t))score=68;
+
+  if(/\b(max|ultra|pro|thinking|reasoning|coder|astra|sol)\b/.test(t))score+=4;
+  if(/\b(small|nano|lite|mini|gemma|inkling|ernie|phi[- ]?\d)\b/.test(t))score-=35;
+  if(item.paths?.some(p=>p.anonymous))score+=3;
+  if(item.paths?.every(p=>p.stale))score-=25;
+  if(item.group==='sub'&&/nw|эконом|без гарантии/.test(t))score-=20;
+  return score;
 }
+
+function sortByOrder(items,order){
+  return [...items].sort((a,b)=>{
+    const ia=order.indexOf(a.sku||a.slug);
+    const ib=order.indexOf(b.sku||b.slug);
+    const ra=ia===-1?999:ia,rb=ib===-1?999:ib;
+    if(ra!==rb)return ra-rb;
+    return modelQualityScore(b)-modelQualityScore(a);
+  });
+}
+
+function sortedAll(freeOffers,products){
+  const rankedFree=[...freeOffers].sort((a,b)=>modelQualityScore(b)-modelQualityScore(a));
+  const freeBonus=products.find(p=>p.freeBonus);
+  const subs=sortByOrder(products.filter(p=>p.group==='sub'),SUB_ORDER);
+  const apis=sortByOrder(products.filter(p=>p.group==='api'&&!p.freeBonus),API_ORDER);
+  const proxies=sortByOrder(products.filter(p=>p.group==='proxy'),PROXY_ORDER);
+  const sms=sortByOrder(products.filter(p=>p.group==='sms'),SMS_ORDER);
+  // Best-first showcase: flagship freebies & top subscriptions/API right in row 1, then descending by quality across all categories.
+  const topRow=[freeBonus,rankedFree[0],subs[0],apis[0]].filter(Boolean);
+  const rest=[...rankedFree.slice(1),...subs.slice(1),...apis.slice(1),...proxies,...sms];
+  return [...new Set([...topRow,...rest])];
+}
+
 const categoryHelp={
-  all:published?'Бесплатные модели, подписки с гарантией, API без VPN (включая 1 млн DeepSeek бесплатно), личные ISP-прокси и SMS в @vsemkod_bot.':'Покупки в демо не требуют денег.',
-  free:'Выбери модель и проверь лимит запросов у провайдера.',
-  sub:'Подписки с гарантией и 2FA-кодом в 1 клик. Оплата через ЮKassa (СБП и карты РФ) в @vsemkod_bot.',
-  api:'1 млн DeepSeek бесплатно каждую неделю + API-пакеты (DeepSeek, Claude Sonnet 5.5, Qwen 4) без VPN. Работают в vsemkod, Cursor, Cline и OpenCode.',
-  proxy:'Выделенные статические ISP-прокси (1 IP = 1 пользователь, безлимит) для работы с Claude, ChatGPT и Antigravity без VPN в vsemkod Cage.',
+  all:published?'Отсортировано от лучших моделей к базовым: 1M DeepSeek бесплатно, топовые раздачи, подписки с гарантией, API без VPN и личные ISP-прокси.':'Покупки в демо не требуют денег.',
+  free:'От самых сильных моделей к базовым — начни с 1 000 000 DeepSeek бесплатно и топовых открытых моделей.',
+  sub:'Подписки от флагманов с гарантией к эконом-вариантам. Оплата СБП и картами РФ в @vsemkod_bot.',
+  api:'Сортировка по уровню моделей: 1M DeepSeek бесплатно, Claude Sonnet 5.5, DeepSeek 1214 и бесцензурный Qwen 4 35B без VPN.',
+  proxy:'Выделенные статические ISP-прокси (1 IP = 1 человек, безлимит) для «ИИ без бана» (vsemkod-cage) — продление этого же IP в 1 клик.',
   sms:'Одноразовые зарубежные номера на 15 минут для ChatGPT / Codex и Claude. Бесплатная замена до 3 раз.'
 };
 const compactGrid=matchMedia('(min-width: 861px) and (max-width: 1030px)');
@@ -283,11 +330,22 @@ $('#less').onclick=()=>{
 };
 function renderCatalog(animate=false) {
   if(!state)return;
-  const free=state.catalog.offers.map(o=>({...o,group:'free',paths:o.paths.filter(p=>filter!=='free'||!anonymous||p.anonymous)})).filter(o=>o.paths.length);
-  const all=filter==='all'?featured(free,state.showcase,rowSize()):[...free,...state.showcase];
+  const freeOffers=state.catalog.offers
+    .map(o=>({...o,group:'free',paths:o.paths.filter(p=>filter!=='free'||!anonymous||p.anonymous)}))
+    .filter(o=>o.paths.length)
+    .sort((a,b)=>modelQualityScore(b)-modelQualityScore(a));
+  const freeBonus=state.showcase.find(p=>p.freeBonus);
+  let all;
+  if(filter==='all')all=sortedAll(freeOffers,state.showcase);
+  else if(filter==='free')all=freeBonus&&!anonymous?[freeBonus,...freeOffers]:freeOffers;
+  else if(filter==='sub')all=sortByOrder(state.showcase.filter(p=>p.group==='sub'),SUB_ORDER);
+  else if(filter==='api')all=sortByOrder(state.showcase.filter(p=>p.group==='api'),API_ORDER);
+  else if(filter==='proxy')all=sortByOrder(state.showcase.filter(p=>p.group==='proxy'),PROXY_ORDER);
+  else if(filter==='sms')all=sortByOrder(state.showcase.filter(p=>p.group==='sms'),SMS_ORDER);
+  else all=[...freeOffers,...state.showcase];
   const q=$('#query').value.trim().toLowerCase();
-  const visible=all.filter(o=>(filter==='all'||filter===o.group)&&(!favoritesOnly||favorites.has(o.id||o.sku))&&
-    [o.title,o.fullTitle,o.description,o.plan,o.model,o.group==='api'?'токены api':null,o.group==='sub'?'подписка':null,o.group==='sms'?'sms смс номер':null,...(o.paths||[]).map(p=>p.name)].join(' ').toLowerCase().includes(q));
+  const visible=all.filter(o=>(!favoritesOnly||favorites.has(o.id||o.sku))&&
+    [o.title,o.fullTitle,o.description,o.plan,o.model,o.group==='api'?'токены api':null,o.group==='sub'?'подписка':null,o.group==='proxy'?'прокси isp vpn':null,o.group==='sms'?'sms смс номер':null,...(o.paths||[]).map(p=>p.name)].join(' ').toLowerCase().includes(q));
   const list=$('#models');
   const preview=filter==='all' && !q && !favoritesOnly;
   const initial=rowSize()*(preview?1:2);
@@ -446,29 +504,46 @@ $('#bot').onclick=()=>{
 };
 
 function downloads(platform,backTo) {
-  const release='https://github.com/danielleonov/vsemkod/releases/latest';
-  show(platform?'vsemkod для '+platform:'Скачать vsemkod',node('p','Выбери сборку для своего компьютера. Приложение бесплатное, исходный код открыт.'));
-  for(const [icon,label,path] of [
-   ['brand-windows','Windows · x64','windows-x64.exe'],['brand-apple','macOS · Apple Silicon','macos-arm64.dmg'],
-   ['brand-apple','macOS · Intel','macos-x64.dmg'],['terminal-2','Linux · AppImage','linux-x86_64.AppImage']]){
-    if(platform&&!label.startsWith(platform))continue;
-    const a=link(label,release+'/download/vsemkod-'+path,'download-row');
-    a.prepend(nodeIcon(icon));a.append(nodeIcon('download'));content.append(a);
+  const release='https://github.com/danielleonov/vsemkod/releases/download/cage-v0.2.0/vsemkod-cage-';
+  show(platform?'vsemkod-cage для '+platform:'Установить vsemkod-cage (~6 МБ)',
+    node('p','Мини-лаунчер для работы с Claude, Antigravity и ChatGPT без VPN и банов: жёсткий Fail-Closed Kill-Switch, очистка следов Keychain/~/.claude и ярлыки на рабочий стол.'));
+  if(!platform||platform==='Windows'){
+    const win=link('Windows x64 (.exe · 5.7 МБ)',release+'windows-amd64.exe','download-row');
+    win.prepend(nodeIcon('brand-windows'));win.append(nodeIcon('download'));content.append(win);
+    content.append(node('p','Если Windows SmartScreen покажет предупреждение — нажми «Подробнее» → «Выполнить в любом случае».','note'));
   }
+  if(!platform||platform==='macOS'){
+    content.append(node('p','Установка на Mac в 1 команду (обходит Gatekeeper, сама ставит ярлыки на рабочий стол):'));
+    const macCmd='curl -fsSL https://vsemkod.ru/cage.sh | bash';
+    const cmdBox=node('code',macCmd);
+    const copy=button('',async()=>{
+      try{
+        await navigator.clipboard.writeText(macCmd);
+        copy.replaceChildren(nodeIcon('check'));copy.title='Скопировано';
+        setTimeout(()=>{copy.replaceChildren(nodeIcon('copy'));copy.title='Скопировать команду'},1800);
+      }catch{}
+    },'copy');
+    copy.title='Скопировать команду';copy.setAttribute('aria-label','Скопировать команду для Mac');
+    copy.append(nodeIcon('copy'));cmdBox.append(copy);
+    content.append(cmdBox);
+    for(const [label,path] of [['macOS · Apple Silicon (M1–M4)','macos-arm64'],['macOS · Intel','macos-amd64']]){
+      const a=link(label,release+path,'download-row');
+      a.prepend(nodeIcon('brand-apple'));a.append(nodeIcon('download'));content.append(a);
+    }
+  }
+  content.append(link('Взять личный ISP-прокси и 1-клик код в @vsemkod_bot ↗',LIVE_BOT_URL+'?start=shop'));
   if(platform){
-    const all=button('Все системы',()=>downloads(),'bare');
+    const all=button('Все системы (Windows и macOS)',()=>downloads(),'bare');
     all.prepend(nodeIcon('arrow-left'));content.append(all);
     return;
   }
-  const android=link('Android · от сообщества','https://github.com/Azamatcool/vsemkod-mobile/releases/latest','download-row');
-  android.prepend(nodeIcon('external-link'));content.append(android);
-  content.append(link('Все релизы на GitHub ↗',release,'bare'));
+  content.append(link('Исходный код и релиз на GitHub ↗','https://github.com/danielleonov/vsemkod/releases/tag/cage-v0.2.0','bare'));
   if(backTo) {
     const back=button('К модели '+backTo.title,()=>details(backTo),'bare');
     back.prepend(nodeIcon('arrow-left'));content.append(back);
   }
 }
-for(const id of ['#download','#install','#all-downloads'])$(id).onclick=()=>downloads();
+for(const id of ['#download','#install','#all-downloads']){const el=$(id);if(el)el.onclick=()=>downloads();}
 for(const b of document.querySelectorAll('[data-system]'))b.onclick=()=>downloads(b.dataset.system);
 
 function setupWalkthrough() {
@@ -563,7 +638,7 @@ function presentDeal(d){
   if(d.kind==='app'){
     const model=state.catalog.offers.find(o=>o.id===d.modelId);
     if(model)actions.append(button('Все провайдеры модели',()=>details(model),'bare'));
-    actions.append(button('Скачать vsemkod',()=>downloads(),'bare'));
+    actions.append(link('Открыть в @vsemkod_bot ↗',LIVE_BOT_URL+'?start=deals','bare'));
   }else{
     if(d.source!==d.url)actions.append(link(d.kind==='promo'?'Источник акции':'Условия у сервиса',d.source,'bare'));
     if(d.evidence)actions.append(link('Копия анонса',d.evidence,'bare'));
@@ -575,7 +650,7 @@ function makeDeal(d){
   const name=node('span','','deal-name');
   name.append(logo(d.logo),node('strong',d.title));
   const place=node('span','','deal-service');
-  place.append(node('span',d.service),node('small',d.kind==='app'?'В vsemkod':'В другом сервисе'));
+  place.append(node('span',d.service),node('small',d.kind==='app'?'Бесплатный API':'Акция / сервис'));
   const terms=node('span','','deal-terms');
   terms.append(node('span',d.access),node('small',d.stale?'Уточни доступность':endLabel(d)||
     (d.trial?'Пробный доступ':d.kind==='plan'?'Бесплатный тариф':'Бесплатная квота'),d.stale?'feed-warning':endLabel(d)?'date-end':''));
