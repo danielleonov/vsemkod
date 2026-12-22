@@ -1,5 +1,33 @@
 [
   {
+    "date": "2026-12-22T20:49:11.826Z",
+    "modelId": "coding-kimi-k3",
+    "providerModelId": "coding-kimi-k3-free",
+    "text": "Раздача Coding Kimi K3 (free) у AIHubMix закончилась",
+    "type": "offer_ended"
+  },
+  {
+    "date": "2026-12-22T20:49:11.826Z",
+    "modelId": "k2.6-code-preview",
+    "providerModelId": "k2.6-code-preview-free",
+    "text": "Раздача K2.6 Code Preview (free) у AIHubMix закончилась",
+    "type": "offer_ended"
+  },
+  {
+    "date": "2026-12-22T20:49:11.826Z",
+    "modelId": "kimi-for-coding",
+    "providerModelId": "kimi-for-coding-free",
+    "text": "Раздача Kimi For Coding (free) у AIHubMix закончилась",
+    "type": "offer_ended"
+  },
+  {
+    "date": "2026-12-22T20:49:11.826Z",
+    "modelId": "muse-ember-1.1",
+    "providerModelId": "muse-ember-1.1-free",
+    "text": "Раздача Muse Ember 1.1 (free) у AIHubMix закончилась",
+    "type": "offer_ended"
+  },
+  {
     "date": "2026-12-22T14:56:51.010Z",
     "modelId": "particle-1",
     "providerId": "kilo",
@@ -1481,38 +1509,6 @@
     "providerId": "openrouter",
     "providerModelId": "dots-studio/dots-3-note-preview:free",
     "text": "Новая модель: Dots 3 Note Preview бесплатно у OpenRouter",
-    "type": "offer_added"
-  },
-  {
-    "date": "2026-11-25T14:01:23.871Z",
-    "modelId": "ernie-5.5-flash-preview",
-    "providerId": "kilo",
-    "providerModelId": "baidu/ernie-5.5-flash-preview:free",
-    "text": "Новая модель: Baidu: ERNIE-5.5-Flash-Preview (free) бесплатно у Kilo Gateway",
-    "type": "offer_added"
-  },
-  {
-    "date": "2026-11-25T14:01:23.871Z",
-    "modelId": "ernie-5.5-flash-preview",
-    "providerId": "openrouter",
-    "providerModelId": "baidu/ernie-5.5-flash-preview:free",
-    "text": "Новая модель: Baidu: ERNIE-5.5-Flash-Preview (free) бесплатно у OpenRouter",
-    "type": "offer_added"
-  },
-  {
-    "date": "2026-11-25T14:01:23.871Z",
-    "modelId": "flint-v1.0",
-    "providerId": "kilo",
-    "providerModelId": "recursive/flint-v1.0",
-    "text": "Новая модель: Recursive: Flint бесплатно у Kilo Gateway",
-    "type": "offer_added"
-  },
-  {
-    "date": "2026-11-25T14:01:23.871Z",
-    "modelId": "flint-v1.0",
-    "providerId": "kilo",
-    "providerModelId": "recursive/flint-v1.0:free",
-    "text": "Новая модель: Recursive: Flint бесплатно у Kilo Gateway",
     "type": "offer_added"
   }
 ]

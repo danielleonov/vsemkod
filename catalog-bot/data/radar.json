@@ -10,7 +10,7 @@
       ],
       "name": "1min.AI",
       "probe": {
-        "at": "2026-12-21T17:51:39.466Z",
+        "at": "2026-12-22T20:49:11.826Z",
         "status": "key-required",
         "tools": null
       },
@@ -32,7 +32,7 @@
       ],
       "name": "abliteration.ai",
       "probe": {
-        "at": "2026-12-21T17:51:39.466Z",
+        "at": "2026-12-22T20:49:11.826Z",
         "status": "key-required",
         "tools": null
       },
@@ -52,7 +52,7 @@
       ],
       "name": "Abliterator.ai",
       "probe": {
-        "at": "2026-12-21T17:51:39.466Z",
+        "at": "2026-12-22T20:49:11.826Z",
         "status": "key-required",
         "tools": null
       },
@@ -71,12 +71,13 @@
         "claude-fable-5.2",
         "deepseek-v4.1-flash",
         "glm-5.3-flash",
+        "glm-5.4",
         "gpt-6-luna",
         "mimo-2.6-flash"
       ],
       "name": "AetherComputee",
       "probe": {
-        "at": "2026-12-21T17:51:39.466Z",
+        "at": "2026-12-22T20:49:11.826Z",
         "status": "key-required",
         "tools": null
       },
@@ -97,7 +98,7 @@
       ],
       "name": "Liquid Inference (Architect)",
       "probe": {
-        "at": "2026-12-21T17:51:39.466Z",
+        "at": "2026-12-22T20:49:11.826Z",
         "status": "key-required",
         "tools": null
       },
@@ -118,11 +119,12 @@
         "kilo-auto/free",
         "liquid/lfm-3-1.7b:free",
         "recursive/flint-v1.0:free",
-        "reflection/beam-free"
+        "reflection/beam-free",
+        "scaledown/toolcall-fast:free"
       ],
       "name": "Kilo AI Gateway",
       "probe": {
-        "at": "2026-12-21T17:51:39.466Z",
+        "at": "2026-12-22T20:49:11.826Z",
         "status": "available",
         "tools": false
       },
@@ -147,13 +149,16 @@
         "openai/gpt-oss-120b",
         "poolside/laguna-s-2.1-free",
         "recursive/flint-v1.0",
+        "recursive/flint-v1.1",
+        "reflection/beam-contributor",
         "reflection/beam-free",
+        "scaledown/toolcall",
         "stealth/glyph-cluster",
         "zai/glm-4.7-flash"
       ],
       "name": "Vercel AI Gateway",
       "probe": {
-        "at": "2026-12-21T17:51:39.466Z",
+        "at": "2026-12-22T20:49:11.826Z",
         "status": "key-required",
         "tools": null
       },
@@ -177,7 +182,7 @@
       ],
       "name": "NovAI",
       "probe": {
-        "at": "2026-12-21T17:51:39.466Z",
+        "at": "2026-12-22T20:49:11.826Z",
         "status": "key-required",
         "tools": null
       },
@@ -216,7 +221,7 @@
       ],
       "name": "AIHubMix",
       "probe": {
-        "at": "2026-12-21T17:51:39.466Z",
+        "at": "2026-12-22T20:49:11.826Z",
         "status": "key-required",
         "tools": null
       },
@@ -246,7 +251,7 @@
       ],
       "name": "AIHubMix (free models)",
       "probe": {
-        "at": "2026-12-21T17:51:39.466Z",
+        "at": "2026-12-22T20:49:11.826Z",
         "status": "key-required",
         "tools": null
       },
@@ -268,7 +273,7 @@
       ],
       "name": "Aion Labs",
       "probe": {
-        "at": "2026-12-21T17:51:39.466Z",
+        "at": "2026-12-22T20:49:11.826Z",
         "status": "key-required",
         "tools": null
       },
@@ -290,7 +295,7 @@
       ],
       "name": "AnyAPI",
       "probe": {
-        "at": "2026-12-21T17:51:39.466Z",
+        "at": "2026-12-22T20:49:11.826Z",
         "status": "key-required",
         "tools": null
       },
@@ -320,7 +325,7 @@
       ],
       "name": "ModelScope API-Inference (Alibaba)",
       "probe": {
-        "at": "2026-12-21T17:51:39.466Z",
+        "at": "2026-12-22T20:49:11.826Z",
         "status": "key-required",
         "tools": null
       },
@@ -341,7 +346,7 @@
       ],
       "name": "Agnes AI",
       "probe": {
-        "at": "2026-12-21T17:51:39.466Z",
+        "at": "2026-12-22T20:49:11.826Z",
         "status": "key-required",
         "tools": null
       },
@@ -364,7 +369,7 @@
       ],
       "name": "APInex",
       "probe": {
-        "at": "2026-12-21T17:51:39.466Z",
+        "at": "2026-12-22T20:49:11.826Z",
         "status": "key-required",
         "tools": null
       },
@@ -381,7 +386,7 @@
       "models": [],
       "name": "Volcano Ark (ByteDance Doubao)",
       "probe": {
-        "at": "2026-12-21T17:51:39.466Z",
+        "at": "2026-12-22T20:49:11.826Z",
         "status": "key-required",
         "tools": null
       },
@@ -401,7 +406,7 @@
       ],
       "name": "Arli AI",
       "probe": {
-        "at": "2026-12-21T17:51:39.466Z",
+        "at": "2026-12-22T20:49:11.826Z",
         "status": "key-required",
         "tools": null
       },
@@ -427,7 +432,7 @@
       ],
       "name": "AssemblyAI",
       "probe": {
-        "at": "2026-12-21T17:51:39.466Z",
+        "at": "2026-12-22T20:49:11.826Z",
         "status": "dead",
         "tools": null
       },
@@ -450,7 +455,7 @@
       ],
       "name": "BazaarLink",
       "probe": {
-        "at": "2026-12-21T17:51:39.466Z",
+        "at": "2026-12-22T20:49:11.826Z",
         "status": "key-required",
         "tools": null
       },
@@ -471,7 +476,7 @@
       ],
       "name": "BlockRun (free models)",
       "probe": {
-        "at": "2026-12-21T17:51:39.466Z",
+        "at": "2026-12-22T20:49:11.826Z",
         "status": "available",
         "tools": false
       },
@@ -491,7 +496,7 @@
       ],
       "name": "NaraRouter",
       "probe": {
-        "at": "2026-12-21T17:51:39.466Z",
+        "at": "2026-12-22T20:49:11.826Z",
         "status": "key-required",
         "tools": null
       },
@@ -511,7 +516,7 @@
       ],
       "name": "Bytez",
       "probe": {
-        "at": "2026-12-21T17:51:39.466Z",
+        "at": "2026-12-22T20:49:11.826Z",
         "status": "key-required",
         "tools": null
       },
@@ -533,7 +538,7 @@
       ],
       "name": "Cerebras",
       "probe": {
-        "at": "2026-12-21T17:51:39.466Z",
+        "at": "2026-12-22T20:49:11.826Z",
         "status": "key-required",
         "tools": null
       },
@@ -561,7 +566,7 @@
       ],
       "name": "Merkium",
       "probe": {
-        "at": "2026-12-21T17:51:39.466Z",
+        "at": "2026-12-22T20:49:11.826Z",
         "status": "key-required",
         "tools": null
       },
@@ -581,7 +586,7 @@
       ],
       "name": "cheapllm.shop",
       "probe": {
-        "at": "2026-12-21T17:51:39.466Z",
+        "at": "2026-12-22T20:49:11.826Z",
         "status": "key-required",
         "tools": null
       },
@@ -615,7 +620,7 @@
       ],
       "name": "AMD Developer Cloud",
       "probe": {
-        "at": "2026-12-21T17:51:39.466Z",
+        "at": "2026-12-22T20:49:11.826Z",
         "status": "dead",
         "tools": null
       },
@@ -634,10 +639,11 @@
       ],
       "name": "CoArena",
       "probe": {
-        "at": "2026-12-21T17:51:39.466Z",
-        "status": "dead",
+        "at": "2026-12-22T20:49:11.826Z",
+        "status": "key-required",
         "tools": null
       },
+      "probedModel": "gpt-6-1-sol",
       "signupUrl": "https://coarena.ai/",
       "sources": [
         "https://t.me/rubiconzone/154"
@@ -651,7 +657,7 @@
       "models": [],
       "name": "codiv",
       "probe": {
-        "at": "2026-12-21T17:51:39.466Z",
+        "at": "2026-12-22T20:49:11.826Z",
         "status": "key-required",
         "tools": null
       },
@@ -670,7 +676,7 @@
       "models": [],
       "name": "Cohere",
       "probe": {
-        "at": "2026-12-21T17:51:39.466Z",
+        "at": "2026-12-22T20:49:11.826Z",
         "status": "key-required",
         "tools": null
       },
@@ -696,7 +702,7 @@
       ],
       "name": "Cohere (trial keys)",
       "probe": {
-        "at": "2026-12-21T17:51:39.466Z",
+        "at": "2026-12-22T20:49:11.826Z",
         "status": "key-required",
         "tools": null
       },
@@ -724,7 +730,7 @@
       ],
       "name": "Cohere",
       "probe": {
-        "at": "2026-12-21T17:51:39.466Z",
+        "at": "2026-12-22T20:49:11.826Z",
         "status": "key-required",
         "tools": null
       },
@@ -743,7 +749,7 @@
       ],
       "name": "Canada Quant Labs",
       "probe": {
-        "at": "2026-12-21T17:51:39.466Z",
+        "at": "2026-12-22T20:49:11.826Z",
         "status": "key-required",
         "tools": null
       },
@@ -779,7 +785,7 @@
       ],
       "name": "CrowLLM (free models)",
       "probe": {
-        "at": "2026-12-21T17:51:39.466Z",
+        "at": "2026-12-22T20:49:11.826Z",
         "status": "key-required",
         "tools": null
       },
@@ -800,7 +806,7 @@
       ],
       "name": "Dahl Inference",
       "probe": {
-        "at": "2026-12-21T17:51:39.466Z",
+        "at": "2026-12-22T20:49:11.826Z",
         "status": "key-required",
         "tools": null
       },
@@ -829,7 +835,7 @@
       ],
       "name": "Alibaba DashScope (Bailian)",
       "probe": {
-        "at": "2026-12-21T17:51:39.466Z",
+        "at": "2026-12-22T20:49:11.826Z",
         "status": "key-required",
         "tools": null
       },
@@ -875,7 +881,7 @@
       ],
       "name": "Alibaba Cloud Model Studio (DashScope, international)",
       "probe": {
-        "at": "2026-12-21T17:51:39.466Z",
+        "at": "2026-12-22T20:49:11.826Z",
         "status": "key-required",
         "tools": null
       },
@@ -897,7 +903,7 @@
       ],
       "name": "Deepgram",
       "probe": {
-        "at": "2026-12-21T17:51:39.466Z",
+        "at": "2026-12-22T20:49:11.826Z",
         "status": "dead",
         "tools": null
       },
@@ -919,11 +925,11 @@
       ],
       "name": "DeepInfra",
       "probe": {
-        "at": "2026-12-21T17:51:39.466Z",
+        "at": "2026-12-22T20:49:11.826Z",
         "status": "key-required",
         "tools": null
       },
-      "probedModel": "Qwen/Qwen2.5-72B-Instruct",
+      "probedModel": "zai-org/GLM-4.7",
       "signupUrl": "https://docs.deepinfra.com/account/rate-limits",
       "sources": [
         "https://freeinference.dev/data/providers.json"
@@ -944,7 +950,7 @@
       ],
       "name": "DeepSeek Platform",
       "probe": {
-        "at": "2026-12-21T17:51:39.466Z",
+        "at": "2026-12-22T20:49:11.826Z",
         "status": "key-required",
         "tools": null
       },
@@ -975,7 +981,7 @@
       ],
       "name": "AMD Token Factory (Radeon Cloud)",
       "probe": {
-        "at": "2026-12-21T17:51:39.466Z",
+        "at": "2026-12-22T20:49:11.826Z",
         "status": "key-required",
         "tools": null
       },
@@ -1000,7 +1006,7 @@
       ],
       "name": "Dots Studio",
       "probe": {
-        "at": "2026-12-21T17:51:39.466Z",
+        "at": "2026-12-22T20:49:11.826Z",
         "status": "dead",
         "tools": null
       },
@@ -1049,7 +1055,7 @@
       ],
       "name": "OVHcloud AI Endpoints",
       "probe": {
-        "at": "2026-12-21T17:51:39.466Z",
+        "at": "2026-12-22T20:49:11.826Z",
         "status": "dead",
         "tools": null
       },
@@ -1069,7 +1075,7 @@
       ],
       "name": "LG AI Research EXAONE",
       "probe": {
-        "at": "2026-12-21T17:51:39.466Z",
+        "at": "2026-12-22T20:49:11.826Z",
         "status": "key-required",
         "tools": null
       },
@@ -1086,7 +1092,7 @@
       "models": [],
       "name": "Experiential Labs",
       "probe": {
-        "at": "2026-12-21T17:51:39.466Z",
+        "at": "2026-12-22T20:49:11.826Z",
         "status": "key-required",
         "tools": null
       },
@@ -1109,13 +1115,33 @@
       ],
       "name": "Fireworks AI",
       "probe": {
-        "at": "2026-12-21T17:51:39.466Z",
+        "at": "2026-12-22T20:49:11.826Z",
         "status": "key-required",
         "tools": null
       },
       "signupUrl": "https://app.fireworks.ai/settings/users/api-keys",
       "sources": [
         "https://raw.githubusercontent.com/mvalentsev/awesome-free-ai-coding/main/index.json"
+      ]
+    },
+    {
+      "baseUrl": "https://api.flyrouter.ai/v1",
+      "endsAt": "2026-12-25T23:59:59.000Z",
+      "id": "flyrouter",
+      "limits": {},
+      "models": [
+        "deepseek-v4.1-flash-1214-free"
+      ],
+      "name": "FlyRouter",
+      "probe": {
+        "at": "2026-12-22T20:49:11.826Z",
+        "status": "key-required",
+        "tools": null
+      },
+      "probedModel": "deepseek-v4.1-flash-1214-free",
+      "signupUrl": "https://flyrouter.ai/christmas",
+      "sources": [
+        "https://t.me/rubiconzone/209"
       ]
     },
     {
@@ -1126,7 +1152,7 @@
       "models": [],
       "name": "Empero",
       "probe": {
-        "at": "2026-12-21T17:51:39.466Z",
+        "at": "2026-12-22T20:49:11.826Z",
         "status": "dead",
         "tools": null
       },
@@ -1147,7 +1173,7 @@
       ],
       "name": "FreeAI.com",
       "probe": {
-        "at": "2026-12-21T17:51:39.466Z",
+        "at": "2026-12-22T20:49:11.826Z",
         "status": "key-required",
         "tools": null
       },
@@ -1169,7 +1195,7 @@
       ],
       "name": "FreeInference",
       "probe": {
-        "at": "2026-12-21T17:51:39.466Z",
+        "at": "2026-12-22T20:49:11.826Z",
         "status": "key-required",
         "tools": null
       },
@@ -1191,7 +1217,7 @@
       ],
       "name": "Freepi",
       "probe": {
-        "at": "2026-12-21T17:51:39.466Z",
+        "at": "2026-12-22T20:49:11.826Z",
         "status": "key-required",
         "tools": null
       },
@@ -1226,7 +1252,7 @@
       ],
       "name": "Google AI Studio",
       "probe": {
-        "at": "2026-12-21T17:51:39.466Z",
+        "at": "2026-12-22T20:49:11.826Z",
         "status": "dead",
         "tools": null
       },
@@ -1245,7 +1271,7 @@
       "models": [],
       "name": "Google AI Studio",
       "probe": {
-        "at": "2026-12-21T17:51:39.466Z",
+        "at": "2026-12-22T20:49:11.826Z",
         "status": "key-required",
         "tools": null
       },
@@ -1270,11 +1296,10 @@
       ],
       "name": "GrexLabs",
       "probe": {
-        "at": "2026-12-21T17:51:39.466Z",
-        "status": "available",
-        "tools": false
+        "at": "2026-12-22T20:49:11.826Z",
+        "status": "unreachable",
+        "tools": null
       },
-      "probedModel": "auto:free",
       "signupUrl": "https://free-llm.com/provider/grexlabs",
       "sources": [
         "https://raw.githubusercontent.com/nejib1/Free-LLM/main/router/catalog.snapshot.json"
@@ -1295,7 +1320,7 @@
       ],
       "name": "Hanzo AI",
       "probe": {
-        "at": "2026-12-21T17:51:39.466Z",
+        "at": "2026-12-22T20:49:11.826Z",
         "status": "key-required",
         "tools": null
       },
@@ -1319,7 +1344,7 @@
       ],
       "name": "HCNSec API",
       "probe": {
-        "at": "2026-12-21T17:51:39.466Z",
+        "at": "2026-12-22T20:49:11.826Z",
         "status": "key-required",
         "tools": null
       },
@@ -1339,7 +1364,7 @@
       ],
       "name": "Hetzner Inference API",
       "probe": {
-        "at": "2026-12-21T17:51:39.466Z",
+        "at": "2026-12-22T20:49:11.826Z",
         "status": "key-required",
         "tools": null
       },
@@ -1360,7 +1385,7 @@
       ],
       "name": "HPC-AI Model APIs",
       "probe": {
-        "at": "2026-12-21T17:51:39.466Z",
+        "at": "2026-12-22T20:49:11.826Z",
         "status": "key-required",
         "tools": null
       },
@@ -1377,7 +1402,7 @@
       "models": [],
       "name": "~~Tencent Hunyuan~~ (legacy platform shuts down 9/30, no free model on the new one)",
       "probe": {
-        "at": "2026-12-21T17:51:39.466Z",
+        "at": "2026-12-22T20:49:11.826Z",
         "status": "key-required",
         "tools": null
       },
@@ -1398,7 +1423,7 @@
       ],
       "name": "Impossibl",
       "probe": {
-        "at": "2026-12-21T17:51:39.466Z",
+        "at": "2026-12-22T20:49:11.826Z",
         "status": "key-required",
         "tools": null
       },
@@ -1418,7 +1443,7 @@
       ],
       "name": "Inception Labs (Mercury)",
       "probe": {
-        "at": "2026-12-21T17:51:39.466Z",
+        "at": "2026-12-22T20:49:11.826Z",
         "status": "key-required",
         "tools": null
       },
@@ -1426,6 +1451,25 @@
       "signupUrl": "https://platform.inceptionlabs.ai/",
       "sources": [
         "https://raw.githubusercontent.com/mvalentsev/awesome-free-ai-coding/main/index.json"
+      ]
+    },
+    {
+      "baseUrl": "https://inferaft.com/v1",
+      "endsAt": null,
+      "id": "inferaft",
+      "limits": {},
+      "models": [
+        "deepseek-v4.1-flash"
+      ],
+      "name": "Inferaft",
+      "probe": {
+        "at": "2026-12-22T20:49:11.826Z",
+        "status": "key-required",
+        "tools": null
+      },
+      "signupUrl": "https://free-llm.com/provider/inferaft",
+      "sources": [
+        "https://raw.githubusercontent.com/nejib1/Free-LLM/main/router/catalog.snapshot.json"
       ]
     },
     {
@@ -1444,7 +1488,7 @@
       ],
       "name": "Inferbase",
       "probe": {
-        "at": "2026-12-21T17:51:39.466Z",
+        "at": "2026-12-22T20:49:11.826Z",
         "status": "key-required",
         "tools": null
       },
@@ -1469,7 +1513,7 @@
       ],
       "name": "Inpherio",
       "probe": {
-        "at": "2026-12-21T17:51:39.466Z",
+        "at": "2026-12-22T20:49:11.826Z",
         "status": "key-required",
         "tools": null
       },
@@ -1489,7 +1533,7 @@
       ],
       "name": "IteraCompute",
       "probe": {
-        "at": "2026-12-21T17:51:39.466Z",
+        "at": "2026-12-22T20:49:11.826Z",
         "status": "key-required",
         "tools": null
       },
@@ -1509,7 +1553,7 @@
       ],
       "name": "JZS Token",
       "probe": {
-        "at": "2026-12-21T17:51:39.466Z",
+        "at": "2026-12-22T20:49:11.826Z",
         "status": "key-required",
         "tools": null
       },
@@ -1529,7 +1573,7 @@
       ],
       "name": "Kado",
       "probe": {
-        "at": "2026-12-21T17:51:39.466Z",
+        "at": "2026-12-22T20:49:11.826Z",
         "status": "key-required",
         "tools": null
       },
@@ -1592,7 +1636,7 @@
       ],
       "name": "Kilo Gateway",
       "probe": {
-        "at": "2026-12-21T17:51:39.466Z",
+        "at": "2026-12-22T20:49:11.826Z",
         "status": "dead",
         "tools": null
       },
@@ -1609,7 +1653,7 @@
       "models": [],
       "name": "Kilo Gateway",
       "probe": {
-        "at": "2026-12-21T17:51:39.466Z",
+        "at": "2026-12-22T20:49:11.826Z",
         "status": "available",
         "tools": false
       },
@@ -1632,7 +1676,7 @@
       ],
       "name": "Kimi For Coding (Moonshot AI)",
       "probe": {
-        "at": "2026-12-21T17:51:39.466Z",
+        "at": "2026-12-22T20:49:11.826Z",
         "status": "key-required",
         "tools": null
       },
@@ -1655,7 +1699,7 @@
       ],
       "name": "Kiosapi.id",
       "probe": {
-        "at": "2026-12-21T17:51:39.466Z",
+        "at": "2026-12-22T20:49:11.826Z",
         "status": "key-required",
         "tools": null
       },
@@ -1680,7 +1724,7 @@
       ],
       "name": "LLM.kiwi",
       "probe": {
-        "at": "2026-12-21T17:51:39.466Z",
+        "at": "2026-12-22T20:49:11.826Z",
         "status": "key-required",
         "tools": null
       },
@@ -1711,7 +1755,7 @@
       ],
       "name": "LLMTR",
       "probe": {
-        "at": "2026-12-21T17:51:39.466Z",
+        "at": "2026-12-22T20:49:11.826Z",
         "status": "key-required",
         "tools": null
       },
@@ -1734,7 +1778,7 @@
       ],
       "name": "Logfare (Standard models)",
       "probe": {
-        "at": "2026-12-21T17:51:39.466Z",
+        "at": "2026-12-22T20:49:11.826Z",
         "status": "dead",
         "tools": null
       },
@@ -1755,7 +1799,7 @@
       ],
       "name": "Malibu",
       "probe": {
-        "at": "2026-12-21T17:51:39.466Z",
+        "at": "2026-12-22T20:49:11.826Z",
         "status": "key-required",
         "tools": null
       },
@@ -1776,6 +1820,8 @@
         "Sao10K/L3-70B-Euryale-v2.1",
         "Sao10K/L3-8B-Stheno-v3.2",
         "Steelskull/L3.3-MS-Nevoria-70b",
+        "TheDrummer/Artemis-31B-v1.2",
+        "TheDrummer/Skyfall-31B-v4.2",
         "meganova-ai/manta-flash-1.0",
         "meganova-ai/manta-mini-1.0",
         "meganova-ai/manta-pro-1.0",
@@ -1784,7 +1830,7 @@
       ],
       "name": "MegaNova AI",
       "probe": {
-        "at": "2026-12-21T17:51:39.466Z",
+        "at": "2026-12-22T20:49:11.826Z",
         "status": "key-required",
         "tools": null
       },
@@ -1805,7 +1851,7 @@
       ],
       "name": "MIAPI",
       "probe": {
-        "at": "2026-12-21T17:51:39.466Z",
+        "at": "2026-12-22T20:49:11.826Z",
         "status": "dead",
         "tools": null
       },
@@ -1826,7 +1872,7 @@
       ],
       "name": "Mistral La Plateforme",
       "probe": {
-        "at": "2026-12-21T17:51:39.466Z",
+        "at": "2026-12-22T20:49:11.826Z",
         "status": "key-required",
         "tools": null
       },
@@ -1845,7 +1891,7 @@
       ],
       "name": "Mixedbread",
       "probe": {
-        "at": "2026-12-21T17:51:39.466Z",
+        "at": "2026-12-22T20:49:11.826Z",
         "status": "dead",
         "tools": null
       },
@@ -1864,7 +1910,7 @@
       ],
       "name": "Moark (Gitee AI)",
       "probe": {
-        "at": "2026-12-21T17:51:39.466Z",
+        "at": "2026-12-22T20:49:11.826Z",
         "status": "key-required",
         "tools": null
       },
@@ -1884,7 +1930,7 @@
       ],
       "name": "Mixlayer",
       "probe": {
-        "at": "2026-12-21T17:51:39.466Z",
+        "at": "2026-12-22T20:49:11.826Z",
         "status": "key-required",
         "tools": null
       },
@@ -1907,7 +1953,7 @@
       ],
       "name": "NLP Cloud",
       "probe": {
-        "at": "2026-12-21T17:51:39.466Z",
+        "at": "2026-12-22T20:49:11.826Z",
         "status": "dead",
         "tools": null
       },
@@ -1927,7 +1973,7 @@
       ],
       "name": "NoMask",
       "probe": {
-        "at": "2026-12-21T17:51:39.466Z",
+        "at": "2026-12-22T20:49:11.826Z",
         "status": "key-required",
         "tools": null
       },
@@ -1946,7 +1992,7 @@
       ],
       "name": "NoTrack API",
       "probe": {
-        "at": "2026-12-21T17:51:39.466Z",
+        "at": "2026-12-22T20:49:11.826Z",
         "status": "key-required",
         "tools": null
       },
@@ -1968,7 +2014,7 @@
       ],
       "name": "Nous Portal (Hermes Agent)",
       "probe": {
-        "at": "2026-12-21T17:51:39.466Z",
+        "at": "2026-12-22T20:49:11.826Z",
         "status": "key-required",
         "tools": null
       },
@@ -1987,7 +2033,7 @@
       ],
       "name": "Novita AI",
       "probe": {
-        "at": "2026-12-21T17:51:39.466Z",
+        "at": "2026-12-22T20:49:11.826Z",
         "status": "key-required",
         "tools": null
       },
@@ -2026,7 +2072,7 @@
       ],
       "name": "NVIDIA NIM (build.nvidia.com)",
       "probe": {
-        "at": "2026-12-21T17:51:39.466Z",
+        "at": "2026-12-22T20:49:11.826Z",
         "status": "key-required",
         "tools": null
       },
@@ -2045,6 +2091,9 @@
         "DeepSeek-V4.1-Flash-1017",
         "Meta-Llama-3_3-70B-Instruct",
         "Mistral-Small-3.2-24B-Instruct-2506",
+        "Olala-v1.0-mini-7A1B",
+        "Olala-v1.0-summarise",
+        "Olala-v1.0-translate",
         "Qwen2.5-VL-72B-Instruct",
         "Qwen3.5-397B-A17B",
         "Qwen3.5-9B",
@@ -2062,7 +2111,7 @@
       ],
       "name": "OVHcloud AI Endpoints",
       "probe": {
-        "at": "2026-12-21T17:51:39.466Z",
+        "at": "2026-12-22T20:49:11.826Z",
         "status": "dead",
         "tools": null
       },
@@ -2088,7 +2137,7 @@
       ],
       "name": "AI Horde (OpenAI-compatible front)",
       "probe": {
-        "at": "2026-12-21T17:51:39.466Z",
+        "at": "2026-12-22T20:49:11.826Z",
         "status": "dead",
         "tools": null
       },
@@ -2106,11 +2155,11 @@
       "models": [],
       "name": "Ollama Cloud",
       "probe": {
-        "at": "2026-12-21T17:51:39.466Z",
+        "at": "2026-12-22T20:49:11.826Z",
         "status": "key-required",
         "tools": null
       },
-      "probedModel": "glm-5.2",
+      "probedModel": "gpt-oss:120b",
       "signupUrl": "https://ollama.com/settings/keys",
       "sources": [
         "https://raw.githubusercontent.com/mvalentsev/awesome-free-ai-coding/main/index.json"
@@ -2133,11 +2182,11 @@
       ],
       "name": "Omni Hub AI",
       "probe": {
-        "at": "2026-12-21T17:51:39.466Z",
+        "at": "2026-12-22T20:49:11.826Z",
         "status": "available",
         "tools": false
       },
-      "probedModel": "g4f-space/srv_monk1pkz433a519ff2be:liquid/lfm-3-1.7b:free",
+      "probedModel": "g4f-space/srv_monk1pkz433a519ff2be:google/gemma-4-31b-it:free",
       "signupUrl": "https://omni-hub-api.vercel.app/",
       "sources": [
         "https://freeinference.dev/data/providers.json"
@@ -2161,7 +2210,7 @@
       ],
       "name": "Infron",
       "probe": {
-        "at": "2026-12-21T17:51:39.466Z",
+        "at": "2026-12-22T20:49:11.826Z",
         "status": "key-required",
         "tools": null
       },
@@ -2181,7 +2230,7 @@
       ],
       "name": "Onomeo",
       "probe": {
-        "at": "2026-12-21T17:51:39.466Z",
+        "at": "2026-12-22T20:49:11.826Z",
         "status": "dead",
         "tools": null
       },
@@ -2205,7 +2254,7 @@
       ],
       "name": "Zhipu AI",
       "probe": {
-        "at": "2026-12-21T17:51:39.466Z",
+        "at": "2026-12-22T20:49:11.826Z",
         "status": "key-required",
         "tools": null
       },
@@ -2223,7 +2272,7 @@
       "models": [],
       "name": "OpenCode Zen",
       "probe": {
-        "at": "2026-12-21T17:51:39.466Z",
+        "at": "2026-12-22T20:49:11.826Z",
         "status": "dead",
         "tools": null
       },
@@ -2241,7 +2290,7 @@
       "models": [],
       "name": "Stealth Models",
       "probe": {
-        "at": "2026-12-21T17:51:39.466Z",
+        "at": "2026-12-22T20:49:11.826Z",
         "status": "dead",
         "tools": null
       },
@@ -2282,11 +2331,11 @@
       ],
       "name": "OpenRouter",
       "probe": {
-        "at": "2026-12-21T17:51:39.466Z",
+        "at": "2026-12-22T20:49:11.826Z",
         "status": "key-required",
         "tools": null
       },
-      "probedModel": "scaledown/toolcall-fast:free",
+      "probedModel": "liquid/lfm-3-1.7b:free",
       "signupUrl": "https://free-llm.com/provider/openrouter",
       "sources": [
         "https://raw.githubusercontent.com/mvalentsev/awesome-free-ai-coding/main/index.json",
@@ -2306,7 +2355,7 @@
       ],
       "name": "OpenTyphoon (Typhoon API)",
       "probe": {
-        "at": "2026-12-21T17:51:39.466Z",
+        "at": "2026-12-22T20:49:11.826Z",
         "status": "dead",
         "tools": null
       },
@@ -2333,7 +2382,7 @@
       ],
       "name": "OrcaRouter",
       "probe": {
-        "at": "2026-12-21T17:51:39.466Z",
+        "at": "2026-12-22T20:49:11.826Z",
         "status": "key-required",
         "tools": null
       },
@@ -2358,7 +2407,7 @@
       ],
       "name": "Packet",
       "probe": {
-        "at": "2026-12-21T17:51:39.466Z",
+        "at": "2026-12-22T20:49:11.826Z",
         "status": "key-required",
         "tools": null
       },
@@ -2379,7 +2428,7 @@
       ],
       "name": "PLaMo API (Preferred Networks)",
       "probe": {
-        "at": "2026-12-21T17:51:39.466Z",
+        "at": "2026-12-22T20:49:11.826Z",
         "status": "key-required",
         "tools": null
       },
@@ -2399,7 +2448,7 @@
       ],
       "name": "Plugsky",
       "probe": {
-        "at": "2026-12-21T17:51:39.466Z",
+        "at": "2026-12-22T20:49:11.826Z",
         "status": "key-required",
         "tools": null
       },
@@ -2425,11 +2474,11 @@
       ],
       "name": "Poixe AI",
       "probe": {
-        "at": "2026-12-21T17:51:39.466Z",
+        "at": "2026-12-22T20:49:11.826Z",
         "status": "available",
         "tools": false
       },
-      "probedModel": "grok-3-mini-fast",
+      "probedModel": "qwen3-32b",
       "signupUrl": "https://free-llm.com/provider/poixe-aipoixe-ai",
       "sources": [
         "https://raw.githubusercontent.com/nejib1/Free-LLM/main/router/catalog.snapshot.json"
@@ -2443,7 +2492,7 @@
       "models": [],
       "name": "B.AI",
       "probe": {
-        "at": "2026-12-21T17:51:39.466Z",
+        "at": "2026-12-22T20:49:11.826Z",
         "status": "key-required",
         "tools": null
       },
@@ -2463,7 +2512,7 @@
       ],
       "name": "Z.AI (GLM)",
       "probe": {
-        "at": "2026-12-21T17:51:39.466Z",
+        "at": "2026-12-22T20:49:11.826Z",
         "status": "key-required",
         "tools": null
       },
@@ -2485,11 +2534,11 @@
       ],
       "name": "Gonka Broker",
       "probe": {
-        "at": "2026-12-21T17:51:39.466Z",
+        "at": "2026-12-22T20:49:11.826Z",
         "status": "key-required",
         "tools": null
       },
-      "probedModel": "zai-org/GLM-5.3-Flash",
+      "probedModel": "deepseek-ai/DeepSeek-V4-Flash-0731",
       "signupUrl": "https://app.gonkabroker.com/signup",
       "sources": [
         "https://raw.githubusercontent.com/mvalentsev/awesome-free-ai-coding/main/index.json"
@@ -2503,7 +2552,7 @@
       "models": [],
       "name": "Baidu Qianfan",
       "probe": {
-        "at": "2026-12-21T17:51:39.466Z",
+        "at": "2026-12-22T20:49:11.826Z",
         "status": "key-required",
         "tools": null
       },
@@ -2522,10 +2571,11 @@
       ],
       "name": "Qiniu Cloud Conatus",
       "probe": {
-        "at": "2026-12-21T17:51:39.466Z",
-        "status": "unreachable",
+        "at": "2026-12-22T20:49:11.826Z",
+        "status": "key-required",
         "tools": null
       },
+      "probedModel": "qiniu/conatus-free",
       "signupUrl": "https://portal.qiniu.com/",
       "sources": [
         "https://raw.githubusercontent.com/mvalentsev/awesome-free-ai-coding/main/index.json"
@@ -2541,7 +2591,7 @@
       ],
       "name": "KRAFTON Raon",
       "probe": {
-        "at": "2026-12-21T17:51:39.466Z",
+        "at": "2026-12-22T20:49:11.826Z",
         "status": "key-required",
         "tools": null
       },
@@ -2559,6 +2609,7 @@
         "apertus-70b",
         "gemma4-31b",
         "glm5.2",
+        "glm5.3",
         "gpt-oss-120b",
         "gpt-oss-20b",
         "mistral-small-4-119b",
@@ -2568,7 +2619,7 @@
       ],
       "name": "Regolo AI",
       "probe": {
-        "at": "2026-12-21T17:51:39.466Z",
+        "at": "2026-12-22T20:49:11.826Z",
         "status": "key-required",
         "tools": null
       },
@@ -2590,7 +2641,7 @@
       ],
       "name": "Requesty",
       "probe": {
-        "at": "2026-12-21T17:51:39.466Z",
+        "at": "2026-12-22T20:49:11.826Z",
         "status": "key-required",
         "tools": null
       },
@@ -2611,7 +2662,7 @@
       ],
       "name": "Respan",
       "probe": {
-        "at": "2026-12-21T17:51:39.466Z",
+        "at": "2026-12-22T20:49:11.826Z",
         "status": "key-required",
         "tools": null
       },
@@ -2632,7 +2683,7 @@
       ],
       "name": "RouterPlex",
       "probe": {
-        "at": "2026-12-21T17:51:39.466Z",
+        "at": "2026-12-22T20:49:11.826Z",
         "status": "key-required",
         "tools": null
       },
@@ -2648,12 +2699,18 @@
       "limits": {},
       "models": [
         "deepseek-v4.1-flash:free",
+        "gemma-4-26b-a4b-it-chimerax:free",
+        "gemma-4-26b-a4b-it-darksoul:free",
+        "gemma-4-26b-a4b-it-luminous:free",
+        "gemma-4-26b-a4b-it-meromero:free",
+        "gemma-4-26b-a4b-it-moonlight:free",
+        "gemma-4-26b-a4b-it-musica:free",
         "minimax-m3.1-flash:free",
         "muse-glimmer-30b:free"
       ],
       "name": "Routeway",
       "probe": {
-        "at": "2026-12-21T17:51:39.466Z",
+        "at": "2026-12-22T20:49:11.826Z",
         "status": "key-required",
         "tools": null
       },
@@ -2672,7 +2729,7 @@
       "models": [],
       "name": "runcomputer",
       "probe": {
-        "at": "2026-12-21T17:51:39.466Z",
+        "at": "2026-12-22T20:49:11.826Z",
         "status": "key-required",
         "tools": null
       },
@@ -2695,11 +2752,11 @@
       ],
       "name": "Runcrate (free inference)",
       "probe": {
-        "at": "2026-12-21T17:51:39.466Z",
+        "at": "2026-12-22T20:49:11.826Z",
         "status": "key-required",
         "tools": null
       },
-      "probedModel": "zai-org/GLM-5.3",
+      "probedModel": "Qwen/Qwen3.8-Flash",
       "signupUrl": "https://free-llm.com/provider/runcrate",
       "sources": [
         "https://raw.githubusercontent.com/nejib1/Free-LLM/main/router/catalog.snapshot.json"
@@ -2722,7 +2779,7 @@
       ],
       "name": "SambaNova Cloud",
       "probe": {
-        "at": "2026-12-21T17:51:39.466Z",
+        "at": "2026-12-22T20:49:11.826Z",
         "status": "key-required",
         "tools": null
       },
@@ -2742,7 +2799,7 @@
       ],
       "name": "Sarvam AI",
       "probe": {
-        "at": "2026-12-21T17:51:39.466Z",
+        "at": "2026-12-22T20:49:11.826Z",
         "status": "key-required",
         "tools": null
       },
@@ -2768,7 +2825,7 @@
       ],
       "name": "SCNet",
       "probe": {
-        "at": "2026-12-21T17:51:39.466Z",
+        "at": "2026-12-22T20:49:11.826Z",
         "status": "dead",
         "tools": null
       },
@@ -2788,7 +2845,7 @@
       ],
       "name": "SEA-LION API",
       "probe": {
-        "at": "2026-12-21T17:51:39.466Z",
+        "at": "2026-12-22T20:49:11.826Z",
         "status": "key-required",
         "tools": null
       },
@@ -2820,7 +2877,7 @@
       ],
       "name": "SiliconFlow",
       "probe": {
-        "at": "2026-12-21T17:51:39.466Z",
+        "at": "2026-12-22T20:49:11.826Z",
         "status": "key-required",
         "tools": null
       },
@@ -2844,7 +2901,7 @@
       ],
       "name": "SimpleLLM",
       "probe": {
-        "at": "2026-12-21T17:51:39.466Z",
+        "at": "2026-12-22T20:49:11.826Z",
         "status": "key-required",
         "tools": null
       },
@@ -2864,7 +2921,7 @@
       ],
       "name": "iFlytek Spark (Xinghuo)",
       "probe": {
-        "at": "2026-12-21T17:51:39.466Z",
+        "at": "2026-12-22T20:49:11.826Z",
         "status": "key-required",
         "tools": null
       },
@@ -2917,11 +2974,11 @@
       ],
       "name": "Speka",
       "probe": {
-        "at": "2026-12-21T17:51:39.466Z",
+        "at": "2026-12-22T20:49:11.826Z",
         "status": "key-required",
         "tools": null
       },
-      "probedModel": "poolside/laguna-xs-2.1",
+      "probedModel": "nvidia/nemotron-3-ultra-550b-a55b",
       "signupUrl": "https://speka.me/",
       "sources": [
         "https://freeinference.dev/data/providers.json"
@@ -2938,7 +2995,7 @@
       ],
       "name": "Standard Compute",
       "probe": {
-        "at": "2026-12-21T17:51:39.466Z",
+        "at": "2026-12-22T20:49:11.826Z",
         "status": "key-required",
         "tools": null
       },
@@ -2958,7 +3015,7 @@
       ],
       "name": "SubQ",
       "probe": {
-        "at": "2026-12-21T17:51:39.466Z",
+        "at": "2026-12-22T20:49:11.826Z",
         "status": "key-required",
         "tools": null
       },
@@ -2978,7 +3035,7 @@
       ],
       "name": "Teapot Router",
       "probe": {
-        "at": "2026-12-21T17:51:39.466Z",
+        "at": "2026-12-22T20:49:11.826Z",
         "status": "key-required",
         "tools": null
       },
@@ -2997,7 +3054,7 @@
       ],
       "name": "Pollinations.AI",
       "probe": {
-        "at": "2026-12-21T17:51:39.466Z",
+        "at": "2026-12-22T20:49:11.826Z",
         "status": "available",
         "tools": true
       },
@@ -3019,7 +3076,7 @@
       ],
       "name": "The Grid",
       "probe": {
-        "at": "2026-12-21T17:51:39.466Z",
+        "at": "2026-12-22T20:49:11.826Z",
         "status": "key-required",
         "tools": null
       },
@@ -3057,7 +3114,7 @@
       ],
       "name": "Together AI (free model)",
       "probe": {
-        "at": "2026-12-21T17:51:39.466Z",
+        "at": "2026-12-22T20:49:11.826Z",
         "status": "key-required",
         "tools": null
       },
@@ -3076,7 +3133,7 @@
       ],
       "name": "SenseNova (SenseTime 商汤)",
       "probe": {
-        "at": "2026-12-21T17:51:39.466Z",
+        "at": "2026-12-22T20:49:11.826Z",
         "status": "key-required",
         "tools": null
       },
@@ -3096,7 +3153,7 @@
       ],
       "name": "Token Harbor",
       "probe": {
-        "at": "2026-12-21T17:51:39.466Z",
+        "at": "2026-12-22T20:49:11.826Z",
         "status": "key-required",
         "tools": null
       },
@@ -3119,7 +3176,7 @@
       ],
       "name": "Tencent Cloud TokenHub",
       "probe": {
-        "at": "2026-12-21T17:51:39.466Z",
+        "at": "2026-12-22T20:49:11.826Z",
         "status": "key-required",
         "tools": null
       },
@@ -3139,7 +3196,7 @@
       ],
       "name": "TokenRouter",
       "probe": {
-        "at": "2026-12-21T17:51:39.466Z",
+        "at": "2026-12-22T20:49:11.826Z",
         "status": "key-required",
         "tools": null
       },
@@ -3159,7 +3216,7 @@
       ],
       "name": "twigpine",
       "probe": {
-        "at": "2026-12-21T17:51:39.466Z",
+        "at": "2026-12-22T20:49:11.826Z",
         "status": "dead",
         "tools": null
       },
@@ -3180,7 +3237,7 @@
       ],
       "name": "UncensoredLabs",
       "probe": {
-        "at": "2026-12-21T17:51:39.466Z",
+        "at": "2026-12-22T20:49:11.826Z",
         "status": "key-required",
         "tools": null
       },
@@ -3200,7 +3257,7 @@
       ],
       "name": "Upstage (Solar API)",
       "probe": {
-        "at": "2026-12-21T17:51:39.466Z",
+        "at": "2026-12-22T20:49:11.826Z",
         "status": "key-required",
         "tools": null
       },
@@ -3216,6 +3273,7 @@
       "limits": {},
       "models": [
         "deepseek/deepseek-v4-flash:free",
+        "deepseek/deepseek-v4.1-flash:free",
         "google/gemma-4-26b-a4b-it:free",
         "openai/gpt-oss-120b:free",
         "openai/gpt-oss-20b:free",
@@ -3223,7 +3281,7 @@
       ],
       "name": "Vaaya",
       "probe": {
-        "at": "2026-12-21T17:51:39.466Z",
+        "at": "2026-12-22T20:49:11.826Z",
         "status": "key-required",
         "tools": null
       },
@@ -3247,7 +3305,7 @@
       ],
       "name": "VLM Run Gateway",
       "probe": {
-        "at": "2026-12-21T17:51:39.466Z",
+        "at": "2026-12-22T20:49:11.826Z",
         "status": "dead",
         "tools": null
       },
@@ -3268,7 +3326,7 @@
       ],
       "name": "Wallaby",
       "probe": {
-        "at": "2026-12-21T17:51:39.466Z",
+        "at": "2026-12-22T20:49:11.826Z",
         "status": "key-required",
         "tools": null
       },
@@ -3285,7 +3343,7 @@
       "models": [],
       "name": "xKiro AI",
       "probe": {
-        "at": "2026-12-21T17:51:39.466Z",
+        "at": "2026-12-22T20:49:11.826Z",
         "status": "key-required",
         "tools": null
       },
@@ -3305,7 +3363,7 @@
       ],
       "name": "Zro (MoonMath)",
       "probe": {
-        "at": "2026-12-21T17:51:39.466Z",
+        "at": "2026-12-22T20:49:11.826Z",
         "status": "key-required",
         "tools": null
       },
@@ -3401,7 +3459,7 @@
       "slug": "llm-kiwi"
     }
   ],
-  "generatedAt": "2026-12-22T14:56:51.010Z",
+  "generatedAt": "2026-12-22T20:49:11.826Z",
   "models": [
     {
       "active": false,
@@ -3422,7 +3480,7 @@
       "firstSeen": "2026-11-25T14:01:23.871Z",
       "free": true,
       "id": "big-pickle",
-      "lastSeen": "2026-12-22T14:56:51.010Z",
+      "lastSeen": "2026-12-22T20:49:11.826Z",
       "name": "Big Pickle",
       "source": "opencode-zen",
       "tools": true
@@ -3434,7 +3492,7 @@
       "firstSeen": "2026-11-25T14:01:23.871Z",
       "free": true,
       "id": "deepseek-v4.1-flash-free",
-      "lastSeen": "2026-12-22T14:56:51.010Z",
+      "lastSeen": "2026-12-22T20:49:11.826Z",
       "name": "DeepSeek V4.1 Flash 1214 Free",
       "source": "opencode-zen",
       "tools": true
@@ -3458,7 +3516,7 @@
       "firstSeen": "2026-12-10T09:29:44.023Z",
       "free": true,
       "id": "flint-v1.1-free",
-      "lastSeen": "2026-12-22T14:56:51.010Z",
+      "lastSeen": "2026-12-22T20:49:11.826Z",
       "name": "Flint 1.1 Free",
       "source": "opencode-zen",
       "tools": true
@@ -3470,7 +3528,7 @@
       "firstSeen": "2026-11-25T14:01:23.871Z",
       "free": true,
       "id": "hy4-flash-free",
-      "lastSeen": "2026-12-22T14:56:51.010Z",
+      "lastSeen": "2026-12-22T20:49:11.826Z",
       "name": "Hy4 flash Free",
       "source": "opencode-zen",
       "tools": true
@@ -3482,7 +3540,7 @@
       "firstSeen": "2026-11-25T14:01:23.871Z",
       "free": true,
       "id": "iceman-free",
-      "lastSeen": "2026-12-22T14:56:51.010Z",
+      "lastSeen": "2026-12-22T20:49:11.826Z",
       "name": "Iceman Free",
       "source": "opencode-zen",
       "tools": true
@@ -3494,7 +3552,7 @@
       "firstSeen": "2026-11-25T14:01:23.871Z",
       "free": true,
       "id": "jev-1.13-free",
-      "lastSeen": "2026-12-22T14:56:51.010Z",
+      "lastSeen": "2026-12-22T20:49:11.826Z",
       "name": "Jev 1.13 Free",
       "source": "opencode-zen",
       "tools": false
@@ -3506,7 +3564,7 @@
       "firstSeen": "2026-11-25T14:01:23.871Z",
       "free": true,
       "id": "mimo-v2.6-flash-free",
-      "lastSeen": "2026-12-22T14:56:51.010Z",
+      "lastSeen": "2026-12-22T20:49:11.826Z",
       "name": "MiMo-V2.6-Flash Free",
       "source": "opencode-zen",
       "tools": true
@@ -3518,7 +3576,7 @@
       "firstSeen": "2026-12-08T20:50:13.926Z",
       "free": true,
       "id": "muse-ember-1.1-free",
-      "lastSeen": "2026-12-22T14:56:51.010Z",
+      "lastSeen": "2026-12-22T20:49:11.826Z",
       "name": "Muse Ember 1.1 Free",
       "source": "opencode-zen",
       "tools": true
@@ -3530,7 +3588,7 @@
       "firstSeen": "2026-11-25T14:01:23.871Z",
       "free": true,
       "id": "nemotron-3.5-lightning-free",
-      "lastSeen": "2026-12-22T14:56:51.010Z",
+      "lastSeen": "2026-12-22T20:49:11.826Z",
       "name": "Nemotron 3.5 Lightning Free",
       "source": "opencode-zen",
       "tools": true
@@ -3542,7 +3600,7 @@
       "firstSeen": "2026-11-25T14:01:23.871Z",
       "free": true,
       "id": "nemotron-3.5-super-vl-free",
-      "lastSeen": "2026-12-22T14:56:51.010Z",
+      "lastSeen": "2026-12-22T20:49:11.826Z",
       "name": "Nemotron 3.5 Super VL Free",
       "source": "opencode-zen",
       "tools": true
@@ -3566,7 +3624,7 @@
       "firstSeen": "2026-12-05T01:45:07.445Z",
       "free": true,
       "id": "subq-savant-1.4-free",
-      "lastSeen": "2026-12-22T14:56:51.010Z",
+      "lastSeen": "2026-12-22T20:49:11.826Z",
       "name": "SubQ Savant 1.4 Free",
       "source": "opencode-zen",
       "tools": true
