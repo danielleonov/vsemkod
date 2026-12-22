@@ -1,7 +1,7 @@
 #!/bin/bash
 set -euo pipefail
 
-VERSION="cage-v0.3.0"
+VERSION="cage-v0.3.1"
 BASE_URL="https://github.com/danielleonov/vsemkod/releases/download/${VERSION}"
 INSTALL_DIR="$HOME/Library/Application Support/vsemkod-cage"
 BIN_PATH="${INSTALL_DIR}/vsemkod-cage"

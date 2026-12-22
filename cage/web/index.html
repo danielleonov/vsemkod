@@ -37,6 +37,13 @@
   .btn:hover{filter:brightness(1.07)}
   .btn:disabled{opacity:.55;cursor:not-allowed}
   .btn.ghost{background:var(--card2);color:var(--text);border:1px solid var(--border);font-weight:600;padding:10px 14px;font-size:13.5px;width:auto}
+  .step-box{background:#0d121c;border:1px solid var(--border);border-radius:14px;padding:16px;margin-bottom:14px}
+  .step-head{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+  .step-num{width:24px;height:24px;border-radius:999px;background:rgba(61,220,151,.16);border:1px solid rgba(61,220,151,.45);color:var(--accent);font-size:13px;font-weight:800;display:grid;place-items:center;flex:0 0 auto}
+  .step-title{font-size:15px;font-weight:700;margin:0}
+  .step-desc{color:var(--muted);font-size:13.5px;line-height:1.45;margin:0 0 12px}
+  .tg-btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:12px 16px;border-radius:11px;background:#229ed9;color:#ffffff;font-size:14.5px;font-weight:700;text-decoration:none;transition:.15s}
+  .tg-btn:hover{filter:brightness(1.08)}
   .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}
   @media(max-width:560px){.grid{grid-template-columns:1fr}}
   .app-btn{text-align:left;padding:16px;border-radius:14px;background:var(--card2);border:1px solid var(--border);color:var(--text);cursor:pointer;transition:.15s;display:flex;flex-direction:column;gap:5px}
@@ -70,17 +77,33 @@
   </header>
 
   <section class="card" id="setupCard">
-    <h2 class="title">Настройка всего в 1 клик</h2>
-    <p class="desc">Вставь код из <b>@vsemkod_bot</b> — программа сама привяжет чистый ISP-прокси, включит жёсткий Kill-Switch, очистит старые следы Claude и создаст ярлыки <b>Claude</b>, <b>Antigravity</b> и <b>ChatGPT</b> на рабочем столе.</p>
-    <input type="text" id="codeInput" placeholder="Код из @vsemkod_bot (например CAGE-AB12-CD34)" autocomplete="off" />
-    <label class="check">
-      <input type="checkbox" id="cleanCheck" checked />
-      <span><b>Очистить старые следы Claude</b> перед запуском (Keychain и кэш банов · ваши проекты и файлы на компьютере не трогает)</span>
-    </label>
-    <button class="btn" id="btnSetup" onclick="runOneClickSetup()">🚀 Настроить всё в 1 клик</button>
+    <h2 class="title">Настройка за 2 шага</h2>
+    <p class="desc">Программа сама привяжет чистый личный IP, включит жёсткий Kill-Switch, очистит старые следы Claude и создаст ярлыки <b>Claude</b>, <b>Antigravity</b> и <b>ChatGPT</b> на рабочем столе.</p>
+
+    <div class="step-box">
+      <div class="step-head">
+        <span class="step-num">1</span>
+        <h3 class="step-title">Получи код привязки в @vsemkod_bot</h3>
+      </div>
+      <p class="step-desc">Для работы без VPN и банов нужен <b>личный ISP-прокси</b> (чистый домашний IP на 30 дней, от <b>490 ₽/мес</b>). Нажми кнопку ниже — если прокси уже куплен, бот сразу выдаст код <code>CAGE-...</code>; если нет — откроет покупку в 1 клик.</p>
+      <a class="tg-btn" href="https://t.me/vsemkod_bot?start=cage_code" target="_blank" rel="noopener">✈️ Получить код в @vsemkod_bot ↗</a>
+    </div>
+
+    <div class="step-box" style="margin-bottom:0">
+      <div class="step-head">
+        <span class="step-num">2</span>
+        <h3 class="step-title">Вставь код сюда и запусти настройку</h3>
+      </div>
+      <input type="text" id="codeInput" placeholder="Вставь код из бота (например CAGE-AB12-CD34)" autocomplete="off" />
+      <label class="check">
+        <input type="checkbox" id="cleanCheck" checked />
+        <span><b>Очистить старые следы Claude</b> перед запуском (Keychain и кэш банов · ваши проекты и файлы на компьютере не трогает)</span>
+      </label>
+      <button class="btn" id="btnSetup" onclick="runOneClickSetup()">🚀 Настроить всё в 1 клик</button>
+    </div>
 
     <details>
-      <summary>У меня уже есть своя строка прокси (http://user:pass@ip:port)</summary>
+      <summary>Уже есть свой прокси от другого сервиса? Вставить вручную</summary>
       <div class="row">
         <input type="text" id="proxyInput" placeholder="http://user:pass@ip:port" />
         <input type="text" id="countryInput" placeholder="Страна (NL, DE, US)" style="max-width:150px;min-width:120px" />
