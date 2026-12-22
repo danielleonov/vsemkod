@@ -58,7 +58,7 @@ export async function build(directory){
       await copyFile(join(published,'assets','brands',file),join(directory,'assets','brands',file));
   }
   await copyFile(filename('index.html'),join(directory,'classic.html'));
-  for(const name of ['style.css','main.js','wave.js'])await copyFile(join(published,name),join(directory,name));
+  for(const name of ['style.css','main.js','wave.js','cage.sh'])await copyFile(join(published,name),join(directory,name));
   for(const name of await readdir(join(published,'assets'))){
     if(name!=='telegram-menu.jpg'&&!/^[\w.-]+\.(svg|woff2|txt|md)$/i.test(name))continue;
     await copyFile(join(published,'assets',name),join(directory,'assets',name));

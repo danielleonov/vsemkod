@@ -1,0 +1,39 @@
+name: Release vsemkod-cage
+
+on:
+  push:
+    tags:
+      - 'cage-v*'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.22'
+      - name: Test & cross-compile Windows + macOS binaries
+        working-directory: cage
+        run: |
+          go test -v ./...
+          mkdir -p dist
+          CGO_ENABLED=0 GOOS=windows GOARCH=amd64 go build -trimpath -ldflags="-s -w" -o dist/vsemkod-cage-windows-amd64.exe .
+          CGO_ENABLED=0 GOOS=darwin  GOARCH=arm64 go build -trimpath -ldflags="-s -w" -o dist/vsemkod-cage-macos-arm64 .
+          CGO_ENABLED=0 GOOS=darwin  GOARCH=amd64 go build -trimpath -ldflags="-s -w" -o dist/vsemkod-cage-macos-amd64 .
+          ls -lh dist/
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="${GITHUB_REF_NAME}"
+          if [ "$TAG" = "main" ] || [ -z "$TAG" ]; then TAG="cage-v0.2.0"; fi
+          gh release create "$TAG" cage/dist/* \
+            --title "vsemkod-cage ${TAG}" \
+            --notes "Нативный микро-лаунчер vsemkod-cage (~7 МБ) с Fail-Closed Kill-Switch для Claude, Antigravity и ChatGPT (Windows x64, macOS Apple Silicon, macOS Intel)." \
+            --latest=false || \
+          gh release upload "$TAG" cage/dist/* --clobber

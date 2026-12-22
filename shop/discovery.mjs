@@ -191,8 +191,8 @@ export const curatedPromotions=[
     checked:'2026-12-19T13:00:00Z',
     access:'Нужен ключ',
     quota:'40 запр./мин · 90+ моделей без карты',
-    summary:'OpenAI-совместимый API без привязки карты (https://integrate.api.nvidia.com/v1): DeepSeek, Qwen, GLM, Nemotron Ultra. Работает прямо в vsemkod.',
-    instructions:'Зайди на build.nvidia.com, нажми Get API Key (карта не нужна) и вставь ключ nvapi-... в vsemkod → Подписки и ключи → NVIDIA NIM.',
+    summary:'OpenAI-совместимый API без привязки карты (https://integrate.api.nvidia.com/v1): DeepSeek, Qwen, GLM, Nemotron Ultra.',
+    instructions:'Зайди на build.nvidia.com, нажми Get API Key (карта не нужна) и вставь ключ nvapi-... в Cursor, Cline, OpenCode или Roo Code.',
     url:'https://build.nvidia.com/explore/discover',
     source:'https://build.nvidia.com/explore/discover'
   },
@@ -207,7 +207,7 @@ export const curatedPromotions=[
     access:'Без входа',
     quota:'200 запр./час на IP · без ключа',
     summary:'Автороутер по бесплатным агентским моделям ($0 input/output: MiniMax, Nemotron Ultra, Ling Flash и др.) без регистрации и API-ключа.',
-    instructions:'В vsemkod работает из коробки без входа. В VS Code / JetBrains установи расширение Kilo Code и выбери модель kilo-auto/free.',
+    instructions:'Установи расширение Kilo Code в VS Code / JetBrains или подключи Kilo Gateway и выбери модель kilo-auto/free.',
     url:'https://kilo.ai/',
     source:'https://kilo.ai/'
   },
@@ -237,7 +237,7 @@ export const curatedPromotions=[
     access:'Нужен вход',
     quota:'1 000 запр./день · 60 RPM по Google-аккаунту',
     summary:'Официальный терминальный агент Google для кода с крупной бесплатной дневной квотой по личному Google-аккаунту (без карты).',
-    instructions:'Установи @google/gemini-cli (npx @google/gemini-cli) и войди через личный Google-аккаунт (из РФ запускай через vsemkod Cage).',
+    instructions:'Установи @google/gemini-cli (npx @google/gemini-cli) и войди через личный Google-аккаунт (из РФ — через чистый зарубежный ISP-прокси).',
     url:'https://github.com/google-gemini/gemini-cli',
     source:'https://github.com/google-gemini/gemini-cli'
   },
@@ -251,8 +251,8 @@ export const curatedPromotions=[
     checked:'2026-12-19T13:00:00Z',
     access:'Нужен ключ',
     quota:'до 1M токенов/день · без карты',
-    summary:'OpenAI-совместимый API на чипах Cerebras (~2 000 токенов/сек) с бесплатным тарифом без карты. Подключается прямо в vsemkod.',
-    instructions:'Получи бесплатный ключ на cloud.cerebras.ai и вставь в vsemkod → Подписки и ключи → Cerebras.',
+    summary:'OpenAI-совместимый API на чипах Cerebras (~2 000 токенов/сек) с бесплатным тарифом без карты.',
+    instructions:'Получи бесплатный ключ на cloud.cerebras.ai и подключи в Cursor, Cline, OpenCode или свой код.',
     url:'https://cloud.cerebras.ai/',
     source:'https://cloud.cerebras.ai/'
   },
@@ -266,8 +266,8 @@ export const curatedPromotions=[
     checked:'2026-12-19T13:00:00Z',
     access:'Нужен ключ',
     quota:'Бесплатный API без карты · тариф Experiment',
-    summary:'Бесплатный тариф Experiment на Le Plateforme для Devstral, Codestral и Mistral. Подключается прямо в vsemkod по ключу.',
-    instructions:'Создай бесплатный ключ на console.mistral.ai (карта не нужна) и вставь в vsemkod → Подписки и ключи → Mistral.',
+    summary:'Бесплатный тариф Experiment на Le Plateforme для Devstral, Codestral и Mistral без карты.',
+    instructions:'Создай бесплатный ключ на console.mistral.ai (карта не нужна) и вставь в Cline / OpenCode / Cursor.',
     url:'https://console.mistral.ai/api-keys',
     source:'https://console.mistral.ai/api-keys'
   },
@@ -281,8 +281,8 @@ export const curatedPromotions=[
     checked:'2026-12-19T13:00:00Z',
     access:'Нужен ключ',
     quota:'до 14 400 запр./день · без карты',
-    summary:'Сверхбыстрый OpenAI-совместимый API без привязки карты для открытых моделей и голосового ввода Whisper. Работает прямо в vsemkod.',
-    instructions:'Создай ключ gsk_... на console.groq.com/keys и вставь в vsemkod → Подписки и ключи → Groq.',
+    summary:'Сверхбыстрый OpenAI-совместимый API без привязки карты для открытых моделей и голосового ввода Whisper.',
+    instructions:'Создай ключ gsk_... на console.groq.com/keys и подключи в Cline / OpenCode / Cursor.',
     url:'https://console.groq.com/keys',
     source:'https://console.groq.com/keys'
   },
@@ -296,8 +296,8 @@ export const curatedPromotions=[
     checked:'2026-12-19T13:00:00Z',
     access:'Нужен ключ',
     quota:'Постоянно бесплатный API без карты',
-    summary:'Бесплатный OpenAI-совместимый доступ к GLM-Flash без привязки карты. Работает прямо в vsemkod.',
-    instructions:'Создай бесплатный ключ на z.ai/manage-apikey/apikey-list и вставь в vsemkod → Подписки и ключи → Z.ai.',
+    summary:'Бесплатный OpenAI-совместимый доступ к GLM-Flash без привязки карты.',
+    instructions:'Создай бесплатный ключ на z.ai/manage-apikey/apikey-list и подключи в Cline / OpenCode / Cursor.',
     url:'https://z.ai/manage-apikey/apikey-list',
     source:'https://z.ai/manage-apikey/apikey-list'
   }

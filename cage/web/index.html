@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>vsemkod-cage · Обход без банов (Kill-Switch)</title>
+<style>
+  :root{
+    --bg:#0b0e14;--card:#131823;--card2:#192030;--border:#242e42;
+    --text:#eef2f7;--muted:#8b97ad;--green:#22c55e;--red:#ef4444;
+    --amber:#f59e0b;--accent:#3b82f6;--accent2:#2563eb;
+  }
+  *{box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Inter,sans-serif}
+  body{margin:0;background:radial-gradient(circle at top right,#162038 0%,var(--bg) 55%);color:var(--text);min-height:100vh;padding:28px 18px}
+  .wrap{max-width:860px;margin:0 auto}
+  header{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:20px}
+  .brand{display:flex;align-items:center;gap:12px}
+  .logo{width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,#22c55e,#0ea5e9);display:grid;place-items:center;font-weight:800;font-size:20px;color:#081018}
+  h1{margin:0;font-size:20px;letter-spacing:-0.2px}
+  .sub{color:var(--muted);font-size:13px;margin-top:2px}
+  .pill{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;font-size:13px;font-weight:600;border:1px solid var(--border);background:var(--card)}
+  .dot{width:9px;height:9px;border-radius:50%;background:var(--muted)}
+  .pill.ok{border-color:rgba(34,197,94,.45);background:rgba(34,197,94,.1);color:#86efac}
+  .pill.ok .dot{background:var(--green);box-shadow:0 0 8px var(--green)}
+  .pill.bad{border-color:rgba(239,68,68,.45);background:rgba(239,68,68,.12);color:#fca5a5}
+  .pill.bad .dot{background:var(--red);box-shadow:0 0 8px var(--red)}
+  .pill.warn{border-color:rgba(245,158,11,.45);background:rgba(245,158,11,.12);color:#fde68a}
+  .pill.warn .dot{background:var(--amber)}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:20px;margin-bottom:16px}
+  .card h2{margin:0 0 12px;font-size:15px;font-weight:700;display:flex;align-items:center;justify-content:space-between}
+  .row{display:flex;gap:10px;flex-wrap:wrap}
+  input{flex:1;min-width:220px;background:#0d111a;border:1px solid var(--border);color:var(--text);padding:11px 14px;border-radius:10px;font-size:14px;outline:none}
+  input:focus{border-color:var(--accent)}
+  button{border:0;border-radius:10px;padding:11px 16px;font-size:14px;font-weight:600;cursor:pointer;transition:.15s;background:var(--card2);color:var(--text);border:1px solid var(--border)}
+  button:hover{filter:brightness(1.12)}
+  button:disabled{opacity:.5;cursor:not-allowed}
+  button.primary{background:var(--accent);border-color:transparent;color:#fff}
+  button.green{background:var(--green);border-color:transparent;color:#052e16}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+  .app-btn{text-align:left;padding:16px;border-radius:14px;background:var(--card2);border:1px solid var(--border);display:flex;flex-direction:column;gap:5px}
+  .app-btn:hover{border-color:var(--accent);transform:translateY(-1px)}
+  .app-title{font-size:15px;font-weight:700}
+  .app-sub{font-size:12px;color:var(--muted);font-weight:400}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-top:12px}
+  .stat{background:#0d111a;border:1px solid var(--border);border-radius:10px;padding:10px 12px}
+  .stat .k{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.4px}
+  .stat .v{font-size:14px;font-weight:600;margin-top:3px;word-break:break-word}
+  .msg{margin-top:12px;padding:10px 12px;border-radius:10px;font-size:13px;display:none}
+  .msg.ok{display:block;background:rgba(34,197,94,.12);border:1px solid rgba(34,197,94,.35);color:#bbf7d0}
+  .msg.err{display:block;background:rgba(239,68,68,.12);border:1px solid rgba(239,68,68,.35);color:#fecaca}
+  details{margin-top:12px}
+  summary{cursor:pointer;color:var(--muted);font-size:13px;user-select:none}
+  .foot{color:var(--muted);font-size:12px;text-align:center;margin-top:18px;line-height:1.5}
+  a{color:#60a5fa;text-decoration:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand">
+      <div class="logo">V</div>
+      <div>
+        <h1>vsemkod-cage</h1>
+        <div class="sub">Изолированный запуск Claude · Antigravity · ChatGPT с Fail-Closed Kill-Switch</div>
+      </div>
+    </div>
+    <div id="statusPill" class="pill"><span class="dot"></span><span id="statusText">Загрузка...</span></div>
+  </header>
+
+  <section class="card">
+    <h2>
+      <span>1. Личный ISP-прокси и Kill-Switch</span>
+      <button id="btnVerify" onclick="verifyProxy()">🛡 Проверить IP</button>
+    </h2>
+    <div class="row">
+      <input id="codeInput" placeholder="Код из @vsemkod_bot (например CAGE-AB12-CD34)" />
+      <button class="primary" id="btnPair" onclick="pairCode()">Привязать по коду</button>
+    </div>
+    <details>
+      <summary>Или вставить строку прокси вручную (http://user:pass@ip:port)</summary>
+      <div class="row" style="margin-top:10px">
+        <input id="proxyInput" placeholder="http://user:pass@ip:port" />
+        <input id="countryInput" placeholder="Страна (NL, DE, US...)" style="max-width:170px;min-width:130px" />
+        <button onclick="saveManual()">Сохранить прокси</button>
+      </div>
+    </details>
+
+    <div class="stats">
+      <div class="stat"><div class="k">Выходной IP</div><div class="v" id="stIp">—</div></div>
+      <div class="stat"><div class="k">Регион / Провайдер</div><div class="v" id="stGeo">—</div></div>
+      <div class="stat"><div class="k">Вердикт Claude</div><div class="v" id="stClaude">—</div></div>
+      <div class="stat"><div class="k">Kill-Switch мост</div><div class="v" id="stBridge">—</div></div>
+    </div>
+    <div id="pairMsg" class="msg"></div>
+  </section>
+
+  <section class="card">
+    <h2>
+      <span>2. Запуск в изолированном окне (0 утечек РФ IP, DNS, WebRTC и Keychain)</span>
+      <div class="row" style="gap:8px">
+        <button id="btnClean" onclick="cleanTraces()">🧹 Почистить старые следы Claude</button>
+        <button class="green" id="btnShortcuts" onclick="installShortcuts()">📌 Ярлыки на рабочий стол</button>
+      </div>
+    </h2>
+    <div class="grid" id="appsGrid"></div>
+    <div id="launchMsg" class="msg"></div>
+  </section>
+
+  <div class="foot">
+    Kill-Switch включён на уровне кода: если личный ISP-прокси упадёт или сменит регион на санкционный, мост вернёт 503 и никогда не пустит трафик напрямую.<br />
+    Купить личный ISP-прокси (от 490 ₽/мес) или получить код привязки: <a href="https://t.me/vsemkod_bot" target="_blank">@vsemkod_bot</a> · <a href="https://t.me/leonovlabs" target="_blank">@leonovlabs</a>
+  </div>
+</div>
+
+<script>
+const targets = [
+  {id:'claude', title:'✴️ Claude', sub:'claude.ai в отдельном окне без VPN и Keychain'},
+  {id:'antigravity-ide', title:'🚀 Antigravity IDE', sub:'Установленное приложение Antigravity через Kill-Switch'},
+  {id:'antigravity', title:'✨ Antigravity (Веб)', sub:'antigravity.google в чистом профиле'},
+  {id:'chatgpt', title:'🤖 ChatGPT', sub:'chatgpt.com + Codex с защитой от утечек'},
+  {id:'gemini', title:'💎 Gemini', sub:'gemini.google.com в изолированном окне'},
+  {id:'claude-cli', title:'⌨️ Claude Code CLI', sub:'Терминал с Kill-Switch прокси + CLAUDE_CONFIG_DIR'},
+  {id:'codex-cli', title:'⌨️ Codex CLI', sub:'Терминал с Kill-Switch прокси + CODEX_HOME'}
+];
+
+document.getElementById('appsGrid').innerHTML = targets.map(t =>
+  `<button class="app-btn" onclick="launchApp('${t.id}')">
+    <span class="app-title">${t.title}</span>
+    <span class="app-sub">${t.sub}</span>
+  </button>`
+).join('');
+
+function showMsg(elId, text, ok){
+  const el = document.getElementById(elId);
+  el.className = 'msg ' + (ok ? 'ok' : 'err');
+  el.textContent = text;
+}
+
+function renderState(s){
+  const pill = document.getElementById('statusPill');
+  const txt = document.getElementById('statusText');
+  const h = s.health || {};
+  if(!s.configured){
+    pill.className = 'pill';
+    txt.textContent = 'Не настроен · вставьте код';
+  }else if(h.locked){
+    pill.className = 'pill bad';
+    txt.textContent = 'Kill-Switch БЛОК: ' + (h.lockReason || 'прокси недоступен');
+  }else if(h.exitIp && !h.claudeSafe){
+    pill.className = 'pill warn';
+    txt.textContent = 'Прокси активен · ' + h.countryCode + ' (высокий риск VPN/DC)';
+  }else if(h.exitIp){
+    pill.className = 'pill ok';
+    txt.textContent = 'Защищено · ' + (h.countryCode || '') + ' · ' + h.exitIp;
+  }else{
+    pill.className = 'pill warn';
+    txt.textContent = 'Настроен · нажмите «Проверить IP»';
+  }
+  document.getElementById('stIp').textContent = h.exitIp || (s.configured ? 'нажмите «Проверить IP»' : '—');
+  document.getElementById('stGeo').textContent = h.country ? `${h.country} (${h.countryCode})${h.isp ? ' · ' + h.isp : ''}` : (s.countryLabel || '—');
+  document.getElementById('stClaude').textContent = h.claudeVerdict || '—';
+  document.getElementById('stBridge').textContent = h.bridgeAddr ? `${h.bridgeAddr} · ✓ ${h.forwardedCount || 0} / 🛡 ${h.blockedCount || 0}` : '—';
+}
+
+async function refresh(){
+  const r = await fetch('/api/status');
+  renderState(await r.json());
+}
+
+async function pairCode(){
+  const code = document.getElementById('codeInput').value.trim();
+  if(!code) return showMsg('pairMsg', 'Введите код CAGE-XXXX-XXXX из @vsemkod_bot', false);
+  const btn = document.getElementById('btnPair');
+  btn.disabled = true;
+  showMsg('pairMsg', 'Привязываем прокси и проверяем чистоту IP...', true);
+  try{
+    const r = await fetch('/api/pair', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({code})});
+    const d = await r.json();
+    if(!r.ok || !d.ok) throw new Error(d.error || 'Не удалось привязать код');
+    renderState(d.state);
+    showMsg('pairMsg', 'Готово! Прокси привязан и прошёл проверку Kill-Switch.', true);
+    document.getElementById('codeInput').value = '';
+  }catch(e){
+    showMsg('pairMsg', e.message, false);
+  }finally{ btn.disabled = false; }
+}
+
+async function saveManual(){
+  const proxyUrl = document.getElementById('proxyInput').value.trim();
+  const country = document.getElementById('countryInput').value.trim() || 'NL';
+  if(!proxyUrl) return showMsg('pairMsg', 'Вставьте строку прокси http://user:pass@ip:port', false);
+  showMsg('pairMsg', 'Сохраняем прокси и проверяем выходной IP...', true);
+  try{
+    const r = await fetch('/api/manual', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({proxyUrl, country})});
+    const d = await r.json();
+    if(!r.ok || !d.ok) throw new Error(d.error || 'Ошибка сохранения');
+    renderState(d.state);
+    showMsg('pairMsg', d.warning || 'Прокси сохранён и проверен!', !d.warning);
+  }catch(e){
+    showMsg('pairMsg', e.message, false);
+  }
+}
+
+async function verifyProxy(){
+  const btn = document.getElementById('btnVerify');
+  btn.disabled = true;
+  showMsg('pairMsg', 'Проверяем реальный IP и риск бана через Kill-Switch мост...', true);
+  try{
+    const r = await fetch('/api/verify', {method:'POST'});
+    const d = await r.json();
+    if(d.state) renderState(d.state);
+    if(!r.ok || !d.ok) throw new Error(d.error || 'Прокси не прошёл проверку');
+    showMsg('pairMsg', 'Проверка пройдена: ' + (d.state?.health?.claudeVerdict || 'OK'), true);
+  }catch(e){
+    showMsg('pairMsg', e.message, false);
+  }finally{ btn.disabled = false; }
+}
+
+async function launchApp(target){
+  showMsg('launchMsg', 'Запускаем ' + target + ' в изолированном профиле с Kill-Switch...', true);
+  try{
+    const r = await fetch('/api/launch', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({target})});
+    const d = await r.json();
+    if(!r.ok || !d.ok) throw new Error(d.error || 'Не удалось запустить');
+    showMsg('launchMsg', 'Запущено! Не закрывайте панель vsemkod-cage пока работаете — она держит Kill-Switch мост.', true);
+  }catch(e){
+    showMsg('launchMsg', e.message, false);
+  }
+}
+
+async function installShortcuts(){
+  const btn = document.getElementById('btnShortcuts');
+  btn.disabled = true;
+  try{
+    const r = await fetch('/api/shortcuts', {method:'POST'});
+    const d = await r.json();
+    if(!r.ok || !d.ok) throw new Error(d.error || 'Ошибка создания ярлыков');
+    showMsg('launchMsg', 'Создано на рабочем столе: ' + d.result.created.join(', '), true);
+  }catch(e){
+    showMsg('launchMsg', e.message, false);
+  }finally{ btn.disabled = false; }
+}
+
+async function cleanTraces(){
+  const btn = document.getElementById('btnClean');
+  btn.disabled = true;
+  try{
+    const scan = await (await fetch('/api/traces')).json();
+    const found = scan.report?.found || [];
+    if(!found.length){
+      showMsg('launchMsg', 'Чисто! Старых следов Claude (Keychain / ~/.claude) на этом компьютере не найдено.', true);
+      return;
+    }
+    if(!confirm('Найдены старые следы Claude:\n\n' + found.join('\n') + '\n\nУдалить их перед чистым входом?')){
+      return;
+    }
+    const res = await (await fetch('/api/traces', {method:'POST'})).json();
+    const removed = res.report?.removed || [];
+    const errs = res.report?.errors || [];
+    if(errs.length){
+      showMsg('launchMsg', 'Частично очищено (' + removed.length + '), ошибки: ' + errs.join('; '), false);
+    }else{
+      showMsg('launchMsg', 'Удалено старых следов: ' + removed.length + ' (' + removed.join(', ') + ')', true);
+    }
+  }catch(e){
+    showMsg('launchMsg', e.message, false);
+  }finally{ btn.disabled = false; }
+}
+
+refresh();
+setInterval(refresh, 5000);
+</script>
+</body>
+</html>
