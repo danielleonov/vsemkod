@@ -1056,6 +1056,10 @@
       "observations": [],
       "savedAt": "2026-12-02T17:25:25.046Z"
     },
+    "3c69a12f64710c3d4c5e79ab4b49099bb61104658db95d7dd1c2bd8d21f85b21": {
+      "observations": [],
+      "savedAt": "2026-12-22T07:00:06.441Z"
+    },
     "3d1cc10aa669f3a36ca0d6adcc936fa3a33a61c7dba7fd74b4517ce08f036e62": {
       "observations": [],
       "savedAt": "2026-11-28T21:52:22.242Z"
@@ -1327,6 +1331,10 @@
     "5e1d3ea91fd5d412ac997b7e3038eb9c132941faa319220eb83ad84deb4ed1dd": {
       "observations": [],
       "savedAt": "2026-12-17T15:21:29.081Z"
+    },
+    "5e6177c1ec762b87e7f95b7cef9fa6c89b5effd769c53c96e2f46a9ba610e413": {
+      "observations": [],
+      "savedAt": "2026-12-22T07:00:06.441Z"
     },
     "5e65766cb6659e58381fe779d2dd49e5a666ccb0a24ae54793971d3808e0b626": {
       "observations": [],
@@ -4173,6 +4181,10 @@
     "b7f4f12fc9b5603428b2d7c585e60f448604e207347a73e6999f7d0a9b787925": {
       "observations": [],
       "savedAt": "2026-12-01T03:07:52.439Z"
+    },
+    "b829a36822d0bffb892a5758ef24abaed8b0df7ed34505c1de48ee20262f6b5e": {
+      "observations": [],
+      "savedAt": "2026-12-22T07:00:06.441Z"
     },
     "b93378641042be5c7153811538562ca466f4b72b228c8beee9759e4d01a32af2": {
       "observations": [],
@@ -13634,11 +13646,23 @@
     "hn:50998757": {
       "observations": [],
       "savedAt": "2026-12-22T00:26:06.088Z"
+    },
+    "hn:51001552": {
+      "observations": [],
+      "savedAt": "2026-12-22T07:00:06.441Z"
+    },
+    "hn:51001600": {
+      "observations": [],
+      "savedAt": "2026-12-22T07:00:06.441Z"
+    },
+    "hn:51001764": {
+      "observations": [],
+      "savedAt": "2026-12-22T07:00:06.441Z"
     }
   },
   "telegramLastPost": {
-    "freemodelradar": 59,
-    "neuro_channel": 3361,
+    "freemodelradar": 60,
+    "neuro_channel": 3362,
     "rubiconzone": 206
   },
   "trackerCheckedAt": {
@@ -15341,25 +15365,6 @@
         }
       }
     },
-    "kilo:google/gemma-4-31b-it:free": {
-      "endedAt": "2026-12-15T03:31:37.945Z",
-      "evidence": {
-        "kilo": {
-          "missedRuns": 6,
-          "observation": {
-            "confidence": "structured",
-            "contextWindow": 262144,
-            "name": "Google: Gemma 4 31B (free)",
-            "providerId": "kilo",
-            "providerModelId": "google/gemma-4-31b-it:free",
-            "source": "kilo:/api/v1/models",
-            "supportsReasoning": true,
-            "supportsTools": true,
-            "supportsVision": true
-          }
-        }
-      }
-    },
     "kilo:kilo-auto/free": {
       "evidence": {
         "github": {
@@ -15870,26 +15875,6 @@
         }
       }
     },
-    "modelscope:Qwen/Qwen3-235B-A22B-Instruct-2507": {
-      "endedAt": "2026-12-15T03:31:37.945Z",
-      "evidence": {
-        "github": {
-          "missedRuns": 6,
-          "observation": {
-            "confidence": "news",
-            "expiresAt": null,
-            "limits": {
-              "note": "2,000 req/day total across models, per-model cap 500; Alibaba Cloud binding + real-name verification required",
-              "rpd": 2000
-            },
-            "promo": false,
-            "providerId": "modelscope",
-            "providerModelId": "Qwen/Qwen3-235B-A22B-Instruct-2507",
-            "source": "https://github.com/mnfst/awesome-free-llm-apis"
-          }
-        }
-      }
-    },
     "modelscope:Qwen/Qwen3.8-27B": {
       "evidence": {
         "page:modelscope": {
@@ -16215,25 +16200,6 @@
             "promo": false,
             "providerId": "nvidia-nim",
             "providerModelId": "meta/llama-3.1-8b-instruct",
-            "source": "https://github.com/mnfst/awesome-free-llm-apis"
-          }
-        }
-      }
-    },
-    "nvidia-nim:meta/llama-3.3-70b-instruct": {
-      "endedAt": "2026-12-15T03:31:37.945Z",
-      "evidence": {
-        "github": {
-          "missedRuns": 6,
-          "observation": {
-            "confidence": "news",
-            "expiresAt": null,
-            "limits": {
-              "note": "Free with NVIDIA Developer Program; rate-limited per model"
-            },
-            "promo": false,
-            "providerId": "nvidia-nim",
-            "providerModelId": "meta/llama-3.3-70b-instruct",
             "source": "https://github.com/mnfst/awesome-free-llm-apis"
           }
         }
@@ -17602,25 +17568,6 @@
             "promo": false,
             "providerId": "zai",
             "providerModelId": "glm-4-flash",
-            "source": "https://github.com/mnfst/awesome-free-llm-apis"
-          }
-        }
-      }
-    },
-    "zai:glm-4.5-flash": {
-      "endedAt": "2026-12-15T03:31:37.945Z",
-      "evidence": {
-        "github": {
-          "missedRuns": 6,
-          "observation": {
-            "confidence": "news",
-            "expiresAt": null,
-            "limits": {
-              "note": "Permanent free models; no credit card required"
-            },
-            "promo": false,
-            "providerId": "zai",
-            "providerModelId": "glm-4.5-flash",
             "source": "https://github.com/mnfst/awesome-free-llm-apis"
           }
         }
