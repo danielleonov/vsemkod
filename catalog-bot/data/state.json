@@ -944,6 +944,10 @@
       "observations": [],
       "savedAt": "2026-12-01T21:55:46.275Z"
     },
+    "30d62bd7ee8894c1aa8ff2b227bd8f5332980630630152fb841d4eb5b9bc8a3a": {
+      "observations": [],
+      "savedAt": "2026-12-23T01:17:21.898Z"
+    },
     "31001359f16f2e0275175d19cc1c1dfa8151ee368585b6525b9f47c54392ebde": {
       "observations": [],
       "savedAt": "2026-12-08T08:09:13.681Z"
@@ -1176,6 +1180,10 @@
     "46f19da125a8f60d87f50cb810cbc2de0fdca91be423882e802ff2233ca041d5": {
       "observations": [],
       "savedAt": "2026-12-07T22:46:54.933Z"
+    },
+    "4704103ea65cf83af4a68bb6924b408e28f11e111dd453431f97e3f0c53df6c8": {
+      "observations": [],
+      "savedAt": "2026-12-23T01:17:21.898Z"
     },
     "4758f262cb3bd813870b2fd2cc0e9359b632f5a24e1d06cd709194f31b36e210": {
       "observations": [],
@@ -2106,6 +2114,10 @@
       "observations": [],
       "savedAt": "2026-12-22T14:56:51.010Z"
     },
+    "6811bb869522dba72c93bb78ce9d960981a7ef2d9ba7061c1e12011891c389ea": {
+      "observations": [],
+      "savedAt": "2026-12-23T01:17:21.898Z"
+    },
     "68ca3ee357e58c22be04797a4fcff7ec5d453529ee3ac95cb14d5fd4d2f28ec8": {
       "observations": [],
       "savedAt": "2026-12-01T21:55:46.275Z"
@@ -2313,6 +2325,10 @@
     "7e1cc329073ffc75f3717e7ce5bc7e3ca4e4b57e8ebd8593b2fdd45fe25add3f": {
       "observations": [],
       "savedAt": "2026-11-27T04:11:10.828Z"
+    },
+    "7e9516f00ef107efaa09f253470e646ae97fd564794d0694d80467286c62b17e": {
+      "observations": [],
+      "savedAt": "2026-12-23T01:17:21.898Z"
     },
     "7f0a921800a1df576b506abe7cc95fa327000667abee157aeaa53b76327bf78c": {
       "observations": [],
@@ -6983,6 +6999,10 @@
       "observations": [],
       "savedAt": "2026-11-25T20:09:57.184Z"
     },
+    "feb8708ac331a86b1dcedd27b4b70cda4507bc73d8734d8d713af18e9c5085ec": {
+      "observations": [],
+      "savedAt": "2026-12-23T01:17:21.898Z"
+    },
     "fee8d6745ac6fa33dc014cda71f676755be347d5a5a933b711d9a5ffae6e5d2f": {
       "observations": [
         {
@@ -7067,7 +7087,7 @@
   "pageChecks": {
     "page:groq": {
       "changedAt": "2026-12-15T03:31:37.945Z",
-      "checkedAt": "2026-12-22T00:26:06.088Z",
+      "checkedAt": "2026-12-23T01:17:21.898Z",
       "hash": "15f1755f239757f0da24c4bdfc59a19d885f9352fd0f44cfe027ecb21b1564da"
     },
     "page:modelscope": {
@@ -7077,7 +7097,7 @@
     },
     "page:numes": {
       "changedAt": "2026-11-27T11:16:31.091Z",
-      "checkedAt": "2026-12-22T00:26:06.088Z",
+      "checkedAt": "2026-12-23T01:17:21.898Z",
       "hash": "f6a85ef8c4bbf5a451a98a27dadbdecb2413a53179a1f4d958b0e2ff36699646"
     },
     "page:runcrate": {
@@ -7087,7 +7107,7 @@
     },
     "page:zai": {
       "changedAt": "2026-12-02T17:25:25.046Z",
-      "checkedAt": "2026-12-22T00:26:06.088Z",
+      "checkedAt": "2026-12-23T01:17:21.898Z",
       "hash": "0afdfb12e221c0cdc708f031265e07a42f40ce7ddd053f6c3d77319f409aa031"
     }
   },
@@ -11412,7 +11432,7 @@
           "source": "https://github.com/mnfst/awesome-free-llm-apis"
         }
       ],
-      "savedAt": "2026-12-22T14:56:51.010Z"
+      "savedAt": "2026-12-23T01:17:21.898Z"
     },
     "github:db7a9b76865521101c18abde1b4b70bbd690b66eb064ba005291f00fffc7e781": {
       "observations": [
@@ -13890,19 +13910,19 @@
     },
     "hn:50936289": {
       "observations": [],
-      "savedAt": "2026-12-22T20:49:11.826Z"
+      "savedAt": "2026-12-23T01:17:21.898Z"
     },
     "hn:50936654": {
       "observations": [],
-      "savedAt": "2026-12-22T14:56:51.010Z"
+      "savedAt": "2026-12-23T01:17:21.898Z"
     },
     "hn:50936750": {
       "observations": [],
-      "savedAt": "2026-12-22T14:56:51.010Z"
+      "savedAt": "2026-12-23T01:17:21.898Z"
     },
     "hn:50936869": {
       "observations": [],
-      "savedAt": "2026-12-22T14:56:51.010Z"
+      "savedAt": "2026-12-23T01:17:21.898Z"
     },
     "hn:50937514": {
       "observations": [],
@@ -13914,7 +13934,7 @@
     },
     "hn:50937787": {
       "observations": [],
-      "savedAt": "2026-12-22T14:56:51.010Z"
+      "savedAt": "2026-12-23T01:17:21.898Z"
     },
     "hn:50939633": {
       "observations": [],
@@ -13922,7 +13942,7 @@
     },
     "hn:50940588": {
       "observations": [],
-      "savedAt": "2026-12-22T14:56:51.010Z"
+      "savedAt": "2026-12-23T01:17:21.898Z"
     },
     "hn:50940680": {
       "observations": [],
@@ -14022,7 +14042,7 @@
     },
     "hn:50955885": {
       "observations": [],
-      "savedAt": "2026-12-22T14:56:51.010Z"
+      "savedAt": "2026-12-23T01:17:21.898Z"
     },
     "hn:50956211": {
       "observations": [],
@@ -14034,7 +14054,7 @@
     },
     "hn:50957838": {
       "observations": [],
-      "savedAt": "2026-12-22T14:56:51.010Z"
+      "savedAt": "2026-12-23T01:17:21.898Z"
     },
     "hn:50958480": {
       "observations": [],
@@ -14042,11 +14062,11 @@
     },
     "hn:50959944": {
       "observations": [],
-      "savedAt": "2026-12-21T01:32:07.447Z"
+      "savedAt": "2026-12-23T01:17:21.898Z"
     },
     "hn:50963291": {
       "observations": [],
-      "savedAt": "2026-12-22T14:56:51.010Z"
+      "savedAt": "2026-12-23T01:17:21.898Z"
     },
     "hn:50965240": {
       "observations": [],
@@ -14070,7 +14090,7 @@
     },
     "hn:50967906": {
       "observations": [],
-      "savedAt": "2026-12-22T00:26:06.088Z"
+      "savedAt": "2026-12-23T01:17:21.898Z"
     },
     "hn:50968092": {
       "observations": [],
@@ -14106,7 +14126,7 @@
     },
     "hn:50975131": {
       "observations": [],
-      "savedAt": "2026-12-22T00:26:06.088Z"
+      "savedAt": "2026-12-23T01:17:21.898Z"
     },
     "hn:50976825": {
       "observations": [],
@@ -14118,7 +14138,7 @@
     },
     "hn:50978303": {
       "observations": [],
-      "savedAt": "2026-12-22T00:26:06.088Z"
+      "savedAt": "2026-12-23T01:17:21.898Z"
     },
     "hn:50978406": {
       "observations": [],
@@ -14166,7 +14186,7 @@
     },
     "hn:50987780": {
       "observations": [],
-      "savedAt": "2026-12-22T00:26:06.088Z"
+      "savedAt": "2026-12-23T01:17:21.898Z"
     },
     "hn:50988670": {
       "observations": [],
@@ -14182,11 +14202,11 @@
     },
     "hn:50990848": {
       "observations": [],
-      "savedAt": "2026-12-22T00:26:06.088Z"
+      "savedAt": "2026-12-23T01:17:21.898Z"
     },
     "hn:50991420": {
       "observations": [],
-      "savedAt": "2026-12-22T00:26:06.088Z"
+      "savedAt": "2026-12-23T01:17:21.898Z"
     },
     "hn:50991431": {
       "observations": [],
@@ -14194,11 +14214,11 @@
     },
     "hn:50991552": {
       "observations": [],
-      "savedAt": "2026-12-22T00:26:06.088Z"
+      "savedAt": "2026-12-23T01:17:21.898Z"
     },
     "hn:50991787": {
       "observations": [],
-      "savedAt": "2026-12-22T00:26:06.088Z"
+      "savedAt": "2026-12-23T01:17:21.898Z"
     },
     "hn:50991982": {
       "observations": [],
@@ -14246,7 +14266,7 @@
     },
     "hn:50998757": {
       "observations": [],
-      "savedAt": "2026-12-22T00:26:06.088Z"
+      "savedAt": "2026-12-23T01:17:21.898Z"
     },
     "hn:51001552": {
       "observations": [],
@@ -14254,7 +14274,7 @@
     },
     "hn:51001600": {
       "observations": [],
-      "savedAt": "2026-12-22T07:00:06.441Z"
+      "savedAt": "2026-12-23T01:17:21.898Z"
     },
     "hn:51001764": {
       "observations": [],
@@ -14262,63 +14282,83 @@
     },
     "hn:51003559": {
       "observations": [],
-      "savedAt": "2026-12-22T14:56:51.010Z"
+      "savedAt": "2026-12-23T01:17:21.898Z"
     },
     "hn:51007067": {
       "observations": [],
-      "savedAt": "2026-12-22T14:56:51.010Z"
+      "savedAt": "2026-12-23T01:17:21.898Z"
+    },
+    "hn:51008142": {
+      "observations": [],
+      "savedAt": "2026-12-23T01:17:21.898Z"
     },
     "hn:51008514": {
       "observations": [],
-      "savedAt": "2026-12-22T20:49:11.826Z"
+      "savedAt": "2026-12-23T01:17:21.898Z"
     },
     "hn:51008754": {
       "observations": [],
-      "savedAt": "2026-12-22T20:49:11.826Z"
+      "savedAt": "2026-12-23T01:17:21.898Z"
     },
     "hn:51009524": {
       "observations": [],
-      "savedAt": "2026-12-22T20:49:11.826Z"
+      "savedAt": "2026-12-23T01:17:21.898Z"
     },
     "hn:51009963": {
       "observations": [],
-      "savedAt": "2026-12-22T20:49:11.826Z"
+      "savedAt": "2026-12-23T01:17:21.898Z"
     },
     "hn:51009977": {
       "observations": [],
-      "savedAt": "2026-12-22T20:49:11.826Z"
+      "savedAt": "2026-12-23T01:17:21.898Z"
     },
     "hn:51009979": {
       "observations": [],
-      "savedAt": "2026-12-22T20:49:11.826Z"
+      "savedAt": "2026-12-23T01:17:21.898Z"
     },
     "hn:51010140": {
       "observations": [],
-      "savedAt": "2026-12-22T20:49:11.826Z"
+      "savedAt": "2026-12-23T01:17:21.898Z"
     },
     "hn:51011099": {
       "observations": [],
-      "savedAt": "2026-12-22T20:49:11.826Z"
+      "savedAt": "2026-12-23T01:17:21.898Z"
     },
     "hn:51012039": {
       "observations": [],
-      "savedAt": "2026-12-22T20:49:11.826Z"
+      "savedAt": "2026-12-23T01:17:21.898Z"
     },
     "hn:51012217": {
       "observations": [],
-      "savedAt": "2026-12-22T20:49:11.826Z"
+      "savedAt": "2026-12-23T01:17:21.898Z"
     },
     "hn:51012418": {
       "observations": [],
-      "savedAt": "2026-12-22T20:49:11.826Z"
+      "savedAt": "2026-12-23T01:17:21.898Z"
     },
     "hn:51012473": {
       "observations": [],
-      "savedAt": "2026-12-22T20:49:11.826Z"
+      "savedAt": "2026-12-23T01:17:21.898Z"
     },
     "hn:51012662": {
       "observations": [],
-      "savedAt": "2026-12-22T20:49:11.826Z"
+      "savedAt": "2026-12-23T01:17:21.898Z"
+    },
+    "hn:51013390": {
+      "observations": [],
+      "savedAt": "2026-12-23T01:17:21.898Z"
+    },
+    "hn:51014101": {
+      "observations": [],
+      "savedAt": "2026-12-23T01:17:21.898Z"
+    },
+    "hn:51014962": {
+      "observations": [],
+      "savedAt": "2026-12-23T01:17:21.898Z"
+    },
+    "hn:51016297": {
+      "observations": [],
+      "savedAt": "2026-12-23T01:17:21.898Z"
     }
   },
   "telegramLastPost": {
@@ -15574,7 +15614,7 @@
     "gemini:gemini-3.5-flash-lite": {
       "evidence": {
         "github": {
-          "missedRuns": 2,
+          "missedRuns": 3,
           "observation": {
             "confidence": "news",
             "expiresAt": null,
@@ -16212,7 +16252,7 @@
     "kilo:openrouter/free": {
       "evidence": {
         "github": {
-          "missedRuns": 2,
+          "missedRuns": 3,
           "observation": {
             "confidence": "news",
             "expiresAt": null,
@@ -16303,7 +16343,7 @@
     "kilo:scaledown/toolcall-fast:free": {
       "evidence": {
         "kilo": {
-          "missedRuns": 1,
+          "missedRuns": 2,
           "observation": {
             "confidence": "structured",
             "contextWindow": 100000,
@@ -16764,24 +16804,6 @@
             "reviewBy": "2026-12-08T00:00:00.000Z",
             "source": "registry:modelscope",
             "verifiedAt": "2026-11-24T00:00:00Z"
-          }
-        }
-      }
-    },
-    "nous:stealth/tinsel-alpha": {
-      "endedAt": "2026-12-15T23:46:48.949Z",
-      "evidence": {
-        "nous": {
-          "missedRuns": 6,
-          "observation": {
-            "confidence": "structured",
-            "contextWindow": 1048576,
-            "documentedRoute": true,
-            "name": "Tinsel Alpha",
-            "providerId": "nous",
-            "providerModelId": "stealth/tinsel-alpha",
-            "source": "https://inference-api.nousresearch.com/v1/models",
-            "supportsTools": true
           }
         }
       }
@@ -17286,7 +17308,7 @@
     "openrouter:scaledown/toolcall-fast:free": {
       "evidence": {
         "openrouter": {
-          "missedRuns": 1,
+          "missedRuns": 2,
           "observation": {
             "confidence": "structured",
             "contextWindow": 100000,
@@ -18156,24 +18178,6 @@
             "name": "Glyph Cluster",
             "providerId": "vercel",
             "providerModelId": "stealth/glyph-cluster",
-            "source": "https://ai-gateway.vercel.sh/v1/models",
-            "supportsTools": true
-          }
-        }
-      }
-    },
-    "vercel:stealth/tinsel-alpha": {
-      "endedAt": "2026-12-15T23:46:48.949Z",
-      "evidence": {
-        "vercel": {
-          "missedRuns": 6,
-          "observation": {
-            "confidence": "structured",
-            "contextWindow": 1048576,
-            "documentedRoute": true,
-            "name": "Tinsel Alpha",
-            "providerId": "vercel",
-            "providerModelId": "stealth/tinsel-alpha",
             "source": "https://ai-gateway.vercel.sh/v1/models",
             "supportsTools": true
           }
