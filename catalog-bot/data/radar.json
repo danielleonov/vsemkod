@@ -1842,6 +1842,25 @@
       ]
     },
     {
+      "baseUrl": "https://api.megaseek.dev/v1",
+      "endsAt": null,
+      "id": "megaseek",
+      "limits": {},
+      "models": [
+        "deepseek-v4.1-flash"
+      ],
+      "name": "MegaSeek",
+      "probe": {
+        "at": "2026-12-23T15:45:04.529Z",
+        "status": "key-required",
+        "tools": null
+      },
+      "signupUrl": "https://megaseek.dev/dashboard#keys",
+      "sources": [
+        "https://t.me/rubiconzone/210"
+      ]
+    },
+    {
       "baseUrl": "https://api.miapi.uk/v1",
       "endsAt": null,
       "id": "miapi",
@@ -3459,7 +3478,7 @@
       "slug": "llm-kiwi"
     }
   ],
-  "generatedAt": "2026-12-22T20:49:11.826Z",
+  "generatedAt": "2026-12-23T15:45:04.529Z",
   "models": [
     {
       "active": false,
@@ -3480,7 +3499,7 @@
       "firstSeen": "2026-11-25T14:01:23.871Z",
       "free": true,
       "id": "big-pickle",
-      "lastSeen": "2026-12-22T20:49:11.826Z",
+      "lastSeen": "2026-12-23T15:45:04.529Z",
       "name": "Big Pickle",
       "source": "opencode-zen",
       "tools": true
@@ -3492,7 +3511,7 @@
       "firstSeen": "2026-11-25T14:01:23.871Z",
       "free": true,
       "id": "deepseek-v4.1-flash-free",
-      "lastSeen": "2026-12-22T20:49:11.826Z",
+      "lastSeen": "2026-12-23T15:45:04.529Z",
       "name": "DeepSeek V4.1 Flash 1214 Free",
       "source": "opencode-zen",
       "tools": true
@@ -3516,7 +3535,7 @@
       "firstSeen": "2026-12-10T09:29:44.023Z",
       "free": true,
       "id": "flint-v1.1-free",
-      "lastSeen": "2026-12-22T20:49:11.826Z",
+      "lastSeen": "2026-12-23T15:45:04.529Z",
       "name": "Flint 1.1 Free",
       "source": "opencode-zen",
       "tools": true
@@ -3528,7 +3547,7 @@
       "firstSeen": "2026-11-25T14:01:23.871Z",
       "free": true,
       "id": "hy4-flash-free",
-      "lastSeen": "2026-12-22T20:49:11.826Z",
+      "lastSeen": "2026-12-23T15:45:04.529Z",
       "name": "Hy4 flash Free",
       "source": "opencode-zen",
       "tools": true
@@ -3540,7 +3559,7 @@
       "firstSeen": "2026-11-25T14:01:23.871Z",
       "free": true,
       "id": "iceman-free",
-      "lastSeen": "2026-12-22T20:49:11.826Z",
+      "lastSeen": "2026-12-23T15:45:04.529Z",
       "name": "Iceman Free",
       "source": "opencode-zen",
       "tools": true
@@ -3552,7 +3571,7 @@
       "firstSeen": "2026-11-25T14:01:23.871Z",
       "free": true,
       "id": "jev-1.13-free",
-      "lastSeen": "2026-12-22T20:49:11.826Z",
+      "lastSeen": "2026-12-23T15:45:04.529Z",
       "name": "Jev 1.13 Free",
       "source": "opencode-zen",
       "tools": false
@@ -3564,7 +3583,7 @@
       "firstSeen": "2026-11-25T14:01:23.871Z",
       "free": true,
       "id": "mimo-v2.6-flash-free",
-      "lastSeen": "2026-12-22T20:49:11.826Z",
+      "lastSeen": "2026-12-23T15:45:04.529Z",
       "name": "MiMo-V2.6-Flash Free",
       "source": "opencode-zen",
       "tools": true
@@ -3576,7 +3595,7 @@
       "firstSeen": "2026-12-08T20:50:13.926Z",
       "free": true,
       "id": "muse-ember-1.1-free",
-      "lastSeen": "2026-12-22T20:49:11.826Z",
+      "lastSeen": "2026-12-23T15:45:04.529Z",
       "name": "Muse Ember 1.1 Free",
       "source": "opencode-zen",
       "tools": true
@@ -3588,7 +3607,7 @@
       "firstSeen": "2026-11-25T14:01:23.871Z",
       "free": true,
       "id": "nemotron-3.5-lightning-free",
-      "lastSeen": "2026-12-22T20:49:11.826Z",
+      "lastSeen": "2026-12-23T15:45:04.529Z",
       "name": "Nemotron 3.5 Lightning Free",
       "source": "opencode-zen",
       "tools": true
@@ -3600,7 +3619,7 @@
       "firstSeen": "2026-11-25T14:01:23.871Z",
       "free": true,
       "id": "nemotron-3.5-super-vl-free",
-      "lastSeen": "2026-12-22T20:49:11.826Z",
+      "lastSeen": "2026-12-23T15:45:04.529Z",
       "name": "Nemotron 3.5 Super VL Free",
       "source": "opencode-zen",
       "tools": true
@@ -3624,7 +3643,7 @@
       "firstSeen": "2026-12-05T01:45:07.445Z",
       "free": true,
       "id": "subq-savant-1.4-free",
-      "lastSeen": "2026-12-22T20:49:11.826Z",
+      "lastSeen": "2026-12-23T15:45:04.529Z",
       "name": "SubQ Savant 1.4 Free",
       "source": "opencode-zen",
       "tools": true
