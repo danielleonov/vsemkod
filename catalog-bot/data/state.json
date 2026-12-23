@@ -740,6 +740,10 @@
       "observations": [],
       "savedAt": "2026-12-01T21:55:46.275Z"
     },
+    "1e56422dd7b4c2a8d65ba459c93ff6a1d0be65f233e3bc2b83cc2afd7e224de5": {
+      "observations": [],
+      "savedAt": "2026-12-23T07:48:40.885Z"
+    },
     "1e5ffae9816740da84b5fc0f19c2b5687ffeaaddb024be386144743220820647": {
       "observations": [],
       "savedAt": "2026-12-03T07:23:51.895Z"
@@ -1288,6 +1292,10 @@
     "529933ac72514d6649fea0ddff8f15afedb61197b9d43627b6e1cc9c2483134a": {
       "observations": [],
       "savedAt": "2026-12-13T02:17:31.782Z"
+    },
+    "530e14e19e3a2d0b5b5e6251a1a217e7d94bedfc3d858278e4aff6bab8ec1cc3": {
+      "observations": [],
+      "savedAt": "2026-12-23T07:48:40.885Z"
     },
     "532e2c2ac3636eaaa64d620932cb538c74dc262b84b7e072135b51135441eba9": {
       "observations": [],
@@ -5750,6 +5758,10 @@
         }
       ],
       "savedAt": "2026-12-12T10:18:00.734Z"
+    },
+    "d52674930e4c0c574c420df310f8903654ba0442b29f16ebc76ffbd2f9ea0953": {
+      "observations": [],
+      "savedAt": "2026-12-23T07:48:40.885Z"
     },
     "d71c8095b035f88377e2e1416dd8ba308115e574604f131238f9132d50a46ded": {
       "observations": [],
@@ -13926,7 +13938,7 @@
     },
     "hn:50937514": {
       "observations": [],
-      "savedAt": "2026-12-20T01:51:17.304Z"
+      "savedAt": "2026-12-23T07:48:40.885Z"
     },
     "hn:50937712": {
       "observations": [],
@@ -14359,11 +14371,23 @@
     "hn:51016297": {
       "observations": [],
       "savedAt": "2026-12-23T01:17:21.898Z"
+    },
+    "hn:51018530": {
+      "observations": [],
+      "savedAt": "2026-12-23T07:48:40.885Z"
+    },
+    "hn:51018667": {
+      "observations": [],
+      "savedAt": "2026-12-23T07:48:40.885Z"
+    },
+    "hn:51018948": {
+      "observations": [],
+      "savedAt": "2026-12-23T07:48:40.885Z"
     }
   },
   "telegramLastPost": {
-    "freemodelradar": 60,
-    "neuro_channel": 3368,
+    "freemodelradar": 61,
+    "neuro_channel": 3369,
     "rubiconzone": 209
   },
   "trackerCheckedAt": {
@@ -15614,7 +15638,7 @@
     "gemini:gemini-3.5-flash-lite": {
       "evidence": {
         "github": {
-          "missedRuns": 3,
+          "missedRuns": 4,
           "observation": {
             "confidence": "news",
             "expiresAt": null,
@@ -16252,7 +16276,7 @@
     "kilo:openrouter/free": {
       "evidence": {
         "github": {
-          "missedRuns": 3,
+          "missedRuns": 4,
           "observation": {
             "confidence": "news",
             "expiresAt": null,
@@ -16343,7 +16367,7 @@
     "kilo:scaledown/toolcall-fast:free": {
       "evidence": {
         "kilo": {
-          "missedRuns": 2,
+          "missedRuns": 3,
           "observation": {
             "confidence": "structured",
             "contextWindow": 100000,
@@ -17308,7 +17332,7 @@
     "openrouter:scaledown/toolcall-fast:free": {
       "evidence": {
         "openrouter": {
-          "missedRuns": 2,
+          "missedRuns": 3,
           "observation": {
             "confidence": "structured",
             "contextWindow": 100000,
