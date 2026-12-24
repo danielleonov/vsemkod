@@ -6,6 +6,8 @@ const services=[
   ['Arena','https://arena.ai/','arena'],
   ['LMArena','https://lmarena.ai/','lmarena_ai'],
   ['WorkBuddy','https://www.workbuddy.ai/','WorkBuddy_AI'],
+  ['Capy','https://capy.ai/free','capy_ai'],
+  ['Command Code','https://commandcode.ai/','commandcode'],
   ['Kiro','https://kiro.dev/','kirodotdev'],
   ['OpenRouter','https://openrouter.ai/','OpenRouterAI'],
   ['OpenCode','https://opencode.ai/','opencode'],
@@ -43,7 +45,7 @@ const services=[
   ['ChatGPT','https://chatgpt.com/','OpenAI'],
   ['Claude','https://claude.ai/','AnthropicAI'],
 ];
-const modelPattern=/\b(DeepSeek|GPT|Claude|Gemini|GLM|Qwen|MiniMax|Kimi|Muse|MiMo|Grok|Step|Devstral|Mistral|Codestral|ERNIE|Hy|Gemma|Nemotron|Molmo)(?:[- ]?(?:V|M|K|H)?\d{1,4}(?:\.\d{1,3}){0,2}|[- ](?:sonnet|opus|haiku|coder|flash|pro|max|plus|turbo|ember|thinking|instruct|preview|code|next|hydrogen|luna|astra|neon|sol|mini|nano|instant|medium|high|ultra|zero|air|lite|reasoning|codex|spark|omni)\b){1,6}(?![a-z0-9])/ig;
+const modelPattern=/\b(DeepSeek|GPT|Claude|Gemini|GLM|Qwen|MiniMax|Kimi|Muse|MiMo|Grok|Step|Devstral|Mistral|Codestral|ERNIE|Hy|Gemma|Nemotron|Molmo|Particle|Crux|Flint|Solar|Llama)(?:[- ]?(?:V|M|K|H)?\d{1,4}(?:\.\d{1,3}){0,2}|[- ](?:sonnet|opus|haiku|coder|flash|pro|max|plus|turbo|ember|thinking|instruct|preview|code|next|hydrogen|luna|astra|neon|sol|mini|nano|instant|medium|high|ultra|zero|air|lite|reasoning|codex|spark|omni|alpha|beta)\b){1,6}(?![a-z0-9])/ig;
 const validDate=date=>/^\d{4}-\d{2}-\d{2}$/.test(date)&&Number.isFinite(Date.parse(date))&&new Date(date).toISOString().startsWith(date);
 const localDay=(ms,hours)=>new Date(ms+hours*3600000).toISOString().slice(0,10);
 const EN_MONTHS={jan:1,feb:2,mar:3,apr:4,may:5,jun:6,jul:7,aug:8,sep:9,sept:9,oct:10,nov:11,dec:12};
@@ -182,6 +184,21 @@ export const curatedPromotions=[
     source:'https://arena.ai/'
   },
   {
+    id:'capy-free',
+    title:'Capy · 4 нейронки без лимита (Particle-1, DeepSeek, GLM)',
+    service:'Capy',
+    logo:'deepseek',
+    kind:'plan',
+    standing:true,
+    checked:'2026-12-24T13:00:00Z',
+    access:'Нужен вход',
+    quota:'Без лимита · без карты · +100 PR-ревью/мес',
+    summary:'Кодинг-агент (Windows / Mac / Linux) с 4 безлимитными моделями и без карты. Particle-1 работает из любой страны; DeepSeek V4.1 Flash (1214/1017) и GLM — с IP США, Канады, UK или Австралии.',
+    instructions:'Скачай Capy на capy.ai/free и войди без карты. Particle-1 (дообученный DeepSeek V4.1 Flash) доступен из любой страны; для безлимитных DeepSeek и GLM включи прокси США/UK.',
+    url:'https://capy.ai/free',
+    source:'https://capy.ai/free'
+  },
+  {
     id:'plan/nvidia-nim/free-api',
     title:'NVIDIA NIM · DeepSeek / GLM / Qwen / Nemotron',
     service:'NVIDIA NIM',
@@ -307,6 +324,12 @@ export const discoverySources=[
   {name:'froQ',url:'https://feeds.froq.me/c/ai-deals',parse:froq,rolling:true},
   {name:'TLDRadar',url:'https://news.ppvnx.com/tech/feed.xml',accept:'application/rss+xml, application/xml',parse:tldr,rolling:true},
   {name:'AgentsBench',url:'https://agentsbench.dev/deals',parse:agentsBench},
+  plan('capy','Capy','https://capy.ai/free','https://capy.ai/free','deepseek',text=>{
+    if(/4 unlimited models/i.test(text)&&/Particle-1/i.test(text))
+      return ['Capy · 4 нейронки без лимита (Particle-1, DeepSeek, GLM)',
+        'Без лимита и без карты: Particle-1 из любой страны; DeepSeek V4.1 Flash и GLM — с IP США/CA/UK/AU (+100 PR-ревью/мес).',
+        'Открой capy.ai/free, скачай Capy (Windows/Mac/Linux) и войди без карты. Для DeepSeek/GLM используй прокси США или UK.'];
+  }),
   plan('kiro','Kiro','https://kiro.dev/pricing/','https://kiro.dev/','kiro',text=>{
     const data=text.match(/kiro free \$0 per month ([\d,]{1,7}) credits\b(.{0,120}?)Download now/i);
     if(!data)return;
