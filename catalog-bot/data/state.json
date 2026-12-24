@@ -451,6 +451,10 @@
       "observations": [],
       "savedAt": "2026-11-28T21:52:22.242Z"
     },
+    "0735cdc4586e5442479a1e93ba5b3db8e65e8dbaf52daaa992eb9325adaef539": {
+      "observations": [],
+      "savedAt": "2026-12-24T08:44:44.317Z"
+    },
     "0842c2f43938f1967cc914c99a7629c1b2c1564d4f8330b48d3ab24c5e94bbae": {
       "observations": [],
       "savedAt": "2026-12-02T17:25:25.046Z"
@@ -1318,6 +1322,10 @@
     "51bc2b163deea70ebda9b2c4b3890cbccd19f2da47c516f3a7d11ec9a0a68020": {
       "observations": [],
       "savedAt": "2026-12-03T19:03:04.515Z"
+    },
+    "524c873cd48784c6d5205c2505fef96540d0d7a9851c0bc52ad1abf655c9f049": {
+      "observations": [],
+      "savedAt": "2026-12-24T08:44:44.317Z"
     },
     "526b030561f3f01d107a403451f226552e2edf6a9314c18e693f75ce9359f8ee": {
       "observations": [],
@@ -3493,6 +3501,10 @@
       "observations": [],
       "savedAt": "2026-12-11T19:22:05.404Z"
     },
+    "8c8371a380e54296d31509c20bb53a41ed566777feb191b62b7b121808686043": {
+      "observations": [],
+      "savedAt": "2026-12-24T08:44:44.317Z"
+    },
     "8cf91eca96e6f463e08e148d60dbd485244fbaecf22510b9e13d64160a97910b": {
       "observations": [],
       "savedAt": "2026-12-13T02:17:31.782Z"
@@ -3961,6 +3973,10 @@
     "a08f4e0d7cf2d5c3e98f379e1d16026aca9f946a6a1bc26ca38a715a060db780": {
       "observations": [],
       "savedAt": "2026-11-26T12:19:22.119Z"
+    },
+    "a0f3fb92495f6db4d68ab84abfc967f3537865fa16df112244ed7c668c1b2686": {
+      "observations": [],
+      "savedAt": "2026-12-24T08:44:44.317Z"
     },
     "a17824fe075319ebd878074cf9d8d92c00eeb811e634d44e9fd5983eaa128000": {
       "observations": [],
@@ -14526,12 +14542,28 @@
     "hn:51031674": {
       "observations": [],
       "savedAt": "2026-12-24T01:51:22.347Z"
+    },
+    "hn:51032192": {
+      "observations": [],
+      "savedAt": "2026-12-24T08:44:44.317Z"
+    },
+    "hn:51032259": {
+      "observations": [],
+      "savedAt": "2026-12-24T08:44:44.317Z"
+    },
+    "hn:51032727": {
+      "observations": [],
+      "savedAt": "2026-12-24T08:44:44.317Z"
+    },
+    "hn:51034311": {
+      "observations": [],
+      "savedAt": "2026-12-24T08:44:44.317Z"
     }
   },
   "telegramLastPost": {
     "freemodelradar": 62,
-    "neuro_channel": 3371,
-    "rubiconzone": 212
+    "neuro_channel": 3373,
+    "rubiconzone": 213
   },
   "trackerCheckedAt": {
     "claw": "2026-12-23T21:17:07.270Z",
@@ -17007,25 +17039,6 @@
             "providerModelId": "upstage/solar-mini-4-5:free",
             "source": "https://inference-api.nousresearch.com/v1/models",
             "supportsTools": true
-          }
-        }
-      }
-    },
-    "numes:amazon/ergo-1.0:free": {
-      "endedAt": "2026-12-17T08:21:00.110Z",
-      "evidence": {
-        "numes": {
-          "missedRuns": 6,
-          "observation": {
-            "confidence": "structured",
-            "contextWindow": 1048576,
-            "name": "Ergo (free)",
-            "providerId": "numes",
-            "providerModelId": "amazon/ergo-1.0:free",
-            "source": "https://numes.ai/api/public-catalogue/models",
-            "supportsReasoning": true,
-            "supportsTools": true,
-            "supportsVision": false
           }
         }
       }
