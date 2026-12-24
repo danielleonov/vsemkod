@@ -1,5 +1,19 @@
 [
   {
+    "date": "2026-12-24T21:29:14.916Z",
+    "modelId": "deepseek-v4-flash",
+    "providerModelId": "deepseek/deepseek-v4-flash-0731free:free",
+    "text": "Раздача DeepSeek V4 Flash у BazaarLink закончилась",
+    "type": "offer_ended"
+  },
+  {
+    "date": "2026-12-24T21:29:14.916Z",
+    "modelId": "deepseek-v4.1-flash",
+    "providerModelId": "deepseek/deepseek-v4.1-flash-1017-free",
+    "text": "Раздача DeepSeek V4.1 Flash у TokenRouter закончилась",
+    "type": "offer_ended"
+  },
+  {
     "date": "2026-12-23T21:17:07.270Z",
     "modelId": "flint-v1.1",
     "providerModelId": "flint-v1.1-free",
@@ -1492,22 +1506,6 @@
     "providerId": "kilo",
     "providerModelId": "humansand/ampersand-v0.1",
     "text": "Новая модель: Ampersand v0.1 бесплатно у Kilo Gateway",
-    "type": "offer_added"
-  },
-  {
-    "date": "2026-11-25T14:01:23.871Z",
-    "modelId": "beam-free",
-    "providerId": "kilo",
-    "providerModelId": "reflection/beam-free",
-    "text": "Новая модель: Reflection: Beam 1.0 (Free) бесплатно у Kilo Gateway",
-    "type": "offer_added"
-  },
-  {
-    "date": "2026-11-25T14:01:23.871Z",
-    "modelId": "dots-3-note-preview",
-    "providerId": "kilo",
-    "providerModelId": "dots-studio/dots-3-note-preview:free",
-    "text": "Новая модель: Dots 3 Note Preview бесплатно у Kilo Gateway",
     "type": "offer_added"
   }
 ]

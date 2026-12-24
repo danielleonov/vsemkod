@@ -1,34 +1,36 @@
 {
   "benchmarksAttemptedAt": "2026-12-24T16:25:15.185Z",
   "discoveryFailures": {
-    "assemblyai": 22,
-    "cloud": 22,
-    "deepgram": 22,
-    "dots": 22,
-    "endpoints": 22,
-    "free": 22,
-    "generativelanguage": 22,
-    "grexlabs": 2,
-    "hanzo": 1,
-    "kilo-2": 22,
-    "logfare": 6,
-    "miapi": 22,
-    "mixedbread": 22,
-    "nlpcloud": 20,
-    "oai": 22,
-    "oai-2": 22,
-    "onomeo": 11,
-    "opencode": 22,
-    "opencode-2": 22,
-    "opentyphoon": 22,
-    "qnaigc": 1,
-    "scnet": 22,
+    "ark": 1,
+    "assemblyai": 23,
+    "blockrun": 1,
+    "cloud": 23,
+    "deepgram": 23,
+    "dots": 23,
+    "endpoints": 23,
+    "free": 23,
+    "generativelanguage": 23,
+    "grexlabs": 3,
+    "kilo-2": 23,
+    "logfare": 7,
+    "miapi": 23,
+    "mixedbread": 23,
+    "nlpcloud": 21,
+    "oai": 23,
+    "oai-2": 23,
+    "onomeo": 12,
+    "opencode": 23,
+    "opencode-2": 23,
+    "opentyphoon": 23,
+    "qianfan": 1,
+    "scnet": 23,
+    "siliconflow": 1,
     "synap402": 1,
-    "twigpine": 22,
-    "vlm": 22
+    "twigpine": 23,
+    "vlm": 23
   },
-  "freeInferenceCheckedAt": "2026-12-23T21:17:07.270Z",
-  "freeListCheckedAt": "2026-12-23T21:17:07.270Z",
+  "freeInferenceCheckedAt": "2026-12-24T21:29:14.916Z",
+  "freeListCheckedAt": "2026-12-24T21:29:14.916Z",
   "freeListProviders": [
     {
       "name": "Aion Labs",
@@ -1100,6 +1102,10 @@
       "observations": [],
       "savedAt": "2026-12-08T20:50:13.926Z"
     },
+    "3b61b3df3f5fc9fb02d001faaa17668cc42aac8b10f0972c2c5ae86d7b4962e8": {
+      "observations": [],
+      "savedAt": "2026-12-24T21:29:14.916Z"
+    },
     "3b68688abcf73501edfccdd92c346a20c609034deba8d91b9ea4f12d61fb3a1a": {
       "observations": [],
       "savedAt": "2026-11-26T12:19:22.119Z"
@@ -1299,6 +1305,10 @@
     "4e37ef761db7defb67821c79ecefb720b1854846c000d8ac5ba7f8a8e7fdfdbc": {
       "observations": [],
       "savedAt": "2026-12-03T19:03:04.515Z"
+    },
+    "4f765799f226996e5007a7b409d89e7cc370943da58a0af226ca5944e96931ce": {
+      "observations": [],
+      "savedAt": "2026-12-24T21:29:14.916Z"
     },
     "4fcb338e28f722112e41a8532ecd9cb28a5b70ec70f61bd707285f357e374c6a": {
       "observations": [],
@@ -3120,6 +3130,10 @@
         }
       ],
       "savedAt": "2026-11-25T12:06:35.747Z"
+    },
+    "826bf97a1ff64458e1aff1f5acce9ab7428c5f0500df37ddeb3b7479bbef2d5a": {
+      "observations": [],
+      "savedAt": "2026-12-24T21:29:14.916Z"
     },
     "8278fb0d65caa048f1ff968fa4470062f18a4d05fd2c9eacb9e98d8f189cde27": {
       "observations": [],
@@ -5094,6 +5108,10 @@
     "c2ee804e6894fccdb81289f2b02336d57b9f96add43550e8e751d46a52515157": {
       "observations": [],
       "savedAt": "2026-11-26T21:53:59.801Z"
+    },
+    "c3a679f10d567b5379b672cb94a53cd6df22f6c9c740f3cc1c2c4d6807205805": {
+      "observations": [],
+      "savedAt": "2026-12-24T21:29:14.916Z"
     },
     "c3dc5b3d446936bc2447f0faf6cbedb30e55e2a9f0e34c7050284efac25223ab": {
       "observations": [],
@@ -7441,18 +7459,18 @@
     }
   },
   "publicModelsCheckedAt": {
-    "aihubmix": "2026-12-23T21:17:07.270Z",
-    "bazaarlink": "2026-12-23T21:17:07.270Z",
-    "beatapi": "2026-12-23T21:17:07.270Z",
-    "cheapllm": "2026-12-23T21:17:07.270Z",
-    "crowllm": "2026-12-23T21:17:07.270Z",
-    "gonkabroker": "2026-12-23T21:17:07.270Z",
-    "llm7": "2026-12-23T21:17:07.270Z",
-    "nous": "2026-12-23T21:17:07.270Z",
-    "pollinations": "2026-12-23T21:17:07.270Z",
-    "synap": "2026-12-23T21:17:07.270Z",
-    "tokenrouter": "2026-12-23T21:17:07.270Z",
-    "vercel": "2026-12-23T21:17:07.270Z"
+    "aihubmix": "2026-12-24T21:29:14.916Z",
+    "bazaarlink": "2026-12-24T21:29:14.916Z",
+    "beatapi": "2026-12-24T21:29:14.916Z",
+    "cheapllm": "2026-12-24T21:29:14.916Z",
+    "crowllm": "2026-12-24T21:29:14.916Z",
+    "gonkabroker": "2026-12-24T21:29:14.916Z",
+    "llm7": "2026-12-24T21:29:14.916Z",
+    "nous": "2026-12-24T21:29:14.916Z",
+    "pollinations": "2026-12-24T21:29:14.916Z",
+    "synap": "2026-12-24T21:29:14.916Z",
+    "tokenrouter": "2026-12-24T21:29:14.916Z",
+    "vercel": "2026-12-24T21:29:14.916Z"
   },
   "radarMissingSince": {
     "beam-free": "2026-12-01T21:55:46.275Z",
@@ -14599,19 +14617,47 @@
     "hn:51039208": {
       "observations": [],
       "savedAt": "2026-12-24T16:25:15.185Z"
+    },
+    "hn:51039976": {
+      "observations": [],
+      "savedAt": "2026-12-24T21:29:14.916Z"
+    },
+    "hn:51040177": {
+      "observations": [],
+      "savedAt": "2026-12-24T21:29:14.916Z"
+    },
+    "hn:51040808": {
+      "observations": [],
+      "savedAt": "2026-12-24T21:29:14.916Z"
+    },
+    "hn:51041941": {
+      "observations": [],
+      "savedAt": "2026-12-24T21:29:14.916Z"
+    },
+    "hn:51042068": {
+      "observations": [],
+      "savedAt": "2026-12-24T21:29:14.916Z"
+    },
+    "hn:51042752": {
+      "observations": [],
+      "savedAt": "2026-12-24T21:29:14.916Z"
+    },
+    "hn:51042923": {
+      "observations": [],
+      "savedAt": "2026-12-24T21:29:14.916Z"
     }
   },
   "telegramLastPost": {
     "freemodelradar": 62,
-    "neuro_channel": 3377,
+    "neuro_channel": 3379,
     "rubiconzone": 215
   },
   "trackerCheckedAt": {
-    "claw": "2026-12-23T21:17:07.270Z",
-    "coding": "2026-12-23T21:17:07.270Z",
-    "freeLlm": "2026-12-23T21:17:07.270Z",
-    "markdown": "2026-12-23T21:17:07.270Z",
-    "radar": "2026-12-23T21:17:07.270Z"
+    "claw": "2026-12-24T21:29:14.916Z",
+    "coding": "2026-12-24T21:29:14.916Z",
+    "freeLlm": "2026-12-24T21:29:14.916Z",
+    "markdown": "2026-12-24T21:29:14.916Z",
+    "radar": "2026-12-24T21:29:14.916Z"
   },
   "tracks": {
     "aihubmix:coding-glm-4.6-free": {
@@ -15255,9 +15301,10 @@
       }
     },
     "bazaarlink:deepseek/deepseek-v4-flash-0731free:free": {
+      "endedAt": "2026-12-24T21:29:14.916Z",
       "evidence": {
         "bazaarlink": {
-          "missedRuns": 5,
+          "missedRuns": 6,
           "observation": {
             "confidence": "structured",
             "contextWindow": 1048576,
@@ -15308,7 +15355,7 @@
     "beatapi:deepseek-v4.1-flash-free": {
       "evidence": {
         "beatapi": {
-          "missedRuns": 3,
+          "missedRuns": 4,
           "observation": {
             "confidence": "structured",
             "documentedRoute": true,
@@ -15323,7 +15370,7 @@
     "beatapi:glm-5.3-flash-free": {
       "evidence": {
         "beatapi": {
-          "missedRuns": 3,
+          "missedRuns": 4,
           "observation": {
             "confidence": "structured",
             "documentedRoute": true,
@@ -15338,7 +15385,7 @@
     "beatapi:hy4-flash-free": {
       "evidence": {
         "beatapi": {
-          "missedRuns": 3,
+          "missedRuns": 4,
           "observation": {
             "confidence": "structured",
             "documentedRoute": true,
@@ -15755,7 +15802,7 @@
     "crowllm:k2-horizon-375b-a23b:free": {
       "evidence": {
         "crowllm": {
-          "missedRuns": 0,
+          "missedRuns": 1,
           "observation": {
             "confidence": "structured",
             "documentedRoute": true,
@@ -16355,25 +16402,6 @@
             "supportsReasoning": true,
             "supportsTools": true,
             "supportsVision": false
-          }
-        }
-      }
-    },
-    "kilo:meta/muse-ember-1.1:free": {
-      "endedAt": "2026-12-17T19:56:42.912Z",
-      "evidence": {
-        "kilo": {
-          "missedRuns": 6,
-          "observation": {
-            "confidence": "structured",
-            "contextWindow": 1048576,
-            "name": "Meta: Muse Ember 1.1 (free)",
-            "providerId": "kilo",
-            "providerModelId": "meta/muse-ember-1.1:free",
-            "source": "kilo:/api/v1/models",
-            "supportsReasoning": true,
-            "supportsTools": true,
-            "supportsVision": true
           }
         }
       }
@@ -17336,25 +17364,6 @@
         }
       }
     },
-    "openrouter:meta/muse-ember-1.1:free": {
-      "endedAt": "2026-12-17T19:56:42.912Z",
-      "evidence": {
-        "openrouter": {
-          "missedRuns": 6,
-          "observation": {
-            "confidence": "structured",
-            "contextWindow": 1048576,
-            "name": "Meta: Muse Ember 1.1 (free)",
-            "providerId": "openrouter",
-            "providerModelId": "meta/muse-ember-1.1:free",
-            "source": "openrouter:/api/v1/models",
-            "supportsReasoning": true,
-            "supportsTools": true,
-            "supportsVision": true
-          }
-        }
-      }
-    },
     "openrouter:nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free": {
       "evidence": {
         "github": {
@@ -18276,9 +18285,10 @@
       }
     },
     "tokenrouter:deepseek/deepseek-v4.1-flash-1017-free": {
+      "endedAt": "2026-12-24T21:29:14.916Z",
       "evidence": {
         "tokenrouter": {
-          "missedRuns": 5,
+          "missedRuns": 6,
           "observation": {
             "confidence": "structured",
             "documentedRoute": true,
@@ -18341,9 +18351,10 @@
       }
     },
     "vercel:quiverai/arrow-2.5": {
+      "endedAt": "2026-12-24T21:29:14.916Z",
       "evidence": {
         "vercel": {
-          "missedRuns": 5,
+          "missedRuns": 6,
           "observation": {
             "confidence": "structured",
             "contextWindow": 131072,
@@ -18428,7 +18439,7 @@
     "vercel:subquadratic/subq-savant-1.4": {
       "evidence": {
         "vercel": {
-          "missedRuns": 3,
+          "missedRuns": 4,
           "observation": {
             "confidence": "structured",
             "contextWindow": 4194304,
