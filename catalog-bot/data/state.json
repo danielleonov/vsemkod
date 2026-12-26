@@ -1095,6 +1095,10 @@
       "observations": [],
       "savedAt": "2026-12-09T19:02:31.399Z"
     },
+    "5a452ab2c311b4e715e54afbba8440b9535472ce0b75fb686be281dcb35b770c": {
+      "observations": [],
+      "savedAt": "2026-12-26T19:40:46.973Z"
+    },
     "5aea80e63e249d9ca4ceaef8248b4614f8ceb2a409bc1a772ffdf03f83abc3d6": {
       "observations": [],
       "savedAt": "2026-12-08T08:09:13.681Z"
@@ -3489,6 +3493,10 @@
     "97ab62df808589527f32f39120886d585bee1d788e1ee73d6a9249d8f7238c34": {
       "observations": [],
       "savedAt": "2026-12-24T01:51:22.347Z"
+    },
+    "97d06ed78b3ab1d77a0b0902abc25a5af63c441286bd847ea9b0a44d69f4102a": {
+      "observations": [],
+      "savedAt": "2026-12-26T19:40:46.973Z"
     },
     "97f3ae8ef994e7bc510f5a07a343c4ab0d8e692eb2b632a5feaf4e58d97d91f7": {
       "observations": [],
@@ -12985,7 +12993,7 @@
     },
     "hn:50977707": {
       "observations": [],
-      "savedAt": "2026-12-22T00:26:06.088Z"
+      "savedAt": "2026-12-26T19:40:46.973Z"
     },
     "hn:50978303": {
       "observations": [],
@@ -13466,12 +13474,20 @@
     "hn:51059630": {
       "observations": [],
       "savedAt": "2026-12-26T15:15:44.663Z"
+    },
+    "hn:51063163": {
+      "observations": [],
+      "savedAt": "2026-12-26T19:40:46.973Z"
+    },
+    "hn:51063362": {
+      "observations": [],
+      "savedAt": "2026-12-26T19:40:46.973Z"
     }
   },
   "telegramLastPost": {
     "freemodelradar": 64,
-    "neuro_channel": 3387,
-    "rubiconzone": 220
+    "neuro_channel": 3389,
+    "rubiconzone": 221
   },
   "trackerCheckedAt": {
     "claw": "2026-12-25T21:34:39.078Z",
