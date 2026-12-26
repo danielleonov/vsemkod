@@ -462,6 +462,10 @@
       "observations": [],
       "savedAt": "2026-12-21T17:51:39.466Z"
     },
+    "16c9674fe47aef7d9570f87fd7ab0fd7548f9857e59d436f9eecca39f81759f5": {
+      "observations": [],
+      "savedAt": "2026-12-26T01:44:58.575Z"
+    },
     "1759005621cafb01e13d6410630b09cde80bb4124ba82230f446f79d0221677a": {
       "observations": [],
       "savedAt": "2026-12-25T16:29:50.595Z"
@@ -729,6 +733,10 @@
     "31d91d1949efab95382852a307285ee46a71c0112f7ef40547d577e8bc5382f7": {
       "observations": [],
       "savedAt": "2026-12-08T20:50:13.926Z"
+    },
+    "31e33cc0b770f1cff3b0550ffee1fc217d9051b863bd5981501feb09b9fa973c": {
+      "observations": [],
+      "savedAt": "2026-12-26T01:44:58.575Z"
     },
     "32db8772e591603b0cdeae35ffaf5da257edada426659d7a656a92c10e676d99": {
       "observations": [],
@@ -3592,6 +3600,10 @@
     "a0f3fb92495f6db4d68ab84abfc967f3537865fa16df112244ed7c668c1b2686": {
       "observations": [],
       "savedAt": "2026-12-24T08:44:44.317Z"
+    },
+    "a1669614da9bb21f385bbe32529a21629933d25f4ad6056a50e6e61ee299f04d": {
+      "observations": [],
+      "savedAt": "2026-12-26T01:44:58.575Z"
     },
     "a17824fe075319ebd878074cf9d8d92c00eeb811e634d44e9fd5983eaa128000": {
       "observations": [],
@@ -6487,7 +6499,7 @@
   "pageChecks": {
     "page:groq": {
       "changedAt": "2026-12-15T03:31:37.945Z",
-      "checkedAt": "2026-12-25T01:45:25.433Z",
+      "checkedAt": "2026-12-26T01:44:58.575Z",
       "hash": "15f1755f239757f0da24c4bdfc59a19d885f9352fd0f44cfe027ecb21b1564da"
     },
     "page:modelscope": {
@@ -6497,7 +6509,7 @@
     },
     "page:numes": {
       "changedAt": "2026-12-25T16:29:50.595Z",
-      "checkedAt": "2026-12-25T16:29:50.595Z",
+      "checkedAt": "2026-12-26T01:44:58.575Z",
       "hash": "af51887fe11859bc73c9082ee06b064d7c3cf24d4352a3b9728a5b1960d4758c"
     },
     "page:runcrate": {
@@ -6507,7 +6519,7 @@
     },
     "page:zai": {
       "changedAt": "2026-12-02T17:25:25.046Z",
-      "checkedAt": "2026-12-25T01:45:25.433Z",
+      "checkedAt": "2026-12-26T01:44:58.575Z",
       "hash": "0afdfb12e221c0cdc708f031265e07a42f40ce7ddd053f6c3d77319f409aa031"
     }
   },
@@ -10833,7 +10845,7 @@
           "source": "https://github.com/mnfst/awesome-free-llm-apis"
         }
       ],
-      "savedAt": "2026-12-25T01:45:25.433Z"
+      "savedAt": "2026-12-26T01:44:58.575Z"
     },
     "hn:50476872": {
       "observations": [],
@@ -13501,7 +13513,7 @@
     },
     "hn:51021890": {
       "observations": [],
-      "savedAt": "2026-12-25T01:45:25.433Z"
+      "savedAt": "2026-12-26T01:44:58.575Z"
     },
     "hn:51022309": {
       "observations": [],
@@ -13533,11 +13545,11 @@
     },
     "hn:51024018": {
       "observations": [],
-      "savedAt": "2026-12-25T08:55:44.795Z"
+      "savedAt": "2026-12-26T01:44:58.575Z"
     },
     "hn:51024123": {
       "observations": [],
-      "savedAt": "2026-12-25T16:29:50.595Z"
+      "savedAt": "2026-12-26T01:44:58.575Z"
     },
     "hn:51024180": {
       "observations": [],
@@ -13545,7 +13557,7 @@
     },
     "hn:51024341": {
       "observations": [],
-      "savedAt": "2026-12-25T01:45:25.433Z"
+      "savedAt": "2026-12-26T01:44:58.575Z"
     },
     "hn:51026864": {
       "observations": [],
@@ -13565,11 +13577,11 @@
     },
     "hn:51031674": {
       "observations": [],
-      "savedAt": "2026-12-25T01:45:25.433Z"
+      "savedAt": "2026-12-26T01:44:58.575Z"
     },
     "hn:51032192": {
       "observations": [],
-      "savedAt": "2026-12-25T01:45:25.433Z"
+      "savedAt": "2026-12-26T01:44:58.575Z"
     },
     "hn:51032259": {
       "observations": [],
@@ -13589,132 +13601,144 @@
     },
     "hn:51037499": {
       "observations": [],
-      "savedAt": "2026-12-25T01:45:25.433Z"
+      "savedAt": "2026-12-26T01:44:58.575Z"
     },
     "hn:51038456": {
       "observations": [],
-      "savedAt": "2026-12-25T01:45:25.433Z"
+      "savedAt": "2026-12-26T01:44:58.575Z"
     },
     "hn:51038833": {
       "observations": [],
-      "savedAt": "2026-12-25T01:45:25.433Z"
+      "savedAt": "2026-12-26T01:44:58.575Z"
     },
     "hn:51039163": {
       "observations": [],
-      "savedAt": "2026-12-25T01:45:25.433Z"
+      "savedAt": "2026-12-26T01:44:58.575Z"
     },
     "hn:51039208": {
       "observations": [],
-      "savedAt": "2026-12-25T01:45:25.433Z"
+      "savedAt": "2026-12-26T01:44:58.575Z"
     },
     "hn:51039976": {
       "observations": [],
-      "savedAt": "2026-12-25T01:45:25.433Z"
+      "savedAt": "2026-12-26T01:44:58.575Z"
     },
     "hn:51040177": {
       "observations": [],
-      "savedAt": "2026-12-25T01:45:25.433Z"
+      "savedAt": "2026-12-26T01:44:58.575Z"
     },
     "hn:51040808": {
       "observations": [],
-      "savedAt": "2026-12-25T01:45:25.433Z"
+      "savedAt": "2026-12-26T01:44:58.575Z"
     },
     "hn:51041941": {
       "observations": [],
-      "savedAt": "2026-12-25T01:45:25.433Z"
+      "savedAt": "2026-12-26T01:44:58.575Z"
     },
     "hn:51042068": {
       "observations": [],
-      "savedAt": "2026-12-25T01:45:25.433Z"
+      "savedAt": "2026-12-26T01:44:58.575Z"
     },
     "hn:51042752": {
       "observations": [],
-      "savedAt": "2026-12-25T01:45:25.433Z"
+      "savedAt": "2026-12-26T01:44:58.575Z"
     },
     "hn:51042923": {
       "observations": [],
-      "savedAt": "2026-12-25T01:45:25.433Z"
+      "savedAt": "2026-12-26T01:44:58.575Z"
     },
     "hn:51043226": {
       "observations": [],
-      "savedAt": "2026-12-25T01:45:25.433Z"
+      "savedAt": "2026-12-26T01:44:58.575Z"
     },
     "hn:51043871": {
       "observations": [],
-      "savedAt": "2026-12-25T01:45:25.433Z"
+      "savedAt": "2026-12-26T01:44:58.575Z"
     },
     "hn:51043939": {
       "observations": [],
-      "savedAt": "2026-12-25T01:45:25.433Z"
+      "savedAt": "2026-12-26T01:44:58.575Z"
     },
     "hn:51045919": {
       "observations": [],
-      "savedAt": "2026-12-25T08:55:44.795Z"
+      "savedAt": "2026-12-26T01:44:58.575Z"
     },
     "hn:51047009": {
       "observations": [],
-      "savedAt": "2026-12-25T08:55:44.795Z"
+      "savedAt": "2026-12-26T01:44:58.575Z"
     },
     "hn:51047293": {
       "observations": [],
-      "savedAt": "2026-12-25T08:55:44.795Z"
+      "savedAt": "2026-12-26T01:44:58.575Z"
     },
     "hn:51047520": {
       "observations": [],
-      "savedAt": "2026-12-25T08:55:44.795Z"
+      "savedAt": "2026-12-26T01:44:58.575Z"
     },
     "hn:51047992": {
       "observations": [],
-      "savedAt": "2026-12-25T16:29:50.595Z"
+      "savedAt": "2026-12-26T01:44:58.575Z"
     },
     "hn:51048247": {
       "observations": [],
-      "savedAt": "2026-12-25T16:29:50.595Z"
+      "savedAt": "2026-12-26T01:44:58.575Z"
     },
     "hn:51048456": {
       "observations": [],
-      "savedAt": "2026-12-25T16:29:50.595Z"
+      "savedAt": "2026-12-26T01:44:58.575Z"
     },
     "hn:51048820": {
       "observations": [],
-      "savedAt": "2026-12-25T16:29:50.595Z"
+      "savedAt": "2026-12-26T01:44:58.575Z"
     },
     "hn:51049377": {
       "observations": [],
-      "savedAt": "2026-12-25T16:29:50.595Z"
+      "savedAt": "2026-12-26T01:44:58.575Z"
     },
     "hn:51050103": {
       "observations": [],
-      "savedAt": "2026-12-25T16:29:50.595Z"
+      "savedAt": "2026-12-26T01:44:58.575Z"
     },
     "hn:51050112": {
       "observations": [],
-      "savedAt": "2026-12-25T16:29:50.595Z"
+      "savedAt": "2026-12-26T01:44:58.575Z"
     },
     "hn:51050148": {
       "observations": [],
-      "savedAt": "2026-12-25T16:29:50.595Z"
+      "savedAt": "2026-12-26T01:44:58.575Z"
     },
     "hn:51051134": {
       "observations": [],
-      "savedAt": "2026-12-25T21:34:39.078Z"
+      "savedAt": "2026-12-26T01:44:58.575Z"
     },
     "hn:51051252": {
       "observations": [],
-      "savedAt": "2026-12-25T21:34:39.078Z"
+      "savedAt": "2026-12-26T01:44:58.575Z"
     },
     "hn:51052759": {
       "observations": [],
-      "savedAt": "2026-12-25T21:34:39.078Z"
+      "savedAt": "2026-12-26T01:44:58.575Z"
     },
     "hn:51053594": {
       "observations": [],
-      "savedAt": "2026-12-25T21:34:39.078Z"
+      "savedAt": "2026-12-26T01:44:58.575Z"
+    },
+    "hn:51055143": {
+      "observations": [],
+      "savedAt": "2026-12-26T01:44:58.575Z"
+    },
+    "hn:51055448": {
+      "observations": [],
+      "savedAt": "2026-12-26T01:44:58.575Z"
+    },
+    "hn:51055504": {
+      "observations": [],
+      "savedAt": "2026-12-26T01:44:58.575Z"
     }
   },
   "telegramLastPost": {
-    "freemodelradar": 63,
-    "neuro_channel": 3384,
+    "freemodelradar": 64,
+    "neuro_channel": 3385,
     "rubiconzone": 218
   },
   "trackerCheckedAt": {
@@ -14305,25 +14329,6 @@
             "promo": false,
             "providerId": "axforge",
             "providerModelId": "axforge",
-            "source": "https://github.com/mnfst/awesome-free-llm-apis"
-          }
-        }
-      }
-    },
-    "axforge:axforge-free": {
-      "endedAt": "2026-12-18T23:53:02.781Z",
-      "evidence": {
-        "github": {
-          "missedRuns": 6,
-          "observation": {
-            "confidence": "news",
-            "expiresAt": null,
-            "limits": {
-              "note": "3 млн токенов каждые 30 дней на все модели, требуется проверка карты без списаний"
-            },
-            "promo": false,
-            "providerId": "axforge",
-            "providerModelId": "axforge-free",
             "source": "https://github.com/mnfst/awesome-free-llm-apis"
           }
         }
@@ -15097,25 +15102,6 @@
             "providerModelId": "deepseek-ai/DeepSeek-V4-Flash-0731",
             "source": "https://proxy.gonkabroker.com/v1/models",
             "supportsTools": true
-          }
-        }
-      }
-    },
-    "gonkabroker:gonka-auto": {
-      "endedAt": "2026-12-18T23:53:02.781Z",
-      "evidence": {
-        "github": {
-          "missedRuns": 6,
-          "observation": {
-            "confidence": "news",
-            "expiresAt": null,
-            "limits": {
-              "note": "Около 1 млн токенов в месяц суммарно, требуется верификация телефона; список моделей меняется, актуальный в /v1/models"
-            },
-            "promo": false,
-            "providerId": "gonkabroker",
-            "providerModelId": "gonka-auto",
-            "source": "https://github.com/mnfst/awesome-free-llm-apis"
           }
         }
       }
@@ -15919,26 +15905,6 @@
         }
       }
     },
-    "modelscope:Qwen/Qwen2.5-7B-Instruct": {
-      "endedAt": "2026-12-18T23:53:02.781Z",
-      "evidence": {
-        "github": {
-          "missedRuns": 6,
-          "observation": {
-            "confidence": "news",
-            "expiresAt": null,
-            "limits": {
-              "note": "Требуется привязка аккаунта Alibaba Cloud и верификация личности; суточные квоты по моделям до 500",
-              "rpd": 2000
-            },
-            "promo": false,
-            "providerId": "modelscope",
-            "providerModelId": "Qwen/Qwen2.5-7B-Instruct",
-            "source": "https://github.com/mnfst/awesome-free-llm-apis"
-          }
-        }
-      }
-    },
     "modelscope:Qwen/Qwen3.8-27B": {
       "evidence": {
         "page:modelscope": {
@@ -16208,25 +16174,6 @@
             "promo": false,
             "providerId": "nvidia-nim",
             "providerModelId": "100+-models",
-            "source": "https://github.com/mnfst/awesome-free-llm-apis"
-          }
-        }
-      }
-    },
-    "nvidia-nim:meta/llama-3.1-8b-instruct": {
-      "endedAt": "2026-12-18T23:53:02.781Z",
-      "evidence": {
-        "github": {
-          "missedRuns": 6,
-          "observation": {
-            "confidence": "news",
-            "expiresAt": null,
-            "limits": {
-              "note": "Бесплатно для участников NVIDIA Developer Program; лимиты по каждой модели"
-            },
-            "promo": false,
-            "providerId": "nvidia-nim",
-            "providerModelId": "meta/llama-3.1-8b-instruct",
             "source": "https://github.com/mnfst/awesome-free-llm-apis"
           }
         }
@@ -17008,25 +16955,6 @@
             "promo": false,
             "providerId": "runcrate",
             "providerModelId": "runcrate",
-            "source": "https://github.com/mnfst/awesome-free-llm-apis"
-          }
-        }
-      }
-    },
-    "runcrate:runcrate-free": {
-      "endedAt": "2026-12-18T23:53:02.781Z",
-      "evidence": {
-        "github": {
-          "missedRuns": 6,
-          "observation": {
-            "confidence": "news",
-            "expiresAt": null,
-            "limits": {
-              "note": "Бесплатное использование пяти открытых моделей при входе через GitHub (аккаунт старше 30 дней), без карты; недельная квота, сброс по понедельникам"
-            },
-            "promo": false,
-            "providerId": "runcrate",
-            "providerModelId": "runcrate-free",
             "source": "https://github.com/mnfst/awesome-free-llm-apis"
           }
         }
