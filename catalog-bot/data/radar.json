@@ -3596,6 +3596,33 @@
       "slug": "aethercomputee"
     },
     {
+      "baseUrl": "https://std.ai.id/v1",
+      "firstSeen": "2026-12-26T15:15:44.663Z",
+      "keyHelpUrl": "https://free-llm.com/provider/supertoken",
+      "models": [
+        {
+          "catalogModelId": "minimax-m2.7",
+          "id": "st/MiniMaxAI/MiniMax-M2.7:FREE"
+        },
+        {
+          "catalogModelId": "deepseek-v4-flash",
+          "id": "st/deepseek-ai/DeepSeek-V4-Flash-0731-free"
+        },
+        {
+          "catalogModelId": "deepseek-v4.1-flash",
+          "id": "st/deepseek-v4.1-flash-free"
+        },
+        {
+          "catalogModelId": "glm-5.3-flash",
+          "id": "st/zai-org/GLM-5.3-Flash:FREE"
+        }
+      ],
+      "provider": "SuperToken",
+      "rateLimit": "Not published for free models",
+      "signup": "no",
+      "slug": "supertoken"
+    },
+    {
       "baseUrl": "https://api.dl.new/v1",
       "firstSeen": "2026-12-24T16:25:15.185Z",
       "keyHelpUrl": "https://free-llm.com/provider/dl-new",
@@ -3676,7 +3703,7 @@
       "slug": "llm-kiwi"
     }
   ],
-  "generatedAt": "2026-12-26T08:34:05.729Z",
+  "generatedAt": "2026-12-26T15:15:44.663Z",
   "models": [
     {
       "active": false,
@@ -3697,7 +3724,7 @@
       "firstSeen": "2026-11-25T14:01:23.871Z",
       "free": true,
       "id": "big-pickle",
-      "lastSeen": "2026-12-26T08:34:05.729Z",
+      "lastSeen": "2026-12-26T15:15:44.663Z",
       "name": "Big Pickle",
       "source": "opencode-zen",
       "tools": true
@@ -3709,7 +3736,7 @@
       "firstSeen": "2026-11-25T14:01:23.871Z",
       "free": true,
       "id": "deepseek-v4.1-flash-free",
-      "lastSeen": "2026-12-26T08:34:05.729Z",
+      "lastSeen": "2026-12-26T15:15:44.663Z",
       "name": "DeepSeek V4.1 Flash 1214 Free",
       "source": "opencode-zen",
       "tools": true
@@ -3733,7 +3760,7 @@
       "firstSeen": "2026-12-10T09:29:44.023Z",
       "free": true,
       "id": "flint-v1.1-free",
-      "lastSeen": "2026-12-26T08:34:05.729Z",
+      "lastSeen": "2026-12-26T15:15:44.663Z",
       "name": "Flint 1.1 Free",
       "source": "opencode-zen",
       "tools": true
@@ -3745,7 +3772,7 @@
       "firstSeen": "2026-11-25T14:01:23.871Z",
       "free": true,
       "id": "hy4-flash-free",
-      "lastSeen": "2026-12-26T08:34:05.729Z",
+      "lastSeen": "2026-12-26T15:15:44.663Z",
       "name": "Hy4.1 flash Free",
       "source": "opencode-zen",
       "tools": true
@@ -3757,7 +3784,7 @@
       "firstSeen": "2026-11-25T14:01:23.871Z",
       "free": true,
       "id": "iceman-free",
-      "lastSeen": "2026-12-26T08:34:05.729Z",
+      "lastSeen": "2026-12-26T15:15:44.663Z",
       "name": "Iceman Free",
       "source": "opencode-zen",
       "tools": true
@@ -3769,7 +3796,7 @@
       "firstSeen": "2026-11-25T14:01:23.871Z",
       "free": true,
       "id": "jev-1.13-free",
-      "lastSeen": "2026-12-26T08:34:05.729Z",
+      "lastSeen": "2026-12-26T15:15:44.663Z",
       "name": "Jev 1.13 Free",
       "source": "opencode-zen",
       "tools": false
@@ -3781,7 +3808,7 @@
       "firstSeen": "2026-11-25T14:01:23.871Z",
       "free": true,
       "id": "mimo-v2.6-flash-free",
-      "lastSeen": "2026-12-26T08:34:05.729Z",
+      "lastSeen": "2026-12-26T15:15:44.663Z",
       "name": "MiMo-V2.6-Flash Free",
       "source": "opencode-zen",
       "tools": true
@@ -3793,7 +3820,7 @@
       "firstSeen": "2026-12-08T20:50:13.926Z",
       "free": true,
       "id": "muse-ember-1.1-free",
-      "lastSeen": "2026-12-26T08:34:05.729Z",
+      "lastSeen": "2026-12-26T15:15:44.663Z",
       "name": "Muse Ember 1.1 Free",
       "source": "opencode-zen",
       "tools": true
@@ -3805,7 +3832,7 @@
       "firstSeen": "2026-11-25T14:01:23.871Z",
       "free": true,
       "id": "nemotron-3.5-lightning-free",
-      "lastSeen": "2026-12-26T08:34:05.729Z",
+      "lastSeen": "2026-12-26T15:15:44.663Z",
       "name": "Nemotron 3.5 Lightning Free",
       "source": "opencode-zen",
       "tools": true
@@ -3817,7 +3844,7 @@
       "firstSeen": "2026-11-25T14:01:23.871Z",
       "free": true,
       "id": "nemotron-3.5-super-vl-free",
-      "lastSeen": "2026-12-26T08:34:05.729Z",
+      "lastSeen": "2026-12-26T15:15:44.663Z",
       "name": "Nemotron 3.5 Super VL Free",
       "source": "opencode-zen",
       "tools": true
