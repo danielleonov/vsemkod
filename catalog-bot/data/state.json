@@ -670,10 +670,6 @@
       "observations": [],
       "savedAt": "2026-12-06T00:55:58.677Z"
     },
-    "2e50b07e6fd2bda467d9e1c881a835b761759f4c92d95abd6b9fd709f6623127": {
-      "observations": [],
-      "savedAt": "2026-11-26T07:15:32.656Z"
-    },
     "2e9c38e2d7bdf52572f9d242ec74303577bf9ce0790a7d496c00ad7ae8e06fb4": {
       "observations": [],
       "savedAt": "2026-12-05T18:58:00.498Z"
@@ -1519,10 +1515,6 @@
       "observations": [],
       "savedAt": "2026-12-22T00:26:06.088Z"
     },
-    "6228cea448fdff8e8f75840b66c7a51c9dc3b94d31c15dc13e1cbf2c10243b5e": {
-      "observations": [],
-      "savedAt": "2026-11-26T03:04:04.312Z"
-    },
     "624fadc60a3ad376bede15c54198065fb9e8794cbd861345f4e255e735e1ea10": {
       "observations": [],
       "savedAt": "2026-11-26T21:53:59.801Z"
@@ -1850,6 +1842,10 @@
     "66d39d09b3f4fbbf3406ff65c7567565e69c4db4e52195847a6c746430c1e8a2": {
       "observations": [],
       "savedAt": "2026-12-04T09:55:51.583Z"
+    },
+    "6728452636129ad3d032e9025cbc68b3fe107bcf0f3501734963573ae8819091": {
+      "observations": [],
+      "savedAt": "2026-12-26T08:34:05.729Z"
     },
     "672d0e98f735aacb2a6e0187885b249be9de8da9e47dc5ce0fd15f50db936b7d": {
       "observations": [],
@@ -2774,10 +2770,6 @@
     "844591f719d2aa0b38e6c0adcce31d80d955538af86d6a39f7de0d19207bc421": {
       "observations": [],
       "savedAt": "2026-12-22T20:49:11.826Z"
-    },
-    "84aefc3292c238a0ad1802af3e7fc7ac31ac053ae3d74c21504a8757cddb5183": {
-      "observations": [],
-      "savedAt": "2026-11-26T03:04:04.312Z"
     },
     "84c96138030fb1036766d502a8802658e07805942b6441b5398b902a1a728b39": {
       "observations": [],
@@ -5406,6 +5398,10 @@
       "observations": [],
       "savedAt": "2026-12-16T11:41:44.699Z"
     },
+    "e312245d1be8b66b98d54633e014f4ae887f63aacd74991e3a3b711d917b0502": {
+      "observations": [],
+      "savedAt": "2026-12-26T08:34:05.729Z"
+    },
     "e4114ee7b71300984920c2e78336cf2fc7b02ed580190e45408a30652066a2db": {
       "observations": [],
       "savedAt": "2026-12-19T19:47:09.919Z"
@@ -5453,10 +5449,6 @@
     "e91e9c955fd3251e8f83f849cacd47ad1f10f11cdd7c46d83374b7ae40f66b93": {
       "observations": [],
       "savedAt": "2026-12-04T18:59:41.007Z"
-    },
-    "e94501dfdf640d536adf646378f3b8548d8ce8a3889a6d49305f094cf53ff047": {
-      "observations": [],
-      "savedAt": "2026-11-26T03:04:04.312Z"
     },
     "e9579e6e4b23cf4d5a48dd0e0d5494a2d7f6a241cb4ed51949500ea428ae2844": {
       "observations": [
@@ -5896,66 +5888,6 @@
     "f47f022def9eca9792fbd6be15bd971af5490c5562feb6214566d6334aae972f": {
       "observations": [],
       "savedAt": "2026-12-22T20:49:11.826Z"
-    },
-    "f51227841ea56febc375b83b541dd4d43fc9dde44a42c11d3a36d1ba6c0c0fe7": {
-      "observations": [
-        {
-          "confidence": "page",
-          "expiresAt": null,
-          "limits": {
-            "note": "Бесплатная недельная квота, сбрасывается каждый понедельник; общая на рабочее пространство. При входе через GitHub карта не нужна (аккаунт не младше 30 дней); при входе через Google нужна подтверждённая карта. После исчерпания квоты запросы останавливаются до сброса; при включённой Extra usage запросы тарифицируются с баланса (половина прайс-листа на shared capacity, полный прайс при занятости)."
-          },
-          "promo": false,
-          "providerId": "runcrate",
-          "providerModelId": "deepseek-ai/DeepSeek-V4.1-Flash",
-          "source": "https://www.runcrate.ai/inference/free"
-        },
-        {
-          "confidence": "page",
-          "expiresAt": null,
-          "limits": {
-            "note": "Бесплатная недельная квота, сбрасывается каждый понедельник; общая на рабочее пространство. При входе через GitHub карта не нужна (аккаунт не младше 30 дней); при входе через Google нужна подтверждённая карта. После исчерпания квоты запросы останавливаются до сброса; при включённой Extra usage запросы тарифицируются с баланса (половина прайс-листа на shared capacity, полный прайс при занятости)."
-          },
-          "promo": false,
-          "providerId": "runcrate",
-          "providerModelId": "zai-org/GLM-5.3-Flash",
-          "source": "https://www.runcrate.ai/inference/free"
-        },
-        {
-          "confidence": "page",
-          "expiresAt": null,
-          "limits": {
-            "note": "Бесплатная недельная квота, сбрасывается каждый понедельник; общая на рабочее пространство. При входе через GitHub карта не нужна (аккаунт не младше 30 дней); при входе через Google нужна подтверждённая карта. После исчерпания квоты запросы останавливаются до сброса; при включённой Extra usage запросы тарифицируются с баланса (половина прайс-листа на shared capacity, полный прайс при занятости)."
-          },
-          "promo": false,
-          "providerId": "runcrate",
-          "providerModelId": "zai-org/GLM-5.3",
-          "source": "https://www.runcrate.ai/inference/free"
-        },
-        {
-          "confidence": "page",
-          "expiresAt": null,
-          "limits": {
-            "note": "Бесплатная недельная квота, сбрасывается каждый понедельник; общая на рабочее пространство. При входе через GitHub карта не нужна (аккаунт не младше 30 дней); при входе через Google нужна подтверждённая карта. После исчерпания квоты запросы останавливаются до сброса; при включённой Extra usage запросы тарифицируются с баланса (половина прайс-листа на shared capacity, полный прайс при занятости)."
-          },
-          "promo": false,
-          "providerId": "runcrate",
-          "providerModelId": "openai/gpt-oss-120b",
-          "source": "https://www.runcrate.ai/inference/free"
-        },
-        {
-          "confidence": "page",
-          "expiresAt": null,
-          "limits": {
-            "note": "Бесплатная недельная квота, сбрасывается каждый понедельник; общая на рабочее пространство. При входе через GitHub карта не нужна (аккаунт не младше 30 дней); при входе через Google нужна подтверждённая карта. После исчерпания квоты запросы останавливаются до сброса; при включённой Extra usage запросы тарифицируются с баланса (половина прайс-листа на shared capacity, полный прайс при занятости)."
-          },
-          "promo": false,
-          "providerId": "runcrate",
-          "providerModelId": "Qwen/Qwen3.8-Flash",
-          "source": "https://www.runcrate.ai/inference/free"
-        }
-      ],
-      "savedAt": "2026-11-26T03:04:04.312Z"
     },
     "f553aa1ad47e825f538dbe5f7efebf43cfff09f301f4291aae51f2930d4c6a7f": {
       "observations": [],
@@ -6756,7 +6688,6 @@
     "flint-40b-free": "2026-12-10T09:29:44.023Z",
     "seaglass-alpha-free": "2026-12-12T10:18:00.734Z",
     "subq-savant-1.4-free": "2026-12-24T01:51:22.347Z",
-    "tidepool-alpha-free": "2026-11-26T03:04:04.312Z",
     "tinsel-alpha-free": "2026-12-08T20:50:13.926Z"
   },
   "seenNews": {
@@ -10991,25 +10922,9 @@
       "observations": [],
       "savedAt": "2026-11-30T12:16:22.539Z"
     },
-    "hn:50628011": {
-      "observations": [],
-      "savedAt": "2026-11-26T03:04:04.312Z"
-    },
-    "hn:50628114": {
-      "observations": [],
-      "savedAt": "2026-11-26T03:04:04.312Z"
-    },
-    "hn:50628963": {
-      "observations": [],
-      "savedAt": "2026-11-26T03:04:04.312Z"
-    },
     "hn:50629040": {
       "observations": [],
       "savedAt": "2026-11-30T12:16:22.539Z"
-    },
-    "hn:50629216": {
-      "observations": [],
-      "savedAt": "2026-11-26T03:04:04.312Z"
     },
     "hn:50630132": {
       "observations": [],
@@ -11019,25 +10934,13 @@
       "observations": [],
       "savedAt": "2026-11-30T12:16:22.539Z"
     },
-    "hn:50631044": {
-      "observations": [],
-      "savedAt": "2026-11-26T03:04:04.312Z"
-    },
     "hn:50631103": {
       "observations": [],
       "savedAt": "2026-11-30T13:19:47.338Z"
     },
-    "hn:50631626": {
-      "observations": [],
-      "savedAt": "2026-11-26T03:04:04.312Z"
-    },
     "hn:50633297": {
       "observations": [],
       "savedAt": "2026-11-30T12:16:22.539Z"
-    },
-    "hn:50633321": {
-      "observations": [],
-      "savedAt": "2026-11-26T03:04:04.312Z"
     },
     "hn:50633601": {
       "observations": [],
@@ -11051,53 +10954,17 @@
       "observations": [],
       "savedAt": "2026-11-28T14:07:34.377Z"
     },
-    "hn:50635126": {
-      "observations": [],
-      "savedAt": "2026-11-26T03:04:04.312Z"
-    },
     "hn:50635452": {
       "observations": [],
       "savedAt": "2026-11-30T12:16:22.539Z"
-    },
-    "hn:50638216": {
-      "observations": [],
-      "savedAt": "2026-11-26T03:04:04.312Z"
-    },
-    "hn:50639615": {
-      "observations": [],
-      "savedAt": "2026-11-26T03:04:04.312Z"
-    },
-    "hn:50641520": {
-      "observations": [],
-      "savedAt": "2026-11-26T03:04:04.312Z"
-    },
-    "hn:50641578": {
-      "observations": [],
-      "savedAt": "2026-11-26T03:04:04.312Z"
     },
     "hn:50641746": {
       "observations": [],
       "savedAt": "2026-11-27T04:11:10.828Z"
     },
-    "hn:50641798": {
-      "observations": [],
-      "savedAt": "2026-11-26T03:04:04.312Z"
-    },
-    "hn:50642145": {
-      "observations": [],
-      "savedAt": "2026-11-26T03:04:04.312Z"
-    },
     "hn:50642169": {
       "observations": [],
       "savedAt": "2026-11-27T04:11:10.828Z"
-    },
-    "hn:50642538": {
-      "observations": [],
-      "savedAt": "2026-11-26T03:04:04.312Z"
-    },
-    "hn:50642710": {
-      "observations": [],
-      "savedAt": "2026-11-26T03:04:04.312Z"
     },
     "hn:50642976": {
       "observations": [],
@@ -11107,14 +10974,6 @@
       "observations": [],
       "savedAt": "2026-11-30T12:16:22.539Z"
     },
-    "hn:50643836": {
-      "observations": [],
-      "savedAt": "2026-11-26T03:04:04.312Z"
-    },
-    "hn:50643888": {
-      "observations": [],
-      "savedAt": "2026-11-26T03:04:04.312Z"
-    },
     "hn:50644420": {
       "observations": [],
       "savedAt": "2026-11-30T12:16:22.539Z"
@@ -11123,18 +10982,6 @@
       "observations": [],
       "savedAt": "2026-11-29T03:00:34.305Z"
     },
-    "hn:50644833": {
-      "observations": [],
-      "savedAt": "2026-11-26T03:04:04.312Z"
-    },
-    "hn:50645432": {
-      "observations": [],
-      "savedAt": "2026-11-26T03:04:04.312Z"
-    },
-    "hn:50645458": {
-      "observations": [],
-      "savedAt": "2026-11-26T03:04:04.312Z"
-    },
     "hn:50646533": {
       "observations": [],
       "savedAt": "2026-12-01T03:07:52.439Z"
@@ -11142,14 +10989,6 @@
     "hn:50648854": {
       "observations": [],
       "savedAt": "2026-11-27T17:55:20.968Z"
-    },
-    "hn:50650316": {
-      "observations": [],
-      "savedAt": "2026-11-26T03:04:04.312Z"
-    },
-    "hn:50650694": {
-      "observations": [],
-      "savedAt": "2026-11-26T03:04:04.312Z"
     },
     "hn:50651099": {
       "observations": [],
@@ -13597,7 +13436,7 @@
     },
     "hn:51036833": {
       "observations": [],
-      "savedAt": "2026-12-25T08:55:44.795Z"
+      "savedAt": "2026-12-26T08:34:05.729Z"
     },
     "hn:51037499": {
       "observations": [],
@@ -13734,11 +13573,19 @@
     "hn:51055504": {
       "observations": [],
       "savedAt": "2026-12-26T01:44:58.575Z"
+    },
+    "hn:51057259": {
+      "observations": [],
+      "savedAt": "2026-12-26T08:34:05.729Z"
+    },
+    "hn:51058513": {
+      "observations": [],
+      "savedAt": "2026-12-26T08:34:05.729Z"
     }
   },
   "telegramLastPost": {
     "freemodelradar": 64,
-    "neuro_channel": 3385,
+    "neuro_channel": 3387,
     "rubiconzone": 218
   },
   "trackerCheckedAt": {
