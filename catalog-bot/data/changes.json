@@ -1,5 +1,26 @@
 [
   {
+    "date": "2026-12-26T23:37:20.516Z",
+    "modelId": "deepseek-v4.1-flash",
+    "providerModelId": "deepseek-v4.1-flash-free",
+    "text": "Раздача DeepSeek V4.1 Flash у BeatAPI закончилась",
+    "type": "offer_ended"
+  },
+  {
+    "date": "2026-12-26T23:37:20.516Z",
+    "modelId": "glm-5.3-flash",
+    "providerModelId": "glm-5.3-flash-free",
+    "text": "Раздача GLM 5.3 Flash у BeatAPI закончилась",
+    "type": "offer_ended"
+  },
+  {
+    "date": "2026-12-26T23:37:20.516Z",
+    "modelId": "hy4-flash",
+    "providerModelId": "hy4-flash-free",
+    "text": "Раздача HY4 Flash у BeatAPI закончилась",
+    "type": "offer_ended"
+  },
+  {
     "date": "2026-12-24T21:29:14.916Z",
     "modelId": "deepseek-v4-flash",
     "providerModelId": "deepseek/deepseek-v4-flash-0731free:free",
@@ -1483,29 +1504,5 @@
     "providerModelId": "zai-org/GLM-5.3-Flash",
     "text": "Условия раздачи GLM 5.3 Flash у Runcrate изменились",
     "type": "offer_changed"
-  },
-  {
-    "date": "2026-11-26T03:04:04.312Z",
-    "modelId": "gpt-oss-120b",
-    "providerId": "runcrate",
-    "providerModelId": "openai/gpt-oss-120b",
-    "text": "Условия раздачи gpt-oss-120b у Runcrate изменились",
-    "type": "offer_changed"
-  },
-  {
-    "date": "2026-11-26T03:04:04.312Z",
-    "modelId": "qwen3.8-flash",
-    "providerId": "runcrate",
-    "providerModelId": "Qwen/Qwen3.8-Flash",
-    "text": "Условия раздачи Qwen3.8 Flash у Runcrate изменились",
-    "type": "offer_changed"
-  },
-  {
-    "date": "2026-11-25T14:01:23.871Z",
-    "modelId": "ampersand-v0.1",
-    "providerId": "kilo",
-    "providerModelId": "humansand/ampersand-v0.1",
-    "text": "Новая модель: Ampersand v0.1 бесплатно у Kilo Gateway",
-    "type": "offer_added"
   }
 ]
