@@ -390,6 +390,10 @@
       "observations": [],
       "savedAt": "2026-12-01T21:55:46.275Z"
     },
+    "1cddb439328a741ddcb198749265d4d03ae1913027d575b9ea514162f5e34380": {
+      "observations": [],
+      "savedAt": "2026-12-27T22:08:24.118Z"
+    },
     "1d43ea021292cfbc38559c46b274a133ba6fb4d086a0313dd9f4e8084a98e1b0": {
       "observations": [],
       "savedAt": "2026-12-13T16:38:26.953Z"
@@ -1446,6 +1450,10 @@
     "6811bb869522dba72c93bb78ce9d960981a7ef2d9ba7061c1e12011891c389ea": {
       "observations": [],
       "savedAt": "2026-12-23T01:17:21.898Z"
+    },
+    "6833a046d4d978fb0c336b89dd104d977216b84d5035c78bb0e63ae976efafcb": {
+      "observations": [],
+      "savedAt": "2026-12-27T22:08:24.118Z"
     },
     "68ca3ee357e58c22be04797a4fcff7ec5d453529ee3ac95cb14d5fd4d2f28ec8": {
       "observations": [],
@@ -12648,7 +12656,7 @@
     },
     "hn:51047293": {
       "observations": [],
-      "savedAt": "2026-12-26T01:44:58.575Z"
+      "savedAt": "2026-12-27T22:08:24.118Z"
     },
     "hn:51047520": {
       "observations": [],
@@ -12805,6 +12813,18 @@
     "hn:51076284": {
       "observations": [],
       "savedAt": "2026-12-27T18:00:00.217Z"
+    },
+    "hn:51077248": {
+      "observations": [],
+      "savedAt": "2026-12-27T22:08:24.118Z"
+    },
+    "hn:51077345": {
+      "observations": [],
+      "savedAt": "2026-12-27T22:08:24.118Z"
+    },
+    "hn:51077773": {
+      "observations": [],
+      "savedAt": "2026-12-27T22:08:24.118Z"
     }
   },
   "telegramLastPost": {
@@ -13382,25 +13402,6 @@
             "providerModelId": "Gemma-4-31B-IT",
             "source": "https://devcommunity.amd.com/t/cant-beat-free-gemma-4-31b-on-amd-token-lab-with-a-local-chat-page-and-an-adk-agent/",
             "supportsTools": true
-          }
-        }
-      }
-    },
-    "axforge:axforge": {
-      "endedAt": "2026-12-20T18:48:14.940Z",
-      "evidence": {
-        "github": {
-          "missedRuns": 6,
-          "observation": {
-            "confidence": "news",
-            "expiresAt": null,
-            "limits": {
-              "note": "3M tokens every 30 days shared across models after card check (nothing charged)"
-            },
-            "promo": false,
-            "providerId": "axforge",
-            "providerModelId": "axforge",
-            "source": "https://github.com/mnfst/awesome-free-llm-apis"
           }
         }
       }
@@ -14176,25 +14177,6 @@
             "providerModelId": "deepseek-ai/DeepSeek-V4-Flash-0731",
             "source": "https://proxy.gonkabroker.com/v1/models",
             "supportsTools": true
-          }
-        }
-      }
-    },
-    "gonkabroker:gonkabroker": {
-      "endedAt": "2026-12-20T18:48:14.940Z",
-      "evidence": {
-        "github": {
-          "missedRuns": 6,
-          "observation": {
-            "confidence": "news",
-            "expiresAt": null,
-            "limits": {
-              "note": "~1M tokens/month shared, resets monthly; phone verification required; model lineup rotates"
-            },
-            "promo": false,
-            "providerId": "gonkabroker",
-            "providerModelId": "gonkabroker",
-            "source": "https://github.com/mnfst/awesome-free-llm-apis"
           }
         }
       }
@@ -15111,26 +15093,6 @@
         }
       }
     },
-    "modelscope:modelscope": {
-      "endedAt": "2026-12-20T18:48:14.940Z",
-      "evidence": {
-        "github": {
-          "missedRuns": 6,
-          "observation": {
-            "confidence": "news",
-            "expiresAt": null,
-            "limits": {
-              "note": "Requires Alibaba Cloud binding and real-name verification; per-model daily quotas capped at 500",
-              "rpd": 2000
-            },
-            "promo": false,
-            "providerId": "modelscope",
-            "providerModelId": "modelscope",
-            "source": "https://github.com/mnfst/awesome-free-llm-apis"
-          }
-        }
-      }
-    },
     "modelscope:moonshotai/Kimi-K3.1-Pro": {
       "evidence": {
         "page:modelscope": {
@@ -15210,25 +15172,6 @@
             "promo": false,
             "providerId": "nvidia-nim",
             "providerModelId": "100+-models",
-            "source": "https://github.com/mnfst/awesome-free-llm-apis"
-          }
-        }
-      }
-    },
-    "nvidia-nim:nvidia-nim": {
-      "endedAt": "2026-12-20T18:48:14.940Z",
-      "evidence": {
-        "github": {
-          "missedRuns": 6,
-          "observation": {
-            "confidence": "news",
-            "expiresAt": null,
-            "limits": {
-              "note": "Free with NVIDIA Developer Program membership; rate-limited per model"
-            },
-            "promo": false,
-            "providerId": "nvidia-nim",
-            "providerModelId": "nvidia-nim",
             "source": "https://github.com/mnfst/awesome-free-llm-apis"
           }
         }
@@ -15973,25 +15916,6 @@
             "source": "registry:runcrate",
             "supportsTools": true,
             "verifiedAt": "2026-11-24T00:00:00Z"
-          }
-        }
-      }
-    },
-    "runcrate:runcrate": {
-      "endedAt": "2026-12-20T18:48:14.940Z",
-      "evidence": {
-        "github": {
-          "missedRuns": 6,
-          "observation": {
-            "confidence": "news",
-            "expiresAt": null,
-            "limits": {
-              "note": "GitHub sign-in only, account at least 30 days old; weekly allowance resets Monday"
-            },
-            "promo": false,
-            "providerId": "runcrate",
-            "providerModelId": "runcrate",
-            "source": "https://github.com/mnfst/awesome-free-llm-apis"
           }
         }
       }
