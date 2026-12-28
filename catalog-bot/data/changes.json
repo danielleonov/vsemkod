@@ -1,5 +1,19 @@
 [
   {
+    "date": "2026-12-28T02:21:59.304Z",
+    "modelId": "flint-latest",
+    "providerModelId": "flint-latest-free",
+    "text": "Новая модель: Flint (free) бесплатно у AIHubMix",
+    "type": "offer_added"
+  },
+  {
+    "date": "2026-12-28T02:21:59.304Z",
+    "modelId": "glm-latest",
+    "providerModelId": "glm-latest-free",
+    "text": "Новая модель: GLM (free) бесплатно у AIHubMix",
+    "type": "offer_added"
+  },
+  {
     "date": "2026-12-26T23:37:20.516Z",
     "modelId": "deepseek-v4.1-flash",
     "providerModelId": "deepseek-v4.1-flash-free",
@@ -1487,22 +1501,6 @@
     "providerId": "runcrate",
     "providerModelId": "deepseek-ai/DeepSeek-V4.1-Flash",
     "text": "Условия раздачи DeepSeek V4.1 Flash у Runcrate изменились",
-    "type": "offer_changed"
-  },
-  {
-    "date": "2026-11-26T03:04:04.312Z",
-    "modelId": "glm-5.3",
-    "providerId": "runcrate",
-    "providerModelId": "zai-org/GLM-5.3",
-    "text": "Условия раздачи GLM 5.3 у Runcrate изменились",
-    "type": "offer_changed"
-  },
-  {
-    "date": "2026-11-26T03:04:04.312Z",
-    "modelId": "glm-5.3-flash",
-    "providerId": "runcrate",
-    "providerModelId": "zai-org/GLM-5.3-Flash",
-    "text": "Условия раздачи GLM 5.3 Flash у Runcrate изменились",
     "type": "offer_changed"
   }
 ]
