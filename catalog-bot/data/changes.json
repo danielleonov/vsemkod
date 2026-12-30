@@ -1,5 +1,20 @@
 [
   {
+    "date": "2026-12-30T08:38:54.450Z",
+    "modelId": "k2-horizon",
+    "providerModelId": "k2-horizon-375b-a23b:free",
+    "text": "Раздача K2 Horizon 375B у CrowLLM закончилась",
+    "type": "offer_ended"
+  },
+  {
+    "date": "2026-12-30T08:38:54.450Z",
+    "modelId": "nemotron-3-ultra",
+    "providerId": "kilo",
+    "providerModelId": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "text": "Раздача Nemotron 3 Ultra у Kilo Gateway закончилась",
+    "type": "offer_ended"
+  },
+  {
     "date": "2026-12-28T02:21:59.304Z",
     "modelId": "flint-latest",
     "providerModelId": "flint-latest-free",
@@ -1486,21 +1501,5 @@
     "providerModelId": "dots-studio/dots-3-note-preview:free",
     "text": "Раздача Dots 3 Note Preview у Kilo Gateway закончилась",
     "type": "offer_ended"
-  },
-  {
-    "date": "2026-11-26T07:20:05.075Z",
-    "modelId": "dots-3-note-preview",
-    "providerId": "openrouter",
-    "providerModelId": "dots-studio/dots-3-note-preview:free",
-    "text": "Раздача Dots 3 Note Preview у OpenRouter закончилась",
-    "type": "offer_ended"
-  },
-  {
-    "date": "2026-11-26T03:04:04.312Z",
-    "modelId": "deepseek-v4.1-flash",
-    "providerId": "runcrate",
-    "providerModelId": "deepseek-ai/DeepSeek-V4.1-Flash",
-    "text": "Условия раздачи DeepSeek V4.1 Flash у Runcrate изменились",
-    "type": "offer_changed"
   }
 ]
