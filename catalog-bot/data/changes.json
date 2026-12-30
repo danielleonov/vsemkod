@@ -1,5 +1,13 @@
 [
   {
+    "date": "2026-12-30T22:45:13.824Z",
+    "modelId": "glm-4.5-flash",
+    "providerId": "zai",
+    "providerModelId": "glm-4.5-flash",
+    "text": "Проверяем сведения о бесплатной модели glm-4.5-flash у Z.ai",
+    "type": "candidate_added"
+  },
+  {
     "date": "2026-12-30T08:38:54.450Z",
     "modelId": "k2-horizon",
     "providerModelId": "k2-horizon-375b-a23b:free",
@@ -1493,13 +1501,5 @@
     "providerModelId": "Qwen/Qwen3.8-27B",
     "text": "Условия раздачи Qwen3.8-27B у ModelScope изменились",
     "type": "offer_changed"
-  },
-  {
-    "date": "2026-11-26T07:20:05.075Z",
-    "modelId": "dots-3-note-preview",
-    "providerId": "kilo",
-    "providerModelId": "dots-studio/dots-3-note-preview:free",
-    "text": "Раздача Dots 3 Note Preview у Kilo Gateway закончилась",
-    "type": "offer_ended"
   }
 ]
