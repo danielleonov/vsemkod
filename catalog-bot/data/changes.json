@@ -1,5 +1,77 @@
 [
   {
+    "date": "2026-12-30T22:45:13.824Z",
+    "modelId": "glm-4.5-flash",
+    "providerId": "zai",
+    "providerModelId": "glm-4.5-flash",
+    "text": "Проверяем сведения о бесплатной модели glm-4.5-flash у Z.ai",
+    "type": "candidate_added"
+  },
+  {
+    "date": "2026-12-30T08:38:54.450Z",
+    "modelId": "k2-horizon",
+    "providerModelId": "k2-horizon-375b-a23b:free",
+    "text": "Раздача K2 Horizon 375B у CrowLLM закончилась",
+    "type": "offer_ended"
+  },
+  {
+    "date": "2026-12-30T08:38:54.450Z",
+    "modelId": "nemotron-3-ultra",
+    "providerId": "kilo",
+    "providerModelId": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "text": "Раздача Nemotron 3 Ultra у Kilo Gateway закончилась",
+    "type": "offer_ended"
+  },
+  {
+    "date": "2026-12-28T02:21:59.304Z",
+    "modelId": "flint-latest",
+    "providerModelId": "flint-latest-free",
+    "text": "Новая модель: Flint (free) бесплатно у AIHubMix",
+    "type": "offer_added"
+  },
+  {
+    "date": "2026-12-28T02:21:59.304Z",
+    "modelId": "glm-latest",
+    "providerModelId": "glm-latest-free",
+    "text": "Новая модель: GLM (free) бесплатно у AIHubMix",
+    "type": "offer_added"
+  },
+  {
+    "date": "2026-12-26T23:37:20.516Z",
+    "modelId": "deepseek-v4.1-flash",
+    "providerModelId": "deepseek-v4.1-flash-free",
+    "text": "Раздача DeepSeek V4.1 Flash у BeatAPI закончилась",
+    "type": "offer_ended"
+  },
+  {
+    "date": "2026-12-26T23:37:20.516Z",
+    "modelId": "glm-5.3-flash",
+    "providerModelId": "glm-5.3-flash-free",
+    "text": "Раздача GLM 5.3 Flash у BeatAPI закончилась",
+    "type": "offer_ended"
+  },
+  {
+    "date": "2026-12-26T23:37:20.516Z",
+    "modelId": "hy4-flash",
+    "providerModelId": "hy4-flash-free",
+    "text": "Раздача HY4 Flash у BeatAPI закончилась",
+    "type": "offer_ended"
+  },
+  {
+    "date": "2026-12-24T21:29:14.916Z",
+    "modelId": "deepseek-v4-flash",
+    "providerModelId": "deepseek/deepseek-v4-flash-0731free:free",
+    "text": "Раздача DeepSeek V4 Flash у BazaarLink закончилась",
+    "type": "offer_ended"
+  },
+  {
+    "date": "2026-12-24T21:29:14.916Z",
+    "modelId": "deepseek-v4.1-flash",
+    "providerModelId": "deepseek/deepseek-v4.1-flash-1017-free",
+    "text": "Раздача DeepSeek V4.1 Flash у TokenRouter закончилась",
+    "type": "offer_ended"
+  },
+  {
     "date": "2026-12-23T21:17:07.270Z",
     "modelId": "flint-v1.1",
     "providerModelId": "flint-v1.1-free",
@@ -1429,85 +1501,5 @@
     "providerModelId": "Qwen/Qwen3.8-27B",
     "text": "Условия раздачи Qwen3.8-27B у ModelScope изменились",
     "type": "offer_changed"
-  },
-  {
-    "date": "2026-11-26T07:20:05.075Z",
-    "modelId": "dots-3-note-preview",
-    "providerId": "kilo",
-    "providerModelId": "dots-studio/dots-3-note-preview:free",
-    "text": "Раздача Dots 3 Note Preview у Kilo Gateway закончилась",
-    "type": "offer_ended"
-  },
-  {
-    "date": "2026-11-26T07:20:05.075Z",
-    "modelId": "dots-3-note-preview",
-    "providerId": "openrouter",
-    "providerModelId": "dots-studio/dots-3-note-preview:free",
-    "text": "Раздача Dots 3 Note Preview у OpenRouter закончилась",
-    "type": "offer_ended"
-  },
-  {
-    "date": "2026-11-26T03:04:04.312Z",
-    "modelId": "deepseek-v4.1-flash",
-    "providerId": "runcrate",
-    "providerModelId": "deepseek-ai/DeepSeek-V4.1-Flash",
-    "text": "Условия раздачи DeepSeek V4.1 Flash у Runcrate изменились",
-    "type": "offer_changed"
-  },
-  {
-    "date": "2026-11-26T03:04:04.312Z",
-    "modelId": "glm-5.3",
-    "providerId": "runcrate",
-    "providerModelId": "zai-org/GLM-5.3",
-    "text": "Условия раздачи GLM 5.3 у Runcrate изменились",
-    "type": "offer_changed"
-  },
-  {
-    "date": "2026-11-26T03:04:04.312Z",
-    "modelId": "glm-5.3-flash",
-    "providerId": "runcrate",
-    "providerModelId": "zai-org/GLM-5.3-Flash",
-    "text": "Условия раздачи GLM 5.3 Flash у Runcrate изменились",
-    "type": "offer_changed"
-  },
-  {
-    "date": "2026-11-26T03:04:04.312Z",
-    "modelId": "gpt-oss-120b",
-    "providerId": "runcrate",
-    "providerModelId": "openai/gpt-oss-120b",
-    "text": "Условия раздачи gpt-oss-120b у Runcrate изменились",
-    "type": "offer_changed"
-  },
-  {
-    "date": "2026-11-26T03:04:04.312Z",
-    "modelId": "qwen3.8-flash",
-    "providerId": "runcrate",
-    "providerModelId": "Qwen/Qwen3.8-Flash",
-    "text": "Условия раздачи Qwen3.8 Flash у Runcrate изменились",
-    "type": "offer_changed"
-  },
-  {
-    "date": "2026-11-25T14:01:23.871Z",
-    "modelId": "ampersand-v0.1",
-    "providerId": "kilo",
-    "providerModelId": "humansand/ampersand-v0.1",
-    "text": "Новая модель: Ampersand v0.1 бесплатно у Kilo Gateway",
-    "type": "offer_added"
-  },
-  {
-    "date": "2026-11-25T14:01:23.871Z",
-    "modelId": "beam-free",
-    "providerId": "kilo",
-    "providerModelId": "reflection/beam-free",
-    "text": "Новая модель: Reflection: Beam 1.0 (Free) бесплатно у Kilo Gateway",
-    "type": "offer_added"
-  },
-  {
-    "date": "2026-11-25T14:01:23.871Z",
-    "modelId": "dots-3-note-preview",
-    "providerId": "kilo",
-    "providerModelId": "dots-studio/dots-3-note-preview:free",
-    "text": "Новая модель: Dots 3 Note Preview бесплатно у Kilo Gateway",
-    "type": "offer_added"
   }
 ]
