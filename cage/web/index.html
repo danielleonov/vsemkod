@@ -44,7 +44,7 @@
   .step-desc{color:var(--muted);font-size:13.5px;line-height:1.45;margin:0 0 12px}
   .tg-btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:12px 16px;border-radius:11px;background:#229ed9;color:#ffffff;font-size:14.5px;font-weight:700;text-decoration:none;transition:.15s}
   .tg-btn:hover{filter:brightness(1.08)}
-  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}
+  .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:16px}
   @media(max-width:560px){.grid{grid-template-columns:1fr}}
   .app-btn{text-align:left;padding:16px;border-radius:14px;background:var(--card2);border:1px solid var(--border);color:var(--text);cursor:pointer;transition:.15s;display:flex;flex-direction:column;gap:5px}
   .app-btn:hover{border-color:var(--accent);transform:translateY(-1px)}
@@ -70,7 +70,7 @@
       <div class="logo">V</div>
       <div>
         <h1>vsemkod-cage</h1>
-        <div class="sub">Claude · Antigravity · ChatGPT без VPN и банов</div>
+        <div class="sub">Claude · Antigravity · ChatGPT · Браузер без VPN и банов</div>
       </div>
     </div>
     <div id="statusPill" class="pill"><span class="dot"></span><span id="statusText">Загрузка...</span></div>
@@ -78,7 +78,7 @@
 
   <section class="card" id="setupCard">
     <h2 class="title">Настройка за 2 шага</h2>
-    <p class="desc">Программа сама привяжет чистый личный IP, включит жёсткий Kill-Switch, очистит старые следы Claude и создаст ярлыки <b>Claude</b>, <b>Antigravity</b> и <b>ChatGPT</b> на рабочем столе.</p>
+    <p class="desc">Программа сама привяжет чистый личный IP, включит жёсткий Kill-Switch, очистит старые следы Claude и создаст ярлыки <b>Claude</b>, <b>Antigravity</b>, <b>ChatGPT</b> и <b>Браузер</b> (того же региона) на рабочем столе.</p>
 
     <div class="step-box">
       <div class="step-head">
@@ -135,6 +135,10 @@
       <button class="app-btn" onclick="launchApp('chatgpt')">
         <span class="app-title">🤖 ChatGPT</span>
         <span class="app-sub">chatgpt.com · Kill-Switch</span>
+      </button>
+      <button class="app-btn" onclick="launchApp('browser')">
+        <span class="app-title">🌐 Браузер</span>
+        <span class="app-sub">Весь интернет · тот же регион</span>
       </button>
     </div>
 
@@ -235,7 +239,7 @@ async function runOneClickSetup(){
     if(!r.ok || !d.ok) throw new Error(d.error || 'Не удалось завершить настройку');
     forceSetup = false;
     renderState(d.state);
-    const summary = d.summary || 'Готово! Ярлыки Claude, Antigravity и ChatGPT уже на рабочем столе.';
+    const summary = d.summary || 'Готово! Ярлыки Claude, Antigravity, ChatGPT и Браузер уже на рабочем столе.';
     showMsg('readyMsg', summary, true);
   }catch(e){
     showMsg('setupMsg', e.message, false);

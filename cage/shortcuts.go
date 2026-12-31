@@ -84,6 +84,7 @@ func desktopDir() (string, error) {
 }
 
 type shortcutSpec struct {
+	ID   string
 	Name string
 	Args string
 	Desc string
@@ -91,10 +92,11 @@ type shortcutSpec struct {
 
 func defaultShortcuts() []shortcutSpec {
 	return []shortcutSpec{
-		{Name: "Claude (vsemkod)", Args: "--launch claude", Desc: "Claude AI без VPN и банов (Kill-Switch)"},
-		{Name: "Antigravity (vsemkod)", Args: "--launch antigravity", Desc: "Google Antigravity без VPN и банов (Kill-Switch)"},
-		{Name: "ChatGPT (vsemkod)", Args: "--launch chatgpt", Desc: "ChatGPT / Codex без VPN и банов (Kill-Switch)"},
-		{Name: "vsemkod-cage Панель", Args: "", Desc: "Панель управления прокси и Kill-Switch"},
+		{ID: "claude", Name: "Claude (vsemkod)", Args: "--launch claude", Desc: "Claude AI без VPN и банов (Kill-Switch)"},
+		{ID: "antigravity", Name: "Antigravity (vsemkod)", Args: "--launch antigravity", Desc: "Google Antigravity без VPN и банов (Kill-Switch)"},
+		{ID: "chatgpt", Name: "ChatGPT (vsemkod)", Args: "--launch chatgpt", Desc: "ChatGPT / Codex без VPN и банов (Kill-Switch)"},
+		{ID: "browser", Name: "Браузер (vsemkod)", Args: "--launch browser", Desc: "Чистый браузер с Kill-Switch того же региона (без VPN и утечек)"},
+		{ID: "panel", Name: "vsemkod-cage Панель", Args: "", Desc: "Панель управления прокси и Kill-Switch"},
 	}
 }
 
@@ -147,7 +149,7 @@ func CreateDesktopShortcuts() (*ShortcutResult, error) {
 			if err := os.MkdirAll(macosDir, 0755); err != nil {
 				return nil, err
 			}
-			bundleID := "ru.vsemkod.cage." + strings.ToLower(strings.NewReplacer(" ", "-", "(", "", ")", "").Replace(s.Name))
+			bundleID := "ru.vsemkod.cage." + s.ID
 			plist := fmt.Sprintf(`<?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">

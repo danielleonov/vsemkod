@@ -1,7 +1,7 @@
 #!/bin/bash
 set -euo pipefail
 
-VERSION="cage-v0.3.1"
+VERSION="cage-v0.4.0"
 BASE_URL="https://github.com/danielleonov/vsemkod/releases/download/${VERSION}"
 INSTALL_DIR="$HOME/Library/Application Support/vsemkod-cage"
 BIN_PATH="${INSTALL_DIR}/vsemkod-cage"
@@ -20,7 +20,7 @@ chmod +x "${BIN_PATH}.tmp"
 mv -f "${BIN_PATH}.tmp" "${BIN_PATH}"
 xattr -dr com.apple.quarantine "${BIN_PATH}" 2>/dev/null || true
 
-echo "==> Создаём ярлыки Claude, Antigravity и ChatGPT на Рабочем столе..."
+echo "==> Создаём ярлыки Claude, Antigravity, ChatGPT и Браузер на Рабочем столе..."
 "${BIN_PATH}" --install-shortcuts
 
 echo "==> Готово! Открываем панель vsemkod-cage..."

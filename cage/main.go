@@ -96,7 +96,7 @@ func ensureBackgroundDaemon(binPath string, port int) (string, error) {
 }
 
 func main() {
-	launchFlag := flag.String("launch", "", "Запустить цель напрямую: claude | antigravity | chatgpt | gemini | claude-cli | codex-cli")
+	launchFlag := flag.String("launch", "", "Запустить цель напрямую: claude | antigravity | chatgpt | browser | gemini | claude-cli | codex-cli")
 	daemonFlag := flag.Bool("daemon", false, "Запустить только фоновый Kill-Switch мост на 127.0.0.1")
 	pairFlag := flag.String("pair", "", "Привязать прокси по коду CAGE-XXXX-XXXX")
 	shortcutsFlag := flag.Bool("install-shortcuts", false, "Установить лаунчер и создать ярлыки на рабочем столе")
@@ -321,7 +321,7 @@ func runControlPanel(cfg *Config, bridge *FailClosedBridge, apiBase string, noBr
 			}
 		}
 		if scErr == nil && scRes != nil {
-			parts = append(parts, "на рабочем столе созданы ярлыки Claude, Antigravity и ChatGPT")
+			parts = append(parts, "на рабочем столе созданы ярлыки Claude, Antigravity, ChatGPT и Браузер")
 		}
 		writeJSON(w, http.StatusOK, map[string]any{
 			"ok":      true,

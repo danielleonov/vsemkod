@@ -504,9 +504,9 @@ $('#bot').onclick=()=>{
 };
 
 function downloads(platform,backTo) {
-  const release='https://github.com/danielleonov/vsemkod/releases/download/cage-v0.3.1/vsemkod-cage-';
+  const release='https://github.com/danielleonov/vsemkod/releases/download/cage-v0.4.0/vsemkod-cage-';
   show(platform?'vsemkod-cage для '+platform:'Установить vsemkod-cage (~6 МБ)',
-    node('p','Мини-лаунчер для работы с Claude, Antigravity и ChatGPT без VPN и банов: жёсткий Fail-Closed Kill-Switch, очистка следов Keychain/~/.claude и ярлыки на рабочий стол.'));
+    node('p','Мини-лаунчер для работы с Claude, Antigravity, ChatGPT и чистым Браузером того же региона без VPN и банов: жёсткий Fail-Closed Kill-Switch, очистка следов Keychain/~/.claude и 4 ярлыка на рабочий стол.'));
   if(!platform||platform==='Windows'){
     const win=link('Windows x64 (.exe · 5.7 МБ)',release+'windows-amd64.exe','download-row');
     win.prepend(nodeIcon('brand-windows'));win.append(nodeIcon('download'));content.append(win);
@@ -537,7 +537,7 @@ function downloads(platform,backTo) {
     all.prepend(nodeIcon('arrow-left'));content.append(all);
     return;
   }
-  content.append(link('Исходный код и релиз на GitHub ↗','https://github.com/danielleonov/vsemkod/releases/tag/cage-v0.3.1','bare'));
+  content.append(link('Исходный код и релиз на GitHub ↗','https://github.com/danielleonov/vsemkod/releases/tag/cage-v0.4.0','bare'));
   if(backTo) {
     const back=button('К модели '+backTo.title,()=>details(backTo),'bare');
     back.prepend(nodeIcon('arrow-left'));content.append(back);

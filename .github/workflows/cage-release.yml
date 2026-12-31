@@ -34,6 +34,6 @@ jobs:
           if [ "$TAG" = "main" ] || [ -z "$TAG" ]; then TAG="cage-v0.3.0"; fi
           gh release create "$TAG" cage/dist/* \
             --title "vsemkod-cage ${TAG}" \
-            --notes "Нативный микро-лаунчер vsemkod-cage (~7 МБ) с Fail-Closed Kill-Switch для Claude, Antigravity и ChatGPT (Windows x64, macOS Apple Silicon, macOS Intel)." \
+            --notes "Нативный микро-лаунчер vsemkod-cage (~7 МБ) с Fail-Closed Kill-Switch для Claude, Antigravity, ChatGPT и чистого Браузера того же региона (Windows x64, macOS Apple Silicon, macOS Intel)." \
             --latest=false || \
           gh release upload "$TAG" cage/dist/* --clobber

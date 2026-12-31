@@ -49,6 +49,12 @@ var LaunchTargets = []LaunchTarget{
 		Kind:     "web",
 	},
 	{
+		ID:       "browser",
+		Title:    "Браузер",
+		Subtitle: "Полноценный браузер с Kill-Switch того же региона",
+		Kind:     "browser",
+	},
+	{
 		ID:       "gemini",
 		Title:    "Gemini",
 		Subtitle: "gemini.google.com в чистом профиле",
@@ -186,6 +192,33 @@ func PrepareIsolatedProfile(profileDir string) error {
 	return os.WriteFile(prefsPath, out, 0600)
 }
 
+func buildBrowserArgs(target *LaunchTarget, profileDir, bridgeAddr, locale, goos string) []string {
+	args := []string{}
+	if target.Kind == "browser" {
+		args = append(args, "--new-window")
+	} else if target.URL != "" {
+		args = append(args, "--app="+target.URL)
+	}
+	args = append(args,
+		"--user-data-dir="+profileDir,
+		"--proxy-server=http://"+bridgeAddr,
+		"--proxy-bypass-list=<-loopback>",
+		"--host-resolver-rules=MAP * ~NOTFOUND , EXCLUDE 127.0.0.1",
+		"--disable-features=AsyncDns",
+		"--lang="+locale,
+		"--no-first-run",
+		"--no-default-browser-check",
+		"--disable-background-networking",
+		"--disable-sync",
+	)
+	if goos == "darwin" {
+		args = append(args, "--use-mock-keychain")
+	} else if goos == "linux" {
+		args = append(args, "--password-store=basic")
+	}
+	return args
+}
+
 func LaunchIsolated(targetID, bridgeAddr string, cfg *Config) (*exec.Cmd, error) {
 	target := FindTarget(targetID)
 	if target == nil {
@@ -257,24 +290,7 @@ func LaunchIsolated(targetID, bridgeAddr string, cfg *Config) (*exec.Cmd, error)
 		return nil, err
 	}
 
-	args := []string{
-		"--app=" + target.URL,
-		"--user-data-dir=" + profileDir,
-		"--proxy-server=http://" + bridgeAddr,
-		"--proxy-bypass-list=<-loopback>",
-		"--host-resolver-rules=MAP * ~NOTFOUND , EXCLUDE 127.0.0.1",
-		"--disable-features=AsyncDns",
-		"--lang=" + locale,
-		"--no-first-run",
-		"--no-default-browser-check",
-		"--disable-background-networking",
-		"--disable-sync",
-	}
-	if runtime.GOOS == "darwin" {
-		args = append(args, "--use-mock-keychain")
-	} else if runtime.GOOS == "linux" {
-		args = append(args, "--password-store=basic")
-	}
+	args := buildBrowserArgs(target, profileDir, bridgeAddr, locale, runtime.GOOS)
 
 	cmd := exec.Command(browserBin, args...)
 	cmd.Env = append(os.Environ(),

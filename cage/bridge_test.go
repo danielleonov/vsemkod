@@ -225,3 +225,51 @@ func TestPairWithCodeAndNormalizeProxyURL(t *testing.T) {
 		t.Fatalf("unexpected paired config: %+v", cfg)
 	}
 }
+
+func TestBrowserTargetAndShortcuts(t *testing.T) {
+	browser := FindTarget("browser")
+	if browser == nil || browser.Kind != "browser" {
+		t.Fatalf("expected browser target with Kind=browser, got %+v", browser)
+	}
+	bArgs := strings.Join(buildBrowserArgs(browser, "/tmp/p", "127.0.0.1:17890", "en-US", "darwin"), " ")
+	if strings.Contains(bArgs, "--app=") {
+		t.Fatalf("full browser target must NOT pass --app=: %s", bArgs)
+	}
+	for _, want := range []string{
+		"--new-window",
+		"--proxy-server=http://127.0.0.1:17890",
+		"--proxy-bypass-list=<-loopback>",
+		"--host-resolver-rules=MAP * ~NOTFOUND , EXCLUDE 127.0.0.1",
+		"--disable-features=AsyncDns",
+		"--use-mock-keychain",
+	} {
+		if !strings.Contains(bArgs, want) {
+			t.Fatalf("browser args missing %q: %s", want, bArgs)
+		}
+	}
+
+	claude := FindTarget("claude")
+	cArgs := strings.Join(buildBrowserArgs(claude, "/tmp/c", "127.0.0.1:17890", "en-US", "windows"), " ")
+	if !strings.Contains(cArgs, "--app=https://claude.ai") {
+		t.Fatalf("claude target must pass --app=https://claude.ai: %s", cArgs)
+	}
+
+	specs := defaultShortcuts()
+	var hasBrowser bool
+	for _, s := range specs {
+		if s.ID == "" {
+			t.Fatalf("shortcut %q missing ASCII ID", s.Name)
+		}
+		for _, r := range s.ID {
+			if (r < 'a' || r > 'z') && (r < '0' || r > '9') && r != '-' {
+				t.Fatalf("shortcut %q has non-ASCII bundle ID %q", s.Name, s.ID)
+			}
+		}
+		if s.ID == "browser" && s.Args == "--launch browser" {
+			hasBrowser = true
+		}
+	}
+	if !hasBrowser {
+		t.Fatalf("defaultShortcuts missing browser shortcut: %+v", specs)
+	}
+}
