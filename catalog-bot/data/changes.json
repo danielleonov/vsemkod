@@ -1,5 +1,12 @@
 [
   {
+    "date": "2026-12-31T12:11:16.176Z",
+    "modelId": "glm-5.3",
+    "providerModelId": "glm-5.3-free",
+    "text": "GLM 5.3 теперь бесплатно у AIHubMix",
+    "type": "offer_added"
+  },
+  {
     "date": "2026-12-30T22:45:13.824Z",
     "modelId": "glm-4.5-flash",
     "providerId": "zai",
@@ -1492,14 +1499,6 @@
     "providerId": "modelscope",
     "providerModelId": "MiniMax/MiniMax-M3",
     "text": "Условия раздачи MiniMax M3 у ModelScope изменились",
-    "type": "offer_changed"
-  },
-  {
-    "date": "2026-11-27T11:16:31.091Z",
-    "modelId": "qwen3.8-27b",
-    "providerId": "modelscope",
-    "providerModelId": "Qwen/Qwen3.8-27B",
-    "text": "Условия раздачи Qwen3.8-27B у ModelScope изменились",
     "type": "offer_changed"
   }
 ]
