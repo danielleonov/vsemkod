@@ -1,5 +1,13 @@
 [
   {
+    "date": "2027-01-01T18:07:52.581Z",
+    "modelId": "nemotron-3-ultra",
+    "providerId": "kilo",
+    "providerModelId": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "text": "Nemotron 3 Ultra теперь бесплатно у Kilo Gateway",
+    "type": "offer_added"
+  },
+  {
     "date": "2026-12-31T12:11:16.176Z",
     "modelId": "glm-5.3",
     "providerModelId": "glm-5.3-free",
@@ -1491,14 +1499,6 @@
     "providerId": "modelscope",
     "providerModelId": "moonshotai/Kimi-K3.1-Pro",
     "text": "Условия раздачи Kimi K3.1 Pro у ModelScope изменились",
-    "type": "offer_changed"
-  },
-  {
-    "date": "2026-11-27T11:16:31.091Z",
-    "modelId": "minimax-m3",
-    "providerId": "modelscope",
-    "providerModelId": "MiniMax/MiniMax-M3",
-    "text": "Условия раздачи MiniMax M3 у ModelScope изменились",
     "type": "offer_changed"
   }
 ]
