@@ -3932,49 +3932,6 @@
       "slug": "aethercomputee"
     },
     {
-      "baseUrl": "https://std.ai.id/v1",
-      "firstSeen": "2026-12-26T15:15:44.663Z",
-      "keyHelpUrl": "https://free-llm.com/provider/supertoken",
-      "models": [
-        {
-          "catalogModelId": "minimax-m2.7",
-          "id": "st/MiniMaxAI/MiniMax-M2.7:FREE"
-        },
-        {
-          "catalogModelId": "deepseek-v4-flash",
-          "id": "st/deepseek-ai/DeepSeek-V4-Flash-0731-free"
-        },
-        {
-          "catalogModelId": "deepseek-v4.1-flash",
-          "id": "st/deepseek-v4.1-flash-free"
-        },
-        {
-          "catalogModelId": "glm-5.3-flash",
-          "id": "st/zai-org/GLM-5.3-Flash:FREE"
-        },
-        {
-          "catalogModelId": "deepseek-v4-flash",
-          "id": "supertoken/DeepSeek-V4-Flash-0731"
-        },
-        {
-          "catalogModelId": "glm-5.3-flash",
-          "id": "supertoken/GLM-5.3-Flash"
-        },
-        {
-          "catalogModelId": "minimax-m2.7",
-          "id": "supertoken/MiniMax-M2.7"
-        },
-        {
-          "catalogModelId": "deepseek-v4.1-flash",
-          "id": "supertoken/deepseek-v4.1-flash"
-        }
-      ],
-      "provider": "SuperToken",
-      "rateLimit": "Not published; HTTP 429 when a free model is busy or used up",
-      "signup": "no",
-      "slug": "supertoken"
-    },
-    {
       "baseUrl": "https://api.dl.new/v1",
       "firstSeen": "2026-12-24T16:25:15.185Z",
       "keyHelpUrl": "https://free-llm.com/provider/dl-new",
@@ -4072,21 +4029,6 @@
       "slug": "heli"
     },
     {
-      "baseUrl": "https://inferaft.com/v1",
-      "firstSeen": "2026-12-22T14:56:51.010Z",
-      "keyHelpUrl": "https://free-llm.com/provider/inferaft",
-      "models": [
-        {
-          "catalogModelId": "deepseek-v4.1-flash",
-          "id": "deepseek-v4.1-flash"
-        }
-      ],
-      "provider": "Inferaft",
-      "rateLimit": "2 requests at a time on the free daily tokens (up to 64 on a plan or credits)",
-      "signup": "no",
-      "slug": "inferaft"
-    },
-    {
       "baseUrl": "https://vaaya.ai/api/llm/v1",
       "firstSeen": "2026-12-22T14:56:51.010Z",
       "keyHelpUrl": "https://free-llm.com/provider/vaaya",
@@ -4137,7 +4079,7 @@
       "slug": "llm-kiwi"
     }
   ],
-  "generatedAt": "2027-01-01T01:38:05.066Z",
+  "generatedAt": "2027-01-01T09:39:46.779Z",
   "models": [
     {
       "active": true,
@@ -4146,7 +4088,7 @@
       "firstSeen": "2026-11-25T14:01:23.871Z",
       "free": true,
       "id": "big-pickle",
-      "lastSeen": "2027-01-01T01:38:05.066Z",
+      "lastSeen": "2027-01-01T09:39:46.779Z",
       "name": "Big Pickle",
       "source": "opencode-zen",
       "tools": true
@@ -4158,7 +4100,7 @@
       "firstSeen": "2026-12-30T16:57:02.951Z",
       "free": true,
       "id": "crux-alpha-free",
-      "lastSeen": "2027-01-01T01:38:05.066Z",
+      "lastSeen": "2027-01-01T09:39:46.779Z",
       "name": "Crux-Alpha Free",
       "source": "opencode-zen",
       "tools": true
@@ -4170,7 +4112,7 @@
       "firstSeen": "2026-11-25T14:01:23.871Z",
       "free": true,
       "id": "deepseek-v4.1-flash-free",
-      "lastSeen": "2027-01-01T01:38:05.066Z",
+      "lastSeen": "2027-01-01T09:39:46.779Z",
       "name": "DeepSeek V4.1 Flash 1214 Free",
       "source": "opencode-zen",
       "tools": true
@@ -4194,7 +4136,7 @@
       "firstSeen": "2026-12-10T09:29:44.023Z",
       "free": true,
       "id": "flint-v1.1-free",
-      "lastSeen": "2027-01-01T01:38:05.066Z",
+      "lastSeen": "2027-01-01T09:39:46.779Z",
       "name": "Flint 1.1 Free",
       "source": "opencode-zen",
       "tools": true
@@ -4206,7 +4148,7 @@
       "firstSeen": "2026-11-25T14:01:23.871Z",
       "free": true,
       "id": "hy4-flash-free",
-      "lastSeen": "2027-01-01T01:38:05.066Z",
+      "lastSeen": "2027-01-01T09:39:46.779Z",
       "name": "Hy4.1 flash Free",
       "source": "opencode-zen",
       "tools": true
@@ -4218,7 +4160,7 @@
       "firstSeen": "2026-11-25T14:01:23.871Z",
       "free": true,
       "id": "iceman-free",
-      "lastSeen": "2027-01-01T01:38:05.066Z",
+      "lastSeen": "2027-01-01T09:39:46.779Z",
       "name": "Iceman Free",
       "source": "opencode-zen",
       "tools": true
@@ -4230,7 +4172,7 @@
       "firstSeen": "2026-11-25T14:01:23.871Z",
       "free": true,
       "id": "jev-1.13-free",
-      "lastSeen": "2027-01-01T01:38:05.066Z",
+      "lastSeen": "2027-01-01T09:39:46.779Z",
       "name": "Jev 1.13 Free",
       "source": "opencode-zen",
       "tools": false
@@ -4242,7 +4184,7 @@
       "firstSeen": "2026-11-25T14:01:23.871Z",
       "free": true,
       "id": "mimo-v2.6-flash-free",
-      "lastSeen": "2027-01-01T01:38:05.066Z",
+      "lastSeen": "2027-01-01T09:39:46.779Z",
       "name": "MiMo-V2.6-Flash Free",
       "source": "opencode-zen",
       "tools": true
@@ -4254,7 +4196,7 @@
       "firstSeen": "2026-12-08T20:50:13.926Z",
       "free": true,
       "id": "muse-ember-1.1-free",
-      "lastSeen": "2027-01-01T01:38:05.066Z",
+      "lastSeen": "2027-01-01T09:39:46.779Z",
       "name": "Muse Ember 1.1 Free",
       "source": "opencode-zen",
       "tools": true
@@ -4266,7 +4208,7 @@
       "firstSeen": "2026-11-25T14:01:23.871Z",
       "free": true,
       "id": "nemotron-3.5-lightning-free",
-      "lastSeen": "2027-01-01T01:38:05.066Z",
+      "lastSeen": "2027-01-01T09:39:46.779Z",
       "name": "Nemotron 3.5 Lightning Free",
       "source": "opencode-zen",
       "tools": true
@@ -4278,7 +4220,7 @@
       "firstSeen": "2026-11-25T14:01:23.871Z",
       "free": true,
       "id": "nemotron-3.5-super-vl-free",
-      "lastSeen": "2027-01-01T01:38:05.066Z",
+      "lastSeen": "2027-01-01T09:39:46.779Z",
       "name": "Nemotron 3.5 Super VL Free",
       "source": "opencode-zen",
       "tools": true

@@ -1,147 +1,147 @@
 {
-  "generatedAt": "2026-12-31T12:11:16.176Z",
+  "generatedAt": "2027-01-01T09:39:46.779Z",
   "models": {
     "command-a": {
-      "speed": 52,
-      "ttft": 7.17
+      "speed": 51,
+      "ttft": 7.71
     },
     "deepseek-v4-flash": {
-      "speed": 170,
+      "speed": 163,
       "ttft": 1.5
     },
     "deepseek-v4.1-flash": {
       "index": 40,
       "speed": 224,
-      "ttft": 0.73
+      "ttft": 0.72
     },
     "ernie-5.5-flash-preview": {
       "index": 29,
-      "speed": 217,
-      "ttft": 4.82
+      "speed": 213,
+      "ttft": 3.96
     },
     "gemini-3.5-flash-lite": {
-      "speed": 320,
-      "ttft": 4.33
+      "speed": 306,
+      "ttft": 4.01
     },
     "gemini-3.6-flash": {
-      "speed": 177,
-      "ttft": 11.67
+      "speed": 171,
+      "ttft": 11.58
     },
     "gemini-3.8-flash": {
-      "speed": 115,
-      "ttft": 12.15
+      "speed": 114,
+      "ttft": 11.51
     },
     "gemini-4-hydrogen": {
       "index": 51,
-      "speed": 188,
-      "ttft": 55.69
+      "speed": 196,
+      "ttft": 47.64
     },
     "gemma-4-26b-a4b-it": {
       "speed": 164,
-      "ttft": 1
+      "ttft": 1.01
     },
     "gemma-4-31b-it": {
-      "speed": 81,
-      "ttft": 3.6
+      "speed": 86,
+      "ttft": 3.64
     },
     "glm-4.7-flash": {
-      "speed": 164,
+      "speed": 165,
       "ttft": 2.11
     },
     "glm-5.2": {
-      "speed": 204,
-      "ttft": 1.45
+      "speed": 200,
+      "ttft": 1.42
     },
     "glm-5.3": {
-      "speed": 87,
-      "ttft": 1.42
+      "speed": 93,
+      "ttft": 1.32
     },
     "glm-5.3-flash": {
       "index": 26,
-      "speed": 61,
-      "ttft": 2.02
+      "speed": 59,
+      "ttft": 2.07
     },
     "gpt-oss-120b": {
-      "speed": 244,
-      "ttft": 1.1
+      "speed": 264,
+      "ttft": 1.07
     },
     "gpt-oss-20b": {
-      "speed": 302,
-      "ttft": 1.06
+      "speed": 340,
+      "ttft": 1.03
     },
     "hy4-flash": {
       "index": 22,
-      "speed": 123,
-      "ttft": 3.3
+      "speed": 126,
+      "ttft": 2.99
     },
     "inkling-2-small": {
       "index": 28,
-      "speed": 126,
-      "ttft": 0.89
+      "speed": 121,
+      "ttft": 0.87
     },
     "k2-horizon": {
-      "speed": 133,
-      "ttft": 3
+      "speed": 155,
+      "ttft": 3.16
     },
     "kimi-k2.7-code": {
-      "speed": 72,
-      "ttft": 6
+      "speed": 69,
+      "ttft": 5.84
     },
     "kimi-k3.1-pro": {
       "index": 43,
       "speed": 37,
-      "ttft": 3.77
+      "ttft": 3.29
     },
     "mimo-v2.5": {},
     "mimo-v2.6-flash": {
-      "speed": 65,
-      "ttft": 12.67
+      "speed": 76,
+      "ttft": 8.99
     },
     "mimo-v2.6-pro": {
       "index": 27,
-      "speed": 203,
-      "ttft": 1.45
+      "speed": 174,
+      "ttft": 1.55
     },
     "minimax-m2.7": {},
     "minimax-m3": {
-      "speed": 150,
-      "ttft": 1.36
+      "speed": 140,
+      "ttft": 1.41
     },
     "minimax-m3.1-flash": {
-      "speed": 147,
-      "ttft": 1.37
+      "speed": 131,
+      "ttft": 1.42
     },
     "nemotron-3-nano-omni-30b-a3b-reasoning": {},
     "nemotron-3-ultra": {
-      "speed": 171,
-      "ttft": 1.22
+      "speed": 165,
+      "ttft": 1.23
     },
     "nemotron-3.5-lightning": {
-      "speed": 311,
+      "speed": 310,
       "ttft": 0.77
     },
     "nemotron-3.5-super": {
       "index": 13,
-      "speed": 371,
-      "ttft": 0.69
+      "speed": 354,
+      "ttft": 0.7
     },
     "north-mini-code": {
       "index": 3,
-      "speed": 250,
+      "speed": 258,
       "ttft": 0.58
     },
     "qwen3.8": {
-      "speed": 67,
-      "ttft": 3.34
+      "speed": 68,
+      "ttft": 3.3
     },
     "qwen3.8-27b": {
       "speed": 59,
-      "ttft": 4.78
+      "ttft": 5
     },
     "solar-mini-4-5": {
       "index": 23,
-      "speed": 215,
-      "ttft": 1.93
+      "speed": 158,
+      "ttft": 1.96
     },
     "step-5-preview": {
       "speed": 178,
